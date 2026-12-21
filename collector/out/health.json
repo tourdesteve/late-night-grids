@@ -19,25 +19,23 @@
  },
  {
   "venue": "Chickie Wah Wah",
-  "state": "error",
+  "state": "needs setup",
   "listings_read": 0,
   "festival_shows": 0,
-  "errors": [
-   "jsonld: HTTP Error 403: Forbidden"
-  ],
+  "errors": [],
   "setup": [
-   "ai: add ANTHROPIC_API_KEY for the AI reader"
+   "ticketmaster: add TICKETMASTER_API_KEY"
   ]
  },
  {
   "venue": "Howlin' Wolf",
-  "state": "error",
+  "state": "needs setup",
   "listings_read": 0,
   "festival_shows": 0,
-  "errors": [
-   "jsonld: HTTP Error 530: Unknown Error"
-  ],
-  "setup": []
+  "errors": [],
+  "setup": [
+   "ticketmaster: add TICKETMASTER_API_KEY"
+  ]
  },
  {
   "venue": "Republic",
@@ -131,14 +129,12 @@
  },
  {
   "venue": "Snug Harbor",
-  "state": "error",
+  "state": "needs setup",
   "listings_read": 0,
   "festival_shows": 0,
-  "errors": [
-   "jsonld: HTTP Error 403: Forbidden"
-  ],
+  "errors": [],
   "setup": [
-   "ai: add ANTHROPIC_API_KEY for the AI reader"
+   "ticketmaster: add TICKETMASTER_API_KEY"
   ]
  },
  {
