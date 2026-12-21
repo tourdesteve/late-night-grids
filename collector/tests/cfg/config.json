@@ -1,0 +1,89 @@
+{
+  "timezone": "America/Chicago",
+  "late_night_cutoff_hour": 6,
+  "default_set_minutes": 150,
+  "days": [
+    {
+      "id": "w1-thu",
+      "date": "2027-04-22",
+      "group": "Weekend 1",
+      "label": "Thu"
+    },
+    {
+      "id": "w1-fri",
+      "date": "2027-04-23",
+      "group": "",
+      "label": "Fri"
+    },
+    {
+      "id": "w1-sat",
+      "date": "2027-04-24",
+      "group": "",
+      "label": "Sat"
+    },
+    {
+      "id": "w1-sun",
+      "date": "2027-04-25",
+      "group": "",
+      "label": "Sun"
+    },
+    {
+      "id": "dz-mon",
+      "date": "2027-04-26",
+      "group": "Daze Between",
+      "label": "Mon"
+    },
+    {
+      "id": "dz-tue",
+      "date": "2027-04-27",
+      "group": "",
+      "label": "Tue"
+    },
+    {
+      "id": "dz-wed",
+      "date": "2027-04-28",
+      "group": "",
+      "label": "Wed"
+    },
+    {
+      "id": "w2-thu",
+      "date": "2027-04-29",
+      "group": "Weekend 2",
+      "label": "Thu"
+    },
+    {
+      "id": "w2-fri",
+      "date": "2027-04-30",
+      "group": "",
+      "label": "Fri"
+    },
+    {
+      "id": "w2-sat",
+      "date": "2027-05-01",
+      "group": "",
+      "label": "Sat"
+    },
+    {
+      "id": "w2-sun",
+      "date": "2027-05-02",
+      "group": "",
+      "label": "Sun"
+    }
+  ],
+  "skip_words": [
+    "trivia",
+    "brunch",
+    "comedy",
+    "drag bingo",
+    "private event",
+    "closed",
+    "karaoke",
+    "nutcracker"
+  ],
+  "api_keys": {
+    "ticketmaster": "env:TICKETMASTER_API_KEY",
+    "bandsintown": "env:BANDSINTOWN_APP_ID",
+    "anthropic": "env:ANTHROPIC_API_KEY"
+  },
+  "ai_model": "claude-haiku-5-5"
+}

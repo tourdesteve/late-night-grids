@@ -1,0 +1,335 @@
+{
+ "_help": "One entry per venue. 'sources' lists where the collector looks, in order. Types: jsonld (any page with schema.org Event data; 'follow' also opens each link containing that text, such as ticket pages), squarespace (Squarespace events page), ticketmaster (needs venue_id: run `python collect.py find-venue \"Civic\"`), ai (Claude reads the page text; needs ANTHROPIC_API_KEY). 'fallback': 'ai' means: if the structured read finds nothing, let Claude read the page. 'aliases' are other spellings ticketing and artist sites use, so their listings land on the right row.",
+ "venues": [
+  {
+   "id": "tips",
+   "name": "Tipitina's",
+   "area": "Uptown",
+   "aliases": [
+    "Tipitinas",
+    "Tipitina's Uptown"
+   ],
+   "site": "https://tipitinas.com/calendar/",
+   "merch": "",
+   "sources": [
+    {
+     "type": "jsonld",
+     "url": "https://tipitinas.com/calendar/",
+     "follow": "ticketweb.com/event/",
+     "fallback": "ai"
+    }
+   ]
+  },
+  {
+   "id": "maple",
+   "name": "Maple Leaf",
+   "area": "Carrollton",
+   "aliases": [
+    "Maple Leaf Bar",
+    "The Maple Leaf"
+   ],
+   "site": "https://www.mapleleafbar.com/calendar",
+   "merch": "",
+   "sources": [
+    {
+     "type": "jsonld",
+     "url": "https://www.mapleleafbar.com/calendar",
+     "follow": "mapleleafbar.com/events/",
+     "fallback": "ai"
+    }
+   ]
+  },
+  {
+   "id": "chick",
+   "name": "Chickie Wah Wah",
+   "area": "Mid-City",
+   "aliases": [
+    "Chickie Wah-Wah",
+    "Chickie Wah Wah New Orleans"
+   ],
+   "site": "https://chickiewahwah.com/",
+   "merch": "",
+   "sources": [
+    {
+     "type": "jsonld",
+     "url": "https://chickiewahwah.com/",
+     "follow": "ticketweb.com/event/",
+     "fallback": "ai"
+    }
+   ]
+  },
+  {
+   "id": "wolf",
+   "name": "Howlin' Wolf",
+   "area": "Warehouse",
+   "aliases": [
+    "The Howlin Wolf",
+    "Howlin Wolf",
+    "The Wolf",
+    "The Howlin' Wolf"
+   ],
+   "site": "https://www.thehowlinwolf.com/",
+   "merch": "",
+   "sources": [
+    {
+     "type": "jsonld",
+     "url": "https://www.ticketweb.com/events/org/13741?pl=howlin",
+     "follow": "ticketweb.com/event/"
+    }
+   ]
+  },
+  {
+   "id": "repub",
+   "name": "Republic",
+   "area": "Warehouse",
+   "aliases": [
+    "Republic NOLA",
+    "Republic New Orleans"
+   ],
+   "site": "https://republicnola.com/calendar/upcoming-shows/",
+   "merch": "",
+   "sources": [
+    {
+     "type": "jsonld",
+     "url": "https://republicnola.com/calendar/upcoming-shows/",
+     "follow": "republicnola.com/event/",
+     "fallback": "ai"
+    }
+   ]
+  },
+  {
+   "id": "hob",
+   "name": "House of Blues",
+   "area": "French Quarter",
+   "aliases": [
+    "House of Blues New Orleans",
+    "The Parish at House of Blues"
+   ],
+   "site": "https://neworleans.houseofblues.com/",
+   "merch": "",
+   "sources": [
+    {
+     "type": "ticketmaster",
+     "venue_id": "SET_ME"
+    }
+   ]
+  },
+  {
+   "id": "joy",
+   "name": "Joy Theater",
+   "area": "CBD",
+   "aliases": [
+    "The Joy Theater",
+    "Joy Theatre"
+   ],
+   "site": "https://thejoytheater.com/events",
+   "merch": "",
+   "sources": [
+    {
+     "type": "ticketmaster",
+     "venue_id": "TEST123"
+    },
+    {
+     "type": "jsonld",
+     "url": "https://thejoytheater.com/events",
+     "fallback": "ai"
+    }
+   ]
+  },
+  {
+   "id": "saen",
+   "name": "Saenger",
+   "area": "CBD",
+   "aliases": [
+    "Saenger Theatre",
+    "Saenger Theater"
+   ],
+   "site": "https://www.saengernola.com/",
+   "merch": "",
+   "sources": [
+    {
+     "type": "ticketmaster",
+     "venue_id": "SET_ME"
+    }
+   ]
+  },
+  {
+   "id": "civic",
+   "name": "Civic",
+   "area": "CBD",
+   "aliases": [
+    "Civic Theatre",
+    "Civic Theater"
+   ],
+   "site": "https://civicnola.com/calendar/",
+   "merch": "",
+   "sources": [
+    {
+     "type": "ticketmaster",
+     "venue_id": "SET_ME"
+    },
+    {
+     "type": "jsonld",
+     "url": "https://civicnola.com/calendar/",
+     "fallback": "ai"
+    }
+   ]
+  },
+  {
+   "id": "orph",
+   "name": "Orpheum",
+   "area": "CBD",
+   "aliases": [
+    "Orpheum Theater",
+    "Orpheum Theatre"
+   ],
+   "site": "https://orpheumnola.com/home/live-entertainment/",
+   "merch": "",
+   "sources": [
+    {
+     "type": "jsonld",
+     "url": "https://orpheumnola.com/home/live-entertainment/",
+     "follow": "orpheumnola.com/event/",
+     "fallback": "ai"
+    }
+   ]
+  },
+  {
+   "id": "toul",
+   "name": "Toulouse Theatre",
+   "area": "French Quarter",
+   "aliases": [
+    "Toulouse Theater"
+   ],
+   "site": "https://toulousetheatre.com/calendar/",
+   "merch": "",
+   "sources": [
+    {
+     "type": "jsonld",
+     "url": "https://toulousetheatre.com/calendar/",
+     "fallback": "ai"
+    }
+   ]
+  },
+  {
+   "id": "dba",
+   "name": "d.b.a.",
+   "area": "Frenchmen",
+   "aliases": [
+    "dba",
+    "d.b.a. New Orleans",
+    "DBA New Orleans"
+   ],
+   "site": "https://www.dbaneworleans.com/shows",
+   "merch": "",
+   "sources": [
+    {
+     "type": "squarespace",
+     "url": "https://www.dbaneworleans.com/shows",
+     "fallback": "ai"
+    }
+   ]
+  },
+  {
+   "id": "nile",
+   "name": "Blue Nile",
+   "area": "Frenchmen",
+   "aliases": [
+    "The Blue Nile",
+    "Blue Nile Live"
+   ],
+   "site": "https://www.bluenilelive.com/calendar-tickets-",
+   "merch": "",
+   "sources": [
+    {
+     "type": "jsonld",
+     "url": "https://www.bluenilelive.com/calendar-tickets-",
+     "follow": "showpass.com/",
+     "fallback": "ai"
+    }
+   ]
+  },
+  {
+   "id": "snug",
+   "name": "Snug Harbor",
+   "area": "Frenchmen",
+   "aliases": [
+    "Snug Harbor Jazz Bistro",
+    "Snug Harbor Jazz Club"
+   ],
+   "site": "https://snugjazz.com/calendar/",
+   "merch": "",
+   "sources": [
+    {
+     "type": "jsonld",
+     "url": "https://snugjazz.com/calendar/",
+     "follow": "/tm-event/",
+     "fallback": "ai"
+    }
+   ]
+  },
+  {
+   "id": "cat",
+   "name": "Spotted Cat",
+   "area": "Frenchmen",
+   "aliases": [
+    "The Spotted Cat",
+    "Spotted Cat Music Club"
+   ],
+   "site": "https://www.spottedcatmusicclub.com/calendar",
+   "merch": "",
+   "sources": [
+    {
+     "type": "ai",
+     "url": "https://www.spottedcatmusicclub.com/calendar"
+    }
+   ]
+  },
+  {
+   "id": "pres",
+   "name": "Preservation Hall",
+   "area": "French Quarter",
+   "aliases": [
+    "Preservation Hall Jazz Band"
+   ],
+   "site": "https://www.preservationhall.com/calendar/",
+   "merch": "",
+   "sources": [
+    {
+     "type": "jsonld",
+     "url": "https://www.preservationhall.com/calendar/",
+     "fallback": "ai"
+    }
+   ]
+  },
+  {
+   "id": "rnb",
+   "name": "Rock 'n' Bowl",
+   "area": "Mid-City",
+   "aliases": [
+    "Rock n Bowl",
+    "Mid-City Lanes Rock 'n' Bowl",
+    "Rock N Bowl"
+   ],
+   "site": "https://www.rocknbowl.com/live-music",
+   "merch": "",
+   "sources": [
+    {
+     "type": "ai",
+     "url": "https://www.rocknbowl.com/live-music"
+    }
+   ]
+  },
+  {
+   "id": "lbt",
+   "name": "Le Bon Temps",
+   "area": "Uptown",
+   "aliases": [
+    "Le Bon Temps Roule"
+   ],
+   "site": "",
+   "merch": "",
+   "sources": []
+  }
+ ]
+}

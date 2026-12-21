@@ -1,0 +1,61 @@
+name: Collect late-night shows
+
+on:
+  schedule:
+    - cron: "23 */4 * * *"   # every 4 hours (times are UTC)
+  workflow_dispatch:          # adds a "Run workflow" button on GitHub
+
+permissions:
+  contents: write   # save collector/out back to the repo
+  pages: write      # publish the app
+  id-token: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Collect shows
+        env:
+          TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
+          BANDSINTOWN_APP_ID: ${{ secrets.BANDSINTOWN_APP_ID }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python collector/collect.py run --out collector/out
+
+      - name: Venue status and review list on the run page
+        if: always()
+        run: python collector/summary.py collector/out >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save results to the repo
+        run: |
+          git config user.name "listings-bot"
+          git config user.email "listings-bot@users.noreply.github.com"
+          git add collector/out
+          git diff --cached --quiet || git commit -m "Update listings $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git push
+
+      - name: Build site
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp collector/out/shows.json _site/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

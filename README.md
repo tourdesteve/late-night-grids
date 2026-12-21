@@ -1,0 +1,31 @@
+# Late Night Grids
+
+Jazz Fest late-night club and theater shows, collected automatically from venue calendars, ticketing sites and artist tour pages.
+
+- `index.html`: the app
+- `collector/`: the script that finds the shows (setup guide in `collector/README.md`)
+- `.github/workflows/collect.yml`: runs the collector every 4 hours and publishes the app
+
+## One-time setup on GitHub
+
+1. **Turn on publishing.** In the repo, open Settings → Pages and set Source to **GitHub Actions**.
+2. **Add your keys.** In Settings → Secrets and variables → Actions → New repository secret, add any you have:
+   - `ANTHROPIC_API_KEY`: from console.anthropic.com. This turns on the AI reader for venues without structured calendars.
+   - `TICKETMASTER_API_KEY`: from developer.ticketmaster.com. This is for House of Blues, Joy, Saenger and the Civic.
+   - `BANDSINTOWN_APP_ID`: from Bandsintown's artist platform. This adds artists' own tour listings.
+
+   The collector runs without these keys. It just skips those sources, and the run page marks them "needs setup".
+3. **Run it once.** Open Actions → Collect late-night shows → Run workflow. When it finishes, the app's link appears on the run page and under Settings → Pages.
+
+## Every week or so
+
+Open the latest run under **Actions**. Its page shows two things:
+
+- **Venue status:** which venues worked, and which ones found nothing or hit an error. A venue that suddenly finds nothing usually means its site changed.
+- **Needs review:** shows read by AI, shows found only on an artist's page, and listings with no time.
+
+To confirm, fix, add or hide a show, edit `collector/overrides.csv` right on GitHub (open the file, then the pencil icon). Your changes go live on the next run.
+
+## Costs
+
+GitHub Actions and Pages are free for public repositories. The AI reader sends each calendar page to Claude only when the page has changed since the last run.

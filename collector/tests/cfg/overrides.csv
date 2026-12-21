@@ -1,0 +1,4 @@
+action,night,venue,artist,start,end,price,status,tickets,note
+add,2027-04-23,lbt,Soul Rebels late set,02:00,04:30,Free,,,"Example: a show that isn't online anywhere"
+ok,2027-04-24,cat,Shotgun Jazz Band,,,,,,"Example: checked an AI-read listing, it's right"
+fix,2027-04-30,toul,Brass-a-Holics,23:30,,,,,"Example: correct the start time"
