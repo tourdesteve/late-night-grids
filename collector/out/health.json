@@ -1,0 +1,182 @@
+[
+ {
+  "venue": "Tipitina's",
+  "state": "needs setup",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [],
+  "setup": [
+   "ai: add ANTHROPIC_API_KEY for the AI reader"
+  ]
+ },
+ {
+  "venue": "Maple Leaf",
+  "state": "ok",
+  "listings_read": 17,
+  "festival_shows": 0,
+  "errors": [],
+  "setup": []
+ },
+ {
+  "venue": "Chickie Wah Wah",
+  "state": "error",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [
+   "jsonld: HTTP Error 403: Forbidden"
+  ],
+  "setup": [
+   "ai: add ANTHROPIC_API_KEY for the AI reader"
+  ]
+ },
+ {
+  "venue": "Howlin' Wolf",
+  "state": "error",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [
+   "jsonld: HTTP Error 530: Unknown Error"
+  ],
+  "setup": []
+ },
+ {
+  "venue": "Republic",
+  "state": "needs setup",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [],
+  "setup": [
+   "ai: add ANTHROPIC_API_KEY for the AI reader"
+  ]
+ },
+ {
+  "venue": "House of Blues",
+  "state": "needs setup",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [],
+  "setup": [
+   "ticketmaster: add TICKETMASTER_API_KEY"
+  ]
+ },
+ {
+  "venue": "Joy Theater",
+  "state": "needs setup",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [],
+  "setup": [
+   "ticketmaster: add TICKETMASTER_API_KEY",
+   "ai: add ANTHROPIC_API_KEY for the AI reader"
+  ]
+ },
+ {
+  "venue": "Saenger",
+  "state": "needs setup",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [],
+  "setup": [
+   "ticketmaster: add TICKETMASTER_API_KEY"
+  ]
+ },
+ {
+  "venue": "Civic",
+  "state": "needs setup",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [],
+  "setup": [
+   "ticketmaster: add TICKETMASTER_API_KEY",
+   "ai: add ANTHROPIC_API_KEY for the AI reader"
+  ]
+ },
+ {
+  "venue": "Orpheum",
+  "state": "ok",
+  "listings_read": 14,
+  "festival_shows": 3,
+  "errors": [],
+  "setup": []
+ },
+ {
+  "venue": "Toulouse Theatre",
+  "state": "needs setup",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [],
+  "setup": [
+   "ai: add ANTHROPIC_API_KEY for the AI reader"
+  ]
+ },
+ {
+  "venue": "d.b.a.",
+  "state": "needs setup",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [],
+  "setup": [
+   "ai: add ANTHROPIC_API_KEY for the AI reader"
+  ]
+ },
+ {
+  "venue": "Blue Nile",
+  "state": "needs setup",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [],
+  "setup": [
+   "ai: add ANTHROPIC_API_KEY for the AI reader"
+  ]
+ },
+ {
+  "venue": "Snug Harbor",
+  "state": "error",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [
+   "jsonld: HTTP Error 403: Forbidden"
+  ],
+  "setup": [
+   "ai: add ANTHROPIC_API_KEY for the AI reader"
+  ]
+ },
+ {
+  "venue": "Spotted Cat",
+  "state": "needs setup",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [],
+  "setup": [
+   "ai: add ANTHROPIC_API_KEY for the AI reader"
+  ]
+ },
+ {
+  "venue": "Preservation Hall",
+  "state": "needs setup",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [],
+  "setup": [
+   "ai: add ANTHROPIC_API_KEY for the AI reader"
+  ]
+ },
+ {
+  "venue": "Rock 'n' Bowl",
+  "state": "needs setup",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [],
+  "setup": [
+   "ai: add ANTHROPIC_API_KEY for the AI reader"
+  ]
+ },
+ {
+  "venue": "Le Bon Temps",
+  "state": "manual only",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [],
+  "setup": []
+ }
+]

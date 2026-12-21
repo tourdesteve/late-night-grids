@@ -1,0 +1,262 @@
+{
+ "generated": "2026-12-21T16:14-06:00",
+ "sample": false,
+ "days": [
+  {
+   "id": "w1-thu",
+   "date": "2027-04-22",
+   "group": "Weekend 1",
+   "label": "Thu"
+  },
+  {
+   "id": "w1-fri",
+   "date": "2027-04-23",
+   "group": "",
+   "label": "Fri"
+  },
+  {
+   "id": "w1-sat",
+   "date": "2027-04-24",
+   "group": "",
+   "label": "Sat"
+  },
+  {
+   "id": "w1-sun",
+   "date": "2027-04-25",
+   "group": "",
+   "label": "Sun"
+  },
+  {
+   "id": "dz-mon",
+   "date": "2027-04-26",
+   "group": "Daze Between",
+   "label": "Mon"
+  },
+  {
+   "id": "dz-tue",
+   "date": "2027-04-27",
+   "group": "",
+   "label": "Tue"
+  },
+  {
+   "id": "dz-wed",
+   "date": "2027-04-28",
+   "group": "",
+   "label": "Wed"
+  },
+  {
+   "id": "w2-thu",
+   "date": "2027-04-29",
+   "group": "Weekend 2",
+   "label": "Thu"
+  },
+  {
+   "id": "w2-fri",
+   "date": "2027-04-30",
+   "group": "",
+   "label": "Fri"
+  },
+  {
+   "id": "w2-sat",
+   "date": "2027-05-01",
+   "group": "",
+   "label": "Sat"
+  },
+  {
+   "id": "w2-sun",
+   "date": "2027-05-02",
+   "group": "",
+   "label": "Sun"
+  }
+ ],
+ "venues": [
+  {
+   "id": "tips",
+   "name": "Tipitina's",
+   "area": "Uptown",
+   "site": "https://tipitinas.com/calendar/",
+   "merch": ""
+  },
+  {
+   "id": "maple",
+   "name": "Maple Leaf",
+   "area": "Carrollton",
+   "site": "https://www.mapleleafbar.com/calendar",
+   "merch": ""
+  },
+  {
+   "id": "chick",
+   "name": "Chickie Wah Wah",
+   "area": "Mid-City",
+   "site": "https://chickiewahwah.com/",
+   "merch": ""
+  },
+  {
+   "id": "wolf",
+   "name": "Howlin' Wolf",
+   "area": "Warehouse",
+   "site": "https://www.thehowlinwolf.com/",
+   "merch": ""
+  },
+  {
+   "id": "repub",
+   "name": "Republic",
+   "area": "Warehouse",
+   "site": "https://republicnola.com/calendar/upcoming-shows/",
+   "merch": ""
+  },
+  {
+   "id": "hob",
+   "name": "House of Blues",
+   "area": "French Quarter",
+   "site": "https://neworleans.houseofblues.com/",
+   "merch": ""
+  },
+  {
+   "id": "joy",
+   "name": "Joy Theater",
+   "area": "CBD",
+   "site": "https://thejoytheater.com/events",
+   "merch": ""
+  },
+  {
+   "id": "saen",
+   "name": "Saenger",
+   "area": "CBD",
+   "site": "https://www.saengernola.com/",
+   "merch": ""
+  },
+  {
+   "id": "civic",
+   "name": "Civic",
+   "area": "CBD",
+   "site": "https://civicnola.com/calendar/",
+   "merch": ""
+  },
+  {
+   "id": "orph",
+   "name": "Orpheum",
+   "area": "CBD",
+   "site": "https://orpheumnola.com/home/live-entertainment/",
+   "merch": ""
+  },
+  {
+   "id": "toul",
+   "name": "Toulouse Theatre",
+   "area": "French Quarter",
+   "site": "https://toulousetheatre.com/calendar/",
+   "merch": ""
+  },
+  {
+   "id": "dba",
+   "name": "d.b.a.",
+   "area": "Frenchmen",
+   "site": "https://www.dbaneworleans.com/shows",
+   "merch": ""
+  },
+  {
+   "id": "nile",
+   "name": "Blue Nile",
+   "area": "Frenchmen",
+   "site": "https://www.bluenilelive.com/calendar-tickets-",
+   "merch": ""
+  },
+  {
+   "id": "snug",
+   "name": "Snug Harbor",
+   "area": "Frenchmen",
+   "site": "https://snugjazz.com/calendar/",
+   "merch": ""
+  },
+  {
+   "id": "cat",
+   "name": "Spotted Cat",
+   "area": "Frenchmen",
+   "site": "https://www.spottedcatmusicclub.com/calendar",
+   "merch": ""
+  },
+  {
+   "id": "pres",
+   "name": "Preservation Hall",
+   "area": "French Quarter",
+   "site": "https://www.preservationhall.com/calendar/",
+   "merch": ""
+  },
+  {
+   "id": "rnb",
+   "name": "Rock 'n' Bowl",
+   "area": "Mid-City",
+   "site": "https://www.rocknbowl.com/live-music",
+   "merch": ""
+  },
+  {
+   "id": "lbt",
+   "name": "Le Bon Temps",
+   "area": "Uptown",
+   "site": "",
+   "merch": ""
+  }
+ ],
+ "shows": [
+  {
+   "id": "w1-fri-orph-0",
+   "day": "w1-fri",
+   "venue": "orph",
+   "artist": "Medeski, Martin & Wood",
+   "start": 1260,
+   "end": 1410,
+   "end_estimated": true,
+   "price": "",
+   "status": "",
+   "tickets": "",
+   "sources": [
+    "venue"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "w2-thu-orph-1",
+   "day": "w2-thu",
+   "venue": "orph",
+   "artist": "Grahame Lesh and Friends",
+   "start": 1260,
+   "end": 1410,
+   "end_estimated": true,
+   "price": "",
+   "status": "",
+   "tickets": "",
+   "sources": [
+    "venue"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "w2-fri-orph-2",
+   "day": "w2-fri",
+   "venue": "orph",
+   "artist": "Little Feat & Friends perform Waiting For Columbus: The Last Farwell Tour",
+   "start": 1260,
+   "end": 1410,
+   "end_estimated": true,
+   "price": "",
+   "status": "",
+   "tickets": "",
+   "sources": [
+    "venue"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  }
+ ]
+}
