@@ -20,7 +20,7 @@ Venues that publish standard event data (TicketWeb pages, many WordPress and Squ
 | Source | What it adds | Key |
 |---|---|---|
 | AI reader | Venues whose calendars are plain text or built with Wix, like Spotted Cat and Rock 'n' Bowl, plus a backup for any venue whose structured read finds nothing | console.anthropic.com, then `export ANTHROPIC_API_KEY=...` |
-| Ticketmaster | House of Blues, Joy Theater, Saenger and Civic | Sign up at developer.ticketmaster.com, then `export TICKETMASTER_API_KEY=...` |
+| Ticketmaster | House of Blues, Joy Theater, Saenger and Civic, plus TicketWeb venues Chickie Wah Wah, Howlin' Wolf and Snug Harbor | Sign up at developer.ticketmaster.com, then `export TICKETMASTER_API_KEY=...` |
 | Bandsintown | Shows an artist has announced before the venue posts them | Request an app ID from Bandsintown's artist platform, then `export BANDSINTOWN_APP_ID=...` |
 
 After you have the Ticketmaster key, find each venue's ID and paste it into `venues.json` where it says `SET_ME`:
@@ -30,6 +30,9 @@ python3 collect.py find-venue "House of Blues"
 python3 collect.py find-venue "Joy Theater"
 python3 collect.py find-venue "Saenger"
 python3 collect.py find-venue "Civic"
+python3 collect.py find-venue "Chickie Wah Wah"
+python3 collect.py find-venue "Howlin Wolf"
+python3 collect.py find-venue "Snug Harbor"
 ```
 
 At the end of each run the script prints a table of every venue and its status. A venue marked "needs setup" is waiting for a key or ID.
