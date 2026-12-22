@@ -295,7 +295,8 @@ def page_text(body, base):
     body = TAG_BREAK.sub("\n", body)
     text = html.unescape(re.sub(r"<[^>]+>", " ", body))
     lines = [" ".join(l.split()) for l in text.splitlines()]
-    return "\n".join(l for l in lines if l)[:60000]
+    text = "\n".join(l for l in lines if l)[:60000]
+    return text.encode("utf-8", "replace").decode("utf-8")
 
 
 AI_PROMPT = """Below is the text of the live-music calendar page for {venue}, a venue in New Orleans. Today is {today}.
@@ -638,10 +639,16 @@ def build(raw, cfg, venues, fx_now=None):
             continue
         st = it["start"]
         if isinstance(st, date) and not isinstance(st, datetime):
-            if st.isoformat() in days:
-                it["reasons"].append("no start time posted")
+            if st.isoformat() not in days:
+                continue
+            if not it.get("venue"):
+                it["reasons"].append("no start time or venue posted")
                 review.append(it)
-            continue
+                continue
+            # announced with a date but no time: show it as "time TBA" at a placeholder 10pm
+            it["start"] = datetime.combine(st, datetime.min.time(), tz).replace(hour=22)
+            it["tba"] = True
+            it["reasons"].append("time not announced yet")
         p = place(it, cfg, tz)
         if not p:
             continue
@@ -668,13 +675,16 @@ def build(raw, cfg, venues, fx_now=None):
         if hit:
             hit["sources"].append(it["source"])
             hit["ai"] = hit.get("ai") and it.get("ai")
-            if hit["s"] != it["s"] and not any(r.startswith("times disagree") for r in hit["reasons"]):
+            if hit["s"] != it["s"] and not hit.get("tba") and not it.get("tba") and not any(r.startswith("times disagree") for r in hit["reasons"]):
                 hit["reasons"].append(f"times disagree ({it['source']} says {fmt(it['s'])})")
             for f in ("price", "tickets", "status"):
                 if not hit.get(f) and it.get(f):
                     hit[f] = it[f]
             if it["source"] == "ticketing" and it.get("tickets"):
                 hit["tickets"] = it["tickets"]
+            if hit.get("tba") and not it.get("tba"):  # a source with a real time wins
+                hit["s"], hit["e"], hit["tba"] = it["s"], it["e"], False
+                hit["reasons"] = [r for r in hit["reasons"] if r != "time not announced yet" and not r.startswith("times disagree")]
             if hit.get("est_end") and not it.get("est_end"):
                 hit["e"], hit["est_end"] = it["e"], False
         else:
@@ -766,7 +776,7 @@ def write_out(shows, review, cfg, venues, artists, outdir, sample=False):
         "shows": [{
             "id": f"{s['day']}-{s['venue']}-{i}", "day": s["day"], "venue": s["venue"], "artist": s["artist"],
             "venue_name": s.get("venue_hint", "") if s["venue"] == "other" else "",
-            "start": s["s"], "end": s["e"], "end_estimated": bool(s.get("est_end")), "price": s.get("price", ""), "status": s.get("status", ""),
+            "start": s["s"], "end": s["e"], "end_estimated": bool(s.get("est_end")), "time_tba": bool(s.get("tba")), "price": s.get("price", ""), "status": s.get("status", ""),
             "tickets": s.get("tickets", ""), "sources": sorted(set(s["sources"]), key=lambda x: -SOURCE_RANK[x]),
             "review": s["reasons"],
             "merch": {k: amap.get(norm(s["artist"]), {}).get(k, "") for k in ("merch", "bandcamp")},
