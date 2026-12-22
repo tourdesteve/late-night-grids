@@ -11,7 +11,9 @@ A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weeke
 
 ## Layout
 
-- `index.html`: the whole app (one file). It loads `shows.json` from the same folder. Views: Grid (venues × time), List (show cards plus search) and Calendar (all nights; tap for the lineup). The style is a vintage letterpress show card: blue `#23389A` and red `#C8302C` ink on card stock `#F2ECDC`, Anton, Oswald, Alfa Slab One and Roboto Slab, and the "IN PERSON" oval. The artwork is original: never use the Tipitina's name, logo or poster art, or artist photos.
+- `index.html`: the whole app (one file). It loads `shows.json` from the same folder. Views: Tonight (default; on now / up next, swipe or arrows between nights), Grid (venues × time), List (show cards plus search), Calendar (all nights), Whole Fest (desktop only: venues × all 11 nights) and My Shows (stars saved in localStorage `lng-stars`, clash warnings, .ics export, share). Filters (area, my shows, hide sold out, confirmed only, empty venues), What's New since last visit (localStorage `lng-seen`), links via `#view=…&night=…` and `#show=<key>`, print layout, `?now=2027-04-30T22:40` to test Tonight. Phones get a bottom tab bar.
+- Style: poster-accurate show card. Day: royal blue `#1F3FA6` and vermilion `#D63A22` on aged card `#F1E6CC`. Night (dark mode, follows the phone or the ☾/☀ switch, localStorage `lng-theme`): card `#0F1A4A`, ink `#F1E6CC`, accent `#F0674C`, taken from the reference posters' inks. Fonts Anton, Oswald, Ultra (Clarendon-style dates), Zilla Slab, Archivo. Double rules, stars, ovals, slight misregistration, halftone burst.
+- `sw.js`, `manifest.webmanifest`, `icons/`: offline support and Add to Home Screen. The workflow copies them into the Pages site. The artwork is original: never use the Tipitina's name, logo or poster art, or artist photos.
 - `collector/collect.py`: the collector (stdlib plus optional Playwright). `python3 collector/collect.py run --out collector/out`
 - `collector/venues.json`: venues and their sources (`jsonld` with `follow`, `squarespace`, `ticketmaster` (needs `venue_id`), `ai`, `fallback: ai`, `render: true`)
 - `collector/artists.json`: watchlist of artists (`site`, optional `tour`, `merch`, `bandcamp`) and promoters (`url`, `follow` regex)
@@ -50,6 +52,8 @@ A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weeke
 4. Ideas in reserve: move tourdesteve.com off Squarespace onto free GitHub hosting, an in-app review screen, My Schedule, alerts, an official-lineup tie-in, affiliate links.
 
 ## Log
+
+- 2026-12-22: Poster-accurate restyle plus dark mode (night print palette). New Tonight, My Shows and Whole Fest views, filters, What's New, share, calendar export, print, offline install. Design canvas rows D and E.
 
 - 2026-12-22: latenightgrids.com connected (GoDaddy DNS + Pages custom domain + HTTPS). Domain bought (GoDaddy, 3 yr). Show-card redesign plus Calendar view live. Watchlist (35 artists, 3 promoters) plus headless rendering. "Time TBA" shows. AI key added. Hub doc and this file created.
 - 2026-12-21: Repo created, Pages live, first real run. Grid lists every venue. TicketWeb venues moved to the Ticketmaster feed.
