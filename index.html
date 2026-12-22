@@ -187,6 +187,8 @@ input::placeholder{color:var(--muted)}
 .mrow .t small{display:block;font:700 11px Oswald,Impact,sans-serif;margin-top:4px}
 .mrow .n{display:block;border:0;background:transparent;color:var(--blue);padding:0;text-align:left;font:400 20px/1.05 Anton,Impact,sans-serif;text-transform:uppercase}
 .mrow .v{font:600 14px "Zilla Slab",Georgia,serif}
+.chg{margin:4px 0 0;color:var(--red);font:700 14px/1.35 "Zilla Slab",Georgia,serif}
+.chg button{border:0;background:transparent;color:inherit;font:700 12px Oswald,Impact,sans-serif;letter-spacing:.04em;text-decoration:underline;padding:8px 4px}
 .links{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px}
 .links a,.links button{font:700 12px Oswald,Impact,sans-serif;letter-spacing:.04em;color:var(--blue);text-decoration:underline;border:0;background:transparent;padding:8px 0}
 .mrow .sbtn{position:static;color:var(--red)}
@@ -357,7 +359,9 @@ let DAYS=[],VEN={},SHOWS=[],GEN="",NEWS=[];
 let st={day:"",view:"tonight",q:"",f:{area:"",mine:false,nosold:false,conf:false,empty:true}};
 const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 {const sv=LS("lng2")||{};if(VIEWS.includes(sv.view))st.view=sv.view;if(sv.day)st.day=sv.day;if(sv.f)Object.assign(st.f,sv.f)}
-let STARS=new Set(LS("lng-stars")||[]);
+// Saved shows: permanent show id -> what the show looked like when it was saved, so a
+// renamed, moved or canceled listing is explained instead of silently disappearing.
+let SAVED=LS("lng-saved")||{},GONE=[],LOST=[];
 const save=()=>LS("lng2",{day:st.day,view:st.view,f:st.f});
 const $=id=>document.getElementById(id);
 const out=$("out"),daysEl=$("days"),q=$("q");
@@ -383,8 +387,10 @@ function load(d){
   VEN={};d.venues.forEach(v=>{VEN[v.id]={name:v.name,area:v.area,site:safe(v.site),merch:safe(v.merch)}});
   SHOWS=d.shows.filter(s=>VEN[s.venue]).map((s,i)=>({i,id:s.id,day:s.day,v:s.venue,vn:s.venue_name||"",a:s.artist,s:s.start,e:s.end,
     pr:s.price||"",sold:s.status==="sold",srcs:s.sources||[],why:s.review||[],tix:safe(s.tickets),
-    m:{merch:safe(s.merch&&s.merch.merch),bandcamp:safe(s.merch&&s.merch.bandcamp)},est:s.end_estimated,tba:s.time_tba}));
-  SHOWS.forEach(s=>s.k=[s.day,s.v,(s.vn+"|"+s.a).toLowerCase().replace(/[^a-z0-9|]+/g,"")].join("|"));
+    m:{merch:safe(s.merch&&s.merch.merch),bandcamp:safe(s.merch&&s.merch.bandcamp)},est:s.end_estimated,tba:s.time_tba,
+    st:s.status||"",on:s.on_sale||"",was:s.was||[]}));
+  SHOWS.forEach(s=>{s.k=[s.day,s.v,(s.vn+"|"+s.a).toLowerCase().replace(/[^a-z0-9|]+/g,"")].join("|");if(!/^s-/.test(s.id||""))s.id=s.k});
+  GONE=d.gone||[];matchSaved();
   if(DAYS.length)$("fest").textContent="JAZZ FEST '"+String(DAYS[0].y).slice(2);
   const t=new Date(d.generated);GEN=isNaN(t)?"":t.toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
   $("feed").textContent="Listings updated "+GEN+(d.sample?" (sample data).":".");
@@ -393,13 +399,61 @@ function load(d){
   if(!DAYS.some(x=>x.id===st.day)){const f=DAYS.find(x=>SHOWS.some(s=>s.day===x.id));st.day=(f||DAYS[0]||{}).id||""}
   diffNews();
 }
+const snapOf=s=>({k:s.k,day:s.day,date:day(s.day).date,v:s.v,vn:vname(s),a:s.a,s:s.s,tba:!!s.tba});
+const isShow=(s,key)=>s.id===key||s.k===key||s.was.includes(key);
+// Point every saved show at its current listing, and keep the ones that have none.
+function matchSaved(){
+  const old=LS("lng-saved"),next={},before=JSON.stringify(old);
+  // stars from before saved shows had ids: only the old key is known
+  const from=old?Object.entries(old):(LS("lng-stars")||[]).map(k=>[k,null]);
+  LOST=[];
+  from.forEach(([key,sn])=>{
+    let hits=SHOWS.filter(s=>s.id===key);
+    if(!hits.length)hits=SHOWS.filter(s=>isShow(s,key)||sn&&isShow(s,sn.k));
+    if(hits.length){(sn?hits.slice(0,1):hits).forEach(s=>next[s.id]=next[s.id]||sn||snapOf(s));return}
+    const g=GONE.find(x=>x.id===key||x.was.includes(key)||sn&&x.was.includes(sn.k));
+    const known=!!sn; // a stale offline copy may not know this show yet
+    if(!sn){const[dy,v]=key.split("|");
+      sn=g?{k:key,day:g.day,date:day(g.day).date,v:g.venue,vn:g.venue_name||(VEN[g.venue]||{}).name||"",a:g.artist,s:g.start,tba:!!g.time_tba}
+        :{k:key,day:dy,date:day(dy).date,v,vn:v==="other"?"":(VEN[v]||{}).name||"",a:"A show you saved",s:0,tba:true}}
+    const id=g?g.id:key;next[id]=sn;
+    if(sn.date&&day(sn.day).date===sn.date)LOST.push({...sn,id,why:g?g.why:known?"unchecked":"unlisted",seen:g?g.seen:""});
+  });
+  SAVED=next;
+  if(JSON.stringify(next)!==before)storeSaved();
+}
+function storeSaved(){return LS("lng-saved",SAVED)!==null}
+// what changed on a saved show since it was saved (or last confirmed)
+function changes(s){
+  const o=SAVED[s.id];if(!o)return[];
+  const c=[],flat=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,"");
+  if(o.day!==s.day)c.push(`Now on ${label(s.day)}. It was ${label(o.day)}.`);
+  if(flat(o.vn)!==flat(vname(s)))c.push(`Moved to ${vname(s)}. It was at ${o.vn}.`);
+  if(o.tba&&!s.tba)c.push(`Start time set: ${big(s.s)}`);
+  else if(!o.tba&&s.tba)c.push(`Start time is being confirmed (was ${big(o.s)})`);
+  else if(!s.tba&&o.s!==s.s)c.push(`Now starts at ${big(s.s)} (was ${big(o.s)})`);
+  if(flat(o.a)!==flat(s.a))c.push(`Now listed as “${s.a}”. It was “${o.a}”.`);
+  return c;
+}
+// one line per saved show that needs a look: [id, what happened]
+const alerts=()=>[...SHOWS.filter(starred).map(s=>[s.id,changes(s).join(" ")]).filter(x=>x[1]),...LOST.filter(x=>x.why!=="unchecked").map(x=>[x.id,x.why])];
+const unseen=()=>alerts().filter(([id,t])=>SAVED[id].seen!==t);
+const LOSTWHY={cancelled:["CANCELED","Ask the venue or ticket seller about refunds."],postponed:["POSTPONED","Check with the venue for the new date."],
+  unlisted:["NO LONGER LISTED","It may be canceled, moved or renamed. Check with the venue."]};
+// ticket status: only a source that says "sold out" gets that label
+const onSale=(s,short)=>{const d=new Date(s.on);if(isNaN(d))return"";
+  const p={};new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",weekday:"short",month:"numeric",day:"numeric",hour:"numeric",minute:"2-digit",hourCycle:"h23"}).formatToParts(d).forEach(x=>p[x.type]=x.value);
+  const dt=MON[p.month-1]+" "+p.day;return short?dt:DOW[p.weekday]+" "+dt+", "+big(+p.hour*60+ +p.minute)};
+const sale=s=>s.st==="soon"&&s.on&&Date.parse(s.on)<=Date.now()?"":["soon","ended","check"].includes(s.st)?s.st:"";
+const saleNote=s=>({soon:onSale(s)?"On sale "+onSale(s):"Not on sale yet",ended:"Ticket sales have ended",check:"Check ticket availability"})[sale(s)]||"";
+const tixLabel=s=>s.sold?"Resale / waitlist":({soon:onSale(s)?"On sale "+onSale(s,true):"Not on sale yet",ended:"Sales ended",check:"Check tickets"})[sale(s)]||"";
 // what's new since the last visit
 function diffNews(){
   const snap=LS("lng-seen"),cur={};
-  SHOWS.forEach(s=>cur[s.k]={s:s.s,tba:!!s.tba,sold:!!s.sold});
+  SHOWS.forEach(s=>cur[s.id]={s:s.s,tba:!!s.tba,sold:!!s.sold});
   if(!snap||!snap.shows){LS("lng-seen",{at:Date.now(),shows:cur});NEWS=[];return}
   NEWS=[];
-  SHOWS.forEach(s=>{const o=snap.shows[s.k];
+  SHOWS.forEach(s=>{const o=[s.id,s.k,...s.was].map(k=>snap.shows[k]).find(Boolean);
     if(!o){NEWS.push({s,what:"NEW"});s.isNew=true}
     else if(s.sold&&!o.sold)NEWS.push({s,what:"SOLD OUT"});
     else if(o.tba&&!s.tba)NEWS.push({s,what:"TIME SET"});
@@ -414,15 +468,19 @@ const flagged=s=>s.tba||s.why.length>0;
 const count=id=>SHOWS.filter(s=>s.day===id).length;
 const byTime=(a,b)=>(a.tba-b.tba)||a.s-b.s;
 const dayIdx=id=>DAYS.findIndex(d=>d.id===id);
-const starred=s=>STARS.has(s.k);
+const starred=s=>s.id in SAVED;
 const pass=s=>(!st.f.area||area(s)===st.f.area)&&(!st.f.mine||starred(s))&&(!st.f.nosold||!s.sold)&&(!st.f.conf||!flagged(s));
 const split=a=>a.split(/\s+(perform(?:s|ing)?\s.+)$/i);
 const maps=s=>"https://www.google.com/maps/dir/?api=1&travelmode=walking&destination="+encodeURIComponent(vname(s)+", New Orleans, LA");
 const bandOnly=s=>s.srcs.length&&s.srcs.every(x=>x==="artist"||x==="promoter");
 function toast(t){const el=$("toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2600)}
-function toggleStar(i){const s=SHOWS[i];if(STARS.has(s.k))STARS.delete(s.k);else STARS.add(s.k);LS("lng-stars",[...STARS]);
-  if(STARS.size===1&&STARS.has(s.k))setTimeout(()=>showInstall(),2800);
-  toast(STARS.has(s.k)?"★ Added to My Shows":"Removed from My Shows")}
+function toggleStar(i){const s=SHOWS[i],on=!starred(s);
+  if(on)SAVED[s.id]=snapOf(s);else delete SAVED[s.id];
+  if(!storeSaved())return toast("This browser can't save shows. Private browsing may be on.");
+  if(on&&Object.keys(SAVED).length===1)setTimeout(()=>showInstall(),2800);
+  toast(on?"★ Added to My Shows":"Removed from My Shows")}
+// another tab changed the saved shows
+addEventListener("storage",e=>{if(e.key==="lng-saved"&&SHOWS.length){matchSaved();render()}});
 const starBtn=s=>`<button class="sbtn" data-star="${s.i}" aria-pressed="${starred(s)}" aria-label="${starred(s)?"Remove "+esc(s.a)+" from":"Add "+esc(s.a)+" to"} my shows">${starred(s)?"★":"☆"}</button>`;
 
 // sharing, calendar files
@@ -437,11 +495,11 @@ function icsFile(list){
   const e=s=>String(s).replace(/[\\,;]/g,c=>"\\"+c).replace(/\n/g,"\\n");
   const now=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
   const ev=list.map(s=>{const d=day(s.day).date,st0=s.tba?22*60:s.s,en=s.tba?24*60:s.e;
-    return["BEGIN:VEVENT","UID:"+e(s.k.replace(/\|/g,"-"))+"@latenightgrids.com","DTSTAMP:"+now,
+    return["BEGIN:VEVENT","UID:"+e(s.id.replace(/\|/g,"-"))+"@latenightgrids.com","DTSTAMP:"+now,
       "DTSTART;TZID=America/Chicago:"+at(d,st0),"DTEND;TZID=America/Chicago:"+at(d,en),
       "SUMMARY:"+e(s.a+" at "+vname(s)),"LOCATION:"+e(vname(s)+", New Orleans, LA"),
       "DESCRIPTION:"+e((s.tba?"Start time not announced yet. ":"")+"Tickets: "+(s.tix||VEN[s.v].site||"see venue")+"\nFrom Late Night Grids"),
-      "URL:"+link("show="+encodeURIComponent(s.k)),"END:VEVENT"].join("\r\n")});
+      "URL:"+link("show="+encodeURIComponent(s.id)),"END:VEVENT"].join("\r\n")});
   const body=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Late Night Grids//EN","CALSCALE:GREGORIAN",...ev,"END:VCALENDAR"].join("\r\n");
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([body],{type:"text/calendar"}));
   a.download=list.length===1?list[0].a.replace(/[^\w]+/g,"-").slice(0,40)+".ics":"my-late-night-shows.ics";
@@ -488,10 +546,11 @@ LS("lng-visits",(LS("lng-visits")||0)+1);
 setTimeout(()=>{if((LS("lng-visits")||0)>=2)showInstall()},4000);
 
 function renderNews(){
-  const el=$("news");
-  if(!NEWS.length||!["tonight","plan","grid","list"].includes(st.view)||st.q){el.innerHTML="";return}
+  const el=$("news"),n=st.view==="mine"&&!st.q?0:unseen().length;
+  const mine=n?`<div class="new"><span class="oval">YOUR SHOWS</span><span class="zil">${n===1?"A saved show has":n+" saved shows have"} changed</span><button id="seeMine">SEE</button></div>`:"";
+  if(!NEWS.length||!["tonight","plan","grid","list"].includes(st.view)||st.q){el.innerHTML=mine;return}
   const since=new Date(NEWS.since).toLocaleDateString([],{month:"short",day:"numeric"});
-  el.innerHTML=`<div class="new"><span class="oval">WHAT'S NEW</span><span class="zil">${NEWS.length} update${NEWS.length===1?"":"s"} since ${esc(since)}</span><button id="gotit">GOT IT</button>
+  el.innerHTML=mine+`<div class="new"><span class="oval">WHAT'S NEW</span><span class="zil">${NEWS.length} update${NEWS.length===1?"":"s"} since ${esc(since)}</span><button id="gotit">GOT IT</button>
     <ul>${NEWS.slice(0,wide()?6:3).map(n=>`<li><b>${n.what}</b> · ${esc(n.s.a)}, ${esc(vname(n.s))}, ${esc(day(n.s.day).dow+" "+day(n.s.day).mon+" "+day(n.s.day).n)}</li>`).join("")}${NEWS.length>(wide()?6:3)?`<li>and ${NEWS.length-(wide()?6:3)} more</li>`:""}</ul></div>`;
 }
 function renderDays(){
@@ -518,6 +577,7 @@ function card(s,showDay){
     ${showDay?`<span class="date">${esc(label(s.day))}</span>`:""}
     <span class="when${s.tba?" red":""}">${s.tba?"TIME T.B.A.":esc(big(s.s))}</span>
     ${s.pr&&!s.tba?`<span class="date">${esc(s.pr)}</span>`:""}
+    ${!s.sold&&saleNote(s)?`<span class="date">${esc(saleNote(s))}</span>`:""}
     ${s.isNew?`<span class="stamp new">NEW</span>`:""}
     ${s.sold?`<span class="stamp sold">SOLD OUT</span>`:""}
     ${flagged(s)&&!s.sold?`<span class="stamp">${bandOnly(s)?"Announced, not yet on the venue's calendar":"Details still being confirmed"}</span>`:""}
@@ -551,14 +611,14 @@ function renderTonight(){
     <span class="osw where">☆ ${esc(vname(feat).toUpperCase())}${area(feat)?" ☆ "+esc(area(feat).toUpperCase()):""} ☆</span>
     <div class="hr" style="width:70%"></div>
     <span class="slab worn when${feat.tba?"":""}">${feat.tba?"TIME T.B.A.":(pill==="ON NOW"?"STARTED ":"")+esc(big(feat.s))}</span>
-    <span class="zil meta">${feat.tba?"Start time not announced yet":"Runs till "+esc(ends)}${feat.pr?" · "+esc(feat.pr):""}${feat.sold?" · SOLD OUT":""}</span>
+    <span class="zil meta">${feat.tba?"Start time not announced yet":"Runs till "+esc(ends)}${feat.pr?" · "+esc(feat.pr):""}${feat.sold?" · SOLD OUT":saleNote(feat)?" · "+esc(saleNote(feat)):""}</span>
     <div class="trio"><button class="bbtn" data-star="${feat.i}" aria-pressed="${starred(feat)}">${starred(feat)?"★ SAVED":"☆ SAVE"}</button>
       <a class="bbtn" href="${esc(maps(feat))}" target="_blank" rel="noopener">DIRECTIONS</a>
       <button class="bbtn" data-share="${feat.i}">SHARE</button></div>
-    <div class="trio" style="grid-template-columns:1fr 1fr;margin-top:8px"><a class="bbtn redb" href="${esc(feat.tix||g(feat.a+" "+vname(feat)+" New Orleans tickets"))}" target="_blank" rel="noopener">${feat.sold?"RESALE / WAITLIST":"TICKETS"}</a><button class="bbtn" data-s="${feat.i}">MORE + MERCH</button></div></section>`;
+    <div class="trio" style="grid-template-columns:1fr 1fr;margin-top:8px"><a class="bbtn redb" href="${esc(feat.tix||g(feat.a+" "+vname(feat)+" New Orleans tickets"))}" target="_blank" rel="noopener">${esc((tixLabel(feat)||"Tickets").toUpperCase())}</a><button class="bbtn" data-s="${feat.i}">MORE + MERCH</button></div></section>`;
   if(rest.length)h+=`<h3 class="sect osw">${isT?"UP NEXT TONIGHT":"ALSO THIS NIGHT"}</h3>`+rest.map(s=>`<div class="trow"><button data-s="${s.i}">
       <span class="t"><b style="${s.tba?"color:var(--red)":""}">${s.tba?"T.B.A.":hm(s.s)}</b><small>${s.tba?"TIME NOT SET":ap(s.s)}</small></span>
-      <span><span class="n">${esc(s.a)}</span><br><span class="v">☆ ${esc(vname(s))}${area(s)?" · "+esc(area(s)):""}${s.sold?" · SOLD OUT":flagged(s)?" · being confirmed":""}</span></span></button>${starBtn(s)}</div>`).join("");
+      <span><span class="n">${esc(s.a)}</span><br><span class="v">☆ ${esc(vname(s))}${area(s)?" · "+esc(area(s)):""}${s.sold?" · SOLD OUT":sale(s)?" · "+esc(tixLabel(s)):flagged(s)?" · being confirmed":""}</span></span></button>${starBtn(s)}</div>`).join("");
   out.innerHTML=h+`<p class="zil touch" style="text-align:center;font-size:14px;margin-top:12px">Swipe ← → for other nights</p></div>`;
 }
 function renderGrid(){
@@ -603,21 +663,31 @@ function clashes(list){
   const c=[];for(let a=0;a<list.length;a++)for(let b=a+1;b<list.length;b++){const x=list[a],y=list[b];
     if(!x.tba&&!y.tba&&x.s<y.e&&y.s<x.e)c.push([x,y])}return c;
 }
+function lostRow(x){
+  const w=LOSTWHY[x.why],site=(VEN[x.v]||{}).site||g((x.vn||x.a)+" New Orleans calendar"),t=new Date(x.seen);
+  const last=isNaN(t)?"":t.toLocaleDateString([],{month:"short",day:"numeric"});
+  return `<div class="mrow"><span class="t"><b>${x.tba?"T.B.A.":hm(x.s)}</b><small>${x.tba?"TIME NOT SET":ap(x.s)}</small></span>
+    <div><b class="n">${esc(x.a)}</b><span class="v">${x.vn?"☆ "+esc(x.vn):""}</span>
+    <p class="chg">${w?`<b>${w[0]}.</b> ${w[1]}`:`We couldn't recheck this listing. These details are ${last?"from "+esc(last):"the last ones we saw"}.`}</p>
+    <div class="links"><a href="${esc(site)}" target="_blank" rel="noopener">VENUE CALENDAR</a><button data-drop="${esc(x.id)}">REMOVE</button></div></div></div>`;
+}
 function renderMine(){
   const list=SHOWS.filter(starred).sort((a,b)=>dayIdx(a.day)-dayIdx(b.day)||byTime(a,b));
-  const nights=[...new Set(list.map(s=>s.day))];
+  const nights=[...new Set([...list,...LOST].map(s=>s.day))].sort((a,b)=>dayIdx(a)-dayIdx(b));
+  const fresh=unseen();fresh.forEach(([id,t])=>SAVED[id].seen=t);if(fresh.length)storeSaved();
   let h=`<div class="mine"><div class="mh"><span class="osw" style="letter-spacing:.14em;font-size:14px">LATE NIGHT GRIDS PRESENTS</span>
     <h2 class="anton worn mis">MY SHOWS</h2>
     <div class="tag osw" style="margin:4px 0 0"><span>${list.length} SHOW${list.length===1?"":"S"}</span><span class="oval">FOR ONE FEST ONLY</span><span>${nights.length} NIGHT${nights.length===1?"":"S"}</span></div><div class="dbl"></div></div>`;
-  if(!list.length)return out.innerHTML=h+`<p class="empty">Tap ☆ on any show to save it here. Your shows stay on this phone or computer. No account needed.</p></div>`;
+  if(!nights.length)return out.innerHTML=h+`<p class="empty">Tap ☆ on any show to save it here. Your shows stay on this phone or computer. No account needed.</p></div>`;
   h+=nights.map(id=>{const d=day(id),ls=list.filter(s=>s.day===id),cl=clashes(ls);
     return `<section class="mnight"><h3><b class="worn">${esc(label(id))}</b><small>${esc(d.grp.toUpperCase())}</small></h3>
       ${cl.map(([x,y])=>`<div class="clash">⚠ ${esc(x.a)} and ${esc(y.a)} overlap${x.v!==y.v?`. ${esc(vname(x))} and ${esc(vname(y))} are different venues.`:"."}</div>`).join("")}
       ${ls.map(s=>`<div class="mrow"><span class="t"><b>${s.tba?"T.B.A.":hm(s.s)}</b><small>${s.tba?"TIME NOT SET":ap(s.s)}</small></span>
-        <div><button class="n" data-s="${s.i}">${esc(s.a)}</button><span class="v">☆ ${esc(vname(s))}${s.sold?" · SOLD OUT":""}</span>
+        <div><button class="n" data-s="${s.i}">${esc(s.a)}</button><span class="v">☆ ${esc(vname(s))}${s.sold?" · SOLD OUT":sale(s)?" · "+esc(tixLabel(s)):""}</span>
+        ${changes(s).length?`<p class="chg">${changes(s).map(esc).join("<br>")} <button data-ack="${esc(s.id)}">GOT IT</button></p>`:""}
         <div class="links"><a href="${esc(s.tix||g(s.a+" "+vname(s)+" New Orleans tickets"))}" target="_blank" rel="noopener">TICKETS</a><a href="${esc(maps(s))}" target="_blank" rel="noopener">DIRECTIONS</a><button data-ics="${s.i}">ADD TO CALENDAR</button></div></div>
-        ${starBtn(s)}</div>`).join("")}</section>`}).join("");
-  out.innerHTML=h+`<div class="dbl" style="margin-top:16px"></div><div class="pair"><button class="bbtn solid" id="shareMine">SHARE MY SCHEDULE</button><button class="bbtn" id="icsAll">ADD ALL TO CALENDAR</button></div>
+        ${starBtn(s)}</div>`).join("")}${LOST.filter(x=>x.day===id).map(lostRow).join("")}</section>`}).join("");
+  out.innerHTML=h+`<div class="dbl" style="margin-top:16px"></div><div class="pair"${list.length?"":" hidden"}><button class="bbtn solid" id="shareMine">SHARE MY SCHEDULE</button><button class="bbtn" id="icsAll">ADD ALL TO CALENDAR</button></div>
     <p class="zil" style="text-align:center;font-size:14px;margin:8px 0 0">Saved on this device. No account needed.</p></div>`;
 }
 function renderPlan(){
@@ -653,7 +723,7 @@ function readHash(){
   const p=new URLSearchParams(location.hash.slice(1));
   if(VIEWS.includes(p.get("view")))st.view=p.get("view");
   if(p.get("night")&&DAYS.some(d=>d.id===p.get("night")))st.day=p.get("night");
-  const k=p.get("show");if(k){const s=SHOWS.find(x=>x.k===k||x.id===k);if(s){st.day=s.day;if(st.view==="mine"||st.view==="plan")st.view="tonight";render();open(s.i);return true}}
+  const k=p.get("show");if(k){const s=SHOWS.find(x=>x.id===k)||SHOWS.find(x=>isShow(x,k));if(!s)setTimeout(()=>toast("That show is no longer listed."),300);if(s){st.day=s.day;if(st.view==="mine"||st.view==="plan")st.view="tonight";render();open(s.i);return true}}
   return false;
 }
 // detail sheet
@@ -669,13 +739,14 @@ function open(i){
     <p class="slab" style="margin:0;font-size:20px;line-height:1.1;color:var(--red)">${esc(label(s.day))}</p>
     <p class="slab" style="margin:0;font-size:20px">${s.tba?"TIME T.B.A.":esc(big(s.s))}</p>
     ${s.pr?`<p class="osw" style="margin:0;font-size:16px;color:var(--red)">${esc(s.pr)}${s.sold?" · SOLD OUT":""}</p>`:s.sold?`<span class="stamp sold">SOLD OUT</span>`:""}
+    ${!s.sold&&saleNote(s)?`<p class="zil" style="margin:0">${esc(saleNote(s))}</p>`:""}
     <div class="badges">${s.srcs.map(x=>`<span class="badge">${esc(SRC[x]||x)}</span>`).join("")}${flagged(s)?`<span class="badge flag">Being confirmed</span>`:""}</div>
     ${s.why.length?`<p class="why">${esc(s.why.join("; "))}</p>`:""}
     <div class="quad"><button class="bbtn" data-star="${s.i}" aria-pressed="${starred(s)}">${starred(s)?"★ IN MY SHOWS":"☆ ADD TO MY SHOWS"}</button>
       <a class="bbtn" href="${esc(maps(s))}" target="_blank" rel="noopener">DIRECTIONS</a>
       <button class="bbtn" data-share="${s.i}">SHARE</button><button class="bbtn" data-ics="${s.i}">ADD TO CALENDAR</button></div>
     <div class="acts">
-      <a class="pri" href="${esc(s.tix||g(s.a+" "+vn+" New Orleans tickets"))}" target="_blank" rel="noopener">${s.sold?"Check resale or waitlist":bandOnly(s)&&!s.tix?"Look for tickets":"Get tickets"}<small>${esc(s.pr||"")}</small></a>
+      <a class="pri" href="${esc(s.tix||g(s.a+" "+vn+" New Orleans tickets"))}" target="_blank" rel="noopener">${s.sold?"Check resale or waitlist":bandOnly(s)&&!s.tix?"Look for tickets":tixLabel(s)||"Get tickets"}<small>${esc(s.pr||"")}</small></a>
       <a href="${esc(v.site||g(vn+" New Orleans calendar"))}" target="_blank" rel="noopener">Venue calendar<small>${esc(vn)}</small></a>
     </div>
     <h3>★ MERCH ★</h3>
@@ -685,7 +756,7 @@ function open(i){
       <a href="${esc(v.merch||g(vn+" New Orleans merch"))}" target="_blank" rel="noopener">${esc(vn)} merch<small>${v.merch?"Venue shop":"Search"}</small></a>
     </div>`;
   panel.dataset.i=i;sheet.classList.add("on");$("x").focus();$("x").onclick=close;
-  history.replaceState(null,"","#show="+encodeURIComponent(s.k));
+  history.replaceState(null,"","#show="+encodeURIComponent(s.id));
 }
 function close(){sheet.classList.remove("on");syncHash();if(lastFocus&&document.contains(lastFocus))try{lastFocus.focus()}catch(e){}}
 sheet.addEventListener("click",e=>{if(e.target===sheet)close()});
@@ -700,7 +771,7 @@ function act(e){
   const t=e.target.closest("[data-star],[data-share],[data-ics]");if(!t)return false;
   if(t.dataset.star){toggleStar(+t.dataset.star);render();if(sheet.classList.contains("on"))open(+panel.dataset.i);
     const again=document.querySelector(`#out [data-star="${t.dataset.star}"]`);if(again&&!sheet.classList.contains("on"))again.focus();}
-  else if(t.dataset.share){const s=SHOWS[+t.dataset.share];share(s.a,`${s.a} · ${vname(s)} · ${label(s.day)}${s.tba?"":" · "+big(s.s)}`,link("show="+encodeURIComponent(s.k)))}
+  else if(t.dataset.share){const s=SHOWS[+t.dataset.share];share(s.a,`${s.a} · ${vname(s)} · ${label(s.day)}${s.tba?"":" · "+big(s.s)}`,link("show="+encodeURIComponent(s.id)))}
   else if(t.dataset.ics)icsFile([SHOWS[+t.dataset.ics]]);
   return true;
 }
@@ -711,10 +782,12 @@ document.querySelectorAll(".vbtn,.tabs button").forEach(b=>b.addEventListener("c
 const step=n=>{const i=dayIdx(st.day)+n;if(i<0||i>=DAYS.length)return;st.day=DAYS[i].id;save();render()};
 daysEl.addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;st.day=b.dataset.d;save();render();
   const nb=daysEl.querySelector(`[data-d="${st.day}"]`);if(nb)nb.scrollIntoView({inline:"nearest",block:"nearest"})});
-$("news").addEventListener("click",e=>{if(e.target.id!=="gotit")return;const cur={};SHOWS.forEach(s=>{cur[s.k]={s:s.s,tba:!!s.tba,sold:!!s.sold};s.isNew=false});
+$("news").addEventListener("click",e=>{if(e.target.id==="seeMine")return go("mine");if(e.target.id!=="gotit")return;const cur={};SHOWS.forEach(s=>{cur[s.id]={s:s.s,tba:!!s.tba,sold:!!s.sold};s.isNew=false});
   LS("lng-seen",{at:Date.now(),shows:cur});NEWS=[];render()});
 out.addEventListener("click",e=>{
   if(act(e))return;
+  const ok=e.target.closest("[data-ack]");if(ok){SAVED[ok.dataset.ack]=snapOf(SHOWS.find(s=>s.id===ok.dataset.ack));storeSaved();render();return}
+  const dr=e.target.closest("[data-drop]");if(dr){delete SAVED[dr.dataset.drop];LOST=LOST.filter(x=>x.id!==dr.dataset.drop);storeSaved();toast("Removed from My Shows");render();return}
   const s=e.target.closest("[data-s]");if(s){open(+s.dataset.s);return}
   const gb=e.target.closest("[data-go]");if(gb){step(+gb.dataset.go);return}
   const fa=e.target.closest("[data-fa]");if(fa){st.f.area=fa.dataset.fa;save();render();return}

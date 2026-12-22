@@ -61,6 +61,9 @@ Some calendars have no structured data: plain text, Wix pages, or a list of imag
 
 - **Which night?** A show starting before 6am counts as the previous night, so a 1:30am Saturday set appears on Friday's grid as 1:30a.
 - **Duplicates.** The same venue and night, a similar name, and starts within 3 hours count as one show. Its source badges are combined, ticket links prefer the ticketing site, and if two sources give different times the show is flagged.
+- **Canceled shows.** A show marked canceled or postponed by its venue or ticket seller leaves the listings, and anyone who saved it is told. If that's wrong, put it back with an `add` row in `overrides.csv`.
+- **Sold out or not on sale?** Only a source that says "sold out" gets that label. Otherwise the app says when sales open, that they have ended, or to check.
+- **Permanent show IDs.** `out/show_ids.json` remembers every show, so people's saved shows survive a new name, time or venue. Don't delete it.
 - **What gets flagged for review:** a show found only on an artist's or promoter's page, a show at a venue not on the grid, a show read by AI, a show found only on an artist's tour page, a venue name the script doesn't recognize, a listing with a date but no time, or sources that disagree on the time.
 
 ## The watchlist: artists and promoters

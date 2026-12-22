@@ -11,7 +11,7 @@ A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weeke
 
 ## Layout
 
-- `index.html`: the whole app (one file). It loads `shows.json` from the same folder. Views: Tonight (default; on now / up next, swipe or arrows between nights), Grid (venues × time), List (show cards plus search), Calendar (all nights), Whole Fest (desktop only: venues × all 11 nights) and My Shows (stars saved in localStorage `lng-stars`, clash warnings, .ics export, share). Filters (area, my shows, hide sold out, confirmed only, empty venues), What's New since last visit (localStorage `lng-seen`), links via `#view=…&night=…` and `#show=<key>`, print layout, `?now=2027-04-30T22:40` to test Tonight. Phones get a bottom tab bar.
+- `index.html`: the whole app (one file). It loads `shows.json` from the same folder. Views: Tonight (default; on now / up next, swipe or arrows between nights), Grid (venues × time), List (show cards plus search), Calendar (all nights), Whole Fest (desktop only: venues × all 11 nights) and My Shows (saved in localStorage `lng-saved`: show id → what it looked like when saved, so changes and cancellations are explained; the older `lng-stars` is only read once to migrate; clash warnings, .ics export, share). Filters (area, my shows, hide sold out, confirmed only, empty venues), What's New since last visit (localStorage `lng-seen`), links via `#view=…&night=…` and `#show=<id>` (old key links still work), print layout, `?now=2027-04-30T22:40` to test Tonight. Phones get a bottom tab bar.
 - Style: poster-accurate show card. Day: royal blue `#1F3FA6` and vermilion `#D63A22` on aged card `#F1E6CC`. Night (dark mode, follows the device's light/dark setting only; no switch): card `#0F1A4A`, ink `#F1E6CC`, accent `#F0674C`, taken from the reference posters' inks. Fonts Anton, Oswald, Ultra (Clarendon-style dates), Zilla Slab, Archivo. Double rules, stars, ovals, slight misregistration, halftone burst.
 - Type scale: 11 (dense grid/planner cells only), 12, 14, 16, 20, 26, 34px; tracking .04em for Oswald labels, .14em for kickers. Spacing scale 4/8/12/16/24px. Roles: Anton = names/display, Oswald = labels/buttons, Ultra = dates/times, Zilla Slab = details/notes/stamps, Archivo = small print/inputs. Keep new UI on these. Decorative ovals (IN PERSON, ON NOW, WHAT'S NEW, SOLD OUT) are printed double-ring outlines, never filled, so they don't read as buttons; buttons are rectangles, filter chips are pills. Search is a rounded pill (icon, clear ×, "/" shortcut). Tab icons are inline SVG. `og.png` is the share preview (copied by the workflow).
 - `sw.js`, `manifest.webmanifest`, `icons/` (app icon: cream fleur-de-lis inside a coral double-ring oval on midnight `#0F1A4A`, design canvas option H4; maskable versions shrink it to 80%; bump `CACHE` in sw.js when assets change): offline support and Add to Home Screen. The workflow copies them into the Pages site. The artwork is original: never use the Tipitina's name, logo or poster art, or artist photos.
@@ -20,9 +20,9 @@ A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weeke
 - `collector/artists.json`: watchlist of artists (`site`, optional `tour`, `merch`, `bandcamp`, `aliases`) and promoters (`url`, `follow` regex). Merch: a link set here wins; otherwise the collector reads the store and Bandcamp links from the band's homepage (`merch_links`). Bands not on the list get merch from their listing's own links (JSON-LD performer url/sameAs, Ticketmaster attraction homepage), only if that page names the band (guards lapsed domains); cached in `out/merch_found.json`, rechecked weekly (`find_new_merch`). Billings like "X & Friends perform …" match X. squirrelnutzippers.com redirects to an unrelated site: never link it.
 - `collector/overrides.csv`: the owner's corrections, which always win (`add`, `fix`, `ok`, `hide`)
 - `collector/config.json`: dates, skip words, `ai_model`, `watch_every_hours`
-- `collector/out/`: run outputs committed by CI: `shows.json`, `review.csv`, `health.json`, `watch.json`, `ai_cache.json`, `watch_state.json`
+- `collector/out/`: run outputs committed by CI: `shows.json`, `review.csv`, `health.json`, `watch.json`, `ai_cache.json`, `watch_state.json`, `show_ids.json` (permanent show ids: never delete or edit, people's saved shows depend on it)
 - `collector/summary.py`: writes the run-page summary
-- `collector/tests/`: offline fixtures. `python3 collector/tests/make_fixtures.py`, then `TICKETMASTER_API_KEY=t BANDSINTOWN_APP_ID=t ANTHROPIC_API_KEY=t python3 collector/collect.py --config-dir collector/tests/cfg run --fixtures collector/tests/fixtures --out collector/tests/out` (delete `tests/out` afterwards)
+- `collector/tests/`: offline fixtures. `python3 collector/tests/make_fixtures.py`, then `TICKETMASTER_API_KEY=t BANDSINTOWN_APP_ID=t ANTHROPIC_API_KEY=t python3 collector/collect.py --config-dir collector/tests/cfg run --fixtures collector/tests/fixtures --out collector/tests/out` (delete `tests/out` afterwards). Run `python3 collector/tests/test_saved_shows.py` after any change to ids, merging or ticket status.
 - `.github/workflows/collect.yml`: every 4 hours, plus a manual run. Installs Playwright, collects, commits `collector/out`, deploys `index.html` + `shows.json` to Pages.
 
 ## How the collector decides
@@ -32,6 +32,10 @@ A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weeke
 - Flags (`review` reasons, shown dashed in the app): read by AI, found only on an artist's or promoter's page, a venue not on the grid ("Other venues" row), time not announced (`time_tba`, placeholder 10pm), times disagree.
 - The AI reader (Claude Haiku via the Anthropic API) runs only on changed pages (cached by content). Watchlist pages go to the AI only if they mention New Orleans. Each watchlist entry is rechecked every 12h.
 - Article prompts skip dates whose year can't be confirmed, so old recaps are never misread as next year's shows.
+
+- Show ids (`assign_ids`): a show keeps its id when its name, time or (same night, exact name) venue changes; `was` in shows.json lists its earlier app keys and merged ids. Shows that disappear go in the separate `gone` list: `cancelled`, `postponed`, `unlisted`, or `unchecked` when the venue couldn't be read, so a blocked site never looks like a cancellation.
+- Cancellations (either spelling, from Ticketmaster, JSON-LD or the title) remove the show even if another source still lists it, and that conflict goes to `review.csv`. If it's wrong, put the show back with an `add` row in `overrides.csv`.
+- Ticket `status`: empty (on sale), `sold`, `soon` (with `on_sale`), `ended`, `check`. Ticketmaster's `offsale` alone never means sold out. Only `sold` gets the SOLD OUT label.
 
 ## Secrets and access
 
@@ -54,6 +58,7 @@ A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weeke
 
 ## Log
 
+- 2026-12-22: Saved shows survive listing changes (permanent ids, change and cancellation notes in My Shows). Ticketmaster "offsale" no longer shows as SOLD OUT; both spellings of canceled handled. Step 1 of the UX review: https://claude.ai/artifact/SCeSssp7BNX9wcM85RQYnj
 - 2026-12-22: App icon changed to H4 (fleur-de-lis in the printed oval, midnight). Install splash background midnight. Icon options live on design canvas rows F, G, H.
 - 2026-12-22: Removed the header badge row and the day/night switch (colors follow the device). Offline shows a notice only when offline, plus a one-time "saved for offline" toast. Add to Home Screen is a card offered on a 2nd visit or after the first saved show (phones only, snoozed 14 days on Not now; iOS gets Safari steps), with a footer link as the permanent way in.
 - 2026-12-22: Tagline centered on a grid with a printed (non-button) IN PERSON oval; all decorative ovals outlined. Rounded search, SVG tab icons, sheet grab handle + swipe-down + focus trap, compact What's New, share preview image (og.png), swipe hint only on touch.

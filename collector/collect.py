@@ -161,9 +161,34 @@ def walk_ld(node):
                 yield from walk_ld(node[k])
 
 
+# Ticket status: "" on sale, "sold", "soon" (not on sale yet), "ended", "check"
+# (not selling, reason unknown). Only "sold" may be labeled sold out.
+STATUS_RANK = {"": 0, "check": 1, "ended": 2, "soon": 3, "sold": 4}
+CALLED_OFF = {"cancelled": "cancelled", "canceled": "cancelled", "postponed": "postponed"}
+# "CANCELED: X", "X (Cancelled)" or a shouted "CANCELED X", but not a band whose name has the word
+OFF_TITLE = re.compile(r"^\W*((?i:cancell?ed|postponed))\s*[^\w\s'’&]\W*|^\W*(CANCELL?ED|POSTPONED)\s+(?=.*[a-z])"
+                       r"|\s*[^\w\s'’&]\s*((?i:cancell?ed|postponed))\W*$|(?<=[a-z])\s+(CANCELL?ED|POSTPONED)\W*$")
+
+
+def ticketmaster_status(ev, now):
+    """(status, on-sale time) for a Ticketmaster event. "offsale" alone never
+    means sold out: it also covers shows that aren't on sale yet or have closed."""
+    if ev.get("dates", {}).get("status", {}).get("code", "") != "offsale":
+        return "", ""
+    pub = ev.get("sales", {}).get("public", {})
+    opens, closes = parse_dt(pub.get("startDateTime"), now.tzinfo), parse_dt(pub.get("endDateTime"), now.tzinfo)
+    if pub.get("startTBD"):
+        return "soon", ""
+    if isinstance(opens, datetime) and opens > now:
+        return "soon", opens.isoformat()
+    if isinstance(closes, datetime) and closes <= now:
+        return "ended", ""
+    return "check", ""
+
+
 def offer_info(offers):
     offers = offers if isinstance(offers, list) else [offers] if offers else []
-    price, status, url = "", "", ""
+    price, url, avail = "", "", []
     for o in offers:
         if not isinstance(o, dict):
             continue
@@ -173,10 +198,10 @@ def offer_info(offers):
                 price = "Free" if float(p) == 0 else "$%g" % float(p)
             except (TypeError, ValueError):
                 price = str(p)
-        if "SoldOut" in str(o.get("availability", "")):
-            status = "sold"
+        avail.append("SoldOut" in str(o.get("availability", "")))
         url = url or o.get("url", "")
-    return price, status, url
+    # one sold-out tier (VIP, early bird) doesn't make the show sold out
+    return price, "sold" if avail and all(avail) else "", url
 
 
 def performer_links(ev):
@@ -211,13 +236,13 @@ def read_jsonld(src, fx, tz):
                 continue
             for ev in walk_ld(data):
                 price, status, turl = offer_info(ev.get("offers"))
-                if "EventCancelled" in str(ev.get("eventStatus", "")):
-                    continue
+                state = str(ev.get("eventStatus", ""))
+                off = "cancelled" if "EventCancelled" in state else "postponed" if "EventPostponed" in state else ""
                 loc = ev.get("location") or {}
                 loc = loc[0] if isinstance(loc, list) and loc else loc
                 out.append(dict(artist=html.unescape(ev.get("name", "")).strip(), links=performer_links(ev),
                                 start=parse_dt(ev.get("startDate"), tz), end=parse_dt(ev.get("endDate"), tz),
-                                price=price, status=status, tickets=turl or ev.get("url", ""),
+                                price=price, status=status, off=off, tickets=turl or ev.get("url", ""),
                                 venue_hint=(loc.get("name", "") if isinstance(loc, dict) else ""),
                                 source="ticketing" if "ticketweb" in p or "ticketmaster" in p else "venue", url=p))
     return out
@@ -261,12 +286,11 @@ def read_ticketmaster(src, fx, tz, cfg):
             start = parse_dt(st.get("localDate"), tz)
         pr = (ev.get("priceRanges") or [{}])[0].get("min")
         code = ev.get("dates", {}).get("status", {}).get("code", "")
-        if code in ("cancelled", "postponed"):
-            continue
+        status, on_sale = ticketmaster_status(ev, datetime.now(tz))
         links = [(at.get("name", ""), h.get("url", "")) for at in ev.get("_embedded", {}).get("attractions", [])
                  for h in (at.get("externalLinks", {}).get("homepage") or []) if h.get("url", "").startswith("http")]
         out.append(dict(artist=ev.get("name", ""), start=start, end=None, links=links,
-                        price=("$%g" % pr) if pr else "", status="sold" if code == "offsale" else "",
+                        price=("$%g" % pr) if pr else "", status=status, on_sale=on_sale, off=CALLED_OFF.get(code, ""),
                         tickets=ev.get("url", ""), venue_hint="", source="ticketing", url="ticketmaster"))
     return out
 
@@ -689,6 +713,10 @@ def build(raw, cfg, venues, fx_now=None):
     shows, review = [], []
     for it in raw:
         it.setdefault("reasons", [])
+        called = OFF_TITLE.search(it["artist"])
+        if called:  # "CANCELED: Galactic" on a venue's calendar
+            it["off"] = CALLED_OFF[next(g for g in called.groups() if g).lower()]
+            it["artist"] = OFF_TITLE.sub("", it["artist"])
         it["artist"] = clean_title(it["artist"])
         if not it["artist"] or any(w in it["artist"].lower() for w in skip):
             continue
@@ -716,25 +744,27 @@ def build(raw, cfg, venues, fx_now=None):
         it.update(night=night.isoformat(), day=days[night.isoformat()], s=smin, e=emin)
         shows.append(it)
 
+    off = [it for it in shows if it.get("off")]
+    shows = [it for it in shows if not it.get("off")]
+
     # merge duplicates: same venue + night, similar name, starts within 3h
     merged = []
     for it in sorted(shows, key=lambda x: -SOURCE_RANK[x["source"]]):
         hit = None
         for m in merged:
-            same_place = m["venue"] == it["venue"] and (it["venue"] != "other" or norm(m["venue_hint"]) == norm(it["venue_hint"]))
-            if same_place and m["night"] == it["night"] and abs(m["s"] - it["s"]) <= 180:
-                a, b = norm(m["artist"]), norm(it["artist"])
-                if a == b or a in b or b in a or difflib.SequenceMatcher(None, a, b).ratio() > 0.75:
-                    hit = m
-                    break
+            if same_show(m, it):
+                hit = m
+                break
         if hit:
             hit["sources"].append(it["source"])
             hit["ai"] = hit.get("ai") and it.get("ai")
             if hit["s"] != it["s"] and not hit.get("tba") and not it.get("tba") and not any(r.startswith("times disagree") for r in hit["reasons"]):
                 hit["reasons"].append(f"times disagree ({it['source']} says {fmt(it['s'])})")
-            for f in ("price", "tickets", "status"):
+            for f in ("price", "tickets"):
                 if not hit.get(f) and it.get(f):
                     hit[f] = it[f]
+            if STATUS_RANK.get(it.get("status", ""), 0) > STATUS_RANK.get(hit.get("status", ""), 0):
+                hit["status"], hit["on_sale"] = it["status"], it.get("on_sale", "")
             if it["source"] == "ticketing" and it.get("tickets"):
                 hit["tickets"] = it["tickets"]
             if hit.get("tba") and not it.get("tba"):  # a source with a real time wins
@@ -745,6 +775,19 @@ def build(raw, cfg, venues, fx_now=None):
         else:
             it["sources"] = [it["source"]]
             merged.append(it)
+    # A cancellation wins over other sources that still list the show, unless the
+    # source that called it off also lists it live (an early and a late show, say).
+    called_off = []
+    for it in off:
+        live = [m for m in merged if calls_off(it, m)]
+        if any(it["source"] in m["sources"] for m in live):
+            continue
+        for m in live:
+            merged.remove(m)
+        if live:
+            it["reasons"].append(f"{it['off']} according to {it['source']}, but still listed by {'+'.join(sorted({x for m in live for x in m['sources']}))}")
+            review.append(it)
+        called_off.append(it)
     for m in merged:
         if set(m["sources"]) <= {"artist", "promoter"}:
             where = "the artist's site" if "artist" in m["sources"] else "a promoter's page"
@@ -753,7 +796,111 @@ def build(raw, cfg, venues, fx_now=None):
             m["reasons"].append(f"venue '{m['venue_hint']}' isn't on the grid's venue list")
         if m.get("ai"):
             m["reasons"].append("read by AI from the venue's page; check the details")
-    return merged, review
+    return merged, review, called_off
+
+
+def same_place(a, b):
+    return a["venue"] == b["venue"] and (a["venue"] != "other" or norm(a.get("venue_hint", "")) == norm(b.get("venue_hint", "")))
+
+
+def similar(a, b):
+    a, b = norm(a), norm(b)
+    return a == b or bool(a and b and (a in b or b in a)) or difflib.SequenceMatcher(None, a, b).ratio() > 0.75
+
+
+def same_show(a, b):
+    return same_place(a, b) and a["night"] == b["night"] and abs(a["s"] - b["s"]) <= 180 and similar(a["artist"], b["artist"])
+
+
+def calls_off(off, show):
+    """Does this cancellation mean that show? One posted without a time matches on the exact name."""
+    return same_show(off, show) or (bool(off.get("tba")) and same_place(off, show) and off["night"] == show["night"]
+                                    and aname(off["artist"]) == aname(show["artist"]))
+
+
+# ---------------------------------------------------------------- permanent show ids
+# People save shows by id, so an id must survive a new name, time or venue.
+# out/show_ids.json remembers every festival show ever listed.
+def app_key(day, venue, venue_hint, artist):
+    """The key the app used for saved shows before ids (and still uses in old links)."""
+    name = (venue_hint if venue == "other" else "") + "|" + artist
+    return "|".join([day, venue, re.sub(r"[^a-z0-9|]+", "", name.lower())])
+
+
+def assign_ids(shows, called_off, cfg, venues, health, outdir):
+    """Gives each show its permanent id and returns the shows that are gone:
+    cancelled, postponed, unlisted, or unchecked (their venue couldn't be read)."""
+    path = os.path.join(outdir, "show_ids.json")
+    nights = {d["date"]: d["id"] for d in cfg["days"]}
+    now = datetime.now(ZoneInfo(cfg["timezone"])).isoformat(timespec="minutes")
+    book = {}
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            book = json.load(f)
+    book = {i: r for i, r in book.items() if r["night"] in nights}
+
+    def new_id(s):
+        base, n = "|".join([s["night"], s["venue"], norm(s.get("venue_hint", "")) if s["venue"] == "other" else "", aname(s["artist"])]), 0
+        while True:
+            i = "s-" + hashlib.sha256(f"{base}|{n}".encode()).hexdigest()[:10]
+            if i not in book:
+                return i
+            n += 1
+
+    def checked(r):
+        """Was this show's source read this run? If not, its absence means nothing."""
+        if set(r["sources"]) <= {"artist", "promoter", "manual"}:
+            return True
+        h = health.get(r["venue"], {})
+        return bool(h.get("listings")) and not h.get("errors") and not h.get("setup")
+
+    # best matches first: same place and name, then similar name, then same name at a new venue
+    pairs = []
+    for n, s in enumerate(shows):
+        for i, r in book.items():
+            if r["night"] != s["night"]:
+                continue
+            gap, exact = abs(r["s"] - s["s"]), aname(r["artist"]) == aname(s["artist"])
+            if same_place(r, s) and exact:
+                pairs.append((0, gap, n, i))
+            elif same_show(r, s):
+                pairs.append((1, gap, n, i))
+            elif exact and gap <= 180 and checked(r):
+                pairs.append((2, gap, n, i))
+    ids, used = {}, set()
+    for _, _, n, i in sorted(pairs):
+        if n not in ids and i not in used:
+            ids[n] = i
+            used.add(i)
+    for n, s in enumerate(shows):
+        i = ids.get(n) or new_id(s)
+        k = app_key(s["day"], s["venue"], s.get("venue_hint", ""), s["artist"])
+        s["id"] = i
+        s["was"] = [x for x in book.get(i, {}).get("keys", []) if x != k]
+        book[i] = {"night": s["night"], "venue": s["venue"], "venue_hint": s.get("venue_hint", "") if s["venue"] == "other" else "",
+                   "artist": s["artist"], "s": s["s"], "tba": bool(s.get("tba")), "sources": sorted(set(s["sources"])),
+                   "keys": s["was"] + [k], "seen": now, "gone": ""}
+        used.add(i)
+
+    gone = []
+    for i, r in book.items():
+        if i in used:
+            continue
+        twin = next((s for s in shows if same_show(r, s)), None)
+        if twin:  # two listings turned out to be one show
+            twin["was"] += [i] + [k for k in r["keys"] if k not in twin["was"]]
+            continue
+        off = next((o for o in called_off if calls_off(o, r)), None)
+        if off:
+            r["gone"] = off["off"]
+        elif r["gone"] not in ("cancelled", "postponed"):
+            r["gone"] = "unlisted" if checked(r) else "unchecked"
+        gone.append({"id": i, "was": r["keys"], "day": nights[r["night"]], "venue": r["venue"], "venue_name": r["venue_hint"],
+                     "artist": r["artist"], "start": r["s"], "time_tba": r["tba"], "why": r["gone"], "seen": r["seen"]})
+    os.makedirs(outdir, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(book, f, indent=1, ensure_ascii=False, sort_keys=True)
+    return gone
 
 
 def fmt(m):
@@ -802,6 +949,8 @@ def apply_overrides(shows, cfg, path):
                 for fld in ("price", "status", "tickets"):
                     if r[fld]:
                         s[fld] = r[fld]
+                if r["status"]:
+                    s["on_sale"] = ""
                 if r["start"]:
                     s["s"] = nm(r["start"])
                 if r["end"]:
@@ -900,7 +1049,7 @@ def find_new_merch(shows, raw, artists, found, fx, outdir, every_days=7):
     return out
 
 
-def write_out(shows, review, cfg, venues, artists, outdir, sample=False, found=None, new_merch=None):
+def write_out(shows, review, cfg, venues, artists, outdir, sample=False, found=None, new_merch=None, gone=()):
     os.makedirs(outdir, exist_ok=True)
     amap = artist_links(artists, found or {})
     for k, v in (new_merch or {}).items():  # artists.json and the watchlist win
@@ -914,13 +1063,14 @@ def write_out(shows, review, cfg, venues, artists, outdir, sample=False, found=N
                   ([{"id": "other", "name": "Other venues", "area": "Around town", "site": "", "merch": ""}]
                    if any(s["venue"] == "other" for s in shows) else []),
         "shows": [{
-            "id": f"{s['day']}-{s['venue']}-{i}", "day": s["day"], "venue": s["venue"], "artist": s["artist"],
+            "id": s["id"], "was": s["was"], "day": s["day"], "venue": s["venue"], "artist": s["artist"],
             "venue_name": s.get("venue_hint", "") if s["venue"] == "other" else "",
-            "start": s["s"], "end": s["e"], "end_estimated": bool(s.get("est_end")), "time_tba": bool(s.get("tba")), "price": s.get("price", ""), "status": s.get("status", ""),
+            "start": s["s"], "end": s["e"], "end_estimated": bool(s.get("est_end")), "time_tba": bool(s.get("tba")), "price": s.get("price", ""), "status": s.get("status", ""), "on_sale": s.get("on_sale", ""),
             "tickets": s.get("tickets", ""), "sources": sorted(set(s["sources"]), key=lambda x: -SOURCE_RANK[x]),
             "review": s["reasons"],
             "merch": {k: find_artist(amap, s["artist"]).get(k, "") for k in ("merch", "bandcamp")},
-        } for i, s in enumerate(shows)],
+        } for s in shows],
+        "gone": list(gone),
     }
     with open(os.path.join(outdir, "shows.json"), "w", encoding="utf-8") as f:
         json.dump(doc, f, indent=1, ensure_ascii=False)
@@ -957,16 +1107,17 @@ def cmd_run(a):
     raw += got
     with open(os.path.join(a.out, "watch.json"), "w", encoding="utf-8") as f:
         json.dump(watch_report, f, indent=1, ensure_ascii=False)
-    shows, review = build(raw, cfg, venues)
+    shows, review, called_off = build(raw, cfg, venues)
     shows = apply_overrides(shows, cfg, os.path.join(CONF, "overrides.csv"))
     os.makedirs(a.out, exist_ok=True)
+    gone = assign_ids(shows, called_off, cfg, venues, health, a.out)
     found = {r["name"]: r for r in watch_report if r.get("kind") == "artist"}
     fx2 = Fetcher(a.fixtures)
     try:
         new_merch = find_new_merch(shows, raw, artists, found, fx2, a.out)
     finally:
         fx2.close()
-    write_out(shows, review, cfg, venues, artists, a.out, sample=bool(a.fixtures), found=found, new_merch=new_merch)
+    write_out(shows, review, cfg, venues, artists, a.out, sample=bool(a.fixtures), found=found, new_merch=new_merch, gone=gone)
     with open(cache_path, "w", encoding="utf-8") as f:  # keep only pages seen this run
         json.dump({h: r for h, r in fx.ai_cache.items() if h in fx.ai_used}, f, indent=1)
     report_health(health, shows, venues, a.out)
