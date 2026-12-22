@@ -31,7 +31,7 @@
   "venue": "Howlin' Wolf",
   "state": "needs setup",
   "listings_read": 0,
-  "festival_shows": 1,
+  "festival_shows": 0,
   "errors": [],
   "setup": [
    "ticketmaster: add TICKETMASTER_API_KEY"
@@ -77,12 +77,10 @@
  },
  {
   "venue": "Civic",
-  "state": "error",
-  "listings_read": 0,
-  "festival_shows": 0,
-  "errors": [
-   "ai: HTTP Error 403: Forbidden"
-  ],
+  "state": "ok",
+  "listings_read": 2,
+  "festival_shows": 2,
+  "errors": [],
   "setup": [
    "ticketmaster: add TICKETMASTER_API_KEY"
   ]

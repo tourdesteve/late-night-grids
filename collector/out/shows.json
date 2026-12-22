@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T16:50-06:00",
+ "generated": "2026-12-22T17:52-06:00",
  "sample": false,
  "days": [
   {
@@ -212,7 +212,8 @@
    "price": "",
    "status": "",
    "on_sale": "",
-   "tickets": "",
+   "tickets": "https://www.ticketmaster.com/event/1B006548C1E7992C",
+   "page": "https://orpheumnola.com/event/medeski-martin-wood/",
    "sources": [
     "venue"
    ],
@@ -233,10 +234,11 @@
    "end": 1410,
    "end_estimated": true,
    "time_tba": false,
-   "price": "",
+   "price": "$45",
    "status": "",
    "on_sale": "",
-   "tickets": "",
+   "tickets": "https://www.tixr.com/groups/republic/events/squirrel-nut-zippers-jazz-from-the-back-o-town-217448",
+   "page": "https://republicnola.com/event/squirrel-nut-zippers/",
    "sources": [
     "venue"
    ],
@@ -259,10 +261,11 @@
    "end": 1470,
    "end_estimated": true,
    "time_tba": false,
-   "price": "",
+   "price": "$52.50",
    "status": "",
    "on_sale": "",
-   "tickets": "",
+   "tickets": "https://www.tixr.com/groups/republic/events/voodoo-dead-217449",
+   "page": "https://republicnola.com/event/voodoo-dead-12/",
    "sources": [
     "venue"
    ],
@@ -272,6 +275,33 @@
    "merch": {
     "merch": "",
     "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-89cab72833",
+   "was": [],
+   "day": "w2-thu",
+   "venue": "civic",
+   "artist": "Daniel Donato's Cosmic NOLA",
+   "venue_name": "",
+   "start": 1320,
+   "end": 1470,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketmaster.com/daniel-donatos-cosmic-nola-new-orleans-louisiana-04-29-2027/event/1B006553BB2AE0A5",
+   "page": "",
+   "sources": [
+    "venue"
+   ],
+   "review": [
+    "read by AI from the venue's page; check the details"
+   ],
+   "merch": {
+    "merch": "https://danieldonato.store/",
+    "bandcamp": "https://danieldonato.bandcamp.com"
    }
   },
   {
@@ -288,7 +318,8 @@
    "price": "",
    "status": "",
    "on_sale": "",
-   "tickets": "",
+   "tickets": "https://www.ticketmaster.com/event/1B006579A7608D76",
+   "page": "https://orpheumnola.com/event/grahame-lesh-and-friends/",
    "sources": [
     "venue"
    ],
@@ -309,10 +340,38 @@
    "end": 1470,
    "end_estimated": true,
    "time_tba": false,
-   "price": "",
+   "price": "$52.50",
    "status": "",
    "on_sale": "",
-   "tickets": "",
+   "tickets": "https://www.tixr.com/groups/republic/events/dead-feat-217452",
+   "page": "https://republicnola.com/event/dead-feat-6/",
+   "sources": [
+    "venue"
+   ],
+   "review": [
+    "read by AI from the venue's page; check the details"
+   ],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-e7fce195c3",
+   "was": [],
+   "day": "w2-fri",
+   "venue": "civic",
+   "artist": "moe.",
+   "venue_name": "",
+   "start": 1260,
+   "end": 1410,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "$1",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketmaster.com/moe-new-orleans-louisiana-04-30-2027/event/1B00653C09C4C4EC",
+   "page": "https://civicnola.com/tm-event/moe/",
    "sources": [
     "venue"
    ],
@@ -338,7 +397,8 @@
    "price": "",
    "status": "",
    "on_sale": "",
-   "tickets": "",
+   "tickets": "https://www.ticketmaster.com/event/1B006546FFABE837",
+   "page": "https://orpheumnola.com/event/little-feat-friends-perform-waiting-for-columbus-the-last-farwell-tour/",
    "sources": [
     "venue",
     "artist"
@@ -348,34 +408,22 @@
     "merch": "https://shop.themerchcollective.com/collections/little-feat",
     "bandcamp": ""
    }
-  },
-  {
-   "id": "s-06cc22154d",
-   "was": [],
-   "day": "w2-fri",
-   "venue": "wolf",
-   "artist": "The Motet",
-   "venue_name": "",
-   "start": 1320,
-   "end": 1470,
-   "end_estimated": true,
-   "time_tba": true,
-   "price": "",
-   "status": "",
-   "on_sale": "",
-   "tickets": "",
-   "sources": [
-    "artist"
-   ],
-   "review": [
-    "time not announced yet",
-    "found on the artist's site; the venue hasn't listed it yet"
-   ],
-   "merch": {
-    "merch": "https://merch.themotet.com",
-    "bandcamp": "https://themotet.bandcamp.com"
-   }
   }
  ],
- "gone": []
+ "gone": [
+  {
+   "id": "s-06cc22154d",
+   "was": [
+    "w2-fri|wolf||themotet"
+   ],
+   "day": "w2-fri",
+   "venue": "wolf",
+   "venue_name": "",
+   "artist": "The Motet",
+   "start": 1320,
+   "time_tba": true,
+   "why": "unlisted",
+   "seen": "2026-12-22T16:50-06:00"
+  }
+ ]
 }
