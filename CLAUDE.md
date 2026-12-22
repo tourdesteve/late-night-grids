@@ -1,0 +1,56 @@
+# Late Night Grids: notes for Claude
+
+Read this first. It's the project's memory between chat sessions. The owner (Steve, GitHub `tourdesteve`) keeps a human-facing hub doc too: https://claude.ai/artifact/3KD6gp5ZwCPR3ngJAbx1dt. Keep both up to date when something important changes, and add a line to the log at the bottom of this file.
+
+## What this is
+
+A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weekend 1, the Daze Between, Weekend 2), similar in purpose to jazzfestgrids.com, but filled in automatically instead of by hand. Every show links to tickets, the venue's calendar and merch.
+
+- Live: https://tourdesteve.github.io/late-night-grids/ (custom domain latenightgrids.com, registered at GoDaddy on Dec 22, 2026; DNS may not be set yet)
+- Festival dates are in `collector/config.json` (2027: Apr 22–25, Daze Apr 26–28, Apr 29–May 2)
+
+## Layout
+
+- `index.html`: the whole app (one file). It loads `shows.json` from the same folder. Views: Grid (venues × time), List (show cards plus search) and Calendar (all nights; tap for the lineup). The style is a vintage letterpress show card: blue `#23389A` and red `#C8302C` ink on card stock `#F2ECDC`, Anton, Oswald, Alfa Slab One and Roboto Slab, and the "IN PERSON" oval. The artwork is original: never use the Tipitina's name, logo or poster art, or artist photos.
+- `collector/collect.py`: the collector (stdlib plus optional Playwright). `python3 collector/collect.py run --out collector/out`
+- `collector/venues.json`: venues and their sources (`jsonld` with `follow`, `squarespace`, `ticketmaster` (needs `venue_id`), `ai`, `fallback: ai`, `render: true`)
+- `collector/artists.json`: watchlist of artists (`site`, optional `tour`, `merch`, `bandcamp`) and promoters (`url`, `follow` regex)
+- `collector/overrides.csv`: the owner's corrections, which always win (`add`, `fix`, `ok`, `hide`)
+- `collector/config.json`: dates, skip words, `ai_model`, `watch_every_hours`
+- `collector/out/`: run outputs committed by CI: `shows.json`, `review.csv`, `health.json`, `watch.json`, `ai_cache.json`, `watch_state.json`
+- `collector/summary.py`: writes the run-page summary
+- `collector/tests/`: offline fixtures. `python3 collector/tests/make_fixtures.py`, then `TICKETMASTER_API_KEY=t BANDSINTOWN_APP_ID=t ANTHROPIC_API_KEY=t python3 collector/collect.py --config-dir collector/tests/cfg run --fixtures collector/tests/fixtures --out collector/tests/out` (delete `tests/out` afterwards)
+- `.github/workflows/collect.yml`: every 4 hours, plus a manual run. Installs Playwright, collects, commits `collector/out`, deploys `index.html` + `shows.json` to Pages.
+
+## How the collector decides
+
+- A start before 6am belongs to the previous night (1:30am Sat → Fri night, minute 1530 after Fri midnight).
+- Duplicates are the same venue and night, a similar name and a start within 3 hours. Sources merge; ticket links prefer ticketing.
+- Flags (`review` reasons, shown dashed in the app): read by AI, found only on an artist's or promoter's page, a venue not on the grid ("Other venues" row), time not announced (`time_tba`, placeholder 10pm), times disagree.
+- The AI reader (Claude Haiku via the Anthropic API) runs only on changed pages (cached by content). Watchlist pages go to the AI only if they mention New Orleans. Each watchlist entry is rechecked every 12h.
+- Article prompts skip dates whose year can't be confirmed, so old recaps are never misread as next year's shows.
+
+## Secrets and access
+
+- GitHub secrets: `ANTHROPIC_API_KEY` (set), `TICKETMASTER_API_KEY` (pending Ticketmaster developer approval), `BANDSINTOWN_APP_ID` (not set). Never ask the owner to paste keys into chat.
+- Once the Ticketmaster key exists, run `python3 collector/collect.py find-venue "<name>"` and fill `venue_id` for Tipitina's, Chickie Wah Wah, Howlin' Wolf, Snug Harbor (all TicketWeb), House of Blues, Joy, Saenger and Civic. Confirm TicketWeb venues really appear in the Discovery API (the docs disagree).
+- From Claude's sandbox, the GitHub API refuses the Pages and secrets settings paths, so the owner changes those in the GitHub UI. Pushing to the repo and dispatching the workflow both work.
+
+## Decisions to respect
+
+- Don't disguise the collector (user agent, residential proxies) to get past sites that block it. Use official feeds, ask the venue, or add shows by hand. Republic and Toulouse Theatre block it at times.
+- No copying of other sites' or posters' artwork or branding.
+- Keep hosting free (GitHub Pages). Don't move the app to Squarespace or GoDaddy hosting, which would break the auto-updates.
+
+## Open items (Dec 22, 2026)
+
+1. GoDaddy DNS for latenightgrids.com: A @ → 185.199.108.153 / .109.153 / .110.153 / .111.153, CNAME www → tourdesteve.github.io. Then set the custom domain and Enforce HTTPS in Pages settings. After that, update any links in the app and docs.
+2. Ticketmaster key, then the venue IDs (above).
+3. From Feb 21, 2027: transfer the domain to Squarespace (a chat reminder is scheduled). Squarespace refused to register this name before, so the transfer may fail too.
+4. Ideas in reserve: move tourdesteve.com off Squarespace onto free GitHub hosting, an in-app review screen, My Schedule, alerts, an official-lineup tie-in, affiliate links.
+
+## Log
+
+- 2026-12-22: Domain bought (GoDaddy). Show-card redesign plus Calendar view live. Watchlist (35 artists, 3 promoters) plus headless rendering. "Time TBA" shows. AI key added. Hub doc and this file created.
+- 2026-12-21: Repo created, Pages live, first real run. Grid lists every venue. TicketWeb venues moved to the Ticketmaster feed.
+- 2026-11-27: Prototype app and collector (7 venues) built.
