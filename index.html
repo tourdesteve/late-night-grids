@@ -6,6 +6,14 @@
 <title>Late Night Grids</title>
 <meta name="description" content="Jazz Fest late-night club and theater shows in New Orleans: Weekend 1, the Daze Between and Weekend 2.">
 <meta name="theme-color" content="#1F3FA6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Late Night Grids">
+<meta property="og:title" content="Late Night Grids · Jazz Fest late-night shows">
+<meta property="og:description" content="Every New Orleans club and theater show during Jazz Fest, night by night, with tickets and merch.">
+<meta property="og:url" content="https://latenightgrids.com/">
+<meta property="og:image" content="https://latenightgrids.com/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
@@ -56,15 +64,25 @@ h1{margin:8px 0 0;text-align:center;font-size:clamp(42px,11vw,96px);line-height:
 .dbl::before{height:5px}.dbl::after{height:1.5px;margin-top:2px}
 .dbl.red::before,.dbl.red::after{background:var(--red)}
 .live{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;font-size:16px;margin-bottom:12px}
-.oval{display:inline-block;background:var(--blue);color:var(--card);border-radius:999px;padding:3px 16px;white-space:nowrap;font-family:Oswald,Impact,sans-serif;font-weight:700;letter-spacing:.04em}
-.oval.red{background:var(--red)}
+.tag{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;font-size:16px;letter-spacing:.04em;margin:4px 0 16px;white-space:nowrap}
+.tag>:first-child{text-align:right}.tag>:last-child{text-align:left}
+@media(max-width:380px){.tag{font-size:14px;gap:8px}}
+.oval{display:inline-block;color:var(--red);border:2px solid currentColor;box-shadow:inset 0 0 0 2px var(--card),inset 0 0 0 3.5px currentColor;border-radius:999px;padding:4px 16px 3px;white-space:nowrap;font-family:Oswald,Impact,sans-serif;font-weight:700;letter-spacing:.04em;cursor:default;user-select:none;background:transparent}
+.oval.blue{color:var(--blue)}
 .star{color:var(--blue);font-size:1.6em;line-height:1}
 /* tools */
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
 .views{display:flex;gap:8px;flex:1 1 520px}
 .vbtn{flex:1;min-height:44px;border:2px solid var(--blue);background:transparent;color:var(--blue);font:700 16px Oswald,Impact,sans-serif;letter-spacing:.04em;white-space:nowrap;padding:0 8px}
 .vbtn[aria-pressed=true]{background:var(--blue);color:var(--card)}
-input[type=search]{flex:1 1 220px;min-height:44px;font:16px Archivo,sans-serif;padding:8px 12px;border:2px solid var(--blue);background:var(--field);color:var(--blue);border-radius:0}
+.sbox{flex:1 1 260px;display:flex;align-items:center;gap:8px;min-height:48px;border:2px solid var(--blue);border-radius:999px;background:var(--field);padding:0 6px 0 16px;color:var(--blue);transition:box-shadow .15s}
+.sbox:focus-within{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--red)}
+.sbox svg{flex:none;opacity:.8}
+.sbox input{flex:1;min-width:0;min-height:44px;border:0;background:transparent;color:var(--blue);font:16px Archivo,sans-serif;outline:none;padding:0}
+.sbox input::-webkit-search-cancel-button{display:none}
+.sclear{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:var(--tint);color:var(--blue);font:700 18px/1 Archivo,sans-serif}
+.kbd{flex:none;font:600 12px Archivo,sans-serif;border:1.5px solid var(--rule);border-radius:6px;padding:1px 7px;margin-right:8px;opacity:.8}
+@media(hover:none){.kbd{display:none}}
 input::placeholder{color:var(--muted)}
 /* nights strip */
 .days{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;align-items:stretch}
@@ -118,7 +136,7 @@ input::placeholder{color:var(--muted)}
 .card .when{font:400 20px/1.1 Ultra,Georgia,serif}
 .card .when.red{color:var(--red)}
 .stamp{margin-top:8px;border:2px dashed var(--blue);padding:2px 12px;font:600 14px "Zilla Slab",Georgia,serif}
-.stamp.sold{border:0;background:var(--red);color:var(--card);border-radius:999px;font:700 14px Oswald,Impact,sans-serif;letter-spacing:.04em;padding:3px 16px}
+.stamp.sold{border:2px solid var(--red);box-shadow:inset 0 0 0 2px var(--card),inset 0 0 0 3.5px var(--red);background:transparent;color:var(--red);border-radius:999px;font:700 14px Oswald,Impact,sans-serif;letter-spacing:.04em;padding:4px 14px 3px}
 .stamp.new{border:2px solid var(--red);color:var(--red);font:700 12px Oswald,Impact,sans-serif;letter-spacing:.04em;transform:rotate(-3deg)}
 .sbtn{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:transparent;color:var(--blue);font-size:26px;line-height:1}
 .sbtn[aria-pressed=true]{color:var(--red)}
@@ -166,9 +184,9 @@ input::placeholder{color:var(--muted)}
 .mrow .sbtn{position:static;color:var(--red)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
 /* what's new */
-.new{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;border:2px solid var(--red);color:var(--red);padding:8px 12px;margin:0 0 12px}
-.new .zil{font-size:16px}
-.new ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 16px;flex:1 1 300px;font:600 16px "Zilla Slab",Georgia,serif}
+.new{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px 12px;border-top:2px solid var(--red);border-bottom:2px solid var(--red);color:var(--red);padding:12px 0;margin:0 0 16px}
+.new .zil{font-size:14px}
+.new ul{grid-column:1/-1;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font:600 14px/1.35 "Zilla Slab",Georgia,serif}
 .new li::before{content:"☆ "}
 .new button{min-height:36px;border:2px solid var(--red);background:transparent;color:var(--red);font:700 14px Oswald,Impact,sans-serif;padding:0 12px}
 /* whole-fest planner */
@@ -200,6 +218,7 @@ input::placeholder{color:var(--muted)}
 .mx .c button.mine{background:var(--red);border-color:var(--red);color:var(--card)}
 .mx .c button.sold{background:var(--soldA);border-color:var(--soldA);color:var(--card)}
 .pnote{margin:0;font:600 14px "Zilla Slab",Georgia,serif}
+@media(hover:hover){.touch{display:none}}
 .empty{padding:28px 12px;text-align:center;font:700 16px "Zilla Slab",Georgia,serif}
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;font-weight:600;margin:16px 0 0}
 .legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:8px;background:var(--red)}
@@ -215,6 +234,7 @@ footer .stars{color:var(--red);letter-spacing:.4em}
   background-image:radial-gradient(var(--speck) 1px,transparent 1.3px);background-size:9px 11px}
 @keyframes up{from{transform:translateY(30px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.panel{animation:none}}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--rule);margin:-8px auto 4px;flex:none}
 .close{align-self:flex-end;min-height:44px;border:2px solid var(--blue);background:transparent;color:var(--blue);padding:0 16px;font:700 14px Oswald,Impact,sans-serif}
 .panel h2{margin:8px 0 0;color:var(--red);font-size:clamp(30px,8vw,42px);line-height:1.04;text-transform:uppercase}
 .panel .ov{display:flex;align-items:center;gap:8px}
@@ -233,11 +253,11 @@ footer .stars{color:var(--red);letter-spacing:.4em}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--blue);color:var(--card);padding:12px 16px;font:700 14px Oswald,Impact,sans-serif;letter-spacing:.04em;z-index:40;max-width:90vw;text-align:center}
 @media(max-width:760px){
   .views{display:none}
-  .tools{flex-direction:column;align-items:stretch}.tools input{flex:none}
+  .tools{flex-direction:column;align-items:stretch}.tools .sbox{flex:none}
   body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
   .tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--blue);color:var(--card);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
   .tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border:0;background:transparent;color:var(--card);font:700 11px Oswald,Impact,sans-serif;letter-spacing:.04em;opacity:.72}
-  .tabs button span{font-size:20px;line-height:1}
+  .tabs button svg{display:block}
   .tabs button::after{content:"";width:22px;height:3px;background:transparent}
   .tabs button[aria-pressed=true]{opacity:1}
   .tabs button[aria-pressed=true]::after{background:var(--red)}
@@ -268,7 +288,7 @@ footer .stars{color:var(--red);letter-spacing:.4em}
     </div>
     <div class="dbl"></div>
   </header>
-  <div class="live osw"><span>LIVE AND</span><span class="oval">IN PERSON</span><span>EVERY NIGHT OF THE FEST</span></div>
+  <div class="tag osw" role="note"><span>LIVE AND</span><span class="oval">IN PERSON</span><span>EVERY NIGHT</span></div>
 
   <div class="tools">
     <div class="views" role="group" aria-label="View">
@@ -279,7 +299,9 @@ footer .stars{color:var(--red);letter-spacing:.4em}
       <button class="vbtn" data-v="plan">WHOLE FEST</button>
       <button class="vbtn" data-v="mine">★ MY SHOWS</button>
     </div>
-    <input type="search" id="q" placeholder="Search artist or venue" aria-label="Search artist or venue">
+    <label class="sbox"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <input type="search" id="q" placeholder="Search artist or venue" aria-label="Search artist or venue" autocomplete="off" enterkeyhint="search">
+      <button type="button" class="sclear" id="qx" aria-label="Clear search" hidden>×</button><kbd class="kbd" id="qk">/</kbd></label>
   </div>
 
   <div id="news"></div>
@@ -297,11 +319,11 @@ footer .stars{color:var(--red);letter-spacing:.4em}
   </footer>
 </div>
 <nav class="tabs" id="tabs" aria-label="Views">
-  <button data-v="tonight"><span aria-hidden="true">◉</span>TONIGHT</button>
-  <button data-v="grid"><span aria-hidden="true">▦</span>GRID</button>
-  <button data-v="list"><span aria-hidden="true">☰</span>LIST</button>
-  <button data-v="cal"><span aria-hidden="true">▤</span>CALENDAR</button>
-  <button data-v="mine"><span aria-hidden="true">★</span>MY SHOWS</button>
+  <button data-v="tonight"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>TONIGHT</button>
+  <button data-v="grid"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10h18M3 15h18M9 4v16"/></svg>GRID</button>
+  <button data-v="list"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>LIST</button>
+  <button data-v="cal"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>CALENDAR</button>
+  <button data-v="mine"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.8z"/></svg>MY SHOWS</button>
 </nav>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="panel" id="panel"></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -439,14 +461,14 @@ function renderNews(){
   const el=$("news");
   if(!NEWS.length||!["tonight","plan","grid","list"].includes(st.view)||st.q){el.innerHTML="";return}
   const since=new Date(NEWS.since).toLocaleDateString([],{month:"short",day:"numeric"});
-  el.innerHTML=`<div class="new"><span class="oval red">WHAT'S NEW</span><span class="zil">Since your last visit (${esc(since)}):</span>
-    <ul>${NEWS.slice(0,6).map(n=>`<li><b>${n.what}</b> · ${esc(n.s.a)}, ${esc(vname(n.s))}, ${esc(day(n.s.day).dow+" "+day(n.s.day).mon+" "+day(n.s.day).n)}</li>`).join("")}${NEWS.length>6?`<li>and ${NEWS.length-6} more</li>`:""}</ul>
-    <button id="gotit">GOT IT</button></div>`;
+  el.innerHTML=`<div class="new"><span class="oval">WHAT'S NEW</span><span class="zil">${NEWS.length} update${NEWS.length===1?"":"s"} since ${esc(since)}</span><button id="gotit">GOT IT</button>
+    <ul>${NEWS.slice(0,6).map(n=>`<li><b>${n.what}</b> · ${esc(n.s.a)}, ${esc(vname(n.s))}, ${esc(day(n.s.day).dow+" "+day(n.s.day).mon+" "+day(n.s.day).n)}</li>`).join("")}${NEWS.length>6?`<li>and ${NEWS.length-6} more</li>`:""}</ul></div>`;
 }
 function renderDays(){
   daysEl.hidden=["cal","tonight","plan","mine"].includes(st.view)||!!st.q;
   daysEl.innerHTML=DAYS.map(d=>(d.first?`<span class="grp osw">★ ${esc(d.grp.toUpperCase())}</span>`:"")+
     `<button class="dbtn" data-d="${d.id}" aria-pressed="${d.id===st.day}" aria-label="${esc(label(d.id))}, ${count(d.id)} shows"><small>${esc(d.dow)}</small><b>${d.n}</b></button>`).join("");
+  const on=daysEl.querySelector('[aria-pressed="true"]');if(on&&!daysEl.hidden)daysEl.scrollLeft=on.offsetLeft-daysEl.clientWidth/2+on.offsetWidth/2;
 }
 function filters(side){
   const areas=[...new Set(Object.keys(VEN).filter(v=>v!=="other").map(v=>VEN[v].area).filter(Boolean))].sort();
@@ -473,7 +495,7 @@ function card(s,showDay){
 }
 function nightHead(id,pill){
   const d=day(id);
-  return `<div class="night"><div class="ov"><span class="star">★</span><span class="oval">${pill||"IN PERSON"}</span><span class="star">★</span></div>
+  return `<div class="night"><div class="ov"><span class="star">★</span><span class="oval blue">${pill||"IN PERSON"}</span><span class="star">★</span></div>
     <h2 class="slab worn">${esc(label(id))}</h2><span class="zil g">${esc(d.grp||"")}</span></div>`;
 }
 function renderTonight(){
@@ -493,7 +515,7 @@ function renderTonight(){
     ${daysTo>0?`<span class="zil countdown">The Fest starts in ${daysTo} day${daysTo===1?"":"s"}</span>`:""}</div>`;
   if(!feat)return out.innerHTML=h+`<p class="empty">No shows posted for this night yet. Venues usually post Jazz Fest shows between February and April. Swipe or use the arrows for other nights.</p></div>`;
   const p=split(feat.a),ends=feat.est?"about "+big(feat.e):big(feat.e);
-  h+=`<section class="feat" aria-label="${esc(pill)}"><div class="ov" style="display:flex;align-items:center;gap:8px"><span class="star">★</span><span class="oval red">${pill}</span><span class="star">★</span></div>
+  h+=`<section class="feat" aria-label="${esc(pill)}"><div class="ov" style="display:flex;align-items:center;gap:8px"><span class="star">★</span><span class="oval">${pill}</span><span class="star">★</span></div>
     <div class="burst" aria-hidden="true"></div>
     <h2 class="anton worn misb">${esc(p[0])}</h2>${p[1]?`<span class="sub">${esc(p[1])}</span>`:""}
     <span class="osw where">☆ ${esc(vname(feat).toUpperCase())}${area(feat)?" ☆ "+esc(area(feat).toUpperCase()):""} ☆</span>
@@ -507,7 +529,7 @@ function renderTonight(){
   if(rest.length)h+=`<h3 class="sect osw">${isT?"UP NEXT TONIGHT":"ALSO THIS NIGHT"}</h3>`+rest.map(s=>`<div class="trow"><button data-s="${s.i}">
       <span class="t"><b style="${s.tba?"color:var(--red)":""}">${s.tba?"T.B.A.":hm(s.s)}</b><small>${s.tba?"TIME NOT SET":ap(s.s)}</small></span>
       <span><span class="n">${esc(s.a)}</span><br><span class="v">☆ ${esc(vname(s))}${area(s)?" · "+esc(area(s)):""}${s.sold?" · SOLD OUT":flagged(s)?" · being confirmed":""}</span></span></button>${starBtn(s)}</div>`).join("");
-  out.innerHTML=h+`<p class="zil" style="text-align:center;font-size:14px;margin-top:12px">Swipe ← → for other nights</p></div>`;
+  out.innerHTML=h+`<p class="zil touch" style="text-align:center;font-size:14px;margin-top:12px">Swipe ← → for other nights</p></div>`;
 }
 function renderGrid(){
   const list=SHOWS.filter(s=>s.day===st.day&&pass(s));
@@ -556,7 +578,7 @@ function renderMine(){
   const nights=[...new Set(list.map(s=>s.day))];
   let h=`<div class="mine"><div class="mh"><span class="osw" style="letter-spacing:.14em;font-size:14px">LATE NIGHT GRIDS PRESENTS</span>
     <h2 class="anton worn mis">MY SHOWS</h2>
-    <div class="live osw" style="margin:4px 0 0"><span>${list.length} SHOW${list.length===1?"":"S"}</span><span class="oval">FOR ONE FEST ONLY</span><span>${nights.length} NIGHT${nights.length===1?"":"S"}</span></div><div class="dbl"></div></div>`;
+    <div class="tag osw" style="margin:4px 0 0"><span>${list.length} SHOW${list.length===1?"":"S"}</span><span class="oval">FOR ONE FEST ONLY</span><span>${nights.length} NIGHT${nights.length===1?"":"S"}</span></div><div class="dbl"></div></div>`;
   if(!list.length)return out.innerHTML=h+`<p class="empty">Tap ☆ on any show to save it here. Your shows stay on this phone or computer. No account needed.</p></div>`;
   h+=nights.map(id=>{const d=day(id),ls=list.filter(s=>s.day===id),cl=clashes(ls);
     return `<section class="mnight"><h3><b class="worn">${esc(label(id))}</b><small>${esc(d.grp.toUpperCase())}</small></h3>
@@ -608,8 +630,8 @@ function readHash(){
 const sheet=$("sheet"),panel=$("panel");let lastFocus=null;
 function open(i){
   const s=SHOWS[i],v=VEN[s.v],vn=vname(s),p=split(s.a);lastFocus=document.activeElement;
-  panel.innerHTML=`<button class="close" id="x">CLOSE</button>
-    <div class="ov"><span class="star">★</span><span class="oval">IN PERSON</span><span class="star">★</span></div>
+  panel.innerHTML=`<div class="grab" aria-hidden="true"></div><button class="close" id="x">CLOSE</button>
+    <div class="ov"><span class="star">★</span><span class="oval blue">IN PERSON</span><span class="star">★</span></div>
     <h2 class="anton worn misb" id="dTitle">${esc(p[0])}</h2>
     ${p[1]?`<p class="sub" style="margin:0">${esc(p[1])}</p>`:""}
     <p class="osw" style="margin:4px 0 0;font-size:16px">☆ ${esc(vn.toUpperCase())}${area(s)?" ☆ "+esc(area(s).toUpperCase()):""} ☆</p>
@@ -637,6 +659,11 @@ function open(i){
 }
 function close(){sheet.classList.remove("on");syncHash();if(lastFocus&&document.contains(lastFocus))try{lastFocus.focus()}catch(e){}}
 sheet.addEventListener("click",e=>{if(e.target===sheet)close()});
+let sy=null;panel.addEventListener("touchstart",e=>{sy=panel.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
+panel.addEventListener("touchmove",e=>{if(sy===null)return;const d=e.touches[0].clientY-sy;if(d>0)panel.style.transform=`translateY(${d}px)`},{passive:true});
+panel.addEventListener("touchend",e=>{if(sy===null)return;const d=e.changedTouches[0].clientY-sy;sy=null;panel.style.transform="";if(d>90)close()},{passive:true});
+sheet.addEventListener("keydown",e=>{if(e.key!=="Tab")return;const f=[...panel.querySelectorAll("a[href],button")];if(!f.length)return;
+  const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sheet.classList.contains("on"))close()});
 // shared actions (cards, rows, sheet)
 function act(e){
@@ -649,7 +676,7 @@ function act(e){
 }
 panel.addEventListener("click",e=>{act(e)});
 // events
-const go=v=>{st.view=v;st.q="";q.value="";if(v==="tonight"&&tonightId())st.day=tonightId();save();render();scrollTo({top:0,behavior:"auto"})};
+const go=v=>{st.view=v;st.q="";q.value="";syncQ();if(v==="tonight"&&tonightId())st.day=tonightId();save();render();scrollTo({top:0,behavior:"auto"})};
 document.querySelectorAll(".vbtn,.tabs button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.v)));
 const step=n=>{const i=dayIdx(st.day)+n;if(i<0||i>=DAYS.length)return;st.day=DAYS[i].id;save();render()};
 daysEl.addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;st.day=b.dataset.d;save();render();
@@ -677,7 +704,11 @@ let tx=null,ty=0;
 out.addEventListener("touchstart",e=>{if(!["tonight","grid","list"].includes(st.view)||st.q||e.target.closest(".grid,.fbar")){tx=null;return}tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 out.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
   if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1)},{passive:true});
-q.addEventListener("input",()=>{st.q=q.value;render()});
+let qt;const syncQ=()=>{$("qx").hidden=!q.value;$("qk").hidden=!!q.value};
+q.addEventListener("input",()=>{syncQ();clearTimeout(qt);qt=setTimeout(()=>{st.q=q.value;render()},120)});
+q.addEventListener("keydown",e=>{if(e.key==="Escape"&&q.value){q.value="";syncQ();st.q="";render()}});
+$("qx").addEventListener("click",()=>{q.value="";syncQ();st.q="";render();q.focus()});
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!/input|textarea|select/i.test(document.activeElement.tagName)&&!sheet.classList.contains("on")){e.preventDefault();q.focus()}});
 let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(["grid","plan"].includes(st.view)&&!st.q)render()},150)});
 addEventListener("hashchange",()=>{if(!sheet.classList.contains("on")&&readHash()===false)render()});
 render();
