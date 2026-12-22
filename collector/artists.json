@@ -1,49 +1,274 @@
 {
-  "_help": "The watchlist: artists who regularly play Jazz Fest late-night shows, and the promoters who book them. The collector opens each artist's site in a headless browser, finds the tour page, and if it mentions New Orleans, has the AI pull out festival-week shows. Each entry is rechecked every 12 hours (watch_every_hours in config.json). 'site' is the homepage; add 'tour' if the collector can't find the tour page by itself. 'merch' and 'bandcamp' are verified store links shown on every one of that artist's shows. Check out/watch.json (or the run page) for entries whose site couldn't be reached, and fix or remove them.",
-  "artists": [
-    {"name": "Galactic", "site": "https://www.galacticfunk.com", "tour": "https://www.galacticfunk.com/tour", "merch": "", "bandcamp": ""},
-    {"name": "Dumpstaphunk", "site": "https://www.dumpstaphunk.com", "merch": "", "bandcamp": ""},
-    {"name": "Lettuce", "site": "https://www.lettucefunk.com", "tour": "https://www.lettucefunk.com/tour", "merch": "", "bandcamp": ""},
-    {"name": "Trombone Shorty & Orleans Avenue", "site": "https://www.tromboneshorty.com", "tour": "https://www.tromboneshorty.com/tour", "merch": "", "bandcamp": ""},
-    {"name": "Jon Cleary", "site": "https://www.joncleary.com", "tour": "https://www.joncleary.com/tour", "merch": "", "bandcamp": ""},
-    {"name": "Soulive", "site": "https://www.soulive.com", "merch": "", "bandcamp": ""},
-    {"name": "Karl Denson's Tiny Universe", "site": "https://www.karldenson.com", "merch": "", "bandcamp": ""},
-    {"name": "Eric Krasno", "site": "https://www.erickrasno.com", "merch": "", "bandcamp": ""},
-    {"name": "George Porter Jr.", "site": "https://www.georgeporterjr.com", "merch": "", "bandcamp": ""},
-    {"name": "Ivan Neville", "site": "https://www.ivanneville.com", "merch": "", "bandcamp": ""},
-    {"name": "Rebirth Brass Band", "site": "https://www.rebirthbrassband.com", "merch": "", "bandcamp": ""},
-    {"name": "The Soul Rebels", "site": "https://www.thesoulrebels.com", "merch": "", "bandcamp": ""},
-    {"name": "Tank and the Bangas", "site": "https://www.tankandthebangas.com", "merch": "", "bandcamp": ""},
-    {"name": "Big Freedia", "site": "https://www.bigfreedia.com", "merch": "", "bandcamp": ""},
-    {"name": "Big Sam's Funky Nation", "site": "https://www.bigsamsfunkynation.com", "merch": "", "bandcamp": ""},
-    {"name": "Cha Wa", "site": "https://www.chawaband.com", "merch": "", "bandcamp": ""},
-    {"name": "Anders Osborne", "site": "https://www.andersosborne.com", "merch": "", "bandcamp": ""},
-    {"name": "Dirty Dozen Brass Band", "site": "https://www.dirtydozenbrass.com", "merch": "", "bandcamp": ""},
-    {"name": "Tab Benoit", "site": "https://www.tabbenoit.com", "merch": "", "bandcamp": ""},
-    {"name": "Kermit Ruffins", "site": "https://www.kermitruffins.com", "merch": "", "bandcamp": ""},
-    {"name": "Bonerama", "site": "https://www.bonerama.com", "merch": "", "bandcamp": ""},
-    {"name": "Stanton Moore", "site": "https://www.stantonmoore.com", "merch": "", "bandcamp": ""},
-    {"name": "Zigaboo Modeliste", "site": "https://www.zigaboo.com", "merch": "", "bandcamp": ""},
-    {"name": "Marco Benevento", "site": "https://www.marcobenevento.com", "merch": "", "bandcamp": ""},
-    {"name": "Daniel Donato", "site": "https://www.danieldonato.com", "merch": "", "bandcamp": ""},
-    {"name": "Pimps of Joytime", "site": "https://www.pimpsofjoytime.com", "merch": "", "bandcamp": ""},
-    {"name": "The Motet", "site": "https://www.themotet.com", "merch": "", "bandcamp": ""},
-    {"name": "Snarky Puppy", "site": "https://www.snarkypuppy.com", "merch": "", "bandcamp": ""},
-    {"name": "Marcus King", "site": "https://www.marcuskingband.com", "merch": "", "bandcamp": ""},
-    {"name": "Karina Rykman", "site": "https://www.karinarykman.com", "merch": "", "bandcamp": ""},
-    {"name": "Joe Russo's Almost Dead", "site": "https://www.joerussosalmostdead.com", "merch": "", "bandcamp": ""},
-    {"name": "Gov't Mule", "site": "https://www.mule.net", "merch": "", "bandcamp": ""},
-    {"name": "Warren Haynes", "site": "https://www.warrenhaynes.net", "merch": "", "bandcamp": ""},
-    {"name": "STS9", "site": "https://www.sts9.com", "merch": "", "bandcamp": ""},
-    {"name": "Goose", "site": "https://www.goosetheband.com", "merch": "", "bandcamp": ""},
-    {"name": "The Rumble", "site": "", "merch": "", "bandcamp": ""},
-    {"name": "Naughty Professor", "site": "", "merch": "", "bandcamp": ""}
-  ],
-  "promoters": [
-    {"name": "Nolafunk Series During Jazz Fest", "url": "https://www.nolafunk.com/nola", "render": true},
-    {"name": "Live For Live Music (Fest by Nite)", "url": "https://liveforlivemusic.com/tag/jazz-fest-late-nights/",
-     "follow": "liveforlivemusic\\.com/(news|features)/.*(jazz-?fest|fest-by-nite|late-?night|nola|new-orleans|daze-between|after-dark)", "max_follow": 8},
-    {"name": "OffBeat Magazine", "url": "https://www.offbeat.com/news/",
-     "follow": "offbeat\\.com/news/.*(jazz-?fest|late-?night|after-?fest|after-dark)", "max_follow": 6}
-  ]
+ "_help": "The watchlist: artists who regularly play Jazz Fest late-night shows, and the promoters who book them. The collector opens each artist's site in a headless browser, finds the tour page, and if it mentions New Orleans, has the AI pull out festival-week shows. Each entry is rechecked every 12 hours (watch_every_hours in config.json). 'site' is the homepage; add 'tour' if the collector can't find the tour page by itself. 'merch' and 'bandcamp' are verified store links shown on every one of that artist's shows. Check out/watch.json (or the run page) for entries whose site couldn't be reached, and fix or remove them. 'merch' and 'bandcamp' are optional: if left blank, the collector reads the official store and Bandcamp links from the band's own homepage. 'aliases' are other billings for the same act.",
+ "artists": [
+  {
+   "name": "Galactic",
+   "site": "https://www.galacticfunk.com",
+   "tour": "https://www.galacticfunk.com/tour",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Dumpstaphunk",
+   "site": "https://www.dumpstaphunk.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Lettuce",
+   "site": "https://www.lettucefunk.com",
+   "tour": "https://www.lettucefunk.com/tour",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Trombone Shorty & Orleans Avenue",
+   "site": "https://www.tromboneshorty.com",
+   "tour": "https://www.tromboneshorty.com/tour",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Jon Cleary",
+   "site": "https://www.joncleary.com",
+   "tour": "https://www.joncleary.com/tour",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Soulive",
+   "site": "https://www.soulive.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Karl Denson's Tiny Universe",
+   "site": "https://www.karldenson.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Eric Krasno",
+   "site": "https://www.erickrasno.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "George Porter Jr.",
+   "site": "https://www.georgeporterjr.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Ivan Neville",
+   "site": "https://www.ivanneville.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Rebirth Brass Band",
+   "site": "https://www.rebirthbrassband.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "The Soul Rebels",
+   "site": "https://www.thesoulrebels.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Tank and the Bangas",
+   "site": "https://www.tankandthebangas.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Big Freedia",
+   "site": "https://www.bigfreedia.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Big Sam's Funky Nation",
+   "site": "https://www.bigsamsfunkynation.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Cha Wa",
+   "site": "https://www.chawaband.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Anders Osborne",
+   "site": "https://www.andersosborne.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Dirty Dozen Brass Band",
+   "site": "https://www.dirtydozenbrass.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Tab Benoit",
+   "site": "https://www.tabbenoit.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Kermit Ruffins",
+   "site": "https://www.kermitruffins.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Bonerama",
+   "site": "https://www.bonerama.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Stanton Moore",
+   "site": "https://www.stantonmoore.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Zigaboo Modeliste",
+   "site": "https://www.zigaboo.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Marco Benevento",
+   "site": "https://www.marcobenevento.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Daniel Donato",
+   "site": "https://www.danieldonato.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Pimps of Joytime",
+   "site": "https://www.pimpsofjoytime.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "The Motet",
+   "site": "https://www.themotet.com",
+   "merch": "https://merch.themotet.com",
+   "bandcamp": "https://themotet.bandcamp.com"
+  },
+  {
+   "name": "Snarky Puppy",
+   "site": "https://www.snarkypuppy.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Marcus King",
+   "site": "https://www.marcuskingband.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Karina Rykman",
+   "site": "https://www.karinarykman.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Joe Russo's Almost Dead",
+   "site": "https://www.joerussosalmostdead.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Gov't Mule",
+   "site": "https://www.mule.net",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Warren Haynes",
+   "site": "https://www.warrenhaynes.net",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "STS9",
+   "site": "https://www.sts9.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Goose",
+   "site": "https://www.goosetheband.com",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "The Rumble",
+   "site": "",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Naughty Professor",
+   "site": "",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Medeski, Martin & Wood",
+   "aliases": [
+    "Medeski Martin and Wood",
+    "MMW"
+   ],
+   "site": "https://www.medeskimartinandwood.com",
+   "merch": "https://www.hellomerch.com/collections/medeski-martin-wood"
+  },
+  {
+   "name": "Little Feat",
+   "site": "https://www.littlefeat.net",
+   "merch": "https://shop.themerchcollective.com/collections/little-feat"
+  },
+  {
+   "name": "Grahame Lesh",
+   "site": "https://www.grahamelesh.com",
+   "bandcamp": "https://grahamelesh.bandcamp.com"
+  },
+  {
+   "name": "Squirrel Nut Zippers",
+   "site": "",
+   "_note": "Old site squirrelnutzippers.com redirects to an unrelated site (Dec 2026); don't link it."
+  }
+ ],
+ "promoters": [
+  {
+   "name": "Nolafunk Series During Jazz Fest",
+   "url": "https://www.nolafunk.com/nola",
+   "render": true
+  },
+  {
+   "name": "Live For Live Music (Fest by Nite)",
+   "url": "https://liveforlivemusic.com/tag/jazz-fest-late-nights/",
+   "follow": "liveforlivemusic\\.com/(news|features)/.*(jazz-?fest|fest-by-nite|late-?night|nola|new-orleans|daze-between|after-dark)",
+   "max_follow": 8
+  },
+  {
+   "name": "OffBeat Magazine",
+   "url": "https://www.offbeat.com/news/",
+   "follow": "offbeat\\.com/news/.*(jazz-?fest|late-?night|after-?fest|after-dark)",
+   "max_follow": 6
+  }
+ ]
 }

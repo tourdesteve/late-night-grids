@@ -427,12 +427,48 @@ def find_links(body, base, pattern, limit):
     return out
 
 
+# Official merch: bands link their own store from their homepage, so the
+# collector reads that link instead of guessing. A link in artists.json wins.
+STORE_WORDS = re.compile(r"\b(merch|merchandise|store|shop)\b", re.I)
+STORE_HOSTS = re.compile(r"(^|\.)(merch|store|shop)\.|myshopify\.com|themerchcollective\.com|kontrabandmerch|merchnow\.com|"
+                         r"bravadousa|bandcamp\.com/merch|levelmusic|backstreetmerch|mrchtbl|merchtable\.com|indiemerch|"
+                         r"musictoday\.com|fanbase|bigcartel\.com|square\.site|threadless\.com|spring\.com|bonfire\.com", re.I)
+NOT_STORES = re.compile(r"facebook|instagram|twitter|x\.com|tiktok|youtube|spotify|apple\.com|amazon\.|google\.|"
+                        r"ticketmaster|livenation|axs\.com|eventbrite|seetickets|dice\.fm|bandsintown|songkick|"
+                        r"etix|ticketweb|mailchimp|linktr\.ee|wikipedia", re.I)
+
+
+def merch_links(body, base):
+    """The band's official store and Bandcamp page, from links on its own site."""
+    home = urllib.parse.urlparse(base).netloc.replace("www.", "")
+    stores, bandcamp = [], ""
+    for href, text in LINK_RE.findall(body or ""):
+        u = urllib.parse.urljoin(base, html.unescape(href)).split("#")[0]
+        pu = urllib.parse.urlparse(u)
+        if pu.scheme not in ("http", "https"):
+            continue
+        host, t = pu.netloc.replace("www.", ""), re.sub("<[^>]+>", " ", text)
+        if host.endswith("bandcamp.com") and not bandcamp and host != "bandcamp.com":
+            bandcamp = f"https://{host}"
+        if NOT_STORES.search(host):
+            continue
+        if not (STORE_WORDS.search(t) or STORE_HOSTS.search(host + pu.path) or re.search(r"/(merch|store|shop)\b", pu.path, re.I)):
+            continue
+        rank = (0 if host != home and host.endswith(home.split(".", 1)[-1] if home.count(".") > 1 else home) else
+                1 if host == home else 2 if STORE_HOSTS.search(host + pu.path) else 3)
+        stores.append((rank, u))
+    stores.sort(key=lambda x: x[0])
+    return {"merch": stores[0][1] if stores else "", "bandcamp": bandcamp}
+
+
 def watch_pages(item, fx):
     """The pages to read for one watchlist entry: [(url, text)]."""
     if item["kind"] == "artist":
         start = item.get("tour") or item["site"]
         body = fx.render(start)
         pages = [(start, page_text(body, start))]
+        if item.get("site"):
+            item["_links"] = merch_links(body if start == item["site"] else fx.render(item["site"]), item["site"])
         if not item.get("tour"):  # find the tour page from the homepage
             for u in find_links(body, start, lambda u, t: bool(TOUR_WORDS.search(t) or TOUR_WORDS.search(u.rsplit("/", 1)[-1])), 1):
                 pages.append((u, page_text(fx.render(u), u)))
@@ -496,6 +532,7 @@ def collect_watch(cfg, venues, watch, fx, outdir):
         if fresh:
             rows, status, err = old["rows"], old["status"], old.get("error", "")
             new_state[sid] = old
+            it["_links"] = old.get("links", {})
         else:
             print(f"- watch {it['kind']}: {it['name']}", file=sys.stderr)
             err = ""
@@ -506,7 +543,9 @@ def collect_watch(cfg, venues, watch, fx, outdir):
             except Exception as e:
                 rows, status, err = (old or {}).get("rows", []), "error", str(e)[:200]
                 print(f"  ! {e}", file=sys.stderr)
-            new_state[sid] = {"checked": now.isoformat(timespec="minutes"), "rows": rows, "status": status, "error": err}
+            links = it.get("_links") or (old or {}).get("links", {})
+            new_state[sid] = {"checked": now.isoformat(timespec="minutes"), "rows": rows, "status": status, "error": err, "links": links}
+            it["_links"] = links
         src = "artist" if it["kind"] == "artist" else "promoter"
         got = []
         for r in rows:
@@ -515,7 +554,9 @@ def collect_watch(cfg, venues, watch, fx, outdir):
             g["venue"] = match_venue(g["venue_hint"], venues) or ("other" if g["venue_hint"] else None)
         raw += got
         report.append({"name": it["name"], "kind": it["kind"], "status": status, "listings": len(got),
-                       "error": err, "checked": new_state[sid]["checked"]})
+                       "error": err, "checked": new_state[sid]["checked"]} |
+                      ({"merch": it.get("_links", {}).get("merch", ""), "bandcamp": it.get("_links", {}).get("bandcamp", "")}
+                       if it["kind"] == "artist" else {}))
     os.makedirs(outdir, exist_ok=True)
     with open(state_path, "w", encoding="utf-8") as f:
         json.dump(new_state, f, indent=1, ensure_ascii=False)
@@ -762,9 +803,37 @@ def apply_overrides(shows, cfg, path):
     return shows
 
 
-def write_out(shows, review, cfg, venues, artists, outdir, sample=False):
+def aname(s):
+    """Artist names for matching: keeps words like "feat" that norm() drops."""
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    s = re.sub(r"\b(the|and)\b|&", " ", s)
+    return " ".join(re.sub(r"[^a-z0-9 ]", " ", s).split())
+
+
+def artist_links(artists, found):
+    """name -> {merch, bandcamp}: links set in artists.json win over links found on the band's site."""
+    out = {}
+    for a in artists:
+        f = found.get(a["name"], {})
+        links = {k: a.get(k) or f.get(k, "") for k in ("merch", "bandcamp")}
+        for n in [a["name"]] + a.get("aliases", []):
+            out[aname(n)] = links
+    return out
+
+
+def find_artist(amap, billed):
+    """Exact name first, then the longest artist name the billing starts with
+    ("Little Feat & Friends perform ..." -> Little Feat)."""
+    b = aname(billed)
+    if b in amap:
+        return amap[b]
+    best = max((n for n in amap if n and (b + " ").startswith(n + " ")), key=len, default="")
+    return amap.get(best, {})
+
+
+def write_out(shows, review, cfg, venues, artists, outdir, sample=False, found=None):
     os.makedirs(outdir, exist_ok=True)
-    amap = {norm(a["name"]): a for a in artists}
+    amap = artist_links(artists, found or {})
     shows.sort(key=lambda s: (s["night"], s["venue"], s["s"]))
     doc = {
         "generated": datetime.now(ZoneInfo(cfg["timezone"])).isoformat(timespec="minutes"),
@@ -779,7 +848,7 @@ def write_out(shows, review, cfg, venues, artists, outdir, sample=False):
             "start": s["s"], "end": s["e"], "end_estimated": bool(s.get("est_end")), "time_tba": bool(s.get("tba")), "price": s.get("price", ""), "status": s.get("status", ""),
             "tickets": s.get("tickets", ""), "sources": sorted(set(s["sources"]), key=lambda x: -SOURCE_RANK[x]),
             "review": s["reasons"],
-            "merch": {k: amap.get(norm(s["artist"]), {}).get(k, "") for k in ("merch", "bandcamp")},
+            "merch": {k: find_artist(amap, s["artist"]).get(k, "") for k in ("merch", "bandcamp")},
         } for i, s in enumerate(shows)],
     }
     with open(os.path.join(outdir, "shows.json"), "w", encoding="utf-8") as f:
@@ -820,7 +889,8 @@ def cmd_run(a):
     shows, review = build(raw, cfg, venues)
     shows = apply_overrides(shows, cfg, os.path.join(CONF, "overrides.csv"))
     os.makedirs(a.out, exist_ok=True)
-    write_out(shows, review, cfg, venues, artists, a.out, sample=bool(a.fixtures))
+    found = {r["name"]: r for r in watch_report if r.get("kind") == "artist"}
+    write_out(shows, review, cfg, venues, artists, a.out, sample=bool(a.fixtures), found=found)
     with open(cache_path, "w", encoding="utf-8") as f:  # keep only pages seen this run
         json.dump({h: r for h, r in fx.ai_cache.items() if h in fx.ai_used}, f, indent=1)
     report_health(health, shows, venues, a.out)

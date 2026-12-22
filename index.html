@@ -627,7 +627,7 @@ function open(i){
     </div>
     <h3>★ MERCH ★</h3>
     <div class="acts">
-      <a href="${esc(s.m.merch||g(s.a+" official merch store"))}" target="_blank" rel="noopener">${esc(p[0])} merch<small>${s.m.merch?"Official store":"Search"}</small></a>
+      <a href="${esc(s.m.merch||(s.m.bandcamp?s.m.bandcamp+"/merch":g(s.a+" official merch store")))}" target="_blank" rel="noopener">${esc(p[0])} merch<small>${s.m.merch?"Official store":s.m.bandcamp?"Band's Bandcamp":"Search"}</small></a>
       <a href="${esc(s.m.bandcamp||g(s.a+" bandcamp"))}" target="_blank" rel="noopener">Music &amp; vinyl<small>${s.m.bandcamp?"Bandcamp":"Search"}</small></a>
       <a href="${esc(v.merch||g(vn+" New Orleans merch"))}" target="_blank" rel="noopener">${esc(vn)} merch<small>${v.merch?"Venue shop":"Search"}</small></a>
     </div>`;

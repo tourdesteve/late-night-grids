@@ -27,6 +27,10 @@ try:
         print("| Found shows | Listings |\n|---|---:|")
         for x in found:
             print(f"| {x['name']} | {x['listings']} |")
+    arts = [x for x in w if x["kind"] == "artist"]
+    print(f"\nMerch: official store found for {sum(1 for x in arts if x.get('merch'))} of {len(arts)} artists, "
+          f"Bandcamp for {sum(1 for x in arts if x.get('bandcamp'))}. "
+          "Artists without one fall back to their Bandcamp or a search.")
     if broken:
         print("\nCouldn't read these (fix or remove their site in `collector/artists.json`):\n")
         for x in broken:

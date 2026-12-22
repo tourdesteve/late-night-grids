@@ -150,7 +150,9 @@ with open(os.path.join(os.path.dirname(D), "cfg", "artists.json"), "w") as f:
     json.dump(watch_cfg, f, indent=1)
 # artist homepage links to its tour page, which mentions New Orleans
 put("https://galactic.test/", "galactic_home.html",
-    '<a href="/about">About</a><a href="/tour">Tour</a><p>Funk from New Orleans</p>')
+    '<a href="/about">About</a><a href="/tour">Tour</a><a href="https://www.instagram.com/galactic">Instagram</a>'
+    '<a href="https://shop.galactic.test/collections/all">Merch</a><a href="https://galactic.bandcamp.com/album/x">Music</a>'
+    '<p>Funk from New Orleans</p>')
 put("https://galactic.test/tour", "galactic_tour.html",
     "<li>Apr 24, 2027 - Tipitina's - New Orleans, LA</li><li>May 1, 2027 - Cafe Istanbul - New Orleans, LA</li>"
     "<li>May 9, 2027 - Red Rocks - Morrison, CO</li>")
