@@ -4,249 +4,302 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Late Night Grids</title>
+<meta name="description" content="Jazz Fest late-night club and theater shows in New Orleans: Weekend 1, the Daze Between and Weekend 2.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Alfa+Slab+One&family=Roboto+Slab:wght@600&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a club flyer stapled to a telephone pole at 1am — loud, warm, practical
-   IDEA: the paper "grid" fans fold into a back pocket, rebuilt as a live app
-   PICTURE: the grid itself — venues down, clock across, shows as blocks
-   COLOUR and TYPE: warm black, hot coral accent, brass support; Alfa Slab One + Inter
-   LAYOUT: modest title, day tabs, the grid fills the screen; detail sheet slides up */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#15110f);--ink:light-dark(#1b1512,#f6efe8);--mut:light-dark(#6b5f57,#b3a597);
---line:light-dark(#e7ddd3,#2e2622);--card:light-dark(#faf6f2,#1f1916);
---hot:#ff5a36;--brass:light-dark(#a9770f,#e8b74a);--teal:light-dark(#0f7d72,#46c7b6)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Show-card look: two inks (blue, red) on cream card stock, condensed wood-type
+   caps, slab-serif dates, the "IN PERSON" oval, stars and rules. Original artwork
+   in the style of classic letterpress show cards; no real poster is reproduced. */
+:root{--blue:#23389A;--red:#C8302C;--card:#F2ECDC;--tint:#E6E1F0;--rule:rgba(35,56,154,.4);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-header{padding:20px max(4vw,16px) 8px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
-h1{font:400 clamp(30px,6vw,48px)/1.05 "Alfa Slab One",Georgia,serif;margin:0;text-wrap:balance}
-h1 span{color:var(--hot)}
-.sub{color:var(--mut);font-size:14px;margin:4px 0 0}
-.tools{display:flex;gap:8px;flex-wrap:wrap}
-input[type=search]{font:16px Inter,sans-serif;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:220px;min-height:44px}
-button{font:600 14px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.days{display:flex;gap:8px;overflow-x:auto;padding:10px max(4vw,16px);scroll-snap-type:x mandatory}
-.days button{flex:none;scroll-snap-align:start;text-align:left;border-radius:14px;padding:6px 14px;line-height:1.2}
-.days small{display:block;font-weight:500;font-size:12px;opacity:.75}
-.grp{flex:none;align-self:center;font-size:13px;color:var(--brass);font-weight:700;padding:0 4px 0 8px}
-.wrap{padding:0 max(4vw,16px) 24px}
-.grid{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--card);color:var(--blue);font:16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip;
+  background-image:radial-gradient(rgba(120,90,40,.10) 1px,transparent 1.3px),radial-gradient(rgba(120,90,40,.06) 1px,transparent 1.4px);
+  background-size:9px 11px,13px 7px;background-position:0 0,4px 5px}
+.wrap{max-width:1100px;margin:0 auto;padding:18px max(4vw,14px) 40px}
+.worn{-webkit-mask-image:radial-gradient(circle,transparent .45px,#000 .8px);mask-image:radial-gradient(circle,transparent .45px,#000 .8px);-webkit-mask-size:6px 7px;mask-size:6px 7px}
+.anton{font-family:Anton,Impact,sans-serif;font-weight:400}
+.osw{font-family:Oswald,Impact,sans-serif;font-weight:700}
+.slab{font-family:"Alfa Slab One",Georgia,serif;font-weight:400}
+h1{margin:0;text-align:center;font-size:clamp(42px,11vw,96px);line-height:1;transform:scaleY(1.2);transform-origin:top;padding-bottom:.2em;letter-spacing:.01em}
+.corners{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;font-size:clamp(14px,2.4vw,18px)}
+.corners span:last-child{text-align:right}
+.rule{height:3px;background:var(--blue);margin:6px 0 12px}
+.rule.red{background:var(--red)}
+.live{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;font-size:15px;margin-bottom:12px}
+.oval{display:inline-block;background:var(--blue);color:var(--card);border-radius:999px;padding:3px 16px;white-space:nowrap}
+.oval.red{background:var(--red)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.views{display:flex;gap:8px;flex:1 1 300px}
+button{font:inherit;color:inherit;cursor:pointer}
+.vbtn{flex:1;min-height:44px;border:2px solid var(--blue);background:transparent;color:var(--blue);font:700 15px Oswald,Impact,sans-serif;letter-spacing:.03em}
+.vbtn[aria-pressed=true]{background:var(--blue);color:var(--card)}
+input[type=search]{flex:1 1 220px;min-height:44px;font:16px Archivo,sans-serif;padding:8px 12px;border:2px solid var(--blue);background:rgba(255,255,255,.35);color:var(--blue);border-radius:0}
+input::placeholder{color:#5a6aa8}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.days{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;align-items:stretch}
+.grp{flex:none;align-self:center;color:var(--red);font-size:14px;white-space:nowrap;padding:0 2px 0 6px}
+.dbtn{flex:none;min-width:56px;min-height:56px;border:2px solid var(--blue);background:transparent;color:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 6px}
+.dbtn small{font:700 12px Oswald,Impact,sans-serif}
+.dbtn b{font:400 21px/1.05 "Alfa Slab One",Georgia,serif;color:var(--red)}
+.dbtn[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--card)}
+.dbtn[aria-pressed=true] b{color:var(--card)}
+.night{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;margin:8px 0 12px}
+.night h2{margin:4px 0 0;color:var(--red);font-size:clamp(28px,6vw,40px);line-height:1.1}
+/* grid */
+.grid{border:2px solid var(--blue);overflow-x:auto;background:rgba(255,255,255,.18)}
 .inner{position:relative}
-.hrow{display:flex;position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line)}
-.vcol{flex:none;width:150px;position:sticky;left:0;z-index:3;background:var(--card);border-right:1px solid var(--line);padding:8px 12px;font-weight:600;font-size:14px}
-.vcol small{display:block;color:var(--mut);font-weight:400;font-size:12px}
-.tick{flex:none;font-size:12px;color:var(--mut);padding:8px 0 8px 6px;border-left:1px solid var(--line);white-space:nowrap}
-.row{display:flex;border-bottom:1px solid var(--line);min-height:64px}
+.hrow{display:flex;border-bottom:2px solid var(--blue);position:sticky;top:0;z-index:2;background:var(--card)}
+.vcol{flex:none;width:var(--vw);position:sticky;left:0;z-index:3;background:var(--card);border-right:2px solid var(--blue);padding:8px;display:flex;flex-direction:column;justify-content:center}
+.vcol b{font:700 14px/1.1 Oswald,Impact,sans-serif;text-transform:uppercase}
+.vcol small{font-size:11px}
+.tick{flex:none;font:700 12px Oswald,Impact,sans-serif;padding:6px 0 6px 5px;border-left:1px solid var(--rule)}
+.row{display:flex;border-bottom:1px solid var(--rule)}
 .row:last-child{border-bottom:0}
-.none{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--mut);white-space:nowrap}
 .lane{position:relative;flex:none}
-.show{position:absolute;top:6px;bottom:6px;border-radius:10px;padding:6px 8px;background:var(--hot);color:#fff;border:0;text-align:left;font:600 13px/1.2 Inter,sans-serif;overflow:hidden;min-height:0;cursor:pointer}
-.show small{display:block;font-weight:500;opacity:.9;white-space:nowrap}
-.show.sold{background:repeating-linear-gradient(135deg,#7d6f66 0 8px,#8b7c72 8px 16px)}
-.show.rev{box-shadow:inset 0 0 0 3px var(--brass)}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin:12px 0 0}
-.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;background:var(--hot)}
-.legend .s{background:#7d6f66}.legend .r{background:transparent;box-shadow:inset 0 0 0 3px var(--brass)}
-.list{display:grid;gap:10px}
-.item{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
-.item b{display:block;font-size:17px}
-.item .t{font:400 20px/1.1 "Alfa Slab One",serif;color:var(--hot);white-space:nowrap}
-.item span{color:var(--mut);font-size:14px}
-.empty{padding:40px;text-align:center;color:var(--mut)}
-.sheet{position:fixed;inset:0;background:rgb(0 0 0/.5);display:none;align-items:end;justify-content:center;z-index:9}
+.none{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:12px;white-space:nowrap}
+.show{position:absolute;height:52px;border:2px solid var(--red);background:var(--red);color:var(--card);padding:3px 6px;text-align:left;overflow:hidden}
+.show b{display:block;font:400 14px/1.08 Anton,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.show small{display:block;font:700 11px Oswald,Impact,sans-serif;white-space:nowrap}
+.show.tba,.show.rev{background:transparent;color:var(--blue);border:2px dashed var(--blue)}
+.show.sold{background:repeating-linear-gradient(135deg,#8d3a37 0 7px,#a4423e 7px 14px);border-color:#8d3a37}
+/* list + calendar lineups */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.card{border:2px solid var(--blue);background:rgba(255,255,255,.3);padding:14px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;width:100%}
+.card .who{color:var(--red);font-size:clamp(26px,6vw,34px);line-height:1.04;text-transform:uppercase}
+.card.blue .who{color:var(--blue)}
+.card .sub{font:600 15px "Roboto Slab",Georgia,serif;color:var(--red)}
+.card .where{font:700 15px Oswald,Impact,sans-serif;text-transform:uppercase}
+.card .when{font:400 20px "Alfa Slab One",Georgia,serif}
+.card .when.red{color:var(--red)}
+.stamp{margin-top:6px;border:2px dashed var(--blue);padding:2px 10px;font:600 12px Archivo,sans-serif}
+/* calendar */
+.cal{display:flex;flex-direction:column;gap:6px;max-width:640px;margin:0 auto}
+.cal h3{margin:8px 0 0;text-align:center;font-size:17px;letter-spacing:.03em}
+.cal h3 i{color:var(--red);font-style:normal}
+.cweek{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.cday{min-height:90px;border:2px solid var(--blue);background:transparent;color:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 4px;text-align:center}
+.cday small{font:700 13px Oswald,Impact,sans-serif}
+.cday b{font:400 32px/1 "Alfa Slab One",Georgia,serif;color:var(--red)}
+.cday span{font:600 11px Archivo,sans-serif;text-transform:uppercase}
+.cday.has{background:var(--tint)}
+.cday[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--card)}
+.cday[aria-pressed=true] b{color:var(--card)}
+.lineup{margin-top:18px;border-top:3px solid var(--red);padding-top:14px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lineup .cards{width:100%}
+.lbtn{min-height:44px;border:2px solid var(--blue);background:var(--blue);color:var(--card);padding:0 18px;font:700 15px Oswald,Impact,sans-serif;letter-spacing:.03em}
+.empty{padding:28px 10px;text-align:center;font:600 16px "Roboto Slab",Georgia,serif}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;font-weight:600;margin:14px 0 0}
+.legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;background:var(--red)}
+.legend .d{background:transparent;border:2px dashed var(--blue)}
+.legend .s{background:#8d3a37}
+.note{font-size:13px;margin:12px 0 0}
+footer{margin-top:22px;text-align:center}
+footer .stars{color:var(--red);letter-spacing:.4em}
+/* detail sheet */
+.sheet{position:fixed;inset:0;background:rgba(20,24,60,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
 .sheet.on{display:flex}
-.panel{background:var(--bg);color:var(--ink);width:min(560px,100%);border-radius:20px 20px 0 0;padding:22px 20px 28px;max-height:88vh;overflow:auto;animation:up .22s ease-out}
-@keyframes up{from{transform:translateY(40px);opacity:0}}
+.panel{background-color:var(--card);background-image:inherit;width:min(560px,100%);max-height:90vh;overflow:auto;padding:18px 18px 26px;border-top:6px solid var(--red);display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.panel{animation:none}}
-.panel h2{font:400 30px/1.05 "Alfa Slab One",serif;margin:0 0 6px;text-wrap:balance}
-.meta{color:var(--mut);margin:0 0 14px}
-.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.badge{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
-.badge.auto{color:var(--teal);border-color:currentColor}.badge.man{color:var(--mut)}.badge.rv{color:var(--brass);border-color:currentColor}
-.panel h3{font-size:13px;color:var(--mut);margin:18px 0 8px;font-weight:600}
-.acts{display:grid;gap:8px}
-.acts a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:10px 16px;border-radius:12px;text-decoration:none;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line)}
-.acts a.pri{background:var(--hot);color:#fff;border-color:var(--hot)}
-.acts a small{font-weight:500;color:inherit;opacity:.7;font-size:13px}
-.close{float:right}
-.note{font-size:13px;color:var(--mut);margin:14px 0 0}
-@media(max-width:600px){.vcol{width:108px;padding:8px}input[type=search]{width:100%}.tools{width:100%}}
+.close{align-self:flex-end;min-height:44px;border:2px solid var(--blue);background:transparent;color:var(--blue);padding:0 14px;font:700 14px Oswald,Impact,sans-serif}
+.panel h2{margin:6px 0 0;color:var(--red);font-size:clamp(30px,8vw,42px);line-height:1.04;text-transform:uppercase}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0 2px}
+.badge{font:700 12px Oswald,Impact,sans-serif;letter-spacing:.03em;border:2px solid var(--blue);padding:1px 8px;text-transform:uppercase}
+.badge.flag{border-style:dashed}
+.why{font-size:13px;margin:4px 0}
+.acts{display:grid;gap:8px;width:100%;margin-top:10px}
+.acts a{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:8px 14px;border:2px solid var(--blue);color:var(--blue);text-decoration:none;font:700 16px Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.acts a.pri{background:var(--red);border-color:var(--red);color:var(--card)}
+.acts a small{font:600 12px Archivo,sans-serif;text-transform:none;opacity:.85}
+.panel h3{margin:14px 0 0;font:700 15px Oswald,Impact,sans-serif;color:var(--red)}
+@media(max-width:600px){.tools{flex-direction:column;align-items:stretch}.views,.tools input{flex:none}}
 </style>
 </head>
 <body>
-<header>
-  <div>
-    <h1>Late Night <span>Grids</span></h1>
-    <p class="sub">Club &amp; theater shows around Jazz Fest — Weekend 1, the Daze Between, Weekend 2.</p>
-  </div>
+<div class="wrap">
+  <header>
+    <h1 class="anton worn">LATE NIGHT GRIDS</h1>
+    <div class="corners osw">
+      <span>NEW ORLEANS</span>
+      <svg aria-hidden="true" width="78" height="20" viewBox="0 0 78 20"><path d="M2 6h74M2 10h74M2 14h74" stroke="#23389A" stroke-width="1"/><circle cx="16" cy="13" r="3" fill="#23389A"/><path d="M19 13V3" stroke="#23389A" stroke-width="1.4"/><circle cx="36" cy="9" r="3" fill="#23389A"/><path d="M39 9V0" stroke="#23389A" stroke-width="1.4"/><circle cx="56" cy="11" r="3" fill="#23389A"/><path d="M59 11V1" stroke="#23389A" stroke-width="1.4"/></svg>
+      <span id="fest">JAZZ FEST</span>
+    </div>
+    <div class="rule"></div>
+  </header>
+  <div class="live osw"><span>LIVE AND</span><span class="oval">IN PERSON</span><span>EVERY NIGHT OF THE FEST</span></div>
+
   <div class="tools">
+    <div class="views" role="group" aria-label="View">
+      <button class="vbtn" data-v="grid">GRID</button>
+      <button class="vbtn" data-v="list">LIST</button>
+      <button class="vbtn" data-v="cal">CALENDAR</button>
+    </div>
     <input type="search" id="q" placeholder="Search artist or venue" aria-label="Search artist or venue">
-    <button id="vGrid" aria-pressed="true">Grid</button>
-    <button id="vList" aria-pressed="false">List</button>
   </div>
-</header>
-<nav class="days" id="days" aria-label="Days"></nav>
-<main class="wrap">
-  <div id="out"></div>
-  <div class="legend">
-    <span><i></i>On sale</span><span><i class="s"></i>Sold out</span><span><i class="r"></i>Auto-found, awaiting review</span>
+
+  <nav class="days" id="days" aria-label="Nights"></nav>
+  <main id="out" aria-live="polite"></main>
+
+  <div class="legend" id="legend">
+    <span><i></i>On sale</span><span><i class="s"></i>Sold out</span><span><i class="d"></i>Time T.B.A. or not yet confirmed</span>
   </div>
   <p class="note" id="feed"></p>
-  <p class="note" id="sample">Sample lineup for the prototype, collected from saved test pages: artists, times and prices are made up, not real listings. Merch and venue buttons open a web search until a verified store link is saved for that artist or venue.</p>
-</main>
+  <footer>
+    <div class="rule red"></div>
+    <div class="stars">★ ★ ★</div>
+    <p class="note">Shows are collected automatically from venue calendars, ticketing sites, artists and promoters. Check the venue before you go. Not affiliated with the New Orleans Jazz &amp; Heritage Festival.</p>
+  </footer>
+</div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="panel" id="panel"></div></div>
 
 <script>
 {
-let DAYS=[
- {id:"w1-thu",g:"Weekend 1",d:"Thu",n:"4/22"},{id:"w1-fri",g:"",d:"Fri",n:"4/23"},{id:"w1-sat",g:"",d:"Sat",n:"4/24"},{id:"w1-sun",g:"",d:"Sun",n:"4/25"},
- {id:"dz-mon",g:"Daze Between",d:"Mon",n:"4/26"},{id:"dz-tue",g:"",d:"Tue",n:"4/27"},{id:"dz-wed",g:"",d:"Wed",n:"4/28"},
- {id:"w2-thu",g:"Weekend 2",d:"Thu",n:"4/29"},{id:"w2-fri",g:"",d:"Fri",n:"4/30"},{id:"w2-sat",g:"",d:"Sat",n:"5/1"},{id:"w2-sun",g:"",d:"Sun",n:"5/2"}];
-let VEN={tips:["Tipitina's","Uptown"],maple:["Maple Leaf","Carrollton"],dba:["d.b.a.","Frenchmen"],nile:["Blue Nile","Frenchmen"],snug:["Snug Harbor","Frenchmen"],
- wolf:["Howlin' Wolf","Warehouse"],joy:["Joy Theater","CBD"],saen:["Saenger","CBD"],repub:["Republic","Warehouse"],orph:["Orpheum","CBD"],chick:["Chickie Wah Wah","Mid-City"],lbt:["Le Bon Temps","Uptown"]};
-// [day, venue, artist, start "HH:MM" (24h, past midnight = 24+), end, price, status, source]
-// status: ""=on sale, "sold"; source: "venue"|"artist"|"ticketing"|"manual"; trailing "r" = needs review
-const RAW=`w1-thu|tips|Galactic|22:00|25:30|$45|sold|venue
-w1-thu|maple|Rebirth Brass Band|23:00|26:00|$25||manual
-w1-thu|dba|Walter "Wolfman" Washington|22:00|25:00|$20||venue
-w1-thu|snug|Ellis Marsalis Quartet tribute|20:00|22:00|$40||venue
-w1-thu|joy|Trombone Shorty & Friends|21:00|24:00|$65|sold|ticketing
-w1-thu|chick|Jon Cleary|20:00|22:30|$30||artist
-w1-fri|tips|Dumpstaphunk|23:00|26:30|$40||venue
-w1-fri|nile|Kermit Ruffins|22:00|25:00|$20||manual
-w1-fri|wolf|Tribute to the Meters|24:00|28:00|$35||ticketing|r
-w1-fri|saen|Big Freedia|21:00|23:30|$55||ticketing
-w1-fri|repub|Rebirth & Soul Rebels|23:00|26:00|$35||venue
-w1-fri|lbt|Soul Rebels late set|26:00|28:30|Free||manual
-w1-fri|snug|Delfeayo Marsalis|20:00|22:00|$40||venue
-w1-sat|tips|George Porter Jr. Superjam|24:00|28:00|$50|sold|venue
-w1-sat|maple|Papa Grows Funk reunion|23:00|26:30|$30||artist|r
-w1-sat|dba|Tin Men|19:00|21:00|$15||venue
-w1-sat|dba|Sunpie & the Louisiana Sunspots|22:00|25:00|$20||venue
-w1-sat|orph|Preservation Hall Jazz Band|20:00|22:30|$60||ticketing
-w1-sat|joy|Funk All-Stars|23:30|27:00|$55||ticketing
-w1-sat|chick|Anders Osborne|21:00|23:30|$35|sold|artist
-w1-sun|tips|Sunday Fais Do-Do|17:00|20:00|$15||venue
-w1-sun|nile|Treme Brass Band|21:00|24:00|$15||manual
-w1-sun|wolf|Johnny Vidacovich jam|23:00|26:00|$25||ticketing|r
-w1-sun|repub|Cha Wa|22:00|25:00|$25||venue
-dz-mon|maple|Joe Krown Trio|22:00|25:00|$15||venue
-dz-mon|dba|Glen David Andrews|21:00|24:00|$20||venue
-dz-mon|chick|Daze Between songwriter round|19:00|21:30|$20||manual
-dz-tue|maple|Rebirth Brass Band|23:00|26:00|$25||venue
-dz-tue|tips|Cyril Neville|21:00|24:00|$35||artist|r
-dz-tue|snug|Nicholas Payton|20:00|22:00|$45||venue
-dz-wed|tips|Big Chief Monk Boudreaux|21:00|24:00|$30||venue
-dz-wed|nile|Kermit Ruffins|22:00|25:00|$20||manual
-dz-wed|wolf|Late Night Meters Jam|24:00|28:00|$40||ticketing
-w2-thu|tips|Rumble|22:00|25:00|$30||venue
-w2-thu|joy|Dirty Dozen Brass Band|21:00|24:00|$45||ticketing
-w2-thu|dba|John Boutté|20:00|22:00|$25||venue
-w2-thu|maple|Bonerama|23:00|26:00|$25||artist
-w2-fri|saen|Irma Thomas & friends|20:00|22:30|$75|sold|ticketing
-w2-fri|tips|Galactic|23:00|26:30|$50||venue
-w2-fri|repub|Tank and the Bangas|22:00|24:30|$40||venue
-w2-fri|wolf|Late Night Funk Throwdown|25:00|29:00|$45||ticketing|r
-w2-fri|nile|Hot 8 Brass Band|23:00|26:00|$20||manual
-w2-sat|tips|Neville tribute night|23:00|27:00|$55||venue
-w2-sat|orph|Jazz Fest closing gala|20:00|23:00|$85||ticketing
-w2-sat|dba|Little Freddie King|22:00|25:00|$20||venue
-w2-sat|chick|Jon Cleary|21:00|23:30|$35||artist
-w2-sat|joy|Second Line Superjam|24:00|28:00|$60||ticketing|r
-w2-sun|tips|Sunday Fais Do-Do|17:00|20:00|$15||venue
-w2-sun|maple|Closing night jam|23:00|26:00|$25||manual
-w2-sun|repub|Big Freedia|22:00|24:30|$40||venue`;
-const toM=s=>{const[h,m]=s.split(":").map(Number);return h*60+m};
-let SHOWS=RAW.split("\n").map((l,i)=>{const[day,v,a,st,en,pr,stt,src,rv]=l.split("|");return{i,day,v,a,s:toM(st),e:toM(en),pr,sold:stt==="sold",src,rv:rv==="r"}});
-const SRC={venue:"Found on venue calendar",artist:"Found on artist's site",promoter:"Found on promoter's page",ticketing:"Found on ticketing site",manual:"Entered by hand"};
-const vname=s=>s.vn||VEN[s.v][0];
-const tm=s=>s.tba?"Time TBA":fmt(s.s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fmt=m=>{let h=Math.floor(m/60)%24,mm=m%60,ap=h>=12?"p":"a";h=h%12||12;return h+(mm?":"+String(mm).padStart(2,"0"):"")+ap};
-const g=s=>"https://www.google.com/search?q="+encodeURIComponent(s);
+const MON=["JAN.","FEB.","MAR.","APR.","MAY","JUNE","JULY","AUG.","SEPT.","OCT.","NOV.","DEC."];
+const DOW={Mon:"MON.",Tue:"TUE.",Wed:"WED.",Thu:"THU.",Fri:"FRI.",Sat:"SAT.",Sun:"SUN."};
+const SRC={venue:"Venue calendar",artist:"Artist's site",promoter:"Promoter",ticketing:"Ticket site",manual:"Entered by hand"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safe=u=>/^https?:\/\//i.test(u||"")?u:"";
-const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-function useFeed(d){
-  DAYS=d.days.map(x=>{const[y,m,dd]=x.date.split("-").map(Number);return{id:x.id,g:x.group,d:x.label,n:m+"/"+dd}});
-  VEN={};d.venues.forEach(v=>{VEN[v.id]=[v.name,v.area,safe(v.site),safe(v.merch)]});
-  SHOWS=d.shows.filter(s=>VEN[s.venue]).map((s,i)=>({i,day:s.day,v:s.venue,vn:s.venue_name||"",a:s.artist,s:s.start,e:s.end,pr:s.price||"",sold:s.status==="sold",
-    src:s.sources[0],srcs:s.sources,rv:s.review.length>0,why:s.review,tix:safe(s.tickets),m:{merch:safe(s.merch&&s.merch.merch),bandcamp:safe(s.merch&&s.merch.bandcamp)},est:s.end_estimated,tba:s.time_tba}));
-  const sm=document.getElementById("sample");if(sm&&!d.sample)sm.hidden=true;
+const g=s=>"https://www.google.com/search?q="+encodeURIComponent(s);
+const fmt=m=>{let h=Math.floor(m/60)%24,mm=m%60,ap=h>=12?"p":"a";h=h%12||12;return h+(mm?":"+String(mm).padStart(2,"0"):"")+ap};
+const big=m=>{let h=Math.floor(m/60)%24,mm=m%60,ap=h>=12?"P.M.":"A.M.";h=h%12||12;return h+(mm?":"+String(mm).padStart(2,"0"):"")+" "+ap};
+let DAYS=[],VEN={},SHOWS=[],GEN="";
+let st={day:"",view:"grid",q:""};
+try{const sv=JSON.parse(localStorage.getItem("lng2")||"{}");if(sv.view)st.view=sv.view;if(sv.day)st.day=sv.day}catch(e){}
+const save=()=>{try{localStorage.setItem("lng2",JSON.stringify({day:st.day,view:st.view}))}catch(e){}};
+const $=id=>document.getElementById(id);
+const out=$("out"),daysEl=$("days"),q=$("q");
+
+function load(d){
+  let grp="";
+  DAYS=d.days.map(x=>{const[y,m,dd]=x.date.split("-").map(Number);if(x.group)grp=x.group;
+    return{id:x.id,grp,first:!!x.group,dow:DOW[x.label]||x.label.toUpperCase(),n:dd,mon:MON[m-1],y}});
+  VEN={};d.venues.forEach(v=>{VEN[v.id]={name:v.name,area:v.area,site:safe(v.site),merch:safe(v.merch)}});
+  SHOWS=d.shows.filter(s=>VEN[s.venue]).map((s,i)=>({i,day:s.day,v:s.venue,vn:s.venue_name||"",a:s.artist,s:s.start,e:s.end,
+    pr:s.price||"",sold:s.status==="sold",srcs:s.sources||[],why:s.review||[],tix:safe(s.tickets),
+    m:{merch:safe(s.merch&&s.merch.merch),bandcamp:safe(s.merch&&s.merch.bandcamp)},est:s.end_estimated,tba:s.time_tba}));
+  if(DAYS.length)$("fest").textContent="JAZZ FEST '"+String(DAYS[0].y).slice(2);
   const t=new Date(d.generated);
-  document.getElementById("feed").textContent="Listings collected automatically "+(isNaN(t)?"":t.toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))+" from venue calendars, ticketing sites and artist tour pages.";
+  $("feed").textContent="Listings updated "+(isNaN(t)?"":t.toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))+(d.sample?" (sample data).":".");
+  if(!DAYS.some(x=>x.id===st.day)){const f=DAYS.find(x=>SHOWS.some(s=>s.day===x.id));st.day=(f||DAYS[0]||{}).id||""}
 }
-let st={day:"w1-fri",view:"grid",q:""};
-try{const sv=JSON.parse(localStorage.getItem("lng")||"{}");Object.assign(st,sv,{q:""})}catch(e){}
-const save=()=>{try{localStorage.setItem("lng",JSON.stringify({day:st.day,view:st.view}))}catch(e){}};
-const daysEl=document.getElementById("days"),out=document.getElementById("out"),q=document.getElementById("q");
+const day=id=>DAYS.find(x=>x.id===id)||{};
+const label=id=>{const d=day(id);return d.dow+" "+d.mon+" "+d.n};
+const vname=s=>s.vn||VEN[s.v].name;
+const flagged=s=>s.tba||s.why.length>0;
+const count=id=>SHOWS.filter(s=>s.day===id).length;
+const byTime=(a,b)=>(a.tba-b.tba)||a.s-b.s;
+
 function renderDays(){
-  daysEl.innerHTML=DAYS.map(d=>(d.g?`<span class="grp">${d.g}</span>`:"")+`<button data-d="${d.id}" aria-pressed="${d.id===st.day}">${d.d}<small>${d.n}</small></button>`).join("");
+  daysEl.hidden=st.view==="cal"||!!st.q;
+  daysEl.innerHTML=DAYS.map(d=>(d.first?`<span class="grp osw">★ ${esc(d.grp.toUpperCase())}</span>`:"")+
+    `<button class="dbtn" data-d="${d.id}" aria-pressed="${d.id===st.day}" aria-label="${esc(label(d.id))}, ${count(d.id)} shows"><small>${esc(d.dow)}</small><b>${d.n}</b></button>`).join("");
 }
-function filtered(){
+function card(s,showDay){
+  const blue=s.tba||flagged(s);
+  const when=(showDay?label(s.day)+" · ":"")+(s.tba?"TIME T.B.A.":big(s.s));
+  const parts=s.a.split(/\s+(perform(?:s|ing)?\s.+)$/i);
+  return `<button class="card${blue?" blue":""}" data-s="${s.i}">
+    <span class="anton who">${esc(parts[0])}</span>
+    ${parts[1]?`<span class="sub">${esc(parts[1])}</span>`:""}
+    <span class="where">☆ ${esc(vname(s))}${VEN[s.v].area&&s.v!=="other"?" ☆ "+esc(VEN[s.v].area):""} ☆</span>
+    <span class="when${s.tba?" red":""}">${esc(when)}${s.pr&&!s.tba?" · "+esc(s.pr):""}</span>
+    ${s.sold?`<span class="stamp">SOLD OUT</span>`:""}
+    ${flagged(s)&&!s.sold?`<span class="stamp">${s.srcs.every(x=>x==="artist"||x==="promoter")?"Announced, not yet on the venue's calendar":"Details still being confirmed"}</span>`:""}
+  </button>`;
+}
+function nightHead(id){
+  return `<div class="night"><span class="oval osw">IN PERSON TONIGHT</span><h2 class="slab worn">${esc(label(id))}</h2></div>`;
+}
+function renderGrid(){
+  const list=SHOWS.filter(s=>s.day===st.day);
+  const narrow=innerWidth<600,PX=narrow?84:120,VW=narrow?100:160,ROW=64,TR=56;
+  const lo=Math.min(18*60,...list.map(s=>s.s)),hi=Math.max(27*60,...list.map(s=>s.e));
+  const start=Math.floor(lo/60)*60,end=Math.ceil(hi/60)*60,W=(end-start)/60*PX;
+  let ticks="";for(let m=start;m<end;m+=60)ticks+=`<div class="tick" style="width:${PX}px">${fmt(m).toUpperCase()}</div>`;
+  const rows=Object.keys(VEN).map(v=>{
+    const mine=list.filter(s=>s.v===v).sort((a,b)=>a.s-b.s),ends=[];
+    const placed=mine.map(s=>{let t=ends.findIndex(e=>e<=s.s);if(t<0){t=ends.length;ends.push(0)}ends[t]=s.e;return[s,t]});
+    const h=Math.max(ROW,ends.length*TR+12);
+    return `<div class="row" style="min-height:${h}px"><div class="vcol"><b>${esc(VEN[v].name)}</b><small>${esc(VEN[v].area)}</small></div>
+      <div class="lane" style="width:${W}px">${mine.length?"":`<span class="none">No shows posted yet</span>`}${placed.map(([s,t])=>
+      `<button class="show${s.tba?" tba":s.sold?" sold":flagged(s)?" rev":""}" data-s="${s.i}" style="top:${6+t*TR}px;left:${(s.s-start)/60*PX+2}px;width:${Math.max(PX*.9,(s.e-s.s)/60*PX-4)}px"><b>${esc(s.a)}</b><small>${s.tba?"T.B.A.":big(s.s)}${s.vn?" · "+esc(s.vn):""}${s.pr&&!s.tba?" · "+esc(s.pr):""}</small></button>`).join("")}</div></div>`}).join("");
+  out.innerHTML=nightHead(st.day)+`<div class="grid" style="--vw:${VW}px"><div class="inner" style="width:${W+VW}px">
+    <div class="hrow"><div class="vcol"><b>VENUE</b></div>${ticks}</div>${rows}</div></div>`;
+}
+function renderList(){
   const t=st.q.trim().toLowerCase();
-  return SHOWS.filter(s=>t?(s.a+" "+VEN[s.v][0]).toLowerCase().includes(t):s.day===st.day);
+  const list=SHOWS.filter(s=>t?(s.a+" "+vname(s)).toLowerCase().includes(t):s.day===st.day)
+    .sort((a,b)=>DAYS.findIndex(d=>d.id===a.day)-DAYS.findIndex(d=>d.id===b.day)||byTime(a,b));
+  const head=t?`<div class="night"><span class="oval osw">SEARCH</span><h2 class="slab">“${esc(st.q.trim())}”</h2></div>`:nightHead(st.day);
+  out.innerHTML=head+(list.length?`<div class="cards">${list.map(s=>card(s,!!t)).join("")}</div>`:
+    `<p class="empty">${t?"No shows match. Try another artist or venue.":"No shows posted for this night yet. Venues usually post Jazz Fest shows between February and April."}</p>`);
+}
+function renderCal(){
+  const groups=[];DAYS.forEach(d=>{if(d.first||!groups.length)groups.push({name:d.grp,days:[]});groups[groups.length-1].days.push(d)});
+  const span=g=>{const a=g.days[0],b=g.days[g.days.length-1];return a.mon+" "+a.n+"–"+(a.mon===b.mon?"":b.mon+" ")+b.n};
+  const lineup=SHOWS.filter(s=>s.day===st.day).sort(byTime);
+  out.innerHTML=`<div class="cal">${groups.map(g=>`<h3 class="osw"><i>★</i> ${esc(g.name.toUpperCase())} · ${esc(span(g))} <i>★</i></h3>
+    <div class="cweek">${g.days.map(d=>{const c=count(d.id);return `<button class="cday${c?" has":""}" data-d="${d.id}" aria-pressed="${d.id===st.day}" aria-label="${esc(label(d.id))}, ${c} shows"><small>${esc(d.dow)}</small><b>${d.n}</b><span>${c?c+(c===1?" show":" shows"):"—"}</span></button>`}).join("")}</div>`).join("")}</div>
+    <section class="lineup" aria-label="Lineup for ${esc(label(st.day))}">${nightHead(st.day)}
+      ${lineup.length?`<div class="cards">${lineup.map(s=>card(s,false)).join("")}</div>`:`<p class="empty">No shows posted for this night yet.</p>`}
+      ${lineup.length?`<button class="lbtn" id="toGrid">SEE THIS NIGHT ON THE GRID</button>`:""}
+    </section>`;
 }
 function render(){
+  document.querySelectorAll(".vbtn").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===(st.q?"list":st.view)));
   renderDays();
-  document.getElementById("vGrid").setAttribute("aria-pressed",st.view==="grid");
-  document.getElementById("vList").setAttribute("aria-pressed",st.view==="list");
-  const list=filtered();
-  if(!list.length&&(st.view==="list"||st.q)){out.innerHTML=`<div class="empty">No shows match. Try another artist or venue.</div>`;return}
-  if(st.view==="list"||st.q){
-    const dl=id=>{const d=DAYS.find(x=>x.id===id);return d.d+" "+d.n};
-    out.innerHTML=`<div class="list">`+list.sort((a,b)=>DAYS.findIndex(d=>d.id===a.day)-DAYS.findIndex(d=>d.id===b.day)||a.s-b.s).map(s=>
-      `<button class="item" data-s="${s.i}"><div class="t">${s.tba?"TBA":fmt(s.s)}</div><div><b>${esc(s.a)}</b><span>${esc(vname(s))} · ${st.q?dl(s.day)+" · ":""}${esc(s.pr)}${s.sold?" · Sold out":""}${s.rv?" · Needs review":""}</span></div></button>`).join("")+`</div>`;
-    return;
-  }
-  const lo=Math.min(18*60,...list.map(s=>s.s)),hi=Math.max(27*60,...list.map(s=>s.e));
-  const start=Math.floor(lo/60)*60,end=Math.ceil(hi/60)*60,PX=window.innerWidth<600?90:120;
-  const ticks=[];for(let m=start;m<end;m+=60)ticks.push(`<div class="tick" style="width:${PX}px">${fmt(m)}</div>`);
-  const vs=Object.keys(VEN);
-  const W=(end-start)/60*PX;
-  out.innerHTML=`<div class="grid"><div class="inner" style="width:calc(${W}px + var(--vw,150px))">
-   <div class="hrow"><div class="vcol">Venue</div>${ticks.join("")}</div>
-   ${vs.map(v=>{const mine=list.filter(s=>s.v===v).sort((a,b)=>a.s-b.s),ends=[];
-     const placed=mine.map(s=>{let t=ends.findIndex(e=>e<=s.s);if(t<0){t=ends.length;ends.push(0)}ends[t]=s.e;return[s,t]});
-     return `<div class="row" style="min-height:${Math.max(64,ends.length*56+12)}px"><div class="vcol">${esc(VEN[v][0])}<small>${esc(VEN[v][1])}</small></div><div class="lane" style="width:${W}px">${
-     (mine.length?"":`<span class="none">No shows posted yet</span>`)+placed.map(([s,t])=>`<button class="show${s.sold?" sold":""}${s.rv?" rev":""}" data-s="${s.i}" style="top:${6+t*56}px;bottom:auto;height:50px;left:${(s.s-start)/60*PX+2}px;width:${(s.e-s.s)/60*PX-4}px">${esc(s.a)}<small>${tm(s)}${s.vn?" · "+esc(s.vn):""}${s.pr?" · "+esc(s.pr):""}</small></button>`).join("")
-   }</div></div>`}).join("")}</div></div>`;
-  out.querySelector(".inner").style.setProperty("--vw",window.innerWidth<600?"108px":"150px");
+  $("legend").hidden=st.view!=="grid"||!!st.q;
+  if(!DAYS.length){out.innerHTML=`<p class="empty">Listings are loading…</p>`;return}
+  if(st.q||st.view==="list")renderList();else if(st.view==="cal")renderCal();else renderGrid();
 }
-const sheet=document.getElementById("sheet"),panel=document.getElementById("panel");
+// detail sheet
+const sheet=$("sheet"),panel=$("panel");let lastFocus=null;
 function open(i){
-  const s=SHOWS[i],v=VEN[s.v],d=DAYS.find(x=>x.id===s.day);
-  panel.innerHTML=`<button class="close" id="x">Close</button>
-   <h2 id="dTitle">${esc(s.a)}</h2>
-   <p class="meta">${esc(vname(s))} · ${d.d} ${d.n} · ${s.tba?"Time TBA":fmt(s.s)+"–"+(s.est?"late":fmt(s.e))}${s.pr?" · "+esc(s.pr):""}</p>
-   <div class="badges">${(s.srcs||[s.src]).map(x=>`<span class="badge ${x==="manual"?"man":"auto"}">${SRC[x]}</span>`).join("")}${s.rv?`<span class="badge rv">Awaiting review</span>`:""}${s.sold?`<span class="badge man">Sold out</span>`:""}</div>
-   ${s.why&&s.why.length?`<p class="note" style="margin:-6px 0 12px">Why it's flagged: ${esc(s.why.join("; "))}</p>`:""}
-   <div class="acts">
-    <a class="pri" href="${esc(s.tix||g(s.a+" "+v[0]+" New Orleans tickets"))}">${s.sold?"Check resale / waitlist":"Get tickets"}<small>${esc(s.pr)}</small></a>
-    <a href="${esc(v[2]||g(v[0]+" New Orleans calendar"))}">Venue calendar<small>${esc(v[1])}</small></a>
-   </div>
-   <h3>Merch</h3>
-   <div class="acts">
-    <a href="${esc((s.m&&s.m.merch)||g(s.a+" official merch store"))}">${esc(s.a)} merch<small>Artist store</small></a>
-    <a href="${esc((s.m&&s.m.bandcamp)||g(s.a+" bandcamp"))}">Music &amp; vinyl<small>Bandcamp</small></a>
-    <a href="${esc(v[3]||g(v[0]+" New Orleans merch shirts"))}">${esc(v[0])} merch<small>Venue shop</small></a>
-   </div>
-   <p class="note">In the full app these buttons hold verified store links saved per artist and venue.</p>`;
-  sheet.classList.add("on");document.getElementById("x").focus();
-  document.getElementById("x").onclick=close;
+  const s=SHOWS[i],v=VEN[s.v],vn=vname(s);lastFocus=document.activeElement;
+  const parts=s.a.split(/\s+(perform(?:s|ing)?\s.+)$/i);
+  const bandOnly=s.srcs.length&&s.srcs.every(x=>x==="artist"||x==="promoter");
+  panel.innerHTML=`<button class="close" id="x">CLOSE</button>
+    <span class="oval osw">IN PERSON</span>
+    <h2 class="anton worn" id="dTitle">${esc(parts[0])}</h2>
+    ${parts[1]?`<p class="sub" style="margin:0;font:600 16px 'Roboto Slab',Georgia,serif;color:var(--red)">${esc(parts[1])}</p>`:""}
+    <p class="osw" style="margin:4px 0 0;font-size:16px">☆ ${esc(vn.toUpperCase())}${v.area&&s.v!=="other"?" ☆ "+esc(v.area.toUpperCase()):""} ☆</p>
+    <p class="slab" style="margin:2px 0 0;font-size:22px">${esc(label(s.day))} · ${s.tba?"TIME T.B.A.":big(s.s)}</p>
+    ${s.pr?`<p class="osw" style="margin:0;font-size:16px;color:var(--red)">${esc(s.pr)}${s.sold?" · SOLD OUT":""}</p>`:s.sold?`<p class="osw" style="margin:0;color:var(--red)">SOLD OUT</p>`:""}
+    <div class="badges">${s.srcs.map(x=>`<span class="badge">${esc(SRC[x]||x)}</span>`).join("")}${flagged(s)?`<span class="badge flag">Being confirmed</span>`:""}</div>
+    ${s.why.length?`<p class="why">${esc(s.why.join("; "))}</p>`:""}
+    <div class="acts">
+      <a class="pri" href="${esc(s.tix||g(s.a+" "+vn+" New Orleans tickets"))}" target="_blank" rel="noopener">${s.sold?"Check resale or waitlist":bandOnly&&!s.tix?"Look for tickets":"Get tickets"}<small>${esc(s.pr||"")}</small></a>
+      <a href="${esc(v.site||g(vn+" New Orleans calendar"))}" target="_blank" rel="noopener">Venue calendar<small>${esc(vn)}</small></a>
+    </div>
+    <h3>★ MERCH ★</h3>
+    <div class="acts">
+      <a href="${esc(s.m.merch||g(s.a+" official merch store"))}" target="_blank" rel="noopener">${esc(parts[0])} merch<small>${s.m.merch?"Official store":"Search"}</small></a>
+      <a href="${esc(s.m.bandcamp||g(s.a+" bandcamp"))}" target="_blank" rel="noopener">Music &amp; vinyl<small>${s.m.bandcamp?"Bandcamp":"Search"}</small></a>
+      <a href="${esc(v.merch||g(vn+" New Orleans merch"))}" target="_blank" rel="noopener">${esc(vn)} merch<small>${v.merch?"Venue shop":"Search"}</small></a>
+    </div>`;
+  sheet.classList.add("on");$("x").focus();$("x").onclick=close;
 }
-function close(){sheet.classList.remove("on")}
+function close(){sheet.classList.remove("on");if(lastFocus)try{lastFocus.focus()}catch(e){}}
 sheet.addEventListener("click",e=>{if(e.target===sheet)close()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-daysEl.addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;st.day=b.dataset.d;st.q="";q.value="";save();render();b.scrollIntoView({inline:"nearest",block:"nearest"})});
-out.addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b)open(+b.dataset.s)});
-document.getElementById("vGrid").onclick=()=>{st.view="grid";save();render()};
-document.getElementById("vList").onclick=()=>{st.view="list";save();render()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sheet.classList.contains("on"))close()});
+// events
+document.querySelectorAll(".vbtn").forEach(b=>b.addEventListener("click",()=>{st.view=b.dataset.v;st.q="";q.value="";save();render();}));
+daysEl.addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;st.day=b.dataset.d;save();render();
+  const nb=daysEl.querySelector(`[data-d="${st.day}"]`);if(nb)nb.scrollIntoView({inline:"nearest",block:"nearest"})});
+out.addEventListener("click",e=>{
+  const s=e.target.closest("[data-s]");if(s){open(+s.dataset.s);return}
+  const d=e.target.closest("[data-d]");if(d){st.day=d.dataset.d;save();render();const l=out.querySelector(".lineup");if(l)l.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});return}
+  if(e.target.id==="toGrid"){st.view="grid";save();render();}
+});
 q.addEventListener("input",()=>{st.q=q.value;render()});
-let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(render,150)});
-fetch("shows.json").then(r=>r.ok?r.json():null).then(d=>{if(d&&d.shows)useFeed(d)}).catch(()=>{}).finally(render);
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(st.view==="grid"&&!st.q)render()},150)});
+render();
+fetch("shows.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{load(d);render()})
+  .catch(()=>{out.innerHTML=`<p class="empty">Listings couldn't load right now. Please try again in a minute.</p>`});
 }
 </script>
 </body>
