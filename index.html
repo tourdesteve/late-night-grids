@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Late Night Grids">
-<script>try{var t=localStorage.getItem("lng-theme");t=t?JSON.parse(t):"";if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==="dark"?"#0F1A4A":"#1F3FA6"}catch(e){}</script>
+<script>try{localStorage.removeItem("lng-theme");var t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==="dark"?"#0F1A4A":"#1F3FA6"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Ultra&family=Zilla+Slab:wght@600;700&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -54,10 +54,18 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 /* masthead */
-.chips{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font:600 11px Archivo,sans-serif;min-height:22px}
-.chip{border:1.5px solid var(--blue);border-radius:999px;padding:2px 9px;background:transparent;color:var(--blue);font:inherit;white-space:nowrap}
-.chip.solid{background:var(--blue);color:var(--card);font-weight:700}
-h1{margin:8px 0 0;text-align:center;font-size:clamp(42px,11vw,96px);line-height:1;transform:scaleY(1.2);transform-origin:top;padding-bottom:.2em;letter-spacing:.01em}
+.offline{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 12px;padding:8px 12px;border:2px dashed var(--red);color:var(--red);font:700 14px "Zilla Slab",Georgia,serif;text-align:center}
+.offline i{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
+.inst{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:25;max-width:520px;margin:0 auto;background:var(--card);border:2px solid var(--blue);box-shadow:0 8px 0 rgba(10,18,54,.2);display:grid;grid-template-columns:52px 1fr;gap:4px 12px;align-items:center;padding:12px;animation:up .2s ease-out}
+.inst img{width:52px;height:52px;border-radius:12px;grid-row:span 2}
+.inst b{font:700 16px Oswald,Impact,sans-serif;letter-spacing:.04em}
+.inst p{margin:0;font:600 14px/1.35 "Zilla Slab",Georgia,serif}
+.inst p svg{vertical-align:-3px}
+.inst .row2{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.inst .bbtn{min-height:40px;padding:0 16px}
+.flink{border:0;background:transparent;color:var(--blue);font:700 14px Oswald,Impact,sans-serif;letter-spacing:.04em;text-decoration:underline;padding:8px;margin-top:8px}
+@media(min-width:761px){.inst{bottom:24px}}
+h1{margin:16px 0 0;text-align:center;font-size:clamp(42px,11vw,96px);line-height:1;transform:scaleY(1.2);transform-origin:top;padding-bottom:.2em;letter-spacing:.01em}
 .corners{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;font-size:clamp(14px,2.4vw,18px)}
 .corners span:last-child{text-align:right}
 .dbl{margin:8px 0 12px}.dbl::before,.dbl::after{content:"";display:block;background:var(--blue)}
@@ -269,7 +277,7 @@ footer .stars{color:var(--red);letter-spacing:.4em}
 @media print{
   @page{size:landscape;margin:10mm}
   body{background:#fff;padding:0}:root,:root[data-theme=dark]{--tint:rgba(31,63,166,.08);--rule:rgba(31,63,166,.35);--blue:#1F3FA6;--red:#D63A22;--card:#fff;--wash:#fff;--field:#fff}body::before{display:none}
-  .chips,.tools,.days,.tabs,.fside,.ptools,.new,.legend,.sheet,.toast,.sbtn,footer .note,#feed{display:none!important}
+  .inst,.offline,.flink,.tools,.days,.tabs,.fside,.ptools,.new,.legend,.sheet,.toast,.sbtn,footer .note,#feed{display:none!important}
   .plan{display:block}.matrix,.grid{overflow:visible;border-width:1.5px}.mx{min-width:0}
   .worn{-webkit-mask-image:none;mask-image:none}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -279,7 +287,6 @@ footer .stars{color:var(--red);letter-spacing:.4em}
 <body>
 <div class="wrap">
   <header>
-    <div class="chips" id="chips"></div>
     <h1 class="anton worn mis">LATE NIGHT GRIDS</h1>
     <div class="corners osw">
       <span>NEW ORLEANS</span>
@@ -304,6 +311,7 @@ footer .stars{color:var(--red);letter-spacing:.4em}
       <button type="button" class="sclear" id="qx" aria-label="Clear search" hidden>×</button><kbd class="kbd" id="qk">/</kbd></label>
   </div>
 
+  <div id="offline"></div>
   <div id="news"></div>
   <nav class="days" id="days" aria-label="Nights"></nav>
   <main id="out" aria-live="polite"></main>
@@ -315,6 +323,7 @@ footer .stars{color:var(--red);letter-spacing:.4em}
   <footer>
     <div class="dbl red"></div>
     <div class="stars">★ ★ ★</div>
+    <button class="flink" id="installLink" hidden>ADD LATE NIGHT GRIDS TO YOUR HOME SCREEN</button>
     <p class="note">Shows are collected automatically from venue calendars, ticketing sites, artists and promoters. Check the venue before you go. Not affiliated with the New Orleans Jazz &amp; Heritage Festival.</p>
   </footer>
 </div>
@@ -326,6 +335,7 @@ footer .stars{color:var(--red);letter-spacing:.4em}
   <button data-v="mine"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.8z"/></svg>MY SHOWS</button>
 </nav>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="panel" id="panel"></div></div>
+<div class="inst" id="inst" role="dialog" aria-labelledby="instT" hidden></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script>
@@ -411,6 +421,7 @@ const maps=s=>"https://www.google.com/maps/dir/?api=1&travelmode=walking&destina
 const bandOnly=s=>s.srcs.length&&s.srcs.every(x=>x==="artist"||x==="promoter");
 function toast(t){const el=$("toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2600)}
 function toggleStar(i){const s=SHOWS[i];if(STARS.has(s.k))STARS.delete(s.k);else STARS.add(s.k);LS("lng-stars",[...STARS]);
+  if(STARS.size===1&&STARS.has(s.k))setTimeout(()=>showInstall(),2800);
   toast(STARS.has(s.k)?"★ Added to My Shows":"Removed from My Shows")}
 const starBtn=s=>`<button class="sbtn" data-star="${s.i}" aria-pressed="${starred(s)}" aria-label="${starred(s)?"Remove "+esc(s.a)+" from":"Add "+esc(s.a)+" to"} my shows">${starred(s)?"★":"☆"}</button>`;
 
@@ -437,32 +448,51 @@ function icsFile(list){
   document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
 }
 
-// header chips: offline + install
+// offline notice, and a well-timed offer to add the app to the home screen
 let installEvt=null;
-const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone;
-const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
-function renderChips(){
-  const off=!navigator.onLine,sw=navigator.serviceWorker&&navigator.serviceWorker.controller;
-  const left=off?`<span class="chip">OFFLINE · LISTINGS FROM ${esc(GEN.toUpperCase())}</span>`:sw?`<span class="chip">✓ SAVED FOR OFFLINE</span>`:"<span></span>";
-  const right=!standalone()&&(installEvt||ios)?`<button class="chip solid" id="install">ADD TO HOME SCREEN</button>`:"";
-  const dark=document.documentElement.dataset.theme==="dark";
-  $("chips").innerHTML=left+`<span style="display:flex;gap:8px"><button class="chip" id="theme" aria-label="Switch to ${dark?"day":"night"} colors">${dark?"☀ DAY":"☾ NIGHT"}</button>${right}</span>`;
+const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(/macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const touch=()=>matchMedia("(hover: none)").matches;
+const canInstall=()=>!standalone()&&(installEvt||ios);
+const snoozed=()=>{const t=LS("lng-install-no");return t&&Date.now()-t<14*864e5};
+const SHARE_IC='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg>';
+function renderOffline(){
+  $("offline").innerHTML=navigator.onLine?"":`<div class="offline" role="status"><i></i>OFFLINE · Showing listings saved ${esc(GEN)}</div>`;
 }
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;renderChips()});
-addEventListener("online",renderChips);addEventListener("offline",renderChips);
-function setTheme(t,keep){document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==="dark"?"#0F1A4A":"#1F3FA6";if(keep)LS("lng-theme",t);renderChips()}
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change",e=>{if(!LS("lng-theme"))setTheme(e.matches?"dark":"light")});
-$("chips").addEventListener("click",async e=>{if(e.target.id==="theme"){setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark",true);return}
-  if(e.target.id!=="install")return;
-  if(installEvt){installEvt.prompt();try{await installEvt.userChoice}catch(_){}installEvt=null;renderChips()}
-  else toast("Tap the Share button, then “Add to Home Screen”.")});
+function renderInstallLink(){$("installLink").hidden=!canInstall()}
+function showInstall(force){
+  if(!canInstall()||(!force&&(snoozed()||!touch())))return;
+  const el=$("inst");
+  el.innerHTML=`<img src="icons/icon-192.png" alt=""><b id="instT">PUT IT ON YOUR HOME SCREEN</b>
+    <p>Opens like an app, and works offline when cell service drops at the Fest.</p>
+    <div class="row2"><button class="bbtn" id="instNo">NOT NOW</button><button class="bbtn solid" id="instGo">ADD</button></div>`;
+  el.hidden=false;
+}
+$("inst").addEventListener("click",async e=>{
+  const id=e.target.closest("button")?.id;
+  if(id==="instNo"){LS("lng-install-no",Date.now());$("inst").hidden=true}
+  else if(id==="instDone")$("inst").hidden=true;
+  else if(id==="instGo"){
+    if(installEvt){installEvt.prompt();try{await installEvt.userChoice}catch(_){}installEvt=null;$("inst").hidden=true;renderInstallLink()}
+    else{$("inst").querySelector("p").innerHTML=`Tap ${SHARE_IC} <b style="font:inherit">Share</b> in Safari's toolbar, then <b style="font:inherit">Add to Home Screen</b>.`;
+      $("inst").querySelector(".row2").innerHTML=`<button class="bbtn solid" id="instDone">GOT IT</button>`}
+  }});
+$("installLink").addEventListener("click",()=>showInstall(true));
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;renderInstallLink()});
+addEventListener("appinstalled",()=>{$("inst").hidden=true;installEvt=null;renderInstallLink();toast("Added to your Home Screen")});
+addEventListener("online",renderOffline);addEventListener("offline",renderOffline);
+// colors follow the phone or computer's own light/dark setting
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",e=>{const t=e.matches?"dark":"light";document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==="dark"?"#0F1A4A":"#1F3FA6"});
+// a second visit, or a first saved show, is a good moment to offer it
+LS("lng-visits",(LS("lng-visits")||0)+1);
+setTimeout(()=>{if((LS("lng-visits")||0)>=2)showInstall()},4000);
 
 function renderNews(){
   const el=$("news");
   if(!NEWS.length||!["tonight","plan","grid","list"].includes(st.view)||st.q){el.innerHTML="";return}
   const since=new Date(NEWS.since).toLocaleDateString([],{month:"short",day:"numeric"});
   el.innerHTML=`<div class="new"><span class="oval">WHAT'S NEW</span><span class="zil">${NEWS.length} update${NEWS.length===1?"":"s"} since ${esc(since)}</span><button id="gotit">GOT IT</button>
-    <ul>${NEWS.slice(0,6).map(n=>`<li><b>${n.what}</b> · ${esc(n.s.a)}, ${esc(vname(n.s))}, ${esc(day(n.s.day).dow+" "+day(n.s.day).mon+" "+day(n.s.day).n)}</li>`).join("")}${NEWS.length>6?`<li>and ${NEWS.length-6} more</li>`:""}</ul></div>`;
+    <ul>${NEWS.slice(0,wide()?6:3).map(n=>`<li><b>${n.what}</b> · ${esc(n.s.a)}, ${esc(vname(n.s))}, ${esc(day(n.s.day).dow+" "+day(n.s.day).mon+" "+day(n.s.day).n)}</li>`).join("")}${NEWS.length>(wide()?6:3)?`<li>and ${NEWS.length-(wide()?6:3)} more</li>`:""}</ul></div>`;
 }
 function renderDays(){
   daysEl.hidden=["cal","tonight","plan","mine"].includes(st.view)||!!st.q;
@@ -607,7 +637,7 @@ function renderPlan(){
 function render(){
   const v=st.q?"list":st.view;
   document.querySelectorAll(".vbtn,.tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v||(b.dataset.v==="cal"&&v==="plan"&&!wide())));
-  renderChips();renderNews();renderDays();
+  renderOffline();renderInstallLink();renderNews();renderDays();
   $("legend").hidden=!["grid","plan"].includes(st.view)||!!st.q;
   if(!DAYS.length){out.innerHTML=`<p class="empty">Listings are loading…</p>`;return}
   ({tonight:renderTonight,grid:renderGrid,list:renderList,cal:renderCal,plan:renderPlan,mine:renderMine}[v]||renderGrid)();
@@ -715,7 +745,8 @@ render();
 fetch("shows.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{load(d);if(!readHash())render()})
   .catch(()=>{out.innerHTML=`<p class="empty">Listings couldn't load right now. Please try again in a minute.</p>`});
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))
-  navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>setTimeout(renderChips,800)).catch(()=>{});
+  navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{
+    if(!LS("lng-offline-told")){LS("lng-offline-told",1);setTimeout(()=>toast("Saved for offline. Listings open even without signal."),1500)}}).catch(()=>{});
 }
 </script>
 </body>

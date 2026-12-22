@@ -1,6 +1,6 @@
 // Late Night Grids offline support: the app and the latest listings stay on the
 // phone, so the grid still opens when cell service on Frenchmen gives out.
-const CACHE = "lng-v3";
+const CACHE = "lng-v4";
 const CORE = ["./", "index.html", "shows.json", "manifest.webmanifest", "icons/icon-192.png"];
 
 self.addEventListener("install", e => {
