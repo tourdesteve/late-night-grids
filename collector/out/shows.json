@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T16:25-06:00",
+ "generated": "2026-12-22T16:50-06:00",
  "sample": false,
  "days": [
   {
@@ -199,7 +199,8 @@
  ],
  "shows": [
   {
-   "id": "w1-fri-orph-0",
+   "id": "s-f5ccc489f4",
+   "was": [],
    "day": "w1-fri",
    "venue": "orph",
    "artist": "Medeski, Martin & Wood",
@@ -210,6 +211,7 @@
    "time_tba": false,
    "price": "",
    "status": "",
+   "on_sale": "",
    "tickets": "",
    "sources": [
     "venue"
@@ -221,7 +223,60 @@
    }
   },
   {
-   "id": "w2-thu-orph-1",
+   "id": "s-f76f4512b9",
+   "was": [],
+   "day": "w1-fri",
+   "venue": "repub",
+   "artist": "Squirrel Nut Zippers",
+   "venue_name": "",
+   "start": 1260,
+   "end": 1410,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "",
+   "sources": [
+    "venue"
+   ],
+   "review": [
+    "read by AI from the venue's page; check the details"
+   ],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-4e1574b0b7",
+   "was": [],
+   "day": "w1-sat",
+   "venue": "repub",
+   "artist": "Voodoo Dead",
+   "venue_name": "",
+   "start": 1320,
+   "end": 1470,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "",
+   "sources": [
+    "venue"
+   ],
+   "review": [
+    "read by AI from the venue's page; check the details"
+   ],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-8883ab8a30",
+   "was": [],
    "day": "w2-thu",
    "venue": "orph",
    "artist": "Grahame Lesh and Friends",
@@ -232,6 +287,7 @@
    "time_tba": false,
    "price": "",
    "status": "",
+   "on_sale": "",
    "tickets": "",
    "sources": [
     "venue"
@@ -243,7 +299,34 @@
    }
   },
   {
-   "id": "w2-fri-orph-2",
+   "id": "s-aadd4c8f05",
+   "was": [],
+   "day": "w2-thu",
+   "venue": "repub",
+   "artist": "Dead Feat",
+   "venue_name": "",
+   "start": 1320,
+   "end": 1470,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "",
+   "sources": [
+    "venue"
+   ],
+   "review": [
+    "read by AI from the venue's page; check the details"
+   ],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-eb68dd39ab",
+   "was": [],
    "day": "w2-fri",
    "venue": "orph",
    "artist": "Little Feat & Friends perform Waiting For Columbus: The Last Farwell Tour",
@@ -254,6 +337,7 @@
    "time_tba": false,
    "price": "",
    "status": "",
+   "on_sale": "",
    "tickets": "",
    "sources": [
     "venue",
@@ -266,7 +350,8 @@
    }
   },
   {
-   "id": "w2-fri-wolf-3",
+   "id": "s-06cc22154d",
+   "was": [],
    "day": "w2-fri",
    "venue": "wolf",
    "artist": "The Motet",
@@ -277,6 +362,7 @@
    "time_tba": true,
    "price": "",
    "status": "",
+   "on_sale": "",
    "tickets": "",
    "sources": [
     "artist"
@@ -290,5 +376,6 @@
     "bandcamp": "https://themotet.bandcamp.com"
    }
   }
- ]
+ ],
+ "gone": []
 }
