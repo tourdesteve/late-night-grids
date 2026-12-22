@@ -1,0 +1,254 @@
+{
+ "artist:Galactic": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no New Orleans dates",
+  "error": ""
+ },
+ "artist:Dumpstaphunk": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "error",
+  "error": "Page.goto: net::ERR_SSL_UNRECOGNIZED_NAME_ALERT at https://www.dumpstaphunk.com/\nCall log:\n  - navigating to \"https://www.dumpstaphunk.com/\", waiting until \"domcontentloaded\"\n"
+ },
+ "artist:Lettuce": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no New Orleans dates",
+  "error": ""
+ },
+ "artist:Trombone Shorty & Orleans Avenue": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no New Orleans dates",
+  "error": ""
+ },
+ "artist:Jon Cleary": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no New Orleans dates",
+  "error": ""
+ },
+ "artist:Soulive": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no New Orleans dates",
+  "error": ""
+ },
+ "artist:Karl Denson's Tiny Universe": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "error",
+  "error": "'utf-8' codec can't encode character '\\ud83d' in position 4202: surrogates not allowed"
+ },
+ "artist:Eric Krasno": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no New Orleans dates",
+  "error": ""
+ },
+ "artist:George Porter Jr.": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no New Orleans dates",
+  "error": ""
+ },
+ "artist:Ivan Neville": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "error",
+  "error": "Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://www.ivanneville.com/\", waiting until \"domcontentloaded\"\n"
+ },
+ "artist:Rebirth Brass Band": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no festival-week dates",
+  "error": ""
+ },
+ "artist:The Soul Rebels": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no festival-week dates",
+  "error": ""
+ },
+ "artist:Tank and the Bangas": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no New Orleans dates",
+  "error": ""
+ },
+ "artist:Big Freedia": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no festival-week dates",
+  "error": ""
+ },
+ "artist:Big Sam's Funky Nation": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no festival-week dates",
+  "error": ""
+ },
+ "artist:Cha Wa": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no New Orleans dates",
+  "error": ""
+ },
+ "artist:Anders Osborne": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no New Orleans dates",
+  "error": ""
+ },
+ "artist:Dirty Dozen Brass Band": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no festival-week dates",
+  "error": ""
+ },
+ "artist:Tab Benoit": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no festival-week dates",
+  "error": ""
+ },
+ "artist:Kermit Ruffins": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "error",
+  "error": "Page.goto: net::ERR_CONNECTION_REFUSED at https://www.kermitruffins.com/\nCall log:\n  - navigating to \"https://www.kermitruffins.com/\", waiting until \"domcontentloaded\"\n"
+ },
+ "artist:Bonerama": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "error",
+  "error": "HTTP Error 403"
+ },
+ "artist:Stanton Moore": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no New Orleans dates",
+  "error": ""
+ },
+ "artist:Zigaboo Modeliste": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no festival-week dates",
+  "error": ""
+ },
+ "artist:Marco Benevento": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no New Orleans dates",
+  "error": ""
+ },
+ "artist:Daniel Donato": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no New Orleans dates",
+  "error": ""
+ },
+ "artist:Pimps of Joytime": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [
+   {
+    "artist": "Pimps of Joytime",
+    "venue": null,
+    "date": "2027-05-02",
+    "start": null,
+    "end": null,
+    "price": null,
+    "sold_out": false,
+    "ticket_url": null,
+    "_url": "https://www.pimpsofjoytime.com"
+   }
+  ],
+  "status": "found shows",
+  "error": ""
+ },
+ "artist:The Motet": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [
+   {
+    "artist": "The Motet",
+    "venue": "The Howlin' Wolf",
+    "date": "2027-04-30",
+    "start": null,
+    "end": null,
+    "price": null,
+    "sold_out": false,
+    "ticket_url": null,
+    "_url": "https://www.themotet.com"
+   }
+  ],
+  "status": "found shows",
+  "error": ""
+ },
+ "artist:Snarky Puppy": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no festival-week dates",
+  "error": ""
+ },
+ "artist:Marcus King": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "error",
+  "error": "Page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://www.marcuskingband.com/\nCall log:\n  - navigating to \"https://www.marcuskingband.com/\", waiting until \"domcontentloaded\"\n"
+ },
+ "artist:Karina Rykman": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no New Orleans dates",
+  "error": ""
+ },
+ "artist:Joe Russo's Almost Dead": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no New Orleans dates",
+  "error": ""
+ },
+ "artist:Gov't Mule": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no New Orleans dates",
+  "error": ""
+ },
+ "artist:Warren Haynes": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no New Orleans dates",
+  "error": ""
+ },
+ "artist:STS9": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no New Orleans dates",
+  "error": ""
+ },
+ "artist:Goose": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no New Orleans dates",
+  "error": ""
+ },
+ "promoter:Nolafunk Series During Jazz Fest": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no festival-week dates",
+  "error": ""
+ },
+ "promoter:Live For Live Music (Fest by Nite)": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "no festival-week dates",
+  "error": ""
+ },
+ "promoter:OffBeat Magazine": {
+  "checked": "2026-12-22T11:20-06:00",
+  "rows": [],
+  "status": "error",
+  "error": "The read operation timed out"
+ }
+}

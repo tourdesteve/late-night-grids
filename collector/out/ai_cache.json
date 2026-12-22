@@ -1,5 +1,5 @@
 {
- "06b2c1e3c3b20b35": [
+ "6742804f117adb59": [
   {
    "artist": "Squirrel Nut Zippers",
    "date": "2027-04-23",
@@ -28,10 +28,57 @@
    "ticket_url": null
   }
  ],
- "aee8fec9f3eec8d6": [],
- "6815c439d423d4db": [],
- "555f67dc6f69b47d": [],
- "2dc99d0a57981f2c": [],
- "2531b7b239794ba9": [],
- "137a02ef6cd2d7a2": []
+ "edf952ab8630e92e": [],
+ "bf24e466633bdb51": [],
+ "8f11b03dfcd22dfd": [],
+ "ff195721f5f76ba4": [],
+ "3b8f106a5f9b3df9": [],
+ "40722970d4996ebf": [],
+ "57c858475d760260": [],
+ "8f487ae052abf1e9": [],
+ "3cb0f94027fa4933": [],
+ "043895fad17a116a": [],
+ "60c96271aa88450f": [],
+ "283570f4d91b4b9c": [],
+ "20ac2113d5f70151": [],
+ "7ccc593fd50ebe65": [],
+ "ccefc93e3c213714": [],
+ "a9c0ace2a33ac1a0": [],
+ "aabbb14bdcc9f5cb": [],
+ "bea67974ffd2ffb8": [
+  {
+   "artist": "Pimps of Joytime",
+   "venue": null,
+   "date": "2027-05-02",
+   "start": null,
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "ticket_url": null
+  }
+ ],
+ "389350600dcf0b51": [
+  {
+   "artist": "The Motet",
+   "venue": "The Howlin' Wolf",
+   "date": "2027-04-30",
+   "start": null,
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "ticket_url": null
+  }
+ ],
+ "e92e382a4ffde777": [],
+ "02b9527969ec82e5": [],
+ "d2e2aac6a3778ff4": [],
+ "189d0d78450a0cbf": [],
+ "380f6ed76c3a5587": [],
+ "c58a1ad82df4d9d9": [],
+ "440234c85afb5178": [],
+ "e76c2eebd7597d5c": [],
+ "44fa54fa6e22864a": [],
+ "4fccbb25d50538cb": [],
+ "4ffb6326aa962dbc": [],
+ "b9815b06fa9ca3f5": []
 }

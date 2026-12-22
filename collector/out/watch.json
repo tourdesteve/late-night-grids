@@ -1,0 +1,306 @@
+[
+ {
+  "name": "Galactic",
+  "kind": "artist",
+  "status": "no New Orleans dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Dumpstaphunk",
+  "kind": "artist",
+  "status": "error",
+  "listings": 0,
+  "error": "Page.goto: net::ERR_SSL_UNRECOGNIZED_NAME_ALERT at https://www.dumpstaphunk.com/\nCall log:\n  - navigating to \"https://www.dumpstaphunk.com/\", waiting until \"domcontentloaded\"\n",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Lettuce",
+  "kind": "artist",
+  "status": "no New Orleans dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Trombone Shorty & Orleans Avenue",
+  "kind": "artist",
+  "status": "no New Orleans dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Jon Cleary",
+  "kind": "artist",
+  "status": "no New Orleans dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Soulive",
+  "kind": "artist",
+  "status": "no New Orleans dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Karl Denson's Tiny Universe",
+  "kind": "artist",
+  "status": "error",
+  "listings": 0,
+  "error": "'utf-8' codec can't encode character '\\ud83d' in position 4202: surrogates not allowed",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Eric Krasno",
+  "kind": "artist",
+  "status": "no New Orleans dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "George Porter Jr.",
+  "kind": "artist",
+  "status": "no New Orleans dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Ivan Neville",
+  "kind": "artist",
+  "status": "error",
+  "listings": 0,
+  "error": "Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://www.ivanneville.com/\", waiting until \"domcontentloaded\"\n",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Rebirth Brass Band",
+  "kind": "artist",
+  "status": "no festival-week dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "The Soul Rebels",
+  "kind": "artist",
+  "status": "no festival-week dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Tank and the Bangas",
+  "kind": "artist",
+  "status": "no New Orleans dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Big Freedia",
+  "kind": "artist",
+  "status": "no festival-week dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Big Sam's Funky Nation",
+  "kind": "artist",
+  "status": "no festival-week dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Cha Wa",
+  "kind": "artist",
+  "status": "no New Orleans dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Anders Osborne",
+  "kind": "artist",
+  "status": "no New Orleans dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Dirty Dozen Brass Band",
+  "kind": "artist",
+  "status": "no festival-week dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Tab Benoit",
+  "kind": "artist",
+  "status": "no festival-week dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Kermit Ruffins",
+  "kind": "artist",
+  "status": "error",
+  "listings": 0,
+  "error": "Page.goto: net::ERR_CONNECTION_REFUSED at https://www.kermitruffins.com/\nCall log:\n  - navigating to \"https://www.kermitruffins.com/\", waiting until \"domcontentloaded\"\n",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Bonerama",
+  "kind": "artist",
+  "status": "error",
+  "listings": 0,
+  "error": "HTTP Error 403",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Stanton Moore",
+  "kind": "artist",
+  "status": "no New Orleans dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Zigaboo Modeliste",
+  "kind": "artist",
+  "status": "no festival-week dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Marco Benevento",
+  "kind": "artist",
+  "status": "no New Orleans dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Daniel Donato",
+  "kind": "artist",
+  "status": "no New Orleans dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Pimps of Joytime",
+  "kind": "artist",
+  "status": "found shows",
+  "listings": 1,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "The Motet",
+  "kind": "artist",
+  "status": "found shows",
+  "listings": 1,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Snarky Puppy",
+  "kind": "artist",
+  "status": "no festival-week dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Marcus King",
+  "kind": "artist",
+  "status": "error",
+  "listings": 0,
+  "error": "Page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://www.marcuskingband.com/\nCall log:\n  - navigating to \"https://www.marcuskingband.com/\", waiting until \"domcontentloaded\"\n",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Karina Rykman",
+  "kind": "artist",
+  "status": "no New Orleans dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Joe Russo's Almost Dead",
+  "kind": "artist",
+  "status": "no New Orleans dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Gov't Mule",
+  "kind": "artist",
+  "status": "no New Orleans dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Warren Haynes",
+  "kind": "artist",
+  "status": "no New Orleans dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "STS9",
+  "kind": "artist",
+  "status": "no New Orleans dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Goose",
+  "kind": "artist",
+  "status": "no New Orleans dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Nolafunk Series During Jazz Fest",
+  "kind": "promoter",
+  "status": "no festival-week dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "Live For Live Music (Fest by Nite)",
+  "kind": "promoter",
+  "status": "no festival-week dates",
+  "listings": 0,
+  "error": "",
+  "checked": "2026-12-22T11:20-06:00"
+ },
+ {
+  "name": "OffBeat Magazine",
+  "kind": "promoter",
+  "status": "error",
+  "listings": 0,
+  "error": "The read operation timed out",
+  "checked": "2026-12-22T11:20-06:00"
+ }
+]
