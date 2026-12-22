@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONF = HERE  # folder holding config.json, venues.json, artists.json, overrides.csv
-UA = "LateNightGridsBot/0.1 (+contact: you@example.com)"  # put your real contact here
+UA = "LateNightGridsBot/0.1 (+https://latenightgrids.com)"
 SOURCE_RANK = {"manual": 4, "venue": 3, "ticketing": 2, "artist": 1, "promoter": 1}
 
 
@@ -102,6 +102,10 @@ class Fetcher:
         self.cache[ck] = body
         return body
 
+    def cached(self, url):
+        """A page already read this run (plain or rendered), or None."""
+        return self.cache.get(url) or self.cache.get("render:" + url)
+
     def close(self):
         if getattr(self, "_browser", None) is not None:
             self._browser.close()
@@ -173,35 +177,154 @@ OFF_TITLE = re.compile(r"^\W*((?i:cancell?ed|postponed))\s*[^\w\s'’&]\W*|^\W*(
 def ticketmaster_status(ev, now):
     """(status, on-sale time) for a Ticketmaster event. "offsale" alone never
     means sold out: it also covers shows that aren't on sale yet or have closed."""
-    if ev.get("dates", {}).get("status", {}).get("code", "") != "offsale":
-        return "", ""
     pub = ev.get("sales", {}).get("public", {})
     opens, closes = parse_dt(pub.get("startDateTime"), now.tzinfo), parse_dt(pub.get("endDateTime"), now.tzinfo)
+    if isinstance(opens, datetime) and opens > now and not pub.get("startTBD"):
+        return "soon", opens.isoformat()
+    if ev.get("dates", {}).get("status", {}).get("code", "") != "offsale":
+        return "", ""
     if pub.get("startTBD"):
         return "soon", ""
-    if isinstance(opens, datetime) and opens > now:
-        return "soon", opens.isoformat()
     if isinstance(closes, datetime) and closes <= now:
         return "ended", ""
     return "check", ""
 
 
+# Ticket sellers' event pages. Only these count as a direct ticket link.
+SELLER_RE = re.compile(r"""^https?://(?:[\w-]+\.)*(?:
+    (?:ticketmaster|livenation)\.com/(?:[^?#]*/)?event/\w+ | ticketweb\.com/event/[^/?#]+ | tixr\.com/(?:groups/[^/]+/)?e(?:vents)?/[^/?#]+ |
+    etix\.com/ticket/[^?#]+ | axs\.com/(?:[\w-]+/)?events/\d+ | eventbrite\.com/e/[^/?#]+ | dice\.fm/(?:event|partner)/[^?#]+ |
+    seetickets\.us/(?:event/)?[^/?#]+/ | showclix\.com/event/[^/?#]+ | showpass\.com/[^/?#]+ | prekindle\.com/event/[^/?#]+ |
+    freshtix\.com/events/[^/?#]+ | bigtickets\.com/e(?:vents)?/[^?#]+ | simpletix\.com/e/[^/?#]+ | holdmyticket\.com/event/\d+ |
+    universe\.com/events/[^/?#]+ | ticketleap\.com/[^/?#]+ | tickettailor\.com/events/[^?#]+ | eventim\.us/event/[^?#]+ )""", re.I | re.X)
+ANY_URL = re.compile(r"https?:(?:\\?/){2}[^\s\"'<>]+", re.I)
+
+
+def is_seller(u):
+    return bool(SELLER_RE.match(u or ""))
+
+
+def seller_links(body):
+    """Every ticket-seller event link in a page's HTML, wherever it sits, in page order."""
+    out = {}
+    for u in ANY_URL.findall(html.unescape(body)):
+        u = u.replace("\\/", "/").rstrip("\\.,;)")
+        if is_seller(u):
+            out.setdefault(u.split("#")[0].split("?")[0].rstrip("/").lower(), u)
+    return list(out.values())
+
+
+def names_show(u, artist):
+    """Does the link's address name this artist? .../events/voodoo-dead-217449 -> Voodoo Dead"""
+    slug = set(aname(urllib.parse.unquote(urllib.parse.urlparse(u).path)).split())
+    words = aname(re.split(r"(?i)\s+(?:w/|with|feat\.?|featuring|perform(?:s|ing)?|presents?)\s|[:(]", artist)[0]).split()
+    return bool(words) and all(w in slug for w in words)
+
+
+def mentions_date(text, night):
+    mon = night.strftime("%B")
+    return bool(re.search(rf"\b{mon[:3]}(?:{mon[3:]})?\.?\s+0?{night.day}\b(?!:)|\b0?{night.month}/0?{night.day}\b|{night.isoformat()}", text, re.I))
+
+
+PRICE_WORDS = re.compile(r"\b(ga|general admission|adv(?:ance)?|tickets?|price|admission|cover|(?:at the )?door|day of(?: show)?)\b", re.I)
+NOT_TICKET = re.compile(r"\b(vip|table|bottle|parking|meet|fee|minimum|gift|merch|dinner|save|off)\b", re.I)
+
+
+def page_price(text):
+    """The lowest ticket price a show's own page states: "$52.50", or "$20 at the door"."""
+    found = []
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        for m in re.finditer(r"\$\s?(\d{1,3}(?:\.\d\d)?)(?![\d,])", line):
+            near = " ".join(lines[max(0, i - 1):i + 1])[-120 - len(line):]
+            if PRICE_WORDS.search(near) and not NOT_TICKET.search(near):
+                found.append((float(m.group(1)), bool(re.search(r"\bdoor\b", line, re.I))))
+    if not found:
+        return ""
+    low, door = min(found)
+    return money(low) + (" at the door" if door and all(d for _, d in found) else "")
+
+
+def money(v):
+    v = float(v)
+    return "$%d" % v if v == int(v) else "$%.2f" % v
+
+
+def add_ticket_links(items, src, fx, tz, cfg):
+    """Fills in the seller's link, the show's own page and its price for festival
+    shows, from the venue's pages. Links the venue doesn't clearly tie to the
+    show (by address, or by being the only one on its page) are left out."""
+    nights = {d["date"] for d in cfg["days"]}
+    for it in items:
+        st = it.get("start")
+        if not st or it["source"] != "venue":
+            continue
+        night = st.astimezone(tz).date() if isinstance(st, datetime) else st
+        if isinstance(st, datetime) and st.astimezone(tz).hour < cfg["late_night_cutoff_hour"]:
+            night -= timedelta(days=1)
+        if night.isoformat() not in nights:
+            continue
+        try:
+            own = it["url"] if it["url"].rstrip("/") != src.get("url", "").rstrip("/") else ""
+            body = fx.cached(it["url"])
+            if body is None:
+                continue
+            if not own:  # a calendar page: find this show's page, then its seller link
+                pages = find_links(body, src["url"], lambda u, t: names_show(u, it["artist"]), 6)
+                dated = []
+                for u in pages:
+                    try:
+                        b = fx.get(u)
+                    except Exception as e:
+                        print(f"  ! show page {u}: {e}", file=sys.stderr)
+                        continue
+                    if mentions_date(page_text(b, u), night):
+                        dated.append((u, b))
+                if len(dated) == 1:
+                    own, own_body = dated[0]
+                else:
+                    links = [u for u in seller_links(body) if names_show(u, it["artist"])]
+                    if len(links) == 1 and not is_seller(it.get("tickets")):
+                        it["tickets"] = links[0]
+                    continue
+            else:
+                own_body = body
+            it["page"] = own
+            links = seller_links(own_body)
+            named = [u for u in links if names_show(u, it["artist"])]
+            pick = links if len(links) == 1 else named if len(named) == 1 else []
+            if pick and not is_seller(it.get("tickets")):
+                it["tickets"] = pick[0]
+            it["price"] = it.get("price") or page_price(page_text(own_body, own))
+        except Exception as e:  # never lose a show over its ticket link
+            print(f"  ! ticket link for {it.get('artist')}: {e}", file=sys.stderr)
+
+
 def offer_info(offers):
     offers = offers if isinstance(offers, list) else [offers] if offers else []
-    price, url, avail = "", "", []
+    price, url, avail, starts = "", "", [], []
     for o in offers:
         if not isinstance(o, dict):
             continue
         p = o.get("price") or o.get("lowPrice")
         if p not in (None, "") and not price:
             try:
-                price = "Free" if float(p) == 0 else "$%g" % float(p)
+                price = "Free" if float(p) == 0 else money(p)
             except (TypeError, ValueError):
                 price = str(p)
+        opens = str(o.get("validFrom") or "")
+        if len(opens) > 10 and parse_dt(opens, ZoneInfo("America/Chicago")):
+            starts.append(parse_dt(opens, ZoneInfo("America/Chicago")))
+        else:
+            starts.append(None)
         avail.append("SoldOut" in str(o.get("availability", "")))
         url = url or o.get("url", "")
     # one sold-out tier (VIP, early bird) doesn't make the show sold out
-    return price, "sold" if avail and all(avail) else "", url
+    if avail and all(avail):
+        return price, "sold", url, ""
+    if starts and all(starts) and min(starts) > datetime.now(starts[0].tzinfo):  # nothing on sale yet
+        return price, "soon", url, min(starts).isoformat()
+    return price, "", url, ""
 
 
 def performer_links(ev):
@@ -235,14 +358,16 @@ def read_jsonld(src, fx, tz):
             except ValueError:
                 continue
             for ev in walk_ld(data):
-                price, status, turl = offer_info(ev.get("offers"))
+                price, status, turl, on_sale = offer_info(ev.get("offers"))
+                own = [u for u in (turl, ev.get("url", "")) if isinstance(u, str) and u.startswith("http")]
+                direct = next((u for u in own if is_seller(u)), "")
                 state = str(ev.get("eventStatus", ""))
                 off = "cancelled" if "EventCancelled" in state else "postponed" if "EventPostponed" in state else ""
                 loc = ev.get("location") or {}
                 loc = loc[0] if isinstance(loc, list) and loc else loc
                 out.append(dict(artist=html.unescape(ev.get("name", "")).strip(), links=performer_links(ev),
                                 start=parse_dt(ev.get("startDate"), tz), end=parse_dt(ev.get("endDate"), tz),
-                                price=price, status=status, off=off, tickets=turl or ev.get("url", ""),
+                                price=price, status=status, on_sale=on_sale, off=off, tickets=direct, page="" if direct else next(iter(own), ""),
                                 venue_hint=(loc.get("name", "") if isinstance(loc, dict) else ""),
                                 source="ticketing" if "ticketweb" in p or "ticketmaster" in p else "venue", url=p))
     return out
@@ -259,10 +384,13 @@ def read_squarespace(src, fx, tz):
         end = datetime.fromtimestamp(it["endDate"] / 1000, tz) if it.get("endDate") else None
         text = re.sub("<[^>]+>", " ", it.get("excerpt", "") + " " + it.get("body", ""))
         m = re.search(r"\$\s?(\d+)", text)
+        full = urllib.parse.urljoin(src["url"], it.get("fullUrl", ""))
+        links = seller_links(it.get("body", "") + " " + it.get("excerpt", "") + " " + str(it.get("sourceUrl") or ""))
+        door = " at the door" if m and re.search(r"\bdoor\b", text[m.end():m.end() + 25], re.I) else ""
         out.append(dict(artist=html.unescape(it.get("title", "")).strip(), start=start, end=end,
-                        price=("$" + m.group(1)) if m else ("Free" if re.search(r"\bfree\b", text, re.I) else ""),
+                        price=("$" + m.group(1) + door) if m else ("Free" if re.search(r"\bfree\b", text, re.I) else ""),
                         status="sold" if re.search(r"sold\s*out", text, re.I) else "",
-                        tickets=urllib.parse.urljoin(src["url"], it.get("fullUrl", "")),
+                        tickets=links[0] if len(links) == 1 else "", page=full,
                         venue_hint="", source="venue", url=src["url"]))
     return out
 
@@ -284,13 +412,14 @@ def read_ticketmaster(src, fx, tz, cfg):
             start = datetime.fromisoformat(st["localDate"] + "T" + st["localTime"]).replace(tzinfo=tz)
         else:
             start = parse_dt(st.get("localDate"), tz)
-        pr = (ev.get("priceRanges") or [{}])[0].get("min")
+        pr = (ev.get("priceRanges") or [{}])[0]
+        lo, hi = pr.get("min"), pr.get("max")
         code = ev.get("dates", {}).get("status", {}).get("code", "")
         status, on_sale = ticketmaster_status(ev, datetime.now(tz))
         links = [(at.get("name", ""), h.get("url", "")) for at in ev.get("_embedded", {}).get("attractions", [])
                  for h in (at.get("externalLinks", {}).get("homepage") or []) if h.get("url", "").startswith("http")]
         out.append(dict(artist=ev.get("name", ""), start=start, end=None, links=links,
-                        price=("$%g" % pr) if pr else "", status=status, on_sale=on_sale, off=CALLED_OFF.get(code, ""),
+                        price=(("From " if hi and hi > lo else "") + money(lo)) if lo else "", status=status, on_sale=on_sale, off=CALLED_OFF.get(code, ""),
                         tickets=ev.get("url", ""), venue_hint="", source="ticketing", url="ticketmaster"))
     return out
 
@@ -326,12 +455,14 @@ TAG_BREAK = re.compile(r"<(br|/p|/div|/li|/h\d|/tr|/article|/section)\b[^>]*>", 
 def page_text(body, base):
     """Turns a calendar page into plain text, keeping link targets so the
     AI can return ticket links."""
+    # \x01 and \x02 stand in for < and > so the links survive the tag removal below
+    keep = lambda u: f"\x01{u}\x02" if is_seller(u) or re.search(r"/(events?|shows?|tickets?|calendar)/.", u) else ""
     body = re.sub(r"(?is)<(script|style|noscript|svg|head)\b.*?</\1>", " ", body)
     body = re.sub(r'(?is)<a\b[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>',
-                  lambda m: f" {m.group(2)} <{urllib.parse.urljoin(base, html.unescape(m.group(1)))}> ", body)
+                  lambda m: f" {m.group(2)} {keep(urllib.parse.urljoin(base, html.unescape(m.group(1))))} ", body)
     body = re.sub(r'(?is)<img\b[^>]*alt=["\']([^"\']+)["\'][^>]*>', r" [image: \1] ", body)
     body = TAG_BREAK.sub("\n", body)
-    text = html.unescape(re.sub(r"<[^>]+>", " ", body))
+    text = html.unescape(re.sub(r"<[^>]+>", " ", body)).replace("\x01", "<").replace("\x02", ">")
     lines = [" ".join(l.split()) for l in text.splitlines()]
     text = "\n".join(l for l in lines if l)[:60000]
     return text.encode("utf-8", "replace").decode("utf-8")
@@ -340,11 +471,13 @@ def page_text(body, base):
 AI_PROMPT = """Below is the text of the live-music calendar page for {venue}, a venue in New Orleans. Today is {today}.
 
 List every show on this page dated from {d0} through {d1}. Reply with only a JSON array, no other words. Each item:
-{{"artist": "...", "date": "YYYY-MM-DD", "start": "HH:MM" or null, "end": "HH:MM" or null, "price": "$20" or "Free" or null, "sold_out": true/false, "ticket_url": "..." or null}}
+{{"artist": "...", "date": "YYYY-MM-DD", "start": "HH:MM" or null, "end": "HH:MM" or null, "price": "$20" or "Free" or null, "sold_out": true/false, "on_sale": "YYYY-MM-DDTHH:MM" or null, "ticket_url": "..." or null}}
 
 Rules:
 - "date" is the night the venue lists the show under. "start" is the show time, not doors, 24-hour; a set after midnight is written like "01:00" on the same night's date.
 - If a listing has no year, use the next such date after today.
+- "on_sale": only if the page says tickets go on sale to the public at a later date and time; otherwise null.
+- "ticket_url": the show's own ticket link or event page link, never the calendar page.
 - Copy only what the page says. Never guess an artist, time or price; use null instead.
 - Skip non-music events (trivia, brunch, private events, comedy). If there are no shows in range, reply [].
 
@@ -387,7 +520,7 @@ def read_ai(src, venue, fx, tz, cfg):
     d0, d1 = window(cfg)
     prompt = AI_PROMPT.format(venue=venue["name"], today=date.today().isoformat(), d0=d0, d1=d1, text=text)
     rows = ask_ai(prompt, venue["id"], fx, cfg, "ai:" + src["url"])
-    return rows_to_listings(rows, src["url"], "venue", tz, cfg, ai=True)
+    return rows_to_listings(real_links(rows, text) if isinstance(rows, list) else rows, src["url"], "venue", tz, cfg, ai=True)
 
 
 def rows_to_listings(rows, url, source, tz, cfg, ai=False):
@@ -411,9 +544,15 @@ def rows_to_listings(rows, url, source, tz, cfg, ai=False):
                 if end <= start:
                     end += timedelta(days=1)
         turl = str(r.get("ticket_url") or "")
+        host = lambda u: urllib.parse.urlparse(u).netloc.lower().replace("www.", "")
+        own = source == "venue" and turl.startswith("http") and host(turl) == host(url) and turl.rstrip("/") != url.rstrip("/")
+        opens = parse_dt(r.get("on_sale"), tz)
+        soon = isinstance(opens, datetime) and opens > datetime.now(tz)
         out.append(dict(artist=str(r.get("artist") or ""), start=start or night, end=end,
-                        price=r.get("price") or "", status="sold" if r.get("sold_out") else "",
-                        tickets=turl if turl.startswith("http") else "", venue_hint=str(r.get("venue") or ""),
+                        price=str(r.get("price") or ""), status="sold" if r.get("sold_out") else "soon" if soon else "",
+                        on_sale=opens.isoformat() if soon and not r.get("sold_out") else "",
+                        tickets=turl if is_seller(turl) else "", page=turl if own else "",
+                        venue_hint=str(r.get("venue") or ""),
                         source=source, url=url, ai=ai))
     return out
 
@@ -431,7 +570,7 @@ TOUR_WORDS = re.compile(r"\b(tour|shows|dates|live|events|concerts|calendar)\b",
 WATCH_PROMPT = """Below is text from {label}: {what}. Today is {today}.
 
 List every performance in New Orleans, Louisiana from {d0} through {d1}. Reply with only a JSON array, no other words. Each item:
-{{"artist": "...", "venue": "...", "date": "YYYY-MM-DD", "start": "HH:MM" or null, "end": "HH:MM" or null, "price": "$20" or "Free" or null, "sold_out": true/false, "ticket_url": "..." or null}}
+{{"artist": "...", "venue": "...", "date": "YYYY-MM-DD", "start": "HH:MM" or null, "end": "HH:MM" or null, "price": "$20" or "Free" or null, "sold_out": true/false, "on_sale": "YYYY-MM-DDTHH:MM" or null, "ticket_url": "..." or null}}
 
 Rules:
 - "artist": {artist_rule}
@@ -439,14 +578,39 @@ Rules:
 - "date" is the night the show is listed under; a set after midnight is written like "01:00" on that same night's date. "start" is the show time, not doors, 24-hour.
 - {year_rule}
 - If the text gives a weekday with a date, the date must fall on that weekday; if it doesn't, skip the listing.
+- "on_sale": only if the text says tickets go on sale to the public at a later date and time; otherwise null.
 - Copy only what the text says. Never guess; use null. If there is nothing in range, reply [].
 
 TEXT:
 {text}"""
 
-YEAR_UPCOMING = "This is a list of upcoming shows: a date with no year is the next such date after today."
+YEAR_UPCOMING = ("In a list of upcoming shows, a date with no year is the next such date after today. But a social media post, "
+                 "news item or announcement may be from an earlier year: use its date only if the text shows it is for {year}, and otherwise skip it.")
 YEAR_ARTICLE = ("This may be a news article: a date with no year belongs to the year the article was published. "
                 "If you can't tell the year, skip the listing.")
+
+
+RULES = hashlib.sha256((WATCH_PROMPT + YEAR_UPCOMING + YEAR_ARTICLE).encode()).hexdigest()[:8]  # new rules: read every page again
+
+
+def confirms_year(text, day):
+    """True when the page shows the year, or the weekday that date has that year, beside the date."""
+    try:
+        d = date.fromisoformat(str(day))
+    except ValueError:
+        return False
+    mon, dow = d.strftime("%B"), d.strftime("%A")
+    when = rf"\b{mon[:3]}(?:{mon[3:]})?\.?\s+0?{d.day}(?:st|nd|rd|th)?\b|\b0?{d.month}[/.]0?{d.day}\b|{d.isoformat()}"
+    proof = rf"\b{d.year}\b|\b{dow[:3]}(?:{dow[3:]})?\b|\b0?{d.month}[/.]0?{d.day}[/.]{d.year % 100}\b"
+    return any(re.search(proof, text[max(0, m.start() - 40):m.end() + 40], re.I) for m in re.finditer(when, text, re.I))
+
+
+def real_links(rows, text):
+    """Drops any ticket link the AI gave that isn't on the page it read."""
+    for r in rows:
+        if isinstance(r, dict) and r.get("ticket_url") and str(r["ticket_url"]) not in text:
+            r["ticket_url"] = None
+    return rows
 
 
 def find_links(body, base, pattern, limit):
@@ -534,14 +698,20 @@ def watch_one(item, fx, tz, cfg):
             label, what = f"{item['name']}'s website", "the artist's tour dates or homepage"
             rule = (f'use "{item["name"]}" unless the listing bills the show differently '
                     "(a tribute, a superjam, a special-guest show); then use that billing.")
-            year = YEAR_UPCOMING
+            year = YEAR_UPCOMING.format(year=d0.year)
         else:
             label, what = item["name"], "a concert promoter's page or a music news article"
             rule = "the billed act or show name as written."
             year = YEAR_ARTICLE
         prompt = WATCH_PROMPT.format(label=label, what=what, today=date.today().isoformat(), d0=d0, d1=d1,
                                      artist_rule=rule, year_rule=year, text=text)
-        rows += [dict(r, _url=url) for r in ask_ai(prompt, "watch", fx, cfg, "ai:" + url) if isinstance(r, dict)]
+        got = [dict(r, _url=url) for r in ask_ai(prompt, "watch", fx, cfg, "ai:" + url) if isinstance(r, dict)]
+        if item["kind"] == "artist" and not item.get("tour") and url == item["site"]:
+            # a homepage can carry last year's posts: the page itself must confirm the year
+            for r in [r for r in got if not confirms_year(text, r.get("date"))]:
+                print(f"  ! {item['name']}: {r.get('date')} skipped, the homepage doesn't confirm the year", file=sys.stderr)
+                got.remove(r)
+        rows += real_links(got, text)
     status = "found shows" if rows else ("no festival-week dates" if mentions else "no New Orleans dates")
     return rows, status
 
@@ -566,7 +736,7 @@ def collect_watch(cfg, venues, watch, fx, outdir):
     for it in items:
         sid = it["kind"] + ":" + it["name"]
         old = state.get(sid)
-        fresh = old and now - datetime.fromisoformat(old["checked"]) < every and not fx.fixtures
+        fresh = old and old.get("rules") == RULES and now - datetime.fromisoformat(old["checked"]) < every and not fx.fixtures
         if fresh:
             rows, status, err = old["rows"], old["status"], old.get("error", "")
             new_state[sid] = old
@@ -582,7 +752,7 @@ def collect_watch(cfg, venues, watch, fx, outdir):
                 rows, status, err = (old or {}).get("rows", []), "error", str(e)[:200]
                 print(f"  ! {e}", file=sys.stderr)
             links = it.get("_links") or (old or {}).get("links", {})
-            new_state[sid] = {"checked": now.isoformat(timespec="minutes"), "rows": rows, "status": status, "error": err, "links": links}
+            new_state[sid] = {"checked": now.isoformat(timespec="minutes"), "rows": rows, "status": status, "error": err, "links": links, "rules": RULES}
             it["_links"] = links
         src = "artist" if it["kind"] == "artist" else "promoter"
         got = []
@@ -692,6 +862,7 @@ def collect(cfg, venues, artists, fx, health):
                 except Exception as e:
                     hv["errors"].append(f"ai: {e}")
                     got = []
+            add_ticket_links(got, src, fx, tz, cfg)
             hv["listings"] += len(got)
             for g in got:
                 # A venue page can list shows at other rooms; trust its venue tag when present.
@@ -760,9 +931,11 @@ def build(raw, cfg, venues, fx_now=None):
             hit["ai"] = hit.get("ai") and it.get("ai")
             if hit["s"] != it["s"] and not hit.get("tba") and not it.get("tba") and not any(r.startswith("times disagree") for r in hit["reasons"]):
                 hit["reasons"].append(f"times disagree ({it['source']} says {fmt(it['s'])})")
-            for f in ("price", "tickets"):
+            for f in ("price", "tickets", "page"):
                 if not hit.get(f) and it.get(f):
                     hit[f] = it[f]
+            if is_seller(it.get("tickets")) and not is_seller(hit["tickets"]):
+                hit["tickets"] = it["tickets"]
             if STATUS_RANK.get(it.get("status", ""), 0) > STATUS_RANK.get(hit.get("status", ""), 0):
                 hit["status"], hit["on_sale"] = it["status"], it.get("on_sale", "")
             if it["source"] == "ticketing" and it.get("tickets"):
@@ -1066,7 +1239,7 @@ def write_out(shows, review, cfg, venues, artists, outdir, sample=False, found=N
             "id": s["id"], "was": s["was"], "day": s["day"], "venue": s["venue"], "artist": s["artist"],
             "venue_name": s.get("venue_hint", "") if s["venue"] == "other" else "",
             "start": s["s"], "end": s["e"], "end_estimated": bool(s.get("est_end")), "time_tba": bool(s.get("tba")), "price": s.get("price", ""), "status": s.get("status", ""), "on_sale": s.get("on_sale", ""),
-            "tickets": s.get("tickets", ""), "sources": sorted(set(s["sources"]), key=lambda x: -SOURCE_RANK[x]),
+            "tickets": s.get("tickets", ""), "page": s.get("page", ""), "sources": sorted(set(s["sources"]), key=lambda x: -SOURCE_RANK[x]),
             "review": s["reasons"],
             "merch": {k: find_artist(amap, s["artist"]).get(k, "") for k in ("merch", "bandcamp")},
         } for s in shows],

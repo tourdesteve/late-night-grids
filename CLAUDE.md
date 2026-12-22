@@ -22,7 +22,7 @@ A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weeke
 - `collector/config.json`: dates, skip words, `ai_model`, `watch_every_hours`
 - `collector/out/`: run outputs committed by CI: `shows.json`, `review.csv`, `health.json`, `watch.json`, `ai_cache.json`, `watch_state.json`, `show_ids.json` (permanent show ids: never delete or edit, people's saved shows depend on it)
 - `collector/summary.py`: writes the run-page summary
-- `collector/tests/`: offline fixtures. `python3 collector/tests/make_fixtures.py`, then `TICKETMASTER_API_KEY=t BANDSINTOWN_APP_ID=t ANTHROPIC_API_KEY=t python3 collector/collect.py --config-dir collector/tests/cfg run --fixtures collector/tests/fixtures --out collector/tests/out` (delete `tests/out` afterwards). Run `python3 collector/tests/test_saved_shows.py` after any change to ids, merging or ticket status.
+- `collector/tests/`: offline fixtures. `python3 collector/tests/make_fixtures.py`, then `TICKETMASTER_API_KEY=t BANDSINTOWN_APP_ID=t ANTHROPIC_API_KEY=t python3 collector/collect.py --config-dir collector/tests/cfg run --fixtures collector/tests/fixtures --out collector/tests/out` (delete `tests/out` afterwards). Run `python3 collector/tests/test_saved_shows.py` after any change to ids, merging or ticket status, and `python3 collector/tests/test_tickets.py` after any change to ticket links, prices or on-sale times.
 - `.github/workflows/collect.yml`: every 4 hours, plus a manual run. Installs Playwright, collects, commits `collector/out`, deploys `index.html` + `shows.json` to Pages.
 
 ## How the collector decides
@@ -36,6 +36,9 @@ A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weeke
 - Show ids (`assign_ids`): a show keeps its id when its name, time or (same night, exact name) venue changes; `was` in shows.json lists its earlier app keys and merged ids. Shows that disappear go in the separate `gone` list: `cancelled`, `postponed`, `unlisted`, or `unchecked` when the venue couldn't be read, so a blocked site never looks like a cancellation.
 - Cancellations (either spelling, from Ticketmaster, JSON-LD or the title) remove the show even if another source still lists it, and that conflict goes to `review.csv`. If it's wrong, put the show back with an `add` row in `overrides.csv`.
 - Ticket `status`: empty (on sale), `sold`, `soon` (with `on_sale`), `ended`, `check`. Ticketmaster's `offsale` alone never means sold out. Only `sold` gets the SOLD OUT label.
+- Ticket links (`add_ticket_links`): `tickets` is a known seller's event page (`SELLER_RE`; add new sellers there and to `SELLERS` in index.html), `page` is the show's own page on the venue's site. A link counts only when the page is clearly that show's (name in the address plus the date, or the only seller link on its page). An AI-given link must be on the page it read. Prices come from the venue's page and may leave out fees.
+- A date on an artist's homepage counts only if the year or weekday beside it matches (`confirms_year`): old Instagram posts once put a 2026 Motet show on the 2027 grid. Changing the AI rules rereads every watchlist page (`RULES`).
+- App buttons (`buy(s)`): "Buy at <seller>", "Tickets on the venue's site", "Pay at the door", or "Find tickets" (web search) when there is no link. "Remind me" makes an .ics with an alert 15 minutes before the sale. No affiliate links (owner's open choice).
 
 ## Secrets and access
 
@@ -58,6 +61,7 @@ A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weeke
 
 ## Log
 
+- 2026-12-22: Direct ticket links, prices, seller-named buttons and on-sale reminders (step 2 of the UX review). Page text sent to the AI had been losing its links; fixed.
 - 2026-12-22: Saved shows survive listing changes (permanent ids, change and cancellation notes in My Shows). Ticketmaster "offsale" no longer shows as SOLD OUT; both spellings of canceled handled. Step 1 of the UX review: https://claude.ai/artifact/SCeSssp7BNX9wcM85RQYnj
 - 2026-12-22: App icon changed to H4 (fleur-de-lis in the printed oval, midnight). Install splash background midnight. Icon options live on design canvas rows F, G, H.
 - 2026-12-22: Removed the header badge row and the day/night switch (colors follow the device). Offline shows a notice only when offline, plus a one-time "saved for offline" toast. Add to Home Screen is a card offered on a 2nd visit or after the first saved show (phones only, snoozed 14 days on Not now; iOS gets Safari steps), with a footer link as the permanent way in.
