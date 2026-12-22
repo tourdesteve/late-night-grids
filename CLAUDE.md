@@ -44,13 +44,13 @@ A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weeke
 
 ## Open items (Dec 22, 2026)
 
-1. DONE Dec 22: GoDaddy DNS (A @ → 185.199.108.153 / .109.153 / .110.153 / .111.153, CNAME www → tourdesteve.github.io) and custom domain saved in Pages settings. Still to do: tick Enforce HTTPS once GitHub issues the certificate. The owner's Chrome (Claude in Chrome extension) is signed in to GoDaddy and GitHub, which is how these settings were changed.
+1. DONE Dec 22: GoDaddy DNS (A @ → 185.199.108.153 / .109.153 / .110.153 / .111.153, CNAME www → tourdesteve.github.io) and custom domain saved in Pages settings. DNS check passed and Enforce HTTPS is on. The owner's Chrome (Claude in Chrome extension) is signed in to GoDaddy and GitHub, which is how these settings were changed.
 2. Ticketmaster key, then the venue IDs (above).
 3. From Feb 21, 2027: transfer the domain to Squarespace (a chat reminder is scheduled). Squarespace refused to register this name before, so the transfer may fail too.
 4. Ideas in reserve: move tourdesteve.com off Squarespace onto free GitHub hosting, an in-app review screen, My Schedule, alerts, an official-lineup tie-in, affiliate links.
 
 ## Log
 
-- 2026-12-22: latenightgrids.com connected (GoDaddy DNS + Pages custom domain; HTTPS pending). Domain bought (GoDaddy, 3 yr). Show-card redesign plus Calendar view live. Watchlist (35 artists, 3 promoters) plus headless rendering. "Time TBA" shows. AI key added. Hub doc and this file created.
+- 2026-12-22: latenightgrids.com connected (GoDaddy DNS + Pages custom domain + HTTPS). Domain bought (GoDaddy, 3 yr). Show-card redesign plus Calendar view live. Watchlist (35 artists, 3 promoters) plus headless rendering. "Time TBA" shows. AI key added. Hub doc and this file created.
 - 2026-12-21: Repo created, Pages live, first real run. Grid lists every venue. TicketWeb venues moved to the Ticketmaster feed.
 - 2026-11-27: Prototype app and collector (7 venues) built.
