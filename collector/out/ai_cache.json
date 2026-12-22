@@ -1,1 +1,37 @@
-{}
+{
+ "06b2c1e3c3b20b35": [
+  {
+   "artist": "Squirrel Nut Zippers",
+   "date": "2027-04-23",
+   "start": "21:00",
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "ticket_url": null
+  },
+  {
+   "artist": "Voodoo Dead",
+   "date": "2027-04-24",
+   "start": "22:00",
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "ticket_url": null
+  },
+  {
+   "artist": "Dead Feat",
+   "date": "2027-04-29",
+   "start": "22:00",
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "ticket_url": null
+  }
+ ],
+ "aee8fec9f3eec8d6": [],
+ "6815c439d423d4db": [],
+ "555f67dc6f69b47d": [],
+ "2dc99d0a57981f2c": [],
+ "2531b7b239794ba9": [],
+ "137a02ef6cd2d7a2": []
+}

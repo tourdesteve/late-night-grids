@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T11:01-06:00",
+ "generated": "2026-12-22T11:07-06:00",
  "sample": false,
  "days": [
   {
@@ -219,7 +219,51 @@
    }
   },
   {
-   "id": "w2-thu-orph-1",
+   "id": "w1-fri-repub-1",
+   "day": "w1-fri",
+   "venue": "repub",
+   "artist": "Squirrel Nut Zippers",
+   "start": 1260,
+   "end": 1410,
+   "end_estimated": true,
+   "price": "",
+   "status": "",
+   "tickets": "",
+   "sources": [
+    "venue"
+   ],
+   "review": [
+    "read by AI from the venue's page; check the details"
+   ],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "w1-sat-repub-2",
+   "day": "w1-sat",
+   "venue": "repub",
+   "artist": "Voodoo Dead",
+   "start": 1320,
+   "end": 1470,
+   "end_estimated": true,
+   "price": "",
+   "status": "",
+   "tickets": "",
+   "sources": [
+    "venue"
+   ],
+   "review": [
+    "read by AI from the venue's page; check the details"
+   ],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "w2-thu-orph-3",
    "day": "w2-thu",
    "venue": "orph",
    "artist": "Grahame Lesh and Friends",
@@ -239,7 +283,29 @@
    }
   },
   {
-   "id": "w2-fri-orph-2",
+   "id": "w2-thu-repub-4",
+   "day": "w2-thu",
+   "venue": "repub",
+   "artist": "Dead Feat",
+   "start": 1320,
+   "end": 1470,
+   "end_estimated": true,
+   "price": "",
+   "status": "",
+   "tickets": "",
+   "sources": [
+    "venue"
+   ],
+   "review": [
+    "read by AI from the venue's page; check the details"
+   ],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "w2-fri-orph-5",
    "day": "w2-fri",
    "venue": "orph",
    "artist": "Little Feat & Friends perform Waiting For Columbus: The Last Farwell Tour",
