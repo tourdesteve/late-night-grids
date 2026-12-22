@@ -61,7 +61,19 @@ Some calendars have no structured data: plain text, Wix pages, or a list of imag
 
 - **Which night?** A show starting before 6am counts as the previous night, so a 1:30am Saturday set appears on Friday's grid as 1:30a.
 - **Duplicates.** The same venue and night, a similar name, and starts within 3 hours count as one show. Its source badges are combined, ticket links prefer the ticketing site, and if two sources give different times the show is flagged.
-- **What gets flagged for review:** a show read by AI, a show found only on an artist's tour page, a venue name the script doesn't recognize, a listing with a date but no time, or sources that disagree on the time.
+- **What gets flagged for review:** a show found only on an artist's or promoter's page, a show at a venue not on the grid, a show read by AI, a show found only on an artist's tour page, a venue name the script doesn't recognize, a listing with a date but no time, or sources that disagree on the time.
+
+## The watchlist: artists and promoters
+
+Many late-night shows are announced by the band or the promoter before the venue lists them. `artists.json` holds a watchlist of about 35 artists who regularly play Jazz Fest late nights, plus the promoters who book the big series (Nolafunk, Live For Live Music's Fest by Nite, and OffBeat's news coverage).
+
+- **Artists:** the collector opens each artist's site in a headless browser (most tour lists load with scripts) and finds the tour page. If the page mentions New Orleans, the AI pulls out festival-week shows. Pages that don't mention New Orleans are never sent to the AI.
+- **Promoters:** the collector reads the promoter's page and its newest matching articles (`follow`). The AI is told to skip dates whose year it can't confirm, so last year's recaps aren't mistaken for this year's shows.
+- **Rechecks:** each entry is checked at most every 12 hours (`watch_every_hours` in `config.json`).
+- **Flags:** shows found this way are flagged "found on the artist's site / a promoter's page" until the venue or a ticket site lists them too, at which point the sources merge.
+- **Other venues:** a show at a venue that isn't on the grid (Cafe Istanbul, say) appears in an "Other venues" row with the venue's name.
+
+To add an artist, copy an entry and set `site`. If the collector can't find the tour page on its own, add `tour` too. The run page lists any site it couldn't read.
 
 ## Merch product previews
 

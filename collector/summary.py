@@ -14,6 +14,26 @@ try:
 except FileNotFoundError:
     print("No status file: the collector stopped before finishing. See the log above.")
 
+print("\n## Watchlist (artists and promoters)\n")
+try:
+    with open(os.path.join(out, "watch.json"), encoding="utf-8") as f:
+        w = json.load(f)
+    found = [x for x in w if x["listings"]]
+    broken = [x for x in w if x["status"] == "error"]
+    print(f"{len(w)} checked: {len(found)} with festival-week shows, "
+          f"{sum(1 for x in w if x['status'] == 'no festival-week dates')} with other New Orleans dates, "
+          f"{len(broken)} couldn't be read.\n")
+    if found:
+        print("| Found shows | Listings |\n|---|---:|")
+        for x in found:
+            print(f"| {x['name']} | {x['listings']} |")
+    if broken:
+        print("\nCouldn't read these (fix or remove their site in `collector/artists.json`):\n")
+        for x in broken:
+            print(f"- {x['name']}: {x['error'][:120]}")
+except FileNotFoundError:
+    print("No watchlist results this run.")
+
 print("\n## Needs review\n")
 try:
     with open(os.path.join(out, "review.csv"), newline="", encoding="utf-8") as f:

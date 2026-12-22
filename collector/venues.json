@@ -1,5 +1,5 @@
 {
- "_help": "One entry per venue. 'sources' lists where the collector looks, in order. Types: jsonld (any page with schema.org Event data; 'follow' also opens each link containing that text, such as ticket pages), squarespace (Squarespace events page), ticketmaster (needs venue_id: run `python collect.py find-venue \"Civic\"`), ai (Claude reads the page text; needs ANTHROPIC_API_KEY). 'fallback': 'ai' means: if the structured read finds nothing, let Claude read the page. 'aliases' are other spellings ticketing and artist sites use, so their listings land on the right row. Tipitina's, Chickie Wah Wah, Howlin' Wolf and Snug Harbor sell through TicketWeb (owned by Ticketmaster), so they're read from Ticketmaster's official feed; their own sites block automated visitors.",
+ "_help": "One entry per venue. 'sources' lists where the collector looks, in order. Types: jsonld (any page with schema.org Event data; 'follow' also opens each link containing that text, such as ticket pages), squarespace (Squarespace events page), ticketmaster (needs venue_id: run `python collect.py find-venue \"Civic\"`), ai (Claude reads the page text; needs ANTHROPIC_API_KEY). 'fallback': 'ai' means: if the structured read finds nothing, let Claude read the page. 'aliases' are other spellings ticketing and artist sites use, so their listings land on the right row. Tipitina's, Chickie Wah Wah, Howlin' Wolf and Snug Harbor sell through TicketWeb (owned by Ticketmaster), so they're read from Ticketmaster's official feed; their own sites block automated visitors. 'render': true opens the page in a headless browser first, for calendars that load with scripts.",
  "venues": [
   {
    "id": "tips",
@@ -275,7 +275,8 @@
    "sources": [
     {
      "type": "ai",
-     "url": "https://www.spottedcatmusicclub.com/calendar"
+     "url": "https://www.spottedcatmusicclub.com/calendar",
+     "render": true
     }
    ]
   },
@@ -310,7 +311,8 @@
    "sources": [
     {
      "type": "ai",
-     "url": "https://www.rocknbowl.com/live-music"
+     "url": "https://www.rocknbowl.com/live-music",
+     "render": true
     }
    ]
   },

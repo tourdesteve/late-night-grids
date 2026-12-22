@@ -1,11 +1,24 @@
 {
-  "_help": "Artists to check on Bandsintown, which catches shows a venue hasn't posted yet. Add festival-lineup artists likely to play late-night sets. 'merch' and 'bandcamp' are verified store links shown on every one of that artist's shows; leave blank and the app falls back to a search link. A Shopify store link lets `python collect.py merch` pull a few products to display.",
-  "artists": [
-    {"name": "Galactic",              "merch": "", "bandcamp": ""},
-    {"name": "Dumpstaphunk",          "merch": "", "bandcamp": ""},
-    {"name": "Rebirth Brass Band",    "merch": "", "bandcamp": ""},
-    {"name": "Dirty Dozen Brass Band","merch": "", "bandcamp": ""},
-    {"name": "Tank and the Bangas",   "merch": "", "bandcamp": ""},
-    {"name": "Jon Cleary",            "merch": "", "bandcamp": ""}
-  ]
+ "artists": [
+  {
+   "name": "Galactic",
+   "site": "https://galactic.test/",
+   "merch": "",
+   "bandcamp": ""
+  },
+  {
+   "name": "Quiet Band",
+   "site": "https://quiet.test/",
+   "merch": "",
+   "bandcamp": ""
+  }
+ ],
+ "promoters": [
+  {
+   "name": "Test Promoter",
+   "url": "https://promo.test/tag/jazz-fest/",
+   "follow": "promo\\.test/news/.*jazz-fest",
+   "max_follow": 3
+  }
+ ]
 }

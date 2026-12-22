@@ -161,7 +161,8 @@ w2-sun|maple|Closing night jam|23:00|26:00|$25||manual
 w2-sun|repub|Big Freedia|22:00|24:30|$40||venue`;
 const toM=s=>{const[h,m]=s.split(":").map(Number);return h*60+m};
 let SHOWS=RAW.split("\n").map((l,i)=>{const[day,v,a,st,en,pr,stt,src,rv]=l.split("|");return{i,day,v,a,s:toM(st),e:toM(en),pr,sold:stt==="sold",src,rv:rv==="r"}});
-const SRC={venue:"Found on venue calendar",artist:"Found on artist tour page",ticketing:"Found on ticketing site",manual:"Entered by hand"};
+const SRC={venue:"Found on venue calendar",artist:"Found on artist's site",promoter:"Found on promoter's page",ticketing:"Found on ticketing site",manual:"Entered by hand"};
+const vname=s=>s.vn||VEN[s.v][0];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=m=>{let h=Math.floor(m/60)%24,mm=m%60,ap=h>=12?"p":"a";h=h%12||12;return h+(mm?":"+String(mm).padStart(2,"0"):"")+ap};
 const g=s=>"https://www.google.com/search?q="+encodeURIComponent(s);
@@ -170,7 +171,7 @@ const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","De
 function useFeed(d){
   DAYS=d.days.map(x=>{const[y,m,dd]=x.date.split("-").map(Number);return{id:x.id,g:x.group,d:x.label,n:m+"/"+dd}});
   VEN={};d.venues.forEach(v=>{VEN[v.id]=[v.name,v.area,safe(v.site),safe(v.merch)]});
-  SHOWS=d.shows.filter(s=>VEN[s.venue]).map((s,i)=>({i,day:s.day,v:s.venue,a:s.artist,s:s.start,e:s.end,pr:s.price||"",sold:s.status==="sold",
+  SHOWS=d.shows.filter(s=>VEN[s.venue]).map((s,i)=>({i,day:s.day,v:s.venue,vn:s.venue_name||"",a:s.artist,s:s.start,e:s.end,pr:s.price||"",sold:s.status==="sold",
     src:s.sources[0],srcs:s.sources,rv:s.review.length>0,why:s.review,tix:safe(s.tickets),m:{merch:safe(s.merch&&s.merch.merch),bandcamp:safe(s.merch&&s.merch.bandcamp)},est:s.end_estimated}));
   const sm=document.getElementById("sample");if(sm&&!d.sample)sm.hidden=true;
   const t=new Date(d.generated);
@@ -196,7 +197,7 @@ function render(){
   if(st.view==="list"||st.q){
     const dl=id=>{const d=DAYS.find(x=>x.id===id);return d.d+" "+d.n};
     out.innerHTML=`<div class="list">`+list.sort((a,b)=>DAYS.findIndex(d=>d.id===a.day)-DAYS.findIndex(d=>d.id===b.day)||a.s-b.s).map(s=>
-      `<button class="item" data-s="${s.i}"><div class="t">${fmt(s.s)}</div><div><b>${esc(s.a)}</b><span>${esc(VEN[s.v][0])} · ${st.q?dl(s.day)+" · ":""}${esc(s.pr)}${s.sold?" · Sold out":""}${s.rv?" · Needs review":""}</span></div></button>`).join("")+`</div>`;
+      `<button class="item" data-s="${s.i}"><div class="t">${fmt(s.s)}</div><div><b>${esc(s.a)}</b><span>${esc(vname(s))} · ${st.q?dl(s.day)+" · ":""}${esc(s.pr)}${s.sold?" · Sold out":""}${s.rv?" · Needs review":""}</span></div></button>`).join("")+`</div>`;
     return;
   }
   const lo=Math.min(18*60,...list.map(s=>s.s)),hi=Math.max(27*60,...list.map(s=>s.e));
@@ -206,9 +207,11 @@ function render(){
   const W=(end-start)/60*PX;
   out.innerHTML=`<div class="grid"><div class="inner" style="width:calc(${W}px + var(--vw,150px))">
    <div class="hrow"><div class="vcol">Venue</div>${ticks.join("")}</div>
-   ${vs.map(v=>`<div class="row"><div class="vcol">${esc(VEN[v][0])}<small>${esc(VEN[v][1])}</small></div><div class="lane" style="width:${W}px">${
-     (list.some(s=>s.v===v)?"":`<span class="none">No shows posted yet</span>`)+list.filter(s=>s.v===v).map(s=>`<button class="show${s.sold?" sold":""}${s.rv?" rev":""}" data-s="${s.i}" style="left:${(s.s-start)/60*PX+2}px;width:${(s.e-s.s)/60*PX-4}px">${esc(s.a)}<small>${fmt(s.s)}${s.pr?" · "+esc(s.pr):""}</small></button>`).join("")
-   }</div></div>`).join("")}</div></div>`;
+   ${vs.map(v=>{const mine=list.filter(s=>s.v===v).sort((a,b)=>a.s-b.s),ends=[];
+     const placed=mine.map(s=>{let t=ends.findIndex(e=>e<=s.s);if(t<0){t=ends.length;ends.push(0)}ends[t]=s.e;return[s,t]});
+     return `<div class="row" style="min-height:${Math.max(64,ends.length*56+12)}px"><div class="vcol">${esc(VEN[v][0])}<small>${esc(VEN[v][1])}</small></div><div class="lane" style="width:${W}px">${
+     (mine.length?"":`<span class="none">No shows posted yet</span>`)+placed.map(([s,t])=>`<button class="show${s.sold?" sold":""}${s.rv?" rev":""}" data-s="${s.i}" style="top:${6+t*56}px;bottom:auto;height:50px;left:${(s.s-start)/60*PX+2}px;width:${(s.e-s.s)/60*PX-4}px">${esc(s.a)}<small>${fmt(s.s)}${s.vn?" · "+esc(s.vn):""}${s.pr?" · "+esc(s.pr):""}</small></button>`).join("")
+   }</div></div>`}).join("")}</div></div>`;
   out.querySelector(".inner").style.setProperty("--vw",window.innerWidth<600?"108px":"150px");
 }
 const sheet=document.getElementById("sheet"),panel=document.getElementById("panel");
@@ -216,7 +219,7 @@ function open(i){
   const s=SHOWS[i],v=VEN[s.v],d=DAYS.find(x=>x.id===s.day);
   panel.innerHTML=`<button class="close" id="x">Close</button>
    <h2 id="dTitle">${esc(s.a)}</h2>
-   <p class="meta">${esc(v[0])} · ${d.d} ${d.n} · ${fmt(s.s)}–${s.est?"late":fmt(s.e)}${s.pr?" · "+esc(s.pr):""}</p>
+   <p class="meta">${esc(vname(s))} · ${d.d} ${d.n} · ${fmt(s.s)}–${s.est?"late":fmt(s.e)}${s.pr?" · "+esc(s.pr):""}</p>
    <div class="badges">${(s.srcs||[s.src]).map(x=>`<span class="badge ${x==="manual"?"man":"auto"}">${SRC[x]}</span>`).join("")}${s.rv?`<span class="badge rv">Awaiting review</span>`:""}${s.sold?`<span class="badge man">Sold out</span>`:""}</div>
    ${s.why&&s.why.length?`<p class="note" style="margin:-6px 0 12px">Why it's flagged: ${esc(s.why.join("; "))}</p>`:""}
    <div class="acts">

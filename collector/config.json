@@ -85,5 +85,6 @@
     "bandsintown": "env:BANDSINTOWN_APP_ID",
     "anthropic": "env:ANTHROPIC_API_KEY"
   },
-  "ai_model": "claude-haiku-5-5"
+  "ai_model": "claude-haiku-5-5",
+  "watch_every_hours": 12
 }

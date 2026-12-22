@@ -20,5 +20,17 @@
  "https://www.spottedcatmusicclub.com/calendar": "cat.html",
  "ai:https://www.spottedcatmusicclub.com/calendar": "ai_cat.json",
  "https://republicnola.com/calendar/upcoming-shows/": "repub.html",
- "https://republicnola.com/event/rebirth-soul-rebels/": "repub_1.html"
+ "https://republicnola.com/event/rebirth-soul-rebels/": "repub_1.html",
+ "https://galactic.test/": "galactic_home.html",
+ "https://galactic.test/tour": "galactic_tour.html",
+ "ai:https://galactic.test/": "ai_none.json",
+ "ai:https://galactic.test/tour": "ai_galactic.json",
+ "https://quiet.test/": "quiet_home.html",
+ "https://quiet.test/shows": "quiet_shows.html",
+ "https://promo.test/tag/jazz-fest/": "promo_tag.html",
+ "https://promo.test/news/jazz-fest-2027-superjam": "promo_a1.html",
+ "https://promo.test/news/jazz-fest-2026-recap": "promo_a2.html",
+ "ai:https://promo.test/tag/jazz-fest/": "ai_none.json",
+ "ai:https://promo.test/news/jazz-fest-2027-superjam": "ai_promo.json",
+ "ai:https://promo.test/news/jazz-fest-2026-recap": "ai_none.json"
 }

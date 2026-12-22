@@ -138,3 +138,48 @@ put("https://republicnola.com/event/rebirth-soul-rebels/", "repub_1.html",
 with open(os.path.join(D, "index.json"), "w") as f:
     json.dump(idx, f, indent=1)
 print(len(idx), "fixtures total")
+
+
+# ---- watchlist (round 3) ----
+watch_cfg = {"artists": [
+    {"name": "Galactic", "site": "https://galactic.test/", "merch": "", "bandcamp": ""},
+    {"name": "Quiet Band", "site": "https://quiet.test/", "merch": "", "bandcamp": ""}],
+  "promoters": [
+    {"name": "Test Promoter", "url": "https://promo.test/tag/jazz-fest/", "follow": "promo\\.test/news/.*jazz-fest", "max_follow": 3}]}
+with open(os.path.join(os.path.dirname(D), "cfg", "artists.json"), "w") as f:
+    json.dump(watch_cfg, f, indent=1)
+# artist homepage links to its tour page, which mentions New Orleans
+put("https://galactic.test/", "galactic_home.html",
+    '<a href="/about">About</a><a href="/tour">Tour</a><p>Funk from New Orleans</p>')
+put("https://galactic.test/tour", "galactic_tour.html",
+    "<li>Apr 24, 2027 - Tipitina's - New Orleans, LA</li><li>May 1, 2027 - Cafe Istanbul - New Orleans, LA</li>"
+    "<li>May 9, 2027 - Red Rocks - Morrison, CO</li>")
+idx["ai:https://galactic.test/"] = "ai_none.json"
+idx["ai:https://galactic.test/tour"] = "ai_galactic.json"
+with open(os.path.join(D, "ai_none.json"), "w") as f:
+    json.dump(ai_reply([]), f)
+with open(os.path.join(D, "ai_galactic.json"), "w") as f:
+    json.dump(ai_reply([
+        {"artist": "Galactic", "venue": "Tipitina's", "date": "2027-04-24", "start": "02:00", "end": None, "price": None, "sold_out": False, "ticket_url": None},
+        {"artist": "Galactic", "venue": "Cafe Istanbul", "date": "2027-05-01", "start": "22:00", "end": None, "price": None, "sold_out": False, "ticket_url": None}]), f)
+# artist with no New Orleans dates: never sent to the AI (no fixture needed)
+put("https://quiet.test/", "quiet_home.html", '<a href="/shows">Shows</a>')
+put("https://quiet.test/shows", "quiet_shows.html", "<li>May 2, 2027 - Fillmore - Denver, CO</li>")
+# promoter tag page linking to two articles; one this year, one old
+put("https://promo.test/tag/jazz-fest/", "promo_tag.html",
+    '<a href="https://promo.test/news/jazz-fest-2027-superjam">Superjam</a>'
+    '<a href="https://promo.test/news/jazz-fest-2026-recap">Recap</a><a href="https://promo.test/shop">Shop</a>')
+put("https://promo.test/news/jazz-fest-2027-superjam", "promo_a1.html",
+    "<p>Published Dec 10, 2026. New Orleans superjam: Thursday, April 29 at the Joy Theater, 10pm, $45.</p>")
+put("https://promo.test/news/jazz-fest-2026-recap", "promo_a2.html",
+    "<p>Published May 5, 2026. Recap of New Orleans late nights: Thursday, April 30 at Tipitina's.</p>")
+idx["ai:https://promo.test/tag/jazz-fest/"] = "ai_none.json"
+idx["ai:https://promo.test/news/jazz-fest-2027-superjam"] = "ai_promo.json"
+idx["ai:https://promo.test/news/jazz-fest-2026-recap"] = "ai_none.json"
+with open(os.path.join(D, "ai_promo.json"), "w") as f:
+    json.dump(ai_reply([{"artist": "Crescent City Superjam", "venue": "The Joy Theater", "date": "2027-04-29", "start": "22:00",
+                         "end": None, "price": "$45", "sold_out": False, "ticket_url": None}]), f)
+
+with open(os.path.join(D, "index.json"), "w") as f:
+    json.dump(idx, f, indent=1)
+print(len(idx), "fixtures total (with watchlist)")

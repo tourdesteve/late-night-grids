@@ -20,7 +20,7 @@ from zoneinfo import ZoneInfo
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONF = HERE  # folder holding config.json, venues.json, artists.json, overrides.csv
 UA = "LateNightGridsBot/0.1 (+contact: you@example.com)"  # put your real contact here
-SOURCE_RANK = {"manual": 4, "venue": 3, "ticketing": 2, "artist": 1}
+SOURCE_RANK = {"manual": 4, "venue": 3, "ticketing": 2, "artist": 1, "promoter": 1}
 
 
 def load(name):
@@ -68,6 +68,45 @@ class Fetcher:
 
     def json(self, url):
         return json.loads(self.get(url))
+
+    def render(self, url):
+        """Opens a page in a headless browser and returns the HTML after its
+        scripts have run, for tour widgets and calendars that load with
+        JavaScript. Needs: pip install playwright; python -m playwright install chromium"""
+        if self.fixtures:
+            return self.get(url)
+        ck = "render:" + url
+        if ck in self.cache:
+            return self.cache[ck]
+        if getattr(self, "_browser", None) is None:
+            try:
+                from playwright.sync_api import sync_playwright
+            except ImportError:
+                raise SetupNeeded("install the headless browser: pip install playwright; python -m playwright install chromium")
+            self._pw = sync_playwright().start()
+            self._browser = self._pw.chromium.launch()
+            self._ctx = self._browser.new_context(extra_http_headers={"From": UA})
+        wait = 1.0 - (time.time() - self.last)
+        if wait > 0:
+            time.sleep(wait)
+        page = self._ctx.new_page()
+        try:
+            resp = page.goto(url, wait_until="domcontentloaded", timeout=30000)
+            if resp is not None and resp.status >= 400:
+                raise IOError(f"HTTP Error {resp.status}")
+            page.wait_for_timeout(4000)  # let tour widgets finish loading
+            body = page.content()
+        finally:
+            page.close()
+            self.last = time.time()
+        self.cache[ck] = body
+        return body
+
+    def close(self):
+        if getattr(self, "_browser", None) is not None:
+            self._browser.close()
+            self._pw.stop()
+            self._browser = None
 
     def post_json(self, url, payload, headers, fixture_key):
         if self.fixtures:
@@ -274,52 +313,212 @@ PAGE TEXT:
 {text}"""
 
 
-def read_ai(src, venue, fx, tz, cfg):
-    """Reads a calendar that has no structured data (plain text, Wix pages,
-    flyer captions) with Claude. Results are cached by page content, so an
-    unchanged page costs nothing on the next run."""
+def ask_ai(prompt, cache_id, fx, cfg, fixture_key):
+    """Sends one prompt to Claude and returns the JSON array it replies with.
+    Cached by prompt content, so an unchanged page costs nothing next run."""
     k = key(cfg, "anthropic")
     if not k:
         raise SetupNeeded("add ANTHROPIC_API_KEY for the AI reader")
-    text = page_text(fx.get(src["url"]), src["url"])
-    d0, d1 = window(cfg)
-    h = hashlib.sha256(f"{venue['id']}|{d0}|{d1}|{text}".encode()).hexdigest()[:16]
+    h = hashlib.sha256(f"{cache_id}|{prompt}".encode()).hexdigest()[:16]
     if h in fx.ai_cache:
         rows = fx.ai_cache[h]
     else:
-        prompt = AI_PROMPT.format(venue=venue["name"], today=date.today().isoformat(), d0=d0, d1=d1, text=text)
         resp = fx.post_json("https://api.anthropic.com/v1/messages",
                             {"model": cfg.get("ai_model", "claude-haiku-5-5"), "max_tokens": 8000,
                              "messages": [{"role": "user", "content": prompt}]},
-                            {"x-api-key": k, "anthropic-version": "2023-06-01"}, "ai:" + src["url"])
+                            {"x-api-key": k, "anthropic-version": "2023-06-01"}, fixture_key)
         reply = "".join(c.get("text", "") for c in resp.get("content", []))
         m = re.search(r"\[.*\]", reply, re.S)
-        rows = json.loads(m.group(0)) if m else []
+        try:
+            rows = json.loads(m.group(0)) if m else []
+        except ValueError:
+            rows = []
         fx.ai_cache[h] = rows
     fx.ai_used.add(h)
+    return rows
+
+
+def read_ai(src, venue, fx, tz, cfg):
+    """Reads a calendar that has no structured data (plain text, Wix pages,
+    flyer captions) with Claude."""
+    if not key(cfg, "anthropic"):
+        raise SetupNeeded("add ANTHROPIC_API_KEY for the AI reader")
+    html_ = fx.render(src["url"]) if src.get("render") else fx.get(src["url"])
+    text = page_text(html_, src["url"])
+    d0, d1 = window(cfg)
+    prompt = AI_PROMPT.format(venue=venue["name"], today=date.today().isoformat(), d0=d0, d1=d1, text=text)
+    rows = ask_ai(prompt, venue["id"], fx, cfg, "ai:" + src["url"])
+    return rows_to_listings(rows, src["url"], "venue", tz, cfg, ai=True)
+
+
+def rows_to_listings(rows, url, source, tz, cfg, ai=False):
     out = []
-    for r in rows:
+    for r in rows if isinstance(rows, list) else []:
+        if not isinstance(r, dict):
+            continue
         try:
             night = date.fromisoformat(r["date"])
         except (KeyError, TypeError, ValueError):
             continue
         start = end = None
-        if r.get("start"):
+        if r.get("start") and re.match(r"^\d{1,2}:\d{2}", str(r["start"])):
             sh, sm = map(int, r["start"].split(":")[:2])
             start = datetime.combine(night, datetime.min.time(), tz).replace(hour=sh, minute=sm)
             if sh < cfg["late_night_cutoff_hour"]:
                 start += timedelta(days=1)
-            if r.get("end"):
+            if r.get("end") and re.match(r"^\d{1,2}:\d{2}", str(r["end"])):
                 eh, em = map(int, r["end"].split(":")[:2])
                 end = start.replace(hour=eh, minute=em)
                 if end <= start:
                     end += timedelta(days=1)
-        url = r.get("ticket_url") or ""
+        turl = str(r.get("ticket_url") or "")
         out.append(dict(artist=str(r.get("artist") or ""), start=start or night, end=end,
                         price=r.get("price") or "", status="sold" if r.get("sold_out") else "",
-                        tickets=url if url.startswith("http") else "", venue_hint="",
-                        source="venue", url=src["url"], ai=True))
+                        tickets=turl if turl.startswith("http") else "", venue_hint=str(r.get("venue") or ""),
+                        source=source, url=url, ai=ai))
     return out
+
+
+# ---------------------------------------------------------------- watchlist
+# Artists who regularly play late-night shows, and the promoters who book
+# them, are checked for New Orleans dates during the festival. Their pages are
+# opened in a headless browser (most tour lists load with scripts), and only
+# pages that mention New Orleans are sent to the AI, so most checks are free.
+
+NOLA_RE = re.compile(r"new orleans|\bnola\b|tipitina|maple leaf|frenchmen|jazz ?fest|metairie", re.I)
+LINK_RE = re.compile(r'(?is)<a\b[^>]*href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>')
+TOUR_WORDS = re.compile(r"\b(tour|shows|dates|live|events|concerts|calendar)\b", re.I)
+
+WATCH_PROMPT = """Below is text from {label}: {what}. Today is {today}.
+
+List every performance in New Orleans, Louisiana from {d0} through {d1}. Reply with only a JSON array, no other words. Each item:
+{{"artist": "...", "venue": "...", "date": "YYYY-MM-DD", "start": "HH:MM" or null, "end": "HH:MM" or null, "price": "$20" or "Free" or null, "sold_out": true/false, "ticket_url": "..." or null}}
+
+Rules:
+- "artist": {artist_rule}
+- "venue": the venue name as written. Skip sets at the Jazz Fest Fair Grounds (the festival itself) and anything outside New Orleans.
+- "date" is the night the show is listed under; a set after midnight is written like "01:00" on that same night's date. "start" is the show time, not doors, 24-hour.
+- {year_rule}
+- If the text gives a weekday with a date, the date must fall on that weekday; if it doesn't, skip the listing.
+- Copy only what the text says. Never guess; use null. If there is nothing in range, reply [].
+
+TEXT:
+{text}"""
+
+YEAR_UPCOMING = "This is a list of upcoming shows: a date with no year is the next such date after today."
+YEAR_ARTICLE = ("This may be a news article: a date with no year belongs to the year the article was published. "
+                "If you can't tell the year, skip the listing.")
+
+
+def find_links(body, base, pattern, limit):
+    """Links on the page whose address matches pattern, in page order, same site."""
+    host = urllib.parse.urlparse(base).netloc.replace("www.", "")
+    seen, out = set(), []
+    for href, text in LINK_RE.findall(body):
+        u = urllib.parse.urljoin(base, html.unescape(href)).split("#")[0]
+        if host not in urllib.parse.urlparse(u).netloc or u in seen or u.rstrip("/") == base.rstrip("/"):
+            continue
+        if pattern(u, re.sub("<[^>]+>", " ", text)):
+            seen.add(u)
+            out.append(u)
+        if len(out) >= limit:
+            break
+    return out
+
+
+def watch_pages(item, fx):
+    """The pages to read for one watchlist entry: [(url, text)]."""
+    if item["kind"] == "artist":
+        start = item.get("tour") or item["site"]
+        body = fx.render(start)
+        pages = [(start, page_text(body, start))]
+        if not item.get("tour"):  # find the tour page from the homepage
+            for u in find_links(body, start, lambda u, t: bool(TOUR_WORDS.search(t) or TOUR_WORDS.search(u.rsplit("/", 1)[-1])), 1):
+                pages.append((u, page_text(fx.render(u), u)))
+        return pages
+    body = fx.render(item["url"]) if item.get("render") else fx.get(item["url"])
+    pages = [(item["url"], page_text(body, item["url"]))]
+    if item.get("follow"):
+        rx = re.compile(item["follow"], re.I)
+        for u in find_links(body, item["url"], lambda u, t: bool(rx.search(u)), item.get("max_follow", 8)):
+            try:
+                pages.append((u, page_text(fx.render(u) if item.get("render") else fx.get(u), u)))
+            except Exception as e:
+                print(f"  ! skip {u}: {e}", file=sys.stderr)
+    return pages
+
+
+def watch_one(item, fx, tz, cfg):
+    d0, d1 = window(cfg)
+    rows, mentions = [], 0
+    for url, text in watch_pages(item, fx):
+        if not NOLA_RE.search(text):
+            continue
+        mentions += 1
+        if item["kind"] == "artist":
+            label, what = f"{item['name']}'s website", "the artist's tour dates or homepage"
+            rule = (f'use "{item["name"]}" unless the listing bills the show differently '
+                    "(a tribute, a superjam, a special-guest show); then use that billing.")
+            year = YEAR_UPCOMING
+        else:
+            label, what = item["name"], "a concert promoter's page or a music news article"
+            rule = "the billed act or show name as written."
+            year = YEAR_ARTICLE
+        prompt = WATCH_PROMPT.format(label=label, what=what, today=date.today().isoformat(), d0=d0, d1=d1,
+                                     artist_rule=rule, year_rule=year, text=text)
+        rows += [dict(r, _url=url) for r in ask_ai(prompt, "watch", fx, cfg, "ai:" + url) if isinstance(r, dict)]
+    status = "found shows" if rows else ("no festival-week dates" if mentions else "no New Orleans dates")
+    return rows, status
+
+
+def collect_watch(cfg, venues, watch, fx, outdir):
+    """Checks the watchlist. Each entry is rechecked at most every
+    watch_every_hours; in between, its last results are reused."""
+    tz = ZoneInfo(cfg["timezone"])
+    if not key(cfg, "anthropic"):
+        print("- watchlist: needs ANTHROPIC_API_KEY, skipped", file=sys.stderr)
+        return [], []
+    state_path = os.path.join(outdir, "watch_state.json")
+    state = {}
+    if os.path.exists(state_path):
+        with open(state_path, encoding="utf-8") as f:
+            state = json.load(f)
+    every = timedelta(hours=cfg.get("watch_every_hours", 12))
+    now = datetime.now(tz)
+    items = ([dict(a, kind="artist") for a in watch.get("artists", []) if a.get("site") or a.get("tour")] +
+             [dict(p, kind="promoter") for p in watch.get("promoters", [])])
+    raw, report, new_state = [], [], {}
+    for it in items:
+        sid = it["kind"] + ":" + it["name"]
+        old = state.get(sid)
+        fresh = old and now - datetime.fromisoformat(old["checked"]) < every and not fx.fixtures
+        if fresh:
+            rows, status, err = old["rows"], old["status"], old.get("error", "")
+            new_state[sid] = old
+        else:
+            print(f"- watch {it['kind']}: {it['name']}", file=sys.stderr)
+            err = ""
+            try:
+                rows, status = watch_one(it, fx, tz, cfg)
+            except SetupNeeded:
+                raise
+            except Exception as e:
+                rows, status, err = (old or {}).get("rows", []), "error", str(e)[:200]
+                print(f"  ! {e}", file=sys.stderr)
+            new_state[sid] = {"checked": now.isoformat(timespec="minutes"), "rows": rows, "status": status, "error": err}
+        src = "artist" if it["kind"] == "artist" else "promoter"
+        got = []
+        for r in rows:
+            got += rows_to_listings([r], r.get("_url", ""), src, tz, cfg)
+        for g in got:
+            g["venue"] = match_venue(g["venue_hint"], venues) or ("other" if g["venue_hint"] else None)
+        raw += got
+        report.append({"name": it["name"], "kind": it["kind"], "status": status, "listings": len(got),
+                       "error": err, "checked": new_state[sid]["checked"]})
+    os.makedirs(outdir, exist_ok=True)
+    with open(state_path, "w", encoding="utf-8") as f:
+        json.dump(new_state, f, indent=1, ensure_ascii=False)
+    return raw, report
 
 
 # ---------------------------------------------------------------- normalizing
@@ -422,9 +621,7 @@ def collect(cfg, venues, artists, fx, health):
     for a in artists:
         got = read_bandsintown(a, fx, tz, cfg)
         for g in got:
-            g["venue"] = match_venue(g["venue_hint"], venues)
-            if not g["venue"]:
-                g["reasons"] = [f"unknown venue '{g['venue_hint']}'"]
+            g["venue"] = match_venue(g["venue_hint"], venues) or ("other" if g["venue_hint"] else None)
         raw += got
     return raw
 
@@ -462,7 +659,8 @@ def build(raw, cfg, venues, fx_now=None):
     for it in sorted(shows, key=lambda x: -SOURCE_RANK[x["source"]]):
         hit = None
         for m in merged:
-            if m["venue"] == it["venue"] and m["night"] == it["night"] and abs(m["s"] - it["s"]) <= 180:
+            same_place = m["venue"] == it["venue"] and (it["venue"] != "other" or norm(m["venue_hint"]) == norm(it["venue_hint"]))
+            if same_place and m["night"] == it["night"] and abs(m["s"] - it["s"]) <= 180:
                 a, b = norm(m["artist"]), norm(it["artist"])
                 if a == b or a in b or b in a or difflib.SequenceMatcher(None, a, b).ratio() > 0.75:
                     hit = m
@@ -483,8 +681,11 @@ def build(raw, cfg, venues, fx_now=None):
             it["sources"] = [it["source"]]
             merged.append(it)
     for m in merged:
-        if m["sources"] == ["artist"]:
-            m["reasons"].append("only on artist's tour page; venue hasn't posted it")
+        if set(m["sources"]) <= {"artist", "promoter"}:
+            where = "the artist's site" if "artist" in m["sources"] else "a promoter's page"
+            m["reasons"].append(f"found on {where}; the venue hasn't listed it yet")
+        if m["venue"] == "other":
+            m["reasons"].append(f"venue '{m['venue_hint']}' isn't on the grid's venue list")
         if m.get("ai"):
             m["reasons"].append("read by AI from the venue's page; check the details")
     return merged, review
@@ -559,9 +760,12 @@ def write_out(shows, review, cfg, venues, artists, outdir, sample=False):
         "generated": datetime.now(ZoneInfo(cfg["timezone"])).isoformat(timespec="minutes"),
         "sample": sample,
         "days": cfg["days"],
-        "venues": [{k: v[k] for k in ("id", "name", "area", "site")} | {"merch": v.get("merch", "")} for v in venues],
+        "venues": [{k: v[k] for k in ("id", "name", "area", "site")} | {"merch": v.get("merch", "")} for v in venues] +
+                  ([{"id": "other", "name": "Other venues", "area": "Around town", "site": "", "merch": ""}]
+                   if any(s["venue"] == "other" for s in shows) else []),
         "shows": [{
             "id": f"{s['day']}-{s['venue']}-{i}", "day": s["day"], "venue": s["venue"], "artist": s["artist"],
+            "venue_name": s.get("venue_hint", "") if s["venue"] == "other" else "",
             "start": s["s"], "end": s["e"], "end_estimated": bool(s.get("est_end")), "price": s.get("price", ""), "status": s.get("status", ""),
             "tickets": s.get("tickets", ""), "sources": sorted(set(s["sources"]), key=lambda x: -SOURCE_RANK[x]),
             "review": s["reasons"],
@@ -595,6 +799,14 @@ def cmd_run(a):
             fx.ai_cache = json.load(f)
     health = {}
     raw = collect(cfg, venues, artists, fx, health)
+    watch = load("artists.json")
+    try:
+        got, watch_report = collect_watch(cfg, venues, watch, fx, a.out)
+    finally:
+        fx.close()
+    raw += got
+    with open(os.path.join(a.out, "watch.json"), "w", encoding="utf-8") as f:
+        json.dump(watch_report, f, indent=1, ensure_ascii=False)
     shows, review = build(raw, cfg, venues)
     shows = apply_overrides(shows, cfg, os.path.join(CONF, "overrides.csv"))
     os.makedirs(a.out, exist_ok=True)
