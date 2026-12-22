@@ -7,7 +7,8 @@
 <meta name="description" content="Jazz Fest late-night club and theater shows in New Orleans: Weekend 1, the Daze Between and Weekend 2.">
 <meta name="theme-color" content="#1F3FA6">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Late Night Grids">
@@ -34,7 +35,7 @@ body{margin:0;background:var(--card);color:var(--blue);font:16px/1.45 Archivo,sy
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   box-shadow:inset 0 0 90px var(--edge);
   background:radial-gradient(ellipse at 92% 4%,var(--stain),transparent 24%),radial-gradient(ellipse at 4% 97%,var(--stain),transparent 22%)}
-.wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:12px max(4vw,14px) 40px}
+.wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:12px max(4vw,16px) 40px}
 .worn{-webkit-mask-image:radial-gradient(circle,transparent .45px,#000 .85px);mask-image:radial-gradient(circle,transparent .45px,#000 .85px);-webkit-mask-size:5px 6px;mask-size:5px 6px}
 .mis{text-shadow:.03em .02em 0 rgba(214,58,34,.28)}
 .misb{text-shadow:-.03em .02em 0 var(--ghost)}
@@ -45,30 +46,30 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 /* masthead */
-.chips{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font:600 11px Archivo,sans-serif;min-height:22px}
+.chips{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font:600 11px Archivo,sans-serif;min-height:22px}
 .chip{border:1.5px solid var(--blue);border-radius:999px;padding:2px 9px;background:transparent;color:var(--blue);font:inherit;white-space:nowrap}
 .chip.solid{background:var(--blue);color:var(--card);font-weight:700}
-h1{margin:6px 0 0;text-align:center;font-size:clamp(42px,11vw,96px);line-height:1;transform:scaleY(1.2);transform-origin:top;padding-bottom:.2em;letter-spacing:.01em}
+h1{margin:8px 0 0;text-align:center;font-size:clamp(42px,11vw,96px);line-height:1;transform:scaleY(1.2);transform-origin:top;padding-bottom:.2em;letter-spacing:.01em}
 .corners{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;font-size:clamp(14px,2.4vw,18px)}
 .corners span:last-child{text-align:right}
-.dbl{margin:6px 0 12px}.dbl::before,.dbl::after{content:"";display:block;background:var(--blue)}
+.dbl{margin:8px 0 12px}.dbl::before,.dbl::after{content:"";display:block;background:var(--blue)}
 .dbl::before{height:5px}.dbl::after{height:1.5px;margin-top:2px}
 .dbl.red::before,.dbl.red::after{background:var(--red)}
-.live{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;font-size:15px;margin-bottom:12px}
+.live{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;font-size:16px;margin-bottom:12px}
 .oval{display:inline-block;background:var(--blue);color:var(--card);border-radius:999px;padding:3px 16px;white-space:nowrap;font-family:Oswald,Impact,sans-serif;font-weight:700;letter-spacing:.04em}
 .oval.red{background:var(--red)}
 .star{color:var(--blue);font-size:1.6em;line-height:1}
 /* tools */
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
-.views{display:flex;gap:6px;flex:1 1 520px}
-.vbtn{flex:1;min-height:44px;border:2px solid var(--blue);background:transparent;color:var(--blue);font:700 15px Oswald,Impact,sans-serif;letter-spacing:.03em;white-space:nowrap;padding:0 6px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.views{display:flex;gap:8px;flex:1 1 520px}
+.vbtn{flex:1;min-height:44px;border:2px solid var(--blue);background:transparent;color:var(--blue);font:700 16px Oswald,Impact,sans-serif;letter-spacing:.04em;white-space:nowrap;padding:0 8px}
 .vbtn[aria-pressed=true]{background:var(--blue);color:var(--card)}
 input[type=search]{flex:1 1 220px;min-height:44px;font:16px Archivo,sans-serif;padding:8px 12px;border:2px solid var(--blue);background:var(--field);color:var(--blue);border-radius:0}
 input::placeholder{color:var(--muted)}
 /* nights strip */
-.days{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;align-items:stretch}
-.grp{flex:none;align-self:center;color:var(--red);font-size:14px;white-space:nowrap;padding:0 2px 0 6px}
-.dbtn{flex:none;min-width:56px;min-height:56px;border:2px solid var(--blue);background:transparent;color:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 6px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;align-items:stretch}
+.grp{flex:none;align-self:center;color:var(--red);font-size:14px;white-space:nowrap;padding:0 2px 0 8px}
+.dbtn{flex:none;min-width:56px;min-height:56px;border:2px solid var(--blue);background:transparent;color:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 8px}
 .dbtn small{font:700 12px Oswald,Impact,sans-serif}
 .dbtn b{font:400 20px/1.05 Ultra,Georgia,serif;color:var(--red)}
 .dbtn[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--card)}
@@ -76,15 +77,15 @@ input::placeholder{color:var(--muted)}
 /* night heading: date stacked over the group */
 .night{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;margin:8px 0 12px}
 .night .ov{display:flex;align-items:center;gap:8px}
-.night h2{margin:6px 0 0;color:var(--red);font-size:clamp(30px,7vw,44px);line-height:1.05}
-.night .g{font-size:17px}
-.night .nav{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;width:100%;gap:6px}
+.night h2{margin:8px 0 0;color:var(--red);font-size:clamp(30px,7vw,44px);line-height:1.05}
+.night .g{font-size:16px}
+.night .nav{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;width:100%;gap:8px}
 .arrow{min-height:44px;border:0;background:transparent;color:var(--blue);font:400 26px Ultra,Georgia,serif}
 .arrow:disabled{opacity:.25;cursor:default}
-.hr{width:100%;height:1.5px;background:var(--blue);margin:6px 0}
+.hr{width:100%;height:1.5px;background:var(--blue);margin:8px 0}
 /* filters */
-.fbar{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;align-items:center}
-.fchip{flex:none;min-height:36px;border:2px solid var(--blue);border-radius:999px;padding:2px 12px;background:transparent;color:var(--blue);font:700 13px Oswald,Impact,sans-serif;letter-spacing:.03em;white-space:nowrap}
+.fbar{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;align-items:center}
+.fchip{flex:none;min-height:36px;border:2px solid var(--blue);border-radius:999px;padding:2px 12px;background:transparent;color:var(--blue);font:700 14px Oswald,Impact,sans-serif;letter-spacing:.04em;white-space:nowrap}
 .fchip[aria-pressed=true]{background:var(--blue);color:var(--card)}
 .fsep{flex:none;width:1.5px;align-self:stretch;background:var(--rule);margin:4px 4px}
 /* grid */
@@ -94,13 +95,13 @@ input::placeholder{color:var(--muted)}
 .vcol{flex:none;width:var(--vw);position:sticky;left:0;z-index:3;background:var(--card);border-right:2px solid var(--blue);padding:8px;display:flex;flex-direction:column;justify-content:center}
 .vcol b{font:700 14px/1.1 Oswald,Impact,sans-serif;text-transform:uppercase}
 .vcol small{font-size:11px}
-.tick{flex:none;font:700 12px Oswald,Impact,sans-serif;padding:6px 0 6px 5px;border-left:1px solid var(--rule)}
+.tick{flex:none;font:700 12px Oswald,Impact,sans-serif;padding:8px 0 8px 5px;border-left:1px solid var(--rule)}
 .row{display:flex;border-bottom:1px solid var(--rule)}
 .row:last-child{border-bottom:0}
 .lane{position:relative;flex:none}
 .none{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:12px;white-space:nowrap}
-.show{position:absolute;height:52px;border:2px solid var(--red);background:var(--red);color:var(--card);padding:3px 6px;text-align:left;overflow:hidden}
-.show b{display:block;font:400 14px/1.08 Anton,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.show{position:absolute;height:52px;border:2px solid var(--red);background:var(--red);color:var(--card);padding:3px 8px;text-align:left;overflow:hidden}
+.show b{display:block;font:400 14px/1.08 Anton,Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .show small{display:block;font:700 11px Oswald,Impact,sans-serif;white-space:nowrap}
 .show.tba,.show.rev{background:var(--wash);color:var(--blue);border:2px dashed var(--blue)}
 .show.sold{background:repeating-linear-gradient(135deg,var(--soldA) 0 7px,var(--soldB) 7px 14px);border-color:var(--soldA)}
@@ -108,135 +109,135 @@ input::placeholder{color:var(--muted)}
 /* cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
 .cw{position:relative;display:flex}
-.card{border:2px solid var(--blue);background:var(--wash);padding:14px 40px 14px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;width:100%}
+.card{border:2px solid var(--blue);background:var(--wash);padding:16px 40px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;width:100%}
 .card .who{color:var(--red);font-size:clamp(26px,6vw,34px);line-height:1.04;text-transform:uppercase}
 .card.blue .who{color:var(--blue)}
 .sub{font:700 16px "Zilla Slab",Georgia,serif;color:var(--red)}
-.card .where{font:700 15px Oswald,Impact,sans-serif;text-transform:uppercase}
-.card .date{font:700 15px "Zilla Slab",Georgia,serif}
-.card .when{font:400 22px/1.1 Ultra,Georgia,serif}
+.card .where{font:700 16px Oswald,Impact,sans-serif;text-transform:uppercase}
+.card .date{font:700 16px "Zilla Slab",Georgia,serif}
+.card .when{font:400 20px/1.1 Ultra,Georgia,serif}
 .card .when.red{color:var(--red)}
-.stamp{margin-top:6px;border:2px dashed var(--blue);padding:2px 10px;font:600 12px Archivo,sans-serif}
-.stamp.sold{border:0;background:var(--red);color:var(--card);border-radius:999px;font:700 13px Oswald,Impact,sans-serif;letter-spacing:.04em;padding:3px 14px}
-.stamp.new{border:2px solid var(--red);color:var(--red);font:700 12px Oswald,Impact,sans-serif;letter-spacing:.06em;transform:rotate(-3deg)}
+.stamp{margin-top:8px;border:2px dashed var(--blue);padding:2px 12px;font:600 14px "Zilla Slab",Georgia,serif}
+.stamp.sold{border:0;background:var(--red);color:var(--card);border-radius:999px;font:700 14px Oswald,Impact,sans-serif;letter-spacing:.04em;padding:3px 16px}
+.stamp.new{border:2px solid var(--red);color:var(--red);font:700 12px Oswald,Impact,sans-serif;letter-spacing:.04em;transform:rotate(-3deg)}
 .sbtn{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:transparent;color:var(--blue);font-size:26px;line-height:1}
 .sbtn[aria-pressed=true]{color:var(--red)}
 /* tonight */
 .tn{max-width:640px;margin:0 auto}
-.feat{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;margin-top:6px}
-.burst{width:100%;height:110px;margin:6px 0 0;background-image:radial-gradient(circle,var(--blue) 36%,transparent 40%);background-size:7px 7px;
+.feat{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;margin-top:8px}
+.burst{width:100%;height:84px;margin:8px 0 0;background-image:radial-gradient(circle,var(--blue) 36%,transparent 40%);background-size:7px 7px;
   -webkit-mask-image:radial-gradient(ellipse at 50% 70%,#000 22%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 70%,#000 22%,transparent 70%);opacity:.9}
 .feat h2{margin:4px 0 0;color:var(--red);font-size:clamp(38px,10vw,56px);line-height:1;text-transform:uppercase}
-.feat .where{font-size:16px;letter-spacing:.03em;margin-top:4px}
+.feat .where{font-size:16px;letter-spacing:.04em;margin-top:4px}
 .feat .when{font-size:26px;line-height:1.05}
-.feat .meta{font-size:15px}
-.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;margin-top:10px}
-.bbtn{min-height:44px;border:2px solid var(--blue);background:transparent;color:var(--blue);font:700 14px Oswald,Impact,sans-serif;letter-spacing:.03em;padding:0 8px;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
+.feat .meta{font-size:16px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin-top:12px}
+.bbtn{min-height:44px;border:2px solid var(--blue);background:transparent;color:var(--blue);font:700 14px Oswald,Impact,sans-serif;letter-spacing:.04em;padding:0 8px;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
 .bbtn.solid,.bbtn[aria-pressed=true]{background:var(--blue);color:var(--card)}
 .bbtn.redb{background:var(--red);border-color:var(--red);color:var(--card)}
-.sect{display:flex;align-items:center;gap:8px;margin:20px 0 0;font-size:15px;letter-spacing:.12em}
+.sect{display:flex;align-items:center;gap:8px;margin:24px 0 0;font-size:14px;letter-spacing:.14em}
 .sect::before,.sect::after{content:"";flex:1;height:1.5px;background:var(--blue)}
 .trow{display:grid;grid-template-columns:1fr 44px;align-items:center;border-bottom:1px solid var(--rule)}
-.trow>button:first-child{display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:center;border:0;background:transparent;color:var(--blue);text-align:left;padding:10px 0;min-height:60px}
+.trow>button:first-child{display:grid;grid-template-columns:78px 1fr;gap:12px;align-items:center;border:0;background:transparent;color:var(--blue);text-align:left;padding:12px 0;min-height:60px}
 .trow .t{text-align:center;line-height:1}
 .trow .t b{display:block;font:400 20px Ultra,Georgia,serif}
-.trow .t small{display:block;font:700 11px Oswald,Impact,sans-serif;margin-top:3px}
-.trow .n{font:400 22px/1.05 Anton,Impact,sans-serif;text-transform:uppercase}
+.trow .t small{display:block;font:700 11px Oswald,Impact,sans-serif;margin-top:4px}
+.trow .n{font:400 20px/1.05 Anton,Impact,sans-serif;text-transform:uppercase}
 .trow .v{font:600 14px "Zilla Slab",Georgia,serif}
 .trow .sbtn{position:static}
-.countdown{font-size:15px;margin-top:2px}
+.countdown{font-size:16px;margin-top:2px}
 /* my shows */
 .mine{max-width:640px;margin:0 auto}
 .mh{text-align:center}
 .mh h2{margin:0;color:var(--red);font-size:clamp(48px,13vw,72px);line-height:1;transform:scaleY(1.12);transform-origin:top;padding-bottom:.12em}
-.mnight{margin-top:16px;display:flex;flex-direction:column;gap:6px}
+.mnight{margin-top:16px;display:flex;flex-direction:column;gap:8px}
 .mnight>h3{margin:0;text-align:center;line-height:1}
 .mnight>h3 b{display:block;font:400 26px Ultra,Georgia,serif;color:var(--red)}
-.mnight>h3 small{display:block;font:700 12px Oswald,Impact,sans-serif;letter-spacing:.12em;margin-top:4px}
-.clash{border:2px dashed var(--red);color:var(--red);padding:6px 10px;font:600 13px Archivo,sans-serif;text-align:center}
+.mnight>h3 small{display:block;font:700 12px Oswald,Impact,sans-serif;letter-spacing:.14em;margin-top:4px}
+.clash{border:2px dashed var(--red);color:var(--red);padding:8px 12px;font:700 14px/1.35 "Zilla Slab",Georgia,serif;text-align:center}
 .mrow{display:grid;grid-template-columns:62px 1fr 44px;gap:8px;align-items:center;border:2px solid var(--blue);padding:8px 4px 8px 8px;background:var(--wash)}
 .mrow .t{text-align:center;line-height:1}
 .mrow .t b{display:block;font:400 20px Ultra,Georgia,serif}
-.mrow .t small{display:block;font:700 11px Oswald,Impact,sans-serif;margin-top:3px}
-.mrow .n{display:block;border:0;background:transparent;color:var(--blue);padding:0;text-align:left;font:400 21px/1.05 Anton,Impact,sans-serif;text-transform:uppercase}
+.mrow .t small{display:block;font:700 11px Oswald,Impact,sans-serif;margin-top:4px}
+.mrow .n{display:block;border:0;background:transparent;color:var(--blue);padding:0;text-align:left;font:400 20px/1.05 Anton,Impact,sans-serif;text-transform:uppercase}
 .mrow .v{font:600 14px "Zilla Slab",Georgia,serif}
 .links{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px}
-.links a,.links button{font:700 12px Oswald,Impact,sans-serif;letter-spacing:.03em;color:var(--blue);text-decoration:underline;border:0;background:transparent;padding:6px 0}
+.links a,.links button{font:700 12px Oswald,Impact,sans-serif;letter-spacing:.04em;color:var(--blue);text-decoration:underline;border:0;background:transparent;padding:8px 0}
 .mrow .sbtn{position:static;color:var(--red)}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
 /* what's new */
-.new{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;border:2px solid var(--red);color:var(--red);padding:8px 12px;margin:0 0 12px}
-.new .zil{font-size:15px}
-.new ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 14px;flex:1 1 300px;font:600 15px "Zilla Slab",Georgia,serif}
+.new{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;border:2px solid var(--red);color:var(--red);padding:8px 12px;margin:0 0 12px}
+.new .zil{font-size:16px}
+.new ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 16px;flex:1 1 300px;font:600 16px "Zilla Slab",Georgia,serif}
 .new li::before{content:"☆ "}
-.new button{min-height:36px;border:2px solid var(--red);background:transparent;color:var(--red);font:700 13px Oswald,Impact,sans-serif;padding:0 12px}
+.new button{min-height:36px;border:2px solid var(--red);background:transparent;color:var(--red);font:700 14px Oswald,Impact,sans-serif;padding:0 12px}
 /* whole-fest planner */
-.plan{display:grid;grid-template-columns:190px 1fr;gap:22px;align-items:start}
+.plan{display:grid;grid-template-columns:190px 1fr;gap:24px;align-items:start}
 .fside{display:flex;flex-direction:column;gap:12px;position:sticky;top:12px}
-.fside h3{margin:0 0 6px;font:700 15px Oswald,Impact,sans-serif;letter-spacing:.1em}
-.fside .wrapc{display:flex;flex-wrap:wrap;gap:6px}
+.fside h3{margin:0 0 8px;font:700 14px Oswald,Impact,sans-serif;letter-spacing:.14em}
+.fside .wrapc{display:flex;flex-wrap:wrap;gap:8px}
 .fside .fchip{min-height:32px}
-.tog{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--blue);font:700 15px "Zilla Slab",Georgia,serif;padding:4px 0;text-align:left;min-height:36px}
+.tog{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--blue);font:700 16px "Zilla Slab",Georgia,serif;padding:4px 0;text-align:left;min-height:36px}
 .tog i{flex:none;width:18px;height:18px;border:2px solid var(--blue)}
 .tog[aria-pressed=true] i{background:var(--blue)}
-.key{border:2px dashed var(--blue);padding:8px 10px;font:600 13px/1.35 "Zilla Slab",Georgia,serif}
-.ptools{display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px}
+.key{border:2px dashed var(--blue);padding:8px 12px;font:600 14px/1.35 "Zilla Slab",Georgia,serif}
+.ptools{display:flex;gap:8px;flex:none}.pfoot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:12px;flex-wrap:wrap}
 .matrix{border:2px solid var(--blue);overflow-x:auto}
 .mx{display:grid;min-width:860px}
-.mx .h{text-align:center;padding:6px 2px;border-bottom:2px solid var(--blue);line-height:1;border:0;border-bottom:2px solid var(--blue);background:transparent;color:var(--blue)}
-.mx .h small{display:block;font:700 11px Oswald,Impact,sans-serif;letter-spacing:.06em}
+.mx .h{text-align:center;padding:8px 2px;border-bottom:2px solid var(--blue);line-height:1;border:0;border-bottom:2px solid var(--blue);background:transparent;color:var(--blue)}
+.mx .h small{display:block;font:700 11px Oswald,Impact,sans-serif;letter-spacing:.04em}
 .mx .h b{display:block;font:400 20px Ultra,Georgia,serif;color:var(--red);margin-top:2px}
-.mx .h span{display:block;font:600 9px Archivo,sans-serif;margin-top:2px}
-.mx .vn{padding:6px 8px;border-right:1.5px solid var(--blue);border-top:1px solid var(--rule);font:700 13px/1.1 Oswald,Impact,sans-serif;text-transform:uppercase;display:flex;flex-direction:column;justify-content:center;min-height:52px}
-.mx .vn small{font:600 10px Archivo,sans-serif;text-transform:none}
+.mx .h span{display:block;font:600 11px Archivo,sans-serif;margin-top:2px}
+.mx .vn{padding:8px 8px;border-right:1.5px solid var(--blue);border-top:1px solid var(--rule);font:700 14px/1.1 Oswald,Impact,sans-serif;text-transform:uppercase;display:flex;flex-direction:column;justify-content:center;min-height:52px}
+.mx .vn small{font:600 11px Archivo,sans-serif;text-transform:none}
 .mx .c{border-top:1px solid var(--rule);border-left:1px solid var(--rule);padding:4px;display:flex;flex-direction:column;gap:4px}
 .mx .dz{background:var(--tint)}
 .mx .gs{border-left:3px solid var(--blue)}
 .mx .c button{border:2px solid var(--blue);background:var(--wash);color:var(--blue);padding:3px 4px;text-align:center;line-height:1.05;min-height:40px}
 .mx .c button b{display:block;font:400 12px Anton,Impact,sans-serif;text-transform:uppercase}
-.mx .c button small{display:block;font:700 9px Oswald,Impact,sans-serif;margin-top:2px}
+.mx .c button small{display:block;font:700 11px Oswald,Impact,sans-serif;margin-top:2px}
 .mx .c button.rev{border-style:dashed}
 .mx .c button.mine{background:var(--red);border-color:var(--red);color:var(--card)}
 .mx .c button.sold{background:var(--soldA);border-color:var(--soldA);color:var(--card)}
-.pnote{margin:8px 0 0;font:600 14px "Zilla Slab",Georgia,serif}
-.empty{padding:28px 10px;text-align:center;font:700 16px "Zilla Slab",Georgia,serif}
-.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;font-weight:600;margin:14px 0 0}
-.legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;background:var(--red)}
+.pnote{margin:0;font:600 14px "Zilla Slab",Georgia,serif}
+.empty{padding:28px 12px;text-align:center;font:700 16px "Zilla Slab",Georgia,serif}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;font-weight:600;margin:16px 0 0}
+.legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:8px;background:var(--red)}
 .legend .d{background:transparent;border:2px dashed var(--blue)}
 .legend .s{background:var(--soldA)}
-.note{font-size:13px;margin:12px 0 0}
-footer{margin-top:22px;text-align:center}
+.note{font-size:14px;margin:12px 0 0}
+footer{margin-top:24px;text-align:center}
 footer .stars{color:var(--red);letter-spacing:.4em}
 /* detail sheet */
 .sheet{position:fixed;inset:0;background:rgba(20,24,60,.55);display:none;align-items:flex-end;justify-content:center;z-index:30}
 .sheet.on{display:flex}
-.panel{background-color:var(--card);width:min(560px,100%);max-height:90vh;overflow:auto;padding:18px 18px calc(26px + env(safe-area-inset-bottom));border-top:6px solid var(--red);display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;animation:up .2s ease-out;
+.panel{background-color:var(--card);width:min(560px,100%);max-height:90vh;overflow:auto;padding:16px 16px calc(26px + env(safe-area-inset-bottom));border-top:6px solid var(--red);display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;animation:up .2s ease-out;
   background-image:radial-gradient(var(--speck) 1px,transparent 1.3px);background-size:9px 11px}
 @keyframes up{from{transform:translateY(30px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.panel{animation:none}}
-.close{align-self:flex-end;min-height:44px;border:2px solid var(--blue);background:transparent;color:var(--blue);padding:0 14px;font:700 14px Oswald,Impact,sans-serif}
-.panel h2{margin:6px 0 0;color:var(--red);font-size:clamp(30px,8vw,42px);line-height:1.04;text-transform:uppercase}
+.close{align-self:flex-end;min-height:44px;border:2px solid var(--blue);background:transparent;color:var(--blue);padding:0 16px;font:700 14px Oswald,Impact,sans-serif}
+.panel h2{margin:8px 0 0;color:var(--red);font-size:clamp(30px,8vw,42px);line-height:1.04;text-transform:uppercase}
 .panel .ov{display:flex;align-items:center;gap:8px}
-.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0 2px}
-.badge{font:700 12px Oswald,Impact,sans-serif;letter-spacing:.03em;border:2px solid var(--blue);padding:1px 8px;text-transform:uppercase}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0 2px}
+.badge{font:700 12px Oswald,Impact,sans-serif;letter-spacing:.04em;border:2px solid var(--blue);padding:1px 8px;text-transform:uppercase}
 .badge.flag{border-style:dashed}
-.why{font-size:13px;margin:4px 0}
-.quad{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;margin-top:10px}
-.acts{display:grid;gap:8px;width:100%;margin-top:10px}
-.acts a{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:8px 14px;border:2px solid var(--blue);color:var(--blue);text-decoration:none;font:700 16px Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.why{font:600 14px/1.35 "Zilla Slab",Georgia,serif;margin:4px 0}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:12px}
+.acts{display:grid;gap:8px;width:100%;margin-top:12px}
+.acts a{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:8px 16px;border:2px solid var(--blue);color:var(--blue);text-decoration:none;font:700 16px Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em}
 .acts a.pri{background:var(--red);border-color:var(--red);color:var(--card)}
 .acts a small{font:600 12px Archivo,sans-serif;text-transform:none;opacity:.85}
-.panel h3{margin:14px 0 0;font:700 15px Oswald,Impact,sans-serif;color:var(--red)}
+.panel h3{margin:16px 0 0;font:700 16px Oswald,Impact,sans-serif;color:var(--red)}
 /* bottom tabs (phones) */
 .tabs{display:none}
-.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--blue);color:var(--card);padding:10px 16px;font:700 14px Oswald,Impact,sans-serif;letter-spacing:.03em;z-index:40;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--blue);color:var(--card);padding:12px 16px;font:700 14px Oswald,Impact,sans-serif;letter-spacing:.04em;z-index:40;max-width:90vw;text-align:center}
 @media(max-width:760px){
   .views{display:none}
   .tools{flex-direction:column;align-items:stretch}.tools input{flex:none}
   body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-  .tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--blue);color:var(--card);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-  .tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border:0;background:transparent;color:var(--card);font:700 11px Oswald,Impact,sans-serif;letter-spacing:.06em;opacity:.72}
-  .tabs button span{font-size:18px;line-height:1}
+  .tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--blue);color:var(--card);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+  .tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border:0;background:transparent;color:var(--card);font:700 11px Oswald,Impact,sans-serif;letter-spacing:.04em;opacity:.72}
+  .tabs button span{font-size:20px;line-height:1}
   .tabs button::after{content:"";width:22px;height:3px;background:transparent}
   .tabs button[aria-pressed=true]{opacity:1}
   .tabs button[aria-pressed=true]::after{background:var(--red)}
@@ -423,7 +424,7 @@ function renderChips(){
   const left=off?`<span class="chip">OFFLINE · LISTINGS FROM ${esc(GEN.toUpperCase())}</span>`:sw?`<span class="chip">✓ SAVED FOR OFFLINE</span>`:"<span></span>";
   const right=!standalone()&&(installEvt||ios)?`<button class="chip solid" id="install">ADD TO HOME SCREEN</button>`:"";
   const dark=document.documentElement.dataset.theme==="dark";
-  $("chips").innerHTML=left+`<span style="display:flex;gap:6px"><button class="chip" id="theme" aria-label="Switch to ${dark?"day":"night"} colors">${dark?"☀ DAY":"☾ NIGHT"}</button>${right}</span>`;
+  $("chips").innerHTML=left+`<span style="display:flex;gap:8px"><button class="chip" id="theme" aria-label="Switch to ${dark?"day":"night"} colors">${dark?"☀ DAY":"☾ NIGHT"}</button>${right}</span>`;
 }
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;renderChips()});
 addEventListener("online",renderChips);addEventListener("offline",renderChips);
@@ -502,7 +503,7 @@ function renderTonight(){
     <div class="trio"><button class="bbtn" data-star="${feat.i}" aria-pressed="${starred(feat)}">${starred(feat)?"★ SAVED":"☆ SAVE"}</button>
       <a class="bbtn" href="${esc(maps(feat))}" target="_blank" rel="noopener">DIRECTIONS</a>
       <button class="bbtn" data-share="${feat.i}">SHARE</button></div>
-    <div class="trio" style="grid-template-columns:1fr 1fr;margin-top:6px"><a class="bbtn redb" href="${esc(feat.tix||g(feat.a+" "+vname(feat)+" New Orleans tickets"))}" target="_blank" rel="noopener">${feat.sold?"RESALE / WAITLIST":"TICKETS"}</a><button class="bbtn" data-s="${feat.i}">MORE + MERCH</button></div></section>`;
+    <div class="trio" style="grid-template-columns:1fr 1fr;margin-top:8px"><a class="bbtn redb" href="${esc(feat.tix||g(feat.a+" "+vname(feat)+" New Orleans tickets"))}" target="_blank" rel="noopener">${feat.sold?"RESALE / WAITLIST":"TICKETS"}</a><button class="bbtn" data-s="${feat.i}">MORE + MERCH</button></div></section>`;
   if(rest.length)h+=`<h3 class="sect osw">${isT?"UP NEXT TONIGHT":"ALSO THIS NIGHT"}</h3>`+rest.map(s=>`<div class="trow"><button data-s="${s.i}">
       <span class="t"><b style="${s.tba?"color:var(--red)":""}">${s.tba?"T.B.A.":hm(s.s)}</b><small>${s.tba?"TIME NOT SET":ap(s.s)}</small></span>
       <span><span class="n">${esc(s.a)}</span><br><span class="v">☆ ${esc(vname(s))}${area(s)?" · "+esc(area(s)):""}${s.sold?" · SOLD OUT":flagged(s)?" · being confirmed":""}</span></span></button>${starBtn(s)}</div>`).join("");
@@ -537,13 +538,13 @@ function renderCal(){
   const groups=[];DAYS.forEach(d=>{if(d.first||!groups.length)groups.push({name:d.grp,days:[]});groups[groups.length-1].days.push(d)});
   const span=g=>{const a=g.days[0],b=g.days[g.days.length-1];return a.mon+" "+a.n+"–"+(a.mon===b.mon?"":b.mon+" ")+b.n};
   const lineup=SHOWS.filter(s=>s.day===st.day).sort(byTime);
-  out.innerHTML=`<div class="cal" style="display:flex;flex-direction:column;gap:6px;max-width:640px;margin:0 auto">${groups.map(g=>`<h3 class="osw" style="margin:8px 0 0;text-align:center;font-size:17px;letter-spacing:.03em"><span style="color:var(--red)">★</span> ${esc(g.name.toUpperCase())} · ${esc(span(g))} <span style="color:var(--red)">★</span></h3>
-    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">${g.days.map(d=>{const c=count(d.id),on=d.id===st.day;
-      return `<button data-d="${d.id}" aria-pressed="${on}" aria-label="${esc(label(d.id))}, ${c} shows" style="min-height:90px;border:2px solid ${on?"var(--red)":"var(--blue)"};background:${on?"var(--red)":c?"var(--tint)":"transparent"};color:${on?"var(--card)":"var(--blue)"};display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 4px">
-      <small class="osw" style="font-size:13px">${esc(d.dow)}</small><b class="slab" style="font-size:30px;line-height:1;color:${on?"var(--card)":"var(--red)"}">${d.n}</b><span style="font:600 11px Archivo,sans-serif">${c?c+(c===1?" SHOW":" SHOWS"):"—"}</span></button>`}).join("")}</div>`).join("")}</div>
-    <section class="lineup" style="margin-top:18px;padding-top:6px;display:flex;flex-direction:column;align-items:center;gap:12px" aria-label="Lineup for ${esc(label(st.day))}"><div class="dbl red" style="width:100%"></div>${nightHead(st.day)}
+  out.innerHTML=`<div class="cal" style="display:flex;flex-direction:column;gap:8px;max-width:640px;margin:0 auto">${groups.map(g=>`<h3 class="osw" style="margin:8px 0 0;text-align:center;font-size:16px;letter-spacing:.04em"><span style="color:var(--red)">★</span> ${esc(g.name.toUpperCase())} · ${esc(span(g))} <span style="color:var(--red)">★</span></h3>
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">${g.days.map(d=>{const c=count(d.id),on=d.id===st.day;
+      return `<button data-d="${d.id}" aria-pressed="${on}" aria-label="${esc(label(d.id))}, ${c} shows" style="min-height:90px;border:2px solid ${on?"var(--red)":"var(--blue)"};background:${on?"var(--red)":c?"var(--tint)":"transparent"};color:${on?"var(--card)":"var(--blue)"};display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 4px">
+      <small class="osw" style="font-size:14px">${esc(d.dow)}</small><b class="slab" style="font-size:34px;line-height:1;color:${on?"var(--card)":"var(--red)"}">${d.n}</b><span style="font:600 11px Archivo,sans-serif">${c?c+(c===1?" SHOW":" SHOWS"):"—"}</span></button>`}).join("")}</div>`).join("")}</div>
+    <section class="lineup" style="margin-top:16px;padding-top:8px;display:flex;flex-direction:column;align-items:center;gap:12px" aria-label="Lineup for ${esc(label(st.day))}"><div class="dbl red" style="width:100%"></div>${nightHead(st.day)}
       ${lineup.length?`<div class="cards" style="width:100%">${lineup.map(s=>card(s,false)).join("")}</div>`:`<p class="empty">No shows posted for this night yet.</p>`}
-      ${lineup.length?`<button class="bbtn solid" id="toGrid" style="padding:0 18px">SEE THIS NIGHT ON THE GRID</button>`:""}
+      ${lineup.length?`<button class="bbtn solid" id="toGrid" style="padding:0 16px">SEE THIS NIGHT ON THE GRID</button>`:""}
     </section>`;
 }
 function clashes(list){
@@ -565,7 +566,7 @@ function renderMine(){
         <div class="links"><a href="${esc(s.tix||g(s.a+" "+vname(s)+" New Orleans tickets"))}" target="_blank" rel="noopener">TICKETS</a><a href="${esc(maps(s))}" target="_blank" rel="noopener">DIRECTIONS</a><button data-ics="${s.i}">ADD TO CALENDAR</button></div></div>
         ${starBtn(s)}</div>`).join("")}</section>`}).join("");
   out.innerHTML=h+`<div class="dbl" style="margin-top:16px"></div><div class="pair"><button class="bbtn solid" id="shareMine">SHARE MY SCHEDULE</button><button class="bbtn" id="icsAll">ADD ALL TO CALENDAR</button></div>
-    <p class="zil" style="text-align:center;font-size:13px;margin:8px 0 0">Saved on this device. No account needed.</p></div>`;
+    <p class="zil" style="text-align:center;font-size:14px;margin:8px 0 0">Saved on this device. No account needed.</p></div>`;
 }
 function renderPlan(){
   if(!wide()){st.view="cal";return render()}
@@ -577,9 +578,9 @@ function renderPlan(){
     const c=vis.filter(s=>s.v===v&&s.day===d.id).sort(byTime);
     return `<div class="c${gs(i)}${dz(d)}">${c.map(s=>`<button class="${starred(s)?"mine":s.sold?"sold":flagged(s)?"rev":""}" data-s="${s.i}"><b>${starred(s)?"★ ":""}${esc(s.a)}</b><small>${s.tba?"T.B.A.":esc(big(s.s))}${s.sold?" · SOLD OUT":""}</small></button>`).join("")}</div>`}).join("")).join("");
   out.innerHTML=`<div class="plan">${filters(true)}<section aria-label="Whole-fest overview">
-    <div class="ptools"><button class="bbtn" id="print">PRINT THE GRID</button><button class="bbtn solid" id="copy">COPY LINK</button></div>
     ${vs.length?`<div class="matrix"><div class="mx" style="grid-template-columns:116px repeat(${DAYS.length},minmax(66px,1fr))">${head}${rows}</div></div>`:`<p class="empty">Nothing matches these filters.</p>`}
-    <p class="pnote">Click any show for tickets, merch and directions. Click a date to open that night's hour-by-hour grid. ★ marks your shows.</p></section></div>`;
+    <div class="pfoot"><p class="pnote">Click any show for tickets, merch and directions. Click a date to open that night's hour-by-hour grid. ★ marks your shows.</p>
+    <div class="ptools"><button class="bbtn" id="print">PRINT THE GRID</button><button class="bbtn solid" id="copy">COPY LINK</button></div></div></section></div>`;
 }
 function render(){
   const v=st.q?"list":st.view;
@@ -613,8 +614,8 @@ function open(i){
     ${p[1]?`<p class="sub" style="margin:0">${esc(p[1])}</p>`:""}
     <p class="osw" style="margin:4px 0 0;font-size:16px">☆ ${esc(vn.toUpperCase())}${area(s)?" ☆ "+esc(area(s).toUpperCase()):""} ☆</p>
     <div class="hr" style="width:60%"></div>
-    <p class="slab" style="margin:0;font-size:22px;line-height:1.1;color:var(--red)">${esc(label(s.day))}</p>
-    <p class="slab" style="margin:0;font-size:18px">${s.tba?"TIME T.B.A.":esc(big(s.s))}</p>
+    <p class="slab" style="margin:0;font-size:20px;line-height:1.1;color:var(--red)">${esc(label(s.day))}</p>
+    <p class="slab" style="margin:0;font-size:20px">${s.tba?"TIME T.B.A.":esc(big(s.s))}</p>
     ${s.pr?`<p class="osw" style="margin:0;font-size:16px;color:var(--red)">${esc(s.pr)}${s.sold?" · SOLD OUT":""}</p>`:s.sold?`<span class="stamp sold">SOLD OUT</span>`:""}
     <div class="badges">${s.srcs.map(x=>`<span class="badge">${esc(SRC[x]||x)}</span>`).join("")}${flagged(s)?`<span class="badge flag">Being confirmed</span>`:""}</div>
     ${s.why.length?`<p class="why">${esc(s.why.join("; "))}</p>`:""}
