@@ -1,14 +1,12 @@
 [
  {
   "venue": "Tipitina's",
-  "state": "error",
+  "state": "needs setup",
   "listings_read": 0,
   "festival_shows": 0,
-  "errors": [
-   "jsonld: HTTP Error 403: Forbidden"
-  ],
+  "errors": [],
   "setup": [
-   "ai: add ANTHROPIC_API_KEY for the AI reader"
+   "ticketmaster: add TICKETMASTER_API_KEY"
   ]
  },
  {
@@ -41,12 +39,10 @@
  },
  {
   "venue": "Republic",
-  "state": "error",
+  "state": "needs setup",
   "listings_read": 0,
   "festival_shows": 0,
-  "errors": [
-   "jsonld: HTTP Error 403: Forbidden"
-  ],
+  "errors": [],
   "setup": [
    "ai: add ANTHROPIC_API_KEY for the AI reader"
   ]
