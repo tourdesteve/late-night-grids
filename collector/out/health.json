@@ -31,7 +31,7 @@
   "venue": "Howlin' Wolf",
   "state": "needs setup",
   "listings_read": 0,
-  "festival_shows": 0,
+  "festival_shows": 1,
   "errors": [],
   "setup": [
    "ticketmaster: add TICKETMASTER_API_KEY"
