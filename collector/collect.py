@@ -179,6 +179,18 @@ def offer_info(offers):
     return price, status, url
 
 
+def performer_links(ev):
+    """[(performer name, url)] from an event's performer data: its own site and sameAs links."""
+    perf = ev.get("performer") or []
+    out = []
+    for p in perf if isinstance(perf, list) else [perf]:
+        if not isinstance(p, dict):
+            continue
+        urls = [p.get("url")] + (p.get("sameAs") if isinstance(p.get("sameAs"), list) else [p.get("sameAs")])
+        out += [(str(p.get("name") or ""), u) for u in urls if isinstance(u, str) and u.startswith("http")]
+    return out
+
+
 def read_jsonld(src, fx, tz):
     pages = [src["url"]]
     if src.get("follow"):
@@ -203,7 +215,7 @@ def read_jsonld(src, fx, tz):
                     continue
                 loc = ev.get("location") or {}
                 loc = loc[0] if isinstance(loc, list) and loc else loc
-                out.append(dict(artist=html.unescape(ev.get("name", "")).strip(),
+                out.append(dict(artist=html.unescape(ev.get("name", "")).strip(), links=performer_links(ev),
                                 start=parse_dt(ev.get("startDate"), tz), end=parse_dt(ev.get("endDate"), tz),
                                 price=price, status=status, tickets=turl or ev.get("url", ""),
                                 venue_hint=(loc.get("name", "") if isinstance(loc, dict) else ""),
@@ -251,7 +263,9 @@ def read_ticketmaster(src, fx, tz, cfg):
         code = ev.get("dates", {}).get("status", {}).get("code", "")
         if code in ("cancelled", "postponed"):
             continue
-        out.append(dict(artist=ev.get("name", ""), start=start, end=None,
+        links = [(at.get("name", ""), h.get("url", "")) for at in ev.get("_embedded", {}).get("attractions", [])
+                 for h in (at.get("externalLinks", {}).get("homepage") or []) if h.get("url", "").startswith("http")]
+        out.append(dict(artist=ev.get("name", ""), start=start, end=None, links=links,
                         price=("$%g" % pr) if pr else "", status="sold" if code == "offsale" else "",
                         tickets=ev.get("url", ""), venue_hint="", source="ticketing", url="ticketmaster"))
     return out
@@ -831,9 +845,66 @@ def find_artist(amap, billed):
     return amap.get(best, {})
 
 
-def write_out(shows, review, cfg, venues, artists, outdir, sample=False, found=None):
+def find_new_merch(shows, raw, artists, found, fx, outdir, every_days=7):
+    """Merch for newly listed bands that aren't in artists.json. Their website
+    comes from the listing itself (the venue's performer data or Ticketmaster's
+    artist homepage); the page must name the band, so a lapsed domain that now
+    points somewhere else is never linked. Results are cached in
+    merch_found.json and rechecked every week."""
+    amap = artist_links(artists, found)
+    hints = {}
+    for r in raw:
+        for name, u in r.get("links") or []:
+            hints.setdefault(aname(clean_title(r.get("artist", ""))), []).append((name, u))
+    path = os.path.join(outdir, "merch_found.json")
+    cache = {}
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            cache = json.load(f)
+    now, out = datetime.now(), {}
+    for s in shows:
+        key_ = aname(s["artist"])
+        if key_ in out or any(find_artist(amap, s["artist"]).values()):
+            continue
+        old = cache.get(key_)
+        if old and not fx.fixtures and now - datetime.fromisoformat(old["checked"]) < timedelta(days=every_days):
+            out[key_] = old
+            continue
+        res = {"name": s["artist"], "site": "", "merch": "", "bandcamp": "", "checked": now.isoformat(timespec="minutes")}
+        for pname, u in hints.get(key_, []):
+            host = urllib.parse.urlparse(u).netloc.replace("www.", "")
+            if host.endswith("bandcamp.com") and host != "bandcamp.com":
+                res["bandcamp"] = res["bandcamp"] or f"https://{host}"
+                continue
+            if NOT_STORES.search(host) or res["site"]:
+                continue
+            try:
+                body = fx.get(u)
+            except Exception:
+                try:
+                    body = fx.render(u)
+                except Exception as e:
+                    print(f"  ! merch: can't open {u}: {e}", file=sys.stderr)
+                    continue
+            who = aname(pname or s["artist"])
+            if who and who not in aname(page_text(body, u)):
+                print(f"  ! merch: {u} doesn't mention {pname or s['artist']}; not linking it", file=sys.stderr)
+                continue
+            got = merch_links(body, u)
+            res.update(site=u, merch=got["merch"], bandcamp=res["bandcamp"] or got["bandcamp"])
+        if res["merch"] or res["bandcamp"]:
+            print(f"- merch for new band {s['artist']}: {res['merch'] or res['bandcamp']}", file=sys.stderr)
+        out[key_] = res
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(out, f, indent=1, ensure_ascii=False)
+    return out
+
+
+def write_out(shows, review, cfg, venues, artists, outdir, sample=False, found=None, new_merch=None):
     os.makedirs(outdir, exist_ok=True)
     amap = artist_links(artists, found or {})
+    for k, v in (new_merch or {}).items():  # artists.json and the watchlist win
+        amap.setdefault(k, {"merch": v.get("merch", ""), "bandcamp": v.get("bandcamp", "")})
     shows.sort(key=lambda s: (s["night"], s["venue"], s["s"]))
     doc = {
         "generated": datetime.now(ZoneInfo(cfg["timezone"])).isoformat(timespec="minutes"),
@@ -890,7 +961,12 @@ def cmd_run(a):
     shows = apply_overrides(shows, cfg, os.path.join(CONF, "overrides.csv"))
     os.makedirs(a.out, exist_ok=True)
     found = {r["name"]: r for r in watch_report if r.get("kind") == "artist"}
-    write_out(shows, review, cfg, venues, artists, a.out, sample=bool(a.fixtures), found=found)
+    fx2 = Fetcher(a.fixtures)
+    try:
+        new_merch = find_new_merch(shows, raw, artists, found, fx2, a.out)
+    finally:
+        fx2.close()
+    write_out(shows, review, cfg, venues, artists, a.out, sample=bool(a.fixtures), found=found, new_merch=new_merch)
     with open(cache_path, "w", encoding="utf-8") as f:  # keep only pages seen this run
         json.dump({h: r for h, r in fx.ai_cache.items() if h in fx.ai_used}, f, indent=1)
     report_health(health, shows, venues, a.out)

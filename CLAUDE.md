@@ -16,7 +16,7 @@ A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weeke
 - `sw.js`, `manifest.webmanifest`, `icons/`: offline support and Add to Home Screen. The workflow copies them into the Pages site. The artwork is original: never use the Tipitina's name, logo or poster art, or artist photos.
 - `collector/collect.py`: the collector (stdlib plus optional Playwright). `python3 collector/collect.py run --out collector/out`
 - `collector/venues.json`: venues and their sources (`jsonld` with `follow`, `squarespace`, `ticketmaster` (needs `venue_id`), `ai`, `fallback: ai`, `render: true`)
-- `collector/artists.json`: watchlist of artists (`site`, optional `tour`, `merch`, `bandcamp`) and promoters (`url`, `follow` regex)
+- `collector/artists.json`: watchlist of artists (`site`, optional `tour`, `merch`, `bandcamp`, `aliases`) and promoters (`url`, `follow` regex). Merch: a link set here wins; otherwise the collector reads the store and Bandcamp links from the band's homepage (`merch_links`). Bands not on the list get merch from their listing's own links (JSON-LD performer url/sameAs, Ticketmaster attraction homepage), only if that page names the band (guards lapsed domains); cached in `out/merch_found.json`, rechecked weekly (`find_new_merch`). Billings like "X & Friends perform …" match X. squirrelnutzippers.com redirects to an unrelated site: never link it.
 - `collector/overrides.csv`: the owner's corrections, which always win (`add`, `fix`, `ok`, `hide`)
 - `collector/config.json`: dates, skip words, `ai_model`, `watch_every_hours`
 - `collector/out/`: run outputs committed by CI: `shows.json`, `review.csv`, `health.json`, `watch.json`, `ai_cache.json`, `watch_state.json`
@@ -53,6 +53,7 @@ A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weeke
 
 ## Log
 
+- 2026-12-22: Merch buttons go to each band's official store (read from band sites, verified stores for The Motet, MMW, Little Feat; Bandcamp fallback). New bands get merch automatically from their listings.
 - 2026-12-22: Poster-accurate restyle plus dark mode (night print palette). New Tonight, My Shows and Whole Fest views, filters, What's New, share, calendar export, print, offline install. Design canvas rows D and E.
 
 - 2026-12-22: latenightgrids.com connected (GoDaddy DNS + Pages custom domain + HTTPS). Domain bought (GoDaddy, 3 yr). Show-card redesign plus Calendar view live. Watchlist (35 artists, 3 promoters) plus headless rendering. "Time TBA" shows. AI key added. Hub doc and this file created.

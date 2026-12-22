@@ -43,7 +43,10 @@ put("https://tipitinas.com/calendar/", "tips_calendar.html",
 put(tw + "galactic-tipitinas-tickets/1001", "tw_1001.html",
     ld(ev("Galactic - Tickets", "2027-04-22T22:00:00-05:00", "2027-04-23T01:30:00-05:00", 45, sold=True, url=tw + "galactic-tipitinas-tickets/1001")))
 put(tw + "dumpstaphunk-tipitinas-tickets/1002", "tw_1002.html",
-    ld(ev("Dumpstaphunk w/ Special Guests", "2027-04-24T01:00:00-05:00", None, 40, url=tw + "dumpstaphunk-tipitinas-tickets/1002")))
+    ld(dict(ev("Dumpstaphunk w/ Special Guests", "2027-04-24T01:00:00-05:00", None, 40, url=tw + "dumpstaphunk-tipitinas-tickets/1002"),
+            performer={"@type": "MusicGroup", "name": "Dumpstaphunk", "url": "https://lapsed.test/"})))
+# a lapsed band domain that now shows something else: must not be linked
+put("https://lapsed.test/", "lapsed_home.html", "<h1>Big casino bonus</h1><a href='/shop'>Shop</a>")
 put(tw + "trivia-night-tickets/1003", "tw_1003.html", ld(ev("Trivia Night", "2027-04-27T19:00:00-05:00", None, 0)))
 put(tw + "shakey-graves-tickets/1004", "tw_1004.html", ld(ev("Shakey Graves", "2026-12-02T20:00:00-06:00", None, 35)))
 
@@ -82,7 +85,12 @@ put("https://www.dbaneworleans.com/shows", "dba_squarespace.json", {"upcoming": 
 # Maple Leaf: one event posted with a date but no time
 put("https://www.mapleleafbar.com/", "maple.html",
     ld({"@context": "https://schema.org", "@type": "Event", "name": "Rebirth Brass Band", "startDate": "2027-04-27",
-        "location": {"@type": "Place", "name": "Maple Leaf Bar"}}))
+        "location": {"@type": "Place", "name": "Maple Leaf Bar"},
+        "performer": {"@type": "MusicGroup", "name": "Rebirth Brass Band", "url": "https://rebirth.test/",
+                      "sameAs": ["https://www.facebook.com/rebirth", "https://rebirthbrass.bandcamp.com"]}}))
+# a new band's site, found through the listing: has a store link
+put("https://rebirth.test/", "rebirth_home.html",
+    "<h1>Rebirth Brass Band</h1><a href='https://store.rebirth.test/'>Store</a>")
 
 # Bandsintown artist feeds
 bit = "https://rest.bandsintown.com/artists/"
@@ -133,7 +141,10 @@ put("https://republicnola.com/calendar/upcoming-shows/", "repub.html",
     '<a href="https://republicnola.com/event/rebirth-soul-rebels/">Rebirth &amp; Soul Rebels</a>')
 put("https://republicnola.com/event/rebirth-soul-rebels/", "repub_1.html",
     ld(ev("Rebirth &amp; Soul Rebels", "2027-04-23T23:00:00-05:00", "2027-04-24T02:00:00-05:00", 35, loc="Republic NOLA",
-          url="https://www.tixr.com/groups/republic/events/rebirth-soul-rebels-1")))
+          url="https://www.tixr.com/groups/republic/events/rebirth-soul-rebels-1")
+       | {"performer": [{"@type": "MusicGroup", "name": "The Soul Rebels", "url": "https://lapsed.test/"},
+                        {"@type": "MusicGroup", "name": "Rebirth Brass Band", "url": "https://rebirth.test/",
+                         "sameAs": ["https://www.facebook.com/rebirth", "https://rebirthbrass.bandcamp.com"]}]}))
 
 with open(os.path.join(D, "index.json"), "w") as f:
     json.dump(idx, f, indent=1)

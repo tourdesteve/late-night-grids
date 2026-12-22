@@ -38,6 +38,16 @@ try:
 except FileNotFoundError:
     print("No watchlist results this run.")
 
+try:
+    with open(os.path.join(out, "merch_found.json"), encoding="utf-8") as f:
+        nm = json.load(f)
+    hit = [v for v in nm.values() if v.get("merch") or v.get("bandcamp")]
+    print(f"\nNew bands (not on the watchlist): merch found for {len(hit)} of {len(nm)} from their listings' links.")
+    for v in hit:
+        print(f"- {v['name']}: {v.get('merch') or v.get('bandcamp')}")
+except FileNotFoundError:
+    pass
+
 print("\n## Needs review\n")
 try:
     with open(os.path.join(out, "review.csv"), newline="", encoding="utf-8") as f:
