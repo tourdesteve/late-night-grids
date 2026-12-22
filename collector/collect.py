@@ -227,7 +227,8 @@ def mentions_date(text, night):
 
 
 PRICE_WORDS = re.compile(r"\b(ga|general admission|adv(?:ance)?|tickets?|price|admission|cover|(?:at the )?door|day of(?: show)?)\b", re.I)
-NOT_TICKET = re.compile(r"\b(vip|table|bottle|parking|meet|fee|minimum|gift|merch|dinner|save|off)\b", re.I)
+NOT_TICKET = re.compile(r"\b(vip|table|bottle|parking|meet|fee|minimum|gift|merch|dinner|save|off|"
+                        r"(?:from|of) (?:every|each)|goes? to|proceeds|donat\w+|benefit\w*|charit\w+)\b", re.I)
 
 
 def page_price(text):
@@ -237,7 +238,7 @@ def page_price(text):
     for i, line in enumerate(lines):
         for m in re.finditer(r"\$\s?(\d{1,3}(?:\.\d\d)?)(?![\d,])", line):
             near = " ".join(lines[max(0, i - 1):i + 1])[-120 - len(line):]
-            if PRICE_WORDS.search(near) and not NOT_TICKET.search(near):
+            if float(m.group(1)) >= 5 and PRICE_WORDS.search(near) and not NOT_TICKET.search(near):
                 found.append((float(m.group(1)), bool(re.search(r"\bdoor\b", line, re.I))))
     if not found:
         return ""

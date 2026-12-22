@@ -73,7 +73,8 @@ class Tickets(unittest.TestCase):
 
     def test_prices(self):
         for text, want in (("GA\n$52.50", "$52.50"), ("Tickets: $20 advance, $25 day of show", "$20"), ("$20 at the door", "$20 at the door"),
-                           ("VIP table\n$500", ""), ("Bottle service $250", ""), ("Save $10 on drinks", ""), ("Raised $25,000", ""), ("no price", "")):
+                           ("VIP table\n$500", ""), ("Bottle service $250", ""), ("Save $10 on drinks", ""), ("Raised $25,000", ""), ("$1 from every ticket sold goes to Eddie's Hugs.", ""),
+                           ("$10 of each ticket is donated", ""), ("no price", "")):
             self.assertEqual(c.page_price(text), want, text)
 
     def test_on_sale_time(self):
