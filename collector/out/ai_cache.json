@@ -33,5 +33,18 @@
  "8f11b03dfcd22dfd": [],
  "ff195721f5f76ba4": [],
  "40722970d4996ebf": [],
- "c82671c6c1f3be17": []
+ "c82671c6c1f3be17": [],
+ "d36a30546fc25eaf": [],
+ "d22a534f06b2802b": [
+  {
+   "artist": "LF & Friends Perform Waiting for Columbus: The Last Farewell Tour",
+   "venue": "Orpheum Theater",
+   "date": "2027-04-30",
+   "start": null,
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "ticket_url": null
+  }
+ ]
 }

@@ -233,6 +233,48 @@
   "status": "no New Orleans dates",
   "error": ""
  },
+ "artist:Medeski, Martin & Wood": {
+  "checked": "2026-12-22T15:19-06:00",
+  "rows": [],
+  "status": "no festival-week dates",
+  "error": "",
+  "links": {
+   "merch": "https://www.hellomerch.com/collections/medeski-martin-wood",
+   "bandcamp": ""
+  }
+ },
+ "artist:Little Feat": {
+  "checked": "2026-12-22T15:19-06:00",
+  "rows": [
+   {
+    "artist": "LF & Friends Perform Waiting for Columbus: The Last Farewell Tour",
+    "venue": "Orpheum Theater",
+    "date": "2027-04-30",
+    "start": null,
+    "end": null,
+    "price": null,
+    "sold_out": false,
+    "ticket_url": null,
+    "_url": "https://www.littlefeat.net/tour"
+   }
+  ],
+  "status": "found shows",
+  "error": "",
+  "links": {
+   "merch": "https://shop.themerchcollective.com/collections/little-feat",
+   "bandcamp": ""
+  }
+ },
+ "artist:Grahame Lesh": {
+  "checked": "2026-12-22T15:19-06:00",
+  "rows": [],
+  "status": "no New Orleans dates",
+  "error": "",
+  "links": {
+   "merch": "",
+   "bandcamp": "https://grahamelesh.bandcamp.com"
+  }
+ },
  "promoter:Nolafunk Series During Jazz Fest": {
   "checked": "2026-12-22T11:20-06:00",
   "rows": [],
