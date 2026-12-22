@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T17:52-06:00",
+ "generated": "2026-12-22T17:55-06:00",
  "sample": false,
  "days": [
   {
@@ -367,7 +367,7 @@
    "end": 1410,
    "end_estimated": true,
    "time_tba": false,
-   "price": "$1",
+   "price": "",
    "status": "",
    "on_sale": "",
    "tickets": "https://www.ticketmaster.com/moe-new-orleans-louisiana-04-30-2027/event/1B00653C09C4C4EC",
