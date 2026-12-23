@@ -52,7 +52,31 @@
  "f0f5390663fe040b": [],
  "ddc2c98af9188e37": [],
  "25a13a67ab4c8cb7": [],
- "7e80becaba45ba84": [
+ "e23fccc5f5838a23": [
+  {
+   "artist": "Daniel Donato's Cosmic NOLA",
+   "date": "2027-04-29",
+   "start": "22:00",
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": "https://www.ticketmaster.com/daniel-donatos-cosmic-nola-new-orleans-louisiana-04-29-2027/event/1B006553BB2AE0A5"
+  },
+  {
+   "artist": "moe.",
+   "date": "2027-04-30",
+   "start": "21:00",
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": "https://www.ticketmaster.com/moe-new-orleans-louisiana-04-30-2027/event/1B00653C09C4C4EC"
+  }
+ ],
+ "c92a8668aae82fa3": [],
+ "8a9796525d481395": [],
+ "cb2b23128089e835": [
   {
    "artist": "Squirrel Nut Zippers",
    "date": "2027-04-23",
@@ -84,28 +108,58 @@
    "ticket_url": "https://www.tixr.com/groups/republic/events/dead-feat-217452"
   }
  ],
- "e23fccc5f5838a23": [
+ "753623f6b17538ce": [],
+ "22e9da53b4ddf938": [],
+ "81bac724bfec8d2d": [],
+ "65d8fdc37912840a": [],
+ "e8a3325cee107ff8": [],
+ "f4dc9a05b4a0dc91": [],
+ "fe9bd68dde6c1812": [],
+ "f696a423559c99bd": [],
+ "9fced89b06b9745f": [],
+ "c2739ffb947b1885": [],
+ "ff22b4cab86a0630": [],
+ "b9522f414de01b33": [],
+ "24c6e48d007cf591": [
   {
-   "artist": "Daniel Donato's Cosmic NOLA",
-   "date": "2027-04-29",
-   "start": "22:00",
+   "artist": "Pimps of Joytime",
+   "venue": null,
+   "date": "2027-05-02",
+   "start": null,
    "end": null,
    "price": null,
    "sold_out": false,
    "on_sale": null,
-   "ticket_url": "https://www.ticketmaster.com/daniel-donatos-cosmic-nola-new-orleans-louisiana-04-29-2027/event/1B006553BB2AE0A5"
-  },
-  {
-   "artist": "moe.",
-   "date": "2027-04-30",
-   "start": "21:00",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.ticketmaster.com/moe-new-orleans-louisiana-04-30-2027/event/1B00653C09C4C4EC"
+   "ticket_url": null
   }
  ],
- "c92a8668aae82fa3": [],
- "8a9796525d481395": []
+ "41141633ebf65603": [],
+ "eee02293f521d6e3": [],
+ "e5fc5dabef32cfb2": [],
+ "5017523a0b731c2b": [],
+ "f35b0f4f2824fb90": [
+  {
+   "artist": "LF & Friends Perform Waiting for Columbus",
+   "venue": "Orpheum Theater",
+   "date": "2027-04-30",
+   "start": null,
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": null
+  }
+ ],
+ "6118a5a69fc8a1cd": [],
+ "dd528f5b15e57d10": [],
+ "262661d6dc366b05": [],
+ "fb251ebe1c0e1474": [],
+ "2d5265d121c5f199": [],
+ "4632c30a63487817": [],
+ "f6f6d39dc34c8cc5": [],
+ "336daa1048186495": [],
+ "d7f578235538a02c": [],
+ "fb4caaca771cb6bb": [],
+ "711b70bf8f3834ef": [],
+ "a66c6389259241b1": []
 }
