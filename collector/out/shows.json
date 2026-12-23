@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T17:55-06:00",
+ "generated": "2026-12-22T18:15-06:00",
  "sample": false,
  "days": [
   {
@@ -424,6 +424,724 @@
    "time_tba": true,
    "why": "unlisted",
    "seen": "2026-12-22T16:50-06:00"
+  }
+ ],
+ "artists": [
+  {
+   "n": "Alejandro Escovedo",
+   "al": []
+  },
+  {
+   "n": "Anders Osborne",
+   "al": []
+  },
+  {
+   "n": "The Avett Brothers",
+   "al": []
+  },
+  {
+   "n": "The B-52s",
+   "al": []
+  },
+  {
+   "n": "Baha Men",
+   "al": []
+  },
+  {
+   "n": "BeauSoleil",
+   "al": []
+  },
+  {
+   "n": "The Bends",
+   "al": []
+  },
+  {
+   "n": "Better Than Ezra",
+   "al": []
+  },
+  {
+   "n": "Big Chief Monk Boudreaux",
+   "al": []
+  },
+  {
+   "n": "Big Freedia",
+   "al": []
+  },
+  {
+   "n": "Big Sam's Funky Nation",
+   "al": [
+    "Big Sam"
+   ]
+  },
+  {
+   "n": "Bishop Paul S. Morton",
+   "al": []
+  },
+  {
+   "n": "Bobby Rush",
+   "al": []
+  },
+  {
+   "n": "Bonerama",
+   "al": []
+  },
+  {
+   "n": "Brandi Carlile",
+   "al": []
+  },
+  {
+   "n": "Buddy Guy",
+   "al": []
+  },
+  {
+   "n": "Buffalo Traffic Jam",
+   "al": []
+  },
+  {
+   "n": "C.J. Chenier",
+   "al": []
+  },
+  {
+   "n": "Carmen Lundy",
+   "al": []
+  },
+  {
+   "n": "Cha Wa",
+   "al": []
+  },
+  {
+   "n": "Chaka Khan",
+   "al": []
+  },
+  {
+   "n": "Charles Lloyd",
+   "al": []
+  },
+  {
+   "n": "Charlie Gabriel",
+   "al": []
+  },
+  {
+   "n": "Chief Adjuah",
+   "al": []
+  },
+  {
+   "n": "Chris Thomas King",
+   "al": []
+  },
+  {
+   "n": "Christian McBride",
+   "al": []
+  },
+  {
+   "n": "Cimafunk",
+   "al": []
+  },
+  {
+   "n": "The Clark Sisters",
+   "al": []
+  },
+  {
+   "n": "Corey Henry & Treme Funktet",
+   "al": []
+  },
+  {
+   "n": "Cory Wong",
+   "al": []
+  },
+  {
+   "n": "Cowboy Mouth",
+   "al": []
+  },
+  {
+   "n": "Cyril Neville",
+   "al": []
+  },
+  {
+   "n": "Cécile McLorin Salvant",
+   "al": []
+  },
+  {
+   "n": "Daniel Donato",
+   "al": []
+  },
+  {
+   "n": "Dave Holland",
+   "al": []
+  },
+  {
+   "n": "Davell Crawford",
+   "al": []
+  },
+  {
+   "n": "Deacon John",
+   "al": []
+  },
+  {
+   "n": "Delfeayo Marsalis",
+   "al": []
+  },
+  {
+   "n": "Dirty Dozen Brass Band",
+   "al": []
+  },
+  {
+   "n": "Dogo du Togo",
+   "al": []
+  },
+  {
+   "n": "Donald Harrison",
+   "al": []
+  },
+  {
+   "n": "Dragon Smoke",
+   "al": []
+  },
+  {
+   "n": "Drezus",
+   "al": []
+  },
+  {
+   "n": "Dumpstaphunk",
+   "al": []
+  },
+  {
+   "n": "Dwayne Dopsie",
+   "al": []
+  },
+  {
+   "n": "Eric Krasno",
+   "al": []
+  },
+  {
+   "n": "Eric Lindell",
+   "al": []
+  },
+  {
+   "n": "Foo Fighters",
+   "al": []
+  },
+  {
+   "n": "Fred Wesley",
+   "al": []
+  },
+  {
+   "n": "Galactic",
+   "al": []
+  },
+  {
+   "n": "Geno Delafose",
+   "al": []
+  },
+  {
+   "n": "George Porter Jr.",
+   "al": [
+    "George Porter"
+   ]
+  },
+  {
+   "n": "Goose",
+   "al": []
+  },
+  {
+   "n": "Gov't Mule",
+   "al": []
+  },
+  {
+   "n": "Grahame Lesh",
+   "al": []
+  },
+  {
+   "n": "Gregory Porter",
+   "al": []
+  },
+  {
+   "n": "Gwen Stefani",
+   "al": []
+  },
+  {
+   "n": "Hans Williams",
+   "al": []
+  },
+  {
+   "n": "Imagination Movers",
+   "al": []
+  },
+  {
+   "n": "Irma Thomas",
+   "al": []
+  },
+  {
+   "n": "Ivan Neville",
+   "al": []
+  },
+  {
+   "n": "Jack Johnson",
+   "al": []
+  },
+  {
+   "n": "Jack White",
+   "al": []
+  },
+  {
+   "n": "James Andrews",
+   "al": []
+  },
+  {
+   "n": "James Taylor",
+   "al": []
+  },
+  {
+   "n": "Jelly Joseph",
+   "al": []
+  },
+  {
+   "n": "Jimmy Buffett's Coral Reefer Band",
+   "al": []
+  },
+  {
+   "n": "Joe Russo's Almost Dead",
+   "al": [
+    "JRAD"
+   ]
+  },
+  {
+   "n": "John Boutté",
+   "al": []
+  },
+  {
+   "n": "John Mooney",
+   "al": []
+  },
+  {
+   "n": "John Oates",
+   "al": []
+  },
+  {
+   "n": "John P. Kee",
+   "al": []
+  },
+  {
+   "n": "John Scofield",
+   "al": []
+  },
+  {
+   "n": "Jon Cleary",
+   "al": []
+  },
+  {
+   "n": "Jourdan Thibodeaux",
+   "al": []
+  },
+  {
+   "n": "Juvenile",
+   "al": []
+  },
+  {
+   "n": "Karina Rykman",
+   "al": []
+  },
+  {
+   "n": "Karl Denson's Tiny Universe",
+   "al": [
+    "Karl Denson",
+    "KDTU"
+   ]
+  },
+  {
+   "n": "Keb' Mo'",
+   "al": []
+  },
+  {
+   "n": "Kenny Neal",
+   "al": []
+  },
+  {
+   "n": "Kermit Ruffins",
+   "al": []
+  },
+  {
+   "n": "Khruangbin",
+   "al": []
+  },
+  {
+   "n": "Kobo Town",
+   "al": []
+  },
+  {
+   "n": "La Excelencia",
+   "al": []
+  },
+  {
+   "n": "Lalah Hathaway",
+   "al": []
+  },
+  {
+   "n": "Larkin Poe",
+   "al": []
+  },
+  {
+   "n": "Leela James",
+   "al": []
+  },
+  {
+   "n": "Lena Prima",
+   "al": []
+  },
+  {
+   "n": "Leo Nocentelli",
+   "al": []
+  },
+  {
+   "n": "Lettuce",
+   "al": []
+  },
+  {
+   "n": "Leyla McCalla",
+   "al": []
+  },
+  {
+   "n": "Little Feat",
+   "al": []
+  },
+  {
+   "n": "Little Freddie King",
+   "al": []
+  },
+  {
+   "n": "LL Cool J",
+   "al": []
+  },
+  {
+   "n": "Lost Bayou Ramblers",
+   "al": []
+  },
+  {
+   "n": "Luciano",
+   "al": []
+  },
+  {
+   "n": "Maggie Koerner",
+   "al": []
+  },
+  {
+   "n": "Maggie Rose",
+   "al": []
+  },
+  {
+   "n": "Mamadou Diabaté",
+   "al": []
+  },
+  {
+   "n": "Mannie Fresh",
+   "al": []
+  },
+  {
+   "n": "Manuel Turizo",
+   "al": []
+  },
+  {
+   "n": "Marc Broussard",
+   "al": []
+  },
+  {
+   "n": "Marco Benevento",
+   "al": []
+  },
+  {
+   "n": "Marcus King",
+   "al": []
+  },
+  {
+   "n": "Matchbox Twenty",
+   "al": []
+  },
+  {
+   "n": "Medeski, Martin & Wood",
+   "al": [
+    "Medeski Martin and Wood",
+    "MMW"
+   ]
+  },
+  {
+   "n": "The Meters",
+   "al": []
+  },
+  {
+   "n": "Mike Zito",
+   "al": []
+  },
+  {
+   "n": "Molly Tuttle",
+   "al": []
+  },
+  {
+   "n": "The Motet",
+   "al": []
+  },
+  {
+   "n": "MudKings",
+   "al": []
+  },
+  {
+   "n": "Natu Camara",
+   "al": []
+  },
+  {
+   "n": "Naughty Professor",
+   "al": []
+  },
+  {
+   "n": "New Breed Brass Band",
+   "al": []
+  },
+  {
+   "n": "Nicholas Payton",
+   "al": []
+  },
+  {
+   "n": "Noah Kahan",
+   "al": []
+  },
+  {
+   "n": "Omari Neville",
+   "al": []
+  },
+  {
+   "n": "Pell",
+   "al": []
+  },
+  {
+   "n": "Pimps of Joytime",
+   "al": []
+  },
+  {
+   "n": "PJ Morton",
+   "al": []
+  },
+  {
+   "n": "Pokey LaFarge",
+   "al": []
+  },
+  {
+   "n": "Preservation Hall Jazz Band",
+   "al": []
+  },
+  {
+   "n": "The Radiators",
+   "al": []
+  },
+  {
+   "n": "Rebirth Brass Band",
+   "al": []
+  },
+  {
+   "n": "The Red Clay Strays",
+   "al": []
+  },
+  {
+   "n": "The Revivalists",
+   "al": []
+  },
+  {
+   "n": "Rickie Lee Jones",
+   "al": []
+  },
+  {
+   "n": "River Eckert",
+   "al": []
+  },
+  {
+   "n": "Robert Glasper",
+   "al": []
+  },
+  {
+   "n": "Robin Barnes",
+   "al": []
+  },
+  {
+   "n": "Rockin' Dopsie Jr.",
+   "al": []
+  },
+  {
+   "n": "Rodney Crowell",
+   "al": []
+  },
+  {
+   "n": "Ronnie Lamarque",
+   "al": []
+  },
+  {
+   "n": "The Rumble",
+   "al": []
+  },
+  {
+   "n": "Sally Baby's Silver Dollars",
+   "al": []
+  },
+  {
+   "n": "Samantha Fish",
+   "al": []
+  },
+  {
+   "n": "Savoy Family Cajun Band",
+   "al": []
+  },
+  {
+   "n": "Sean Ardoin",
+   "al": []
+  },
+  {
+   "n": "Sensational Barnes Brothers",
+   "al": []
+  },
+  {
+   "n": "Shaggy",
+   "al": []
+  },
+  {
+   "n": "Shamarr Allen",
+   "al": []
+  },
+  {
+   "n": "Sheila E.",
+   "al": []
+  },
+  {
+   "n": "Snarky Puppy",
+   "al": []
+  },
+  {
+   "n": "Son Rompe Pera",
+   "al": []
+  },
+  {
+   "n": "Sonny Landreth",
+   "al": []
+  },
+  {
+   "n": "SOUL Brass",
+   "al": []
+  },
+  {
+   "n": "The Soul Rebels",
+   "al": []
+  },
+  {
+   "n": "Soulive",
+   "al": []
+  },
+  {
+   "n": "Squirrel Nut Zippers",
+   "al": []
+  },
+  {
+   "n": "Stanton Moore",
+   "al": []
+  },
+  {
+   "n": "STS9",
+   "al": [
+    "Sound Tribe Sector 9"
+   ]
+  },
+  {
+   "n": "Sweet Crude",
+   "al": []
+  },
+  {
+   "n": "T.I.",
+   "al": []
+  },
+  {
+   "n": "Tab Benoit",
+   "al": []
+  },
+  {
+   "n": "Tank and the Bangas",
+   "al": []
+  },
+  {
+   "n": "Terence Blanchard",
+   "al": []
+  },
+  {
+   "n": "Tinsley Ellis",
+   "al": []
+  },
+  {
+   "n": "Tony Hall",
+   "al": []
+  },
+  {
+   "n": "Tonya Boyd-Cannon",
+   "al": []
+  },
+  {
+   "n": "Train",
+   "al": []
+  },
+  {
+   "n": "Trampled by Turtles",
+   "al": []
+  },
+  {
+   "n": "Trombone Shorty & Orleans Avenue",
+   "al": [
+    "Trombone Shorty"
+   ]
+  },
+  {
+   "n": "Trout Fishing in America",
+   "al": []
+  },
+  {
+   "n": "Tuba Skinny",
+   "al": []
+  },
+  {
+   "n": "Valerie June",
+   "al": []
+  },
+  {
+   "n": "The War on Drugs",
+   "al": []
+  },
+  {
+   "n": "Warren Haynes",
+   "al": []
+  },
+  {
+   "n": "The Who",
+   "al": []
+  },
+  {
+   "n": "Widespread Panic",
+   "al": []
+  },
+  {
+   "n": "The Womack Sisters",
+   "al": []
+  },
+  {
+   "n": "Wyclef Jean",
+   "al": []
+  },
+  {
+   "n": "Yeison Landero",
+   "al": []
+  },
+  {
+   "n": "Zachary Richard",
+   "al": []
+  },
+  {
+   "n": "Zigaboo Modeliste",
+   "al": []
+  },
+  {
+   "n": "The Zion Harmonizers",
+   "al": []
   }
  ]
 }
