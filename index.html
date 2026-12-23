@@ -111,6 +111,7 @@ input::placeholder{color:var(--muted)}
 .hr{width:100%;height:1.5px;background:var(--blue);margin:8px 0}
 /* filters */
 .fbar{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;align-items:center}
+@media(min-width:761px){.fbar{flex-wrap:wrap;justify-content:center}.fsep{display:none}}
 .fchip{flex:none;min-height:36px;border:2px solid var(--blue);border-radius:999px;padding:2px 12px;background:transparent;color:var(--blue);font:700 14px Oswald,Impact,sans-serif;letter-spacing:.04em;white-space:nowrap}
 .fchip[aria-pressed=true]{background:var(--blue);color:var(--card)}
 .fsep{flex:none;width:1.5px;align-self:stretch;background:var(--rule);margin:4px 4px}
@@ -328,6 +329,7 @@ html:has(.pg){scroll-padding-top:100px}
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;font-weight:600;margin:16px 0 0}
 .legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:8px;background:var(--red)}
 .legend .d{background:transparent;border:2px dashed var(--blue)}
+.none a,.empty a,.mx .vn a{color:inherit}
 .legend .s{background:var(--soldA)}
 .note{font-size:14px;margin:12px 0 0}
 footer{margin-top:24px;text-align:center}
@@ -421,6 +423,7 @@ footer .stars{color:var(--red);letter-spacing:.4em}
   <footer>
     <div class="dbl red"></div>
     <div class="stars">★ ★ ★</div>
+    <a class="flink" id="report" target="_blank" rel="noopener" hidden>TELL US ABOUT A SHOW</a>
     <button class="flink" id="installLink" hidden>ADD LATE NIGHT GRIDS TO YOUR HOME SCREEN</button>
     <p class="note">Shows are collected automatically from venue calendars, ticketing sites, artists and promoters. Check the venue before you go. Not affiliated with the New Orleans Jazz &amp; Heritage Festival.</p>
   </footer>
@@ -451,7 +454,7 @@ const ap=m=>Math.floor(m/60)%24>=12?"P.M.":"A.M.";
 const big=m=>hm(m)+" "+ap(m);
 const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 const wide=()=>innerWidth>760;
-let DAYS=[],VEN={},SHOWS=[],GEN="",NEWS=[];
+let DAYS=[],VEN={},SHOWS=[],GEN="",NEWS=[],REPORT="";
 let st={day:"",view:"tonight",q:"",f:{area:"",mine:false,nosold:false,conf:false,empty:true}};
 const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 {const sv=LS("lng2")||{};if(VIEWS.includes(sv.view))st.view=sv.view;if(sv.day)st.day=sv.day;if(sv.f)Object.assign(st.f,sv.f)}
@@ -482,7 +485,7 @@ function load(d){
   let grp="";GEN=d.generated;
   DAYS=d.days.map(x=>{const[y,m,dd]=x.date.split("-").map(Number);if(x.group)grp=x.group;
     return{id:x.id,date:x.date,grp,first:!!x.group,dow:DOW[x.label]||x.label.toUpperCase(),n:dd,mon:MON[m-1],y}});
-  VEN={};d.venues.forEach(v=>{VEN[v.id]={name:v.name,area:v.area,addr:v.address||"",geo:v.geo||[],site:safe(v.site),merch:safe(v.merch)}});
+  VEN={};d.venues.forEach(v=>{VEN[v.id]={name:v.name,area:v.area,addr:v.address||"",geo:v.geo||[],site:safe(v.site),merch:safe(v.merch),cal:v.calendar||""}});
   SHOWS=d.shows.filter(s=>VEN[s.venue]).map((s,i)=>({i,id:s.id,day:s.day,v:s.venue,vn:s.venue_name||"",a:s.artist,s:s.start,e:s.end,
     pr:s.price||"",sold:s.status==="sold",srcs:s.sources||[],why:s.review||[],tix:safe(s.tickets),pg:safe(s.page),
     m:{merch:safe(s.merch&&s.merch.merch),bandcamp:safe(s.merch&&s.merch.bandcamp)},est:s.end_estimated,tba:s.time_tba,
@@ -492,7 +495,9 @@ function load(d){
   if(LINK.h)LINK=readPlan(new URLSearchParams(LINK.h))||LINK; // an open plan link follows the new listings
   if(DAYS.length)$("fest").textContent="JAZZ FEST '"+String(DAYS[0].y).slice(2);
   const t=new Date(d.generated);GEN=isNaN(t)?"":t.toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
-  $("feed").textContent="Listings updated "+GEN+(d.sample?" (sample data).":".");
+  const dark=Object.values(VEN).filter(v=>v.cal==="no"||v.cal==="none").length;
+  $("feed").textContent="Listings updated "+GEN+(d.sample?" (sample data).":".")+(dark?` ${dark} of our ${Object.keys(VEN).filter(v=>v!=="other").length} venues have calendars we can't read right now, so check with them too.`:"");
+  REPORT=/^mailto:/i.test(d.report||"")?d.report:safe(d.report);$("report").hidden=!REPORT;if(REPORT)$("report").href=REPORT;
   const tn=tonightId();
   if(tn&&st.view==="tonight")st.day=tn;
   if(!DAYS.some(x=>x.id===st.day)){const f=DAYS.find(x=>SHOWS.some(s=>s.day===x.id));st.day=(f||DAYS[0]||{}).id||""}
@@ -583,6 +588,11 @@ function diffNews(){
 const day=id=>DAYS.find(x=>x.id===id)||{};
 const label=id=>{const d=day(id);return d.dow+" "+d.mon+" "+d.n};
 const vname=s=>s.vn||VEN[s.v].name;
+// Why a venue's row is empty: nothing posted, or a calendar the collector can't read. The two must never look alike.
+const unread=v=>VEN[v].cal==="no"||VEN[v].cal==="none";
+const venLink=(v,t)=>VEN[v].site?`<a href="${esc(VEN[v].site)}" target="_blank" rel="noopener" aria-label="${esc(t)}: ${esc(VEN[v].name)}">${esc(t)}</a>`:"";
+const whyEmpty=v=>VEN[v].cal==="none"?"No calendar online. Ask the venue":unread(v)?"We can't read this calendar. "+venLink(v,"Check the venue"):SHOWS.some(s=>s.v===v)?"Nothing posted for this night":"No Fest shows posted yet";
+const tellUs=()=>REPORT?`<br><a href="${esc(REPORT)}" target="_blank" rel="noopener">Tell us about a show</a>`:"";
 const area=s=>s.v==="other"?"":VEN[s.v].area;
 const flagged=s=>s.tba||s.why.length>0||!!s.old;
 // the venue's site couldn't be read lately, so this is its last known listing
@@ -834,11 +844,11 @@ function renderPhoneGrid(){
     const ends=[],placed=list.filter(s=>s.v===v).sort((a,b)=>a.s-b.s).map(s=>{
       const x=(s.s-start)/60*PX+2,w=Math.max(PX*.9,(s.e-s.s)/60*PX-4);
       let t=ends.findIndex(e=>e<=x);if(t<0){t=ends.length;ends.push(0)}ends[t]=x+w;return[s,t,x,w]});
-    const none=all.some(s=>s.v===v)?"Nothing matches these filters":"No shows posted yet";
+    const none=all.some(s=>s.v===v)?"Nothing matches these filters":whyEmpty(v);
     return `<div class="row" style="min-height:${Math.max(1,ends.length)*48+1}px"><div class="vcol"><b>${esc(VEN[v].name)}</b><small>${esc(VEN[v].area)}</small></div>
       <div class="lane" style="width:${W}px">${placed.length?"":`<span class="none">${none}</span>`}${placed.map(([s,t,x,w])=>
       `<button class="show${s.tba?" tba":s.sold?" sold":flagged(s)?" rev":""}${starred(s)?" mine":""}${over(s)?" over":""}" data-s="${s.i}" data-x="${x}" data-w="${w}" style="top:${2+t*48}px;left:${x}px;width:${w}px"><b>${starred(s)?"★ ":""}${esc(s.a)}</b><small>${s.tba?"T.B.A.":over(s)?"Ended":s.sold?"SOLD OUT":on(s)?"till "+(s.est?"about ":"")+big(s.e):big(s.s)}${s.vn?" · "+esc(s.vn):""}</small></button>`).join("")}</div></div>`};
-  const what=narrowed?"WITH NOTHING THAT MATCHES":left?"WITH NOTHING LEFT TONIGHT":"WITH NOTHING POSTED YET",open=PG.more;
+  const what=narrowed?"WITH NOTHING THAT MATCHES":left?"WITH NOTHING LEFT TONIGHT":"WITH NOTHING LISTED YET",open=PG.more;
   const empty=busy.length?"":all.length?left&&!narrowed&&!st.f.area?"Tonight's listed shows are over.":"Nothing matches these filters.":"No shows posted for this night yet. Venues usually post Jazz Fest shows between February and April.";
   const grid=[...busy,...(open?rest:[])];
   out.innerHTML=(st.q?"":`<div class="pghead"><h1 class="anton">LATE NIGHT GRIDS</h1>${FIND}</div>`)+
@@ -901,15 +911,15 @@ function renderGrid(){
     const placed=mine.map(s=>{let t=ends.findIndex(e=>e<=s.s);if(t<0){t=ends.length;ends.push(0)}ends[t]=s.e;return[s,t]});
     const h=Math.max(ROW,ends.length*TR+12);
     return `<div class="row" style="min-height:${h}px"><div class="vcol"><b>${esc(VEN[v].name)}</b><small>${esc(VEN[v].area)}</small></div>
-      <div class="lane" style="width:${W}px">${mine.length?"":`<span class="none">No shows posted yet</span>`}${placed.map(([s,t])=>
+      <div class="lane" style="width:${W}px">${mine.length?"":`<span class="none">${SHOWS.some(s=>s.v===v&&s.day===st.day)?"Nothing matches these filters":whyEmpty(v)}</span>`}${placed.map(([s,t])=>
       `<button class="show${s.tba?" tba":s.sold?" sold":flagged(s)?" rev":""}${starred(s)?" mine":""}" data-s="${s.i}" style="top:${6+t*TR}px;left:${(s.s-start)/60*PX+2}px;width:${Math.max(PX*.9,(s.e-s.s)/60*PX-4)}px"><b>${starred(s)?"★ ":""}${esc(s.a)}</b><small>${s.tba?"T.B.A.":big(s.s)}${s.vn?" · "+esc(s.vn):""}${s.pr&&!s.tba?" · "+esc(s.pr):""}</small></button>`).join("")}</div></div>`}).join("");
   out.innerHTML=nightHead(st.day)+filters(false)+(vs.length?`<div class="grid" style="--vw:${VW}px"><div class="inner" style="width:${W+VW}px">
     <div class="hrow"><div class="vcol"><b>VENUE</b></div>${ticks}</div>${rows}</div></div>`:`<p class="empty">Nothing matches these filters.</p>`);
 }
 // Search reads names the way people type them: no punctuation, any word order, nicknames,
 // neighborhoods and nights. Months and weekends are glued to their number, so "May 1" is not "May 2, Weekend 1".
-const NICK={tips:"tips",repub:"republic nola",hob:"hob",rnb:"rocknroll bowl",pres:"pres hall",lbt:"lbt roule",dba:"dba",orph:"orpheum theatre",saen:"saenger theatre",civic:"civic theatre",wolf:"howling wolf"};
-const HOOD={"French Quarter":"fq vieux carre",CBD:"downtown central business district",Frenchmen:"marigny frenchman street",Warehouse:"warehouse district"};
+const NICK={tips:"tips",repub:"republic nola",hob:"hob",rnb:"rocknroll bowl",pres:"pres hall",lbt:"lbt roule",dba:"dba",orph:"orpheum theatre",saen:"saenger theatre",civic:"civic theatre",wolf:"howling wolf",fill:"fillmore nola",jbm:"jazz market",ist:"istanbul",hiho:"hiho no dice",vaugh:"vaughans lounge",nbrew:"brewery brewing company",mbox:"musicbox"};
+const HOOD={"French Quarter":"fq vieux carre",CBD:"downtown central business district",Frenchmen:"marigny frenchman street",Warehouse:"warehouse district","Central City":"oretha castle haley och","St. Claude":"saint claude marigny"};
 const FULL={SUN:"sunday",MON:"monday",TUE:"tuesday",WED:"wednesday",THU:"thursday",FRI:"friday",SAT:"saturday"};
 const qwords=x=>words(x.replace(/(\d)\/(\d)/g,"$1 $2")).replace(/theatre/g,"theater").replace(/\b4 (\d\d?)\b/g,"apr$1").replace(/\b5 (\d\d?)\b/g,"may$1")
   .replace(/\bapr(?:il)? (\d+)(?:st|nd|rd|th)?\b/g,"apr$1").replace(/\bmay (\d+)(?:st|nd|rd|th)?\b/g,"may$1")
@@ -941,9 +951,9 @@ function renderList(){
   const head=t?`<div class="night"><span class="oval">SEARCH</span><h2 class="slab">“${esc(st.q.trim())}”</h2></div>`:nightHead(st.day)+filters(false);
   const fk=t?fkey(t):"",who=fk.length>1?pickList(t).filter((n,i,a)=>i<4&&(ARTISTS.some(x=>x.n===n)||FOLLOW[fkey(n)]||(!list.length&&a.length===1&&!(R.vs.length||R.nights.length)))):[];
   const fl=who.length?`<div class="picks" style="margin:0 0 16px" role="group" aria-label="Follow">${who.map(n=>fchip(n).replace("+ ","+ FOLLOW ").replace("✓ ","✓ FOLLOWING ")).join("")}</div>`:"";
-  const known=R&&!list.length&&(R.vs.length?`<p class="empty">No shows posted yet at ${esc(R.vs.length>3?"those venues":R.vs.map(v=>VEN[v].name).join(" or "))}.${R.vs.length===1&&VEN[R.vs[0]].site?` <a style="color:inherit" href="${esc(VEN[R.vs[0]].site)}" target="_blank" rel="noopener">See the venue's calendar</a>`:""}</p>`:R.nights.length?`<p class="empty">No shows posted yet for ${esc(R.nights.length>1?"those nights":label(R.nights[0].id))}.</p>`:"");
+  const known=R&&!list.length&&(R.vs.length===1&&unread(R.vs[0])?`<p class="empty">${VEN[R.vs[0]].cal==="none"?`${esc(VEN[R.vs[0]].name)} has no calendar online, so ask the venue.`:`We can't read the calendar for ${esc(VEN[R.vs[0]].name)} right now, so shows may be missing. ${venLink(R.vs[0],"Check the venue")}`}${tellUs()}</p>`:R.vs.length?`<p class="empty">No shows posted yet at ${esc(R.vs.length>3?"those venues":R.vs.map(v=>VEN[v].name).join(" or "))}.${R.vs.length===1&&VEN[R.vs[0]].site?` <a style="color:inherit" href="${esc(VEN[R.vs[0]].site)}" target="_blank" rel="noopener">See the venue's calendar</a>`:""}</p>`:R.nights.length?`<p class="empty">No shows posted yet for ${esc(R.nights.length>1?"those nights":label(R.nights[0].id))}.</p>`:"");
   out.innerHTML=head+fl+(known||"")+(known?"":R&&R.loose?`<p class="fine" style="margin:0 0 12px">No exact match. These are close.</p>`:"")+(known?"":list.length?`<div class="cards">${list.map(s=>card(s,!!t)).join("")}</div>`:
-    `<p class="empty">${t?"No late shows match."+(who.length?" Follow the artist and it will be pointed out when one is listed.":" Try another artist or venue."):count(st.day)?"Nothing matches these filters.":"No shows posted for this night yet. Venues usually post Jazz Fest shows between February and April."}</p>`);
+    `<p class="empty">${t?"No late shows match."+(who.length?" Follow the artist and it will be pointed out when one is listed.":" Try another artist or venue.")+tellUs():count(st.day)?"Nothing matches these filters.":"No shows posted for this night yet. Venues usually post Jazz Fest shows between February and April."}</p>`);
 }
 function renderCal(){
   const groups=[];DAYS.forEach(d=>{if(d.first||!groups.length)groups.push({name:d.grp,days:[]});groups[groups.length-1].days.push(d)});
@@ -989,8 +999,8 @@ function nightOf(id){
 }
 const mins=m=>m<60?m+" min":Math.floor(m/60)+(m%60?" hr":" hour"+(m<120?"":"s"))+(m%60?" "+m%60+" min":"");
 // Rough minutes by car between neighborhoods late at night: our own estimates, not live traffic.
-const HOODS=["Uptown","Carrollton","Mid-City","Warehouse","CBD","French Quarter","Frenchmen"];
-const DRIVE=[[5],[15,5],[15,15,10],[10,15,10,5],[15,20,10,5,5],[15,20,10,10,5,5],[20,25,15,10,10,5,5]];
+const HOODS=["Uptown","Carrollton","Mid-City","Warehouse","CBD","French Quarter","Frenchmen","Central City","St. Claude","Bywater"];
+const DRIVE=[[5],[15,5],[15,15,10],[10,15,10,5],[15,20,10,5,5],[15,20,10,10,5,5],[20,25,15,10,10,5,5],[10,15,10,5,5,10,15,5],[20,25,15,10,10,5,5,15,5],[25,25,15,15,15,10,5,15,5,5]];
 const WALKS=["Warehouse","CBD","French Quarter","Frenchmen"];
 function trip(a,b){ // [minutes, on foot]
   if(a.v===b.v&&a.v!=="other")return[0,true];
@@ -1161,7 +1171,7 @@ function renderPlan(){
   const vs=Object.keys(VEN).filter(v=>(!st.f.area||VEN[v].area===st.f.area)&&(st.f.empty&&v!=="other"||vis.some(s=>s.v===v)));
   const gs=i=>i>0&&DAYS[i].first?" gs":"",dz=d=>/daze/i.test(d.grp)?" dz":"";
   const head=`<div></div>`+DAYS.map((d,i)=>`<button class="h${gs(i)}${dz(d)}" data-d="${d.id}" data-tg="1" aria-label="Open the grid for ${esc(label(d.id))}"><small>${esc(d.dow.replace(".",""))}</small><b>${d.n}</b><span>${esc((d.grp.match(/\d/)?"WKND "+d.grp.match(/\d/)[0]:"DAZE"))}</span></button>`).join("");
-  const rows=vs.map(v=>`<div class="vn">${esc(VEN[v].name)}<small>${esc(VEN[v].area||"")}</small></div>`+DAYS.map((d,i)=>{
+  const rows=vs.map(v=>`<div class="vn">${esc(VEN[v].name)}<small>${esc(VEN[v].area||"")}</small>${unread(v)&&!SHOWS.some(s=>s.v===v)?VEN[v].cal==="none"?"<small>No calendar online</small>":`<small>${venLink(v,"Check venue")}</small>`:""}</div>`+DAYS.map((d,i)=>{
     const c=vis.filter(s=>s.v===v&&s.day===d.id).sort(byTime);
     return `<div class="c${gs(i)}${dz(d)}">${c.map(s=>`<button class="${starred(s)?"mine":s.sold?"sold":flagged(s)?"rev":""}" data-s="${s.i}"><b>${starred(s)?"★ ":""}${esc(s.a)}</b><small>${s.tba?"T.B.A.":esc(big(s.s))}${s.sold?" · SOLD OUT":""}</small></button>`).join("")}</div>`}).join("")).join("");
   out.innerHTML=`<div class="plan">${filters(true)}<section aria-label="Whole-fest overview">

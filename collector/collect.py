@@ -41,6 +41,7 @@ class Fetcher:
     def __init__(self, fixtures=None):
         self.fixtures, self.cache, self.last = fixtures, {}, 0.0
         self.map, self.ai_cache, self.ai_used = {}, {}, set()
+        self.dated = set()  # pages the AI read that do show dates, so an empty answer means nothing is posted
         if fixtures:
             with open(os.path.join(fixtures, "index.json"), encoding="utf-8") as f:
                 self.map = json.load(f)
@@ -511,6 +512,10 @@ def ask_ai(prompt, cache_id, fx, cfg, fixture_key):
     return rows
 
 
+MONTHS = r"(?:jan|feb|mar|apr|may|june?|july?|aug|sept?|oct|nov|dec)[a-z]*"
+DATED = re.compile(rf"\b{MONTHS}\.?,?\s+\d{{1,2}}\b|\b\d{{1,2}}(?:st|nd|rd|th)?\s+{MONTHS}\b|\b\d{{1,2}}/\d{{1,2}}\b|\b20\d\d-\d\d-\d\d\b", re.I)
+
+
 def read_ai(src, venue, fx, tz, cfg):
     """Reads a calendar that has no structured data (plain text, Wix pages,
     flyer captions) with Claude."""
@@ -518,6 +523,8 @@ def read_ai(src, venue, fx, tz, cfg):
         raise SetupNeeded("add ANTHROPIC_API_KEY for the AI reader")
     html_ = fx.render(src["url"]) if src.get("render") else fx.get(src["url"])
     text = page_text(html_, src["url"])
+    if DATED.search(text):
+        fx.dated.add(src["url"])
     d0, d1 = window(cfg)
     prompt = AI_PROMPT.format(venue=venue["name"], today=date.today().isoformat(), d0=d0, d1=d1, text=text)
     rows = ask_ai(prompt, venue["id"], fx, cfg, "ai:" + src["url"])
@@ -843,16 +850,17 @@ def collect(cfg, venues, artists, fx, health):
         hv = health.setdefault(v["id"], {"venue": v["name"], "listings": 0, "errors": []})
         for src in v.get("sources", []):
             print(f"- {v['name']}: {src['type']}", file=sys.stderr)
+            failed = False
             try:
                 got = read_source(src, v, fx, tz, cfg)
             except SetupNeeded as e:
                 print(f"  - needs setup: {e}", file=sys.stderr)
                 hv.setdefault("setup", []).append(f"{src['type']}: {e}")
-                got = []
+                got, failed = [], src["type"] == "ticketmaster"
             except Exception as e:
                 print(f"  ! {v['name']} {src['type']} failed: {e}", file=sys.stderr)
                 hv["errors"].append(f"{src['type']}: {e}")
-                got = []
+                got, failed = [], src["type"] == "ticketmaster"
             if not got and src.get("fallback") == "ai":
                 print("  nothing structured found; trying the AI reader", file=sys.stderr)
                 try:
@@ -865,6 +873,9 @@ def collect(cfg, venues, artists, fx, health):
                     got = []
             add_ticket_links(got, src, fx, tz, cfg)
             hv["listings"] += len(got)
+            # Did this source really show us a calendar? An empty answer from a page with no dates did not.
+            if got or not failed and (src["type"] == "ticketmaster" or src.get("url") in fx.dated):
+                hv["read"] = True
             for g in got:
                 # A venue page can list shows at other rooms; trust its venue tag when present.
                 g["venue"] = match_venue(g["venue_hint"], venues) or v["id"] if g["venue_hint"] else v["id"]
@@ -909,6 +920,9 @@ def build(raw, cfg, venues, fx_now=None):
             continue
         night, smin, emin = p
         if night.isoformat() not in days:
+            continue
+        # daytime events aren't late shows, unless they're known to run into the evening
+        if smin < cfg.get("earliest_hour", 0) * 60 and (it.get("est_end") or emin < 21 * 60):
             continue
         if not it.get("venue"):
             review.append(it)
@@ -1263,7 +1277,15 @@ def follow_list(artists):
     return sorted(out.values(), key=lambda a: re.sub(r"^the ", "", a["n"].lower()))
 
 
-def write_out(shows, review, cfg, venues, artists, outdir, sample=False, found=None, new_merch=None, gone=(), kept=()):
+def calendar_state(v, health):
+    """What an empty row means: "ok" the calendar was read and lists nothing for the Fest,
+    "no" it couldn't be read this run, "none" the venue has no calendar we know of."""
+    if not v.get("sources"):
+        return "none"
+    return "ok" if health.get(v["id"], {}).get("read") else "no"
+
+
+def write_out(shows, review, cfg, venues, artists, outdir, sample=False, found=None, new_merch=None, gone=(), kept=(), health=None):
     os.makedirs(outdir, exist_ok=True)
     amap = artist_links(artists, found or {})
     for k, v in (new_merch or {}).items():  # artists.json and the watchlist win
@@ -1273,7 +1295,8 @@ def write_out(shows, review, cfg, venues, artists, outdir, sample=False, found=N
         "generated": datetime.now(ZoneInfo(cfg["timezone"])).isoformat(timespec="minutes"),
         "sample": sample,
         "days": cfg["days"],
-        "venues": [{k: v[k] for k in ("id", "name", "area", "site")} | {"merch": v.get("merch", ""), "address": v.get("address", ""), "geo": v.get("geo", [])} for v in venues] +
+        "venues": [{k: v[k] for k in ("id", "name", "area", "site")} | {"merch": v.get("merch", ""), "address": v.get("address", ""), "geo": v.get("geo", []),
+                    "calendar": calendar_state(v, health or {})} for v in venues] +
                   ([{"id": "other", "name": "Other venues", "area": "Around town", "site": "", "merch": ""}]
                    if any(s["venue"] == "other" for s in shows) else []),
         "shows": [{
@@ -1286,6 +1309,7 @@ def write_out(shows, review, cfg, venues, artists, outdir, sample=False, found=N
         } for s in shows],
         "gone": list(gone),
         "artists": follow_list(artists),
+        "report": cfg.get("report_url", ""),
     }
     if kept:
         order = {d["id"]: n for n, d in enumerate(cfg["days"])}
@@ -1336,7 +1360,7 @@ def cmd_run(a):
         new_merch = find_new_merch(shows, raw, artists, found, fx2, a.out)
     finally:
         fx2.close()
-    write_out(shows, review, cfg, venues, artists, a.out, sample=bool(a.fixtures), found=found, new_merch=new_merch, gone=gone, kept=kept)
+    write_out(shows, review, cfg, venues, artists, a.out, sample=bool(a.fixtures), found=found, new_merch=new_merch, gone=gone, kept=kept, health=health)
     with open(cache_path, "w", encoding="utf-8") as f:  # keep only pages seen this run
         json.dump({h: r for h, r in fx.ai_cache.items() if h in fx.ai_used}, f, indent=1)
     report_health(health, shows, venues, a.out, kept)
@@ -1358,7 +1382,7 @@ def report_health(health, shows, venues, outdir, kept=()):
             state = "needs setup"
         else:
             state = "nothing found"
-        rows.append({"venue": v["name"], "state": state, "listings_read": h["listings"],
+        rows.append({"venue": v["name"], "state": state, "calendar": calendar_state(v, health), "listings_read": h["listings"],
                      "festival_shows": n, "errors": h["errors"], "setup": h.get("setup", []),
                      "kept": sum(1 for s in kept if s["venue"] == v["id"])})
     with open(os.path.join(outdir, "health.json"), "w", encoding="utf-8") as f:

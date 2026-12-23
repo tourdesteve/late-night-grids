@@ -175,6 +175,32 @@ class TicketStatus(unittest.TestCase):
         got = c.read_ticketmaster({"venue_id": "x"}, Feed(), TZ, CFG)
         self.assertEqual([g["off"] for g in got], ["cancelled", "cancelled", "postponed", "", ""])
 
+    def test_empty_row_says_why(self):
+        src = {"sources": [{"type": "ai"}]}
+        self.assertEqual(c.calendar_state({"id": "x", "sources": []}, {}), "none")
+        self.assertEqual(c.calendar_state({"id": "x", **src}, {"x": {"read": True}}), "ok")
+        self.assertEqual(c.calendar_state({"id": "x", **src}, {"x": {"errors": ["403"]}}), "no")
+        for page, dated in (("Fri, Apr 23 Galactic", True), ("22 April", True), ("Loading events", False), ("Open Mon-Fri 5pm-10pm", False)):
+            self.assertEqual(bool(c.DATED.search(page)), dated, page)
+
+    def test_a_page_without_dates_is_not_a_read_calendar(self):
+        def state(text):
+            fx = c.Fetcher()
+            fx.get, fx.post_json = lambda u: text, lambda *a: {"content": [{"text": "[]"}]}
+            health, v = {}, {"id": "x", "name": "X", "sources": [{"type": "ai", "url": "https://x.test/cal"}]}
+            os.environ["ANTHROPIC_API_KEY"] = "t"
+            c.collect(CFG, [v], [], fx, health)
+            return c.calendar_state(v, health)
+        self.assertEqual(state("<body>Loading events</body>"), "no")
+        self.assertEqual(state("<body>Sat Jan 2 The Zips</body>"), "ok")
+
+    def test_daytime_events_are_left_out(self):
+        def kept(**kw):
+            return len(c.build([item(**kw)], dict(CFG, earliest_hour=17), VENUES)[0])
+        self.assertEqual(kept(start="2027-04-24T10:00"), 0)
+        self.assertEqual(kept(start="2027-04-24T17:00"), 1)
+        self.assertEqual(kept(start="2027-04-26T14:30", end=datetime(2027, 4, 27, 2, 30, tzinfo=TZ)), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

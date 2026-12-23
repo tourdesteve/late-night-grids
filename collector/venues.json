@@ -144,7 +144,7 @@
    "sources": [
     {
      "type": "ticketmaster",
-     "venue_id": "SET_ME"
+     "venue_id": "KovZpZAJ7e1A"
     }
    ]
   },
@@ -161,7 +161,7 @@
    "sources": [
     {
      "type": "ticketmaster",
-     "venue_id": "SET_ME"
+     "venue_id": "KovZpZAEeA7A"
     },
     {
      "type": "jsonld",
@@ -326,6 +326,125 @@
    "site": "",
    "merch": "",
    "sources": []
+  },
+  {
+   "id": "fill",
+   "name": "The Fillmore",
+   "area": "CBD", "address": "6 Canal St, New Orleans, LA 70130", "geo": [29.949823, -90.064361],
+   "aliases": ["Fillmore New Orleans", "The Fillmore New Orleans", "Fillmore NOLA"],
+   "site": "https://www.thefillmorenola.com/",
+   "merch": "",
+   "sources": [{"type": "ticketmaster", "venue_id": "KovZ917ALJx"},
+    {"type": "jsonld", "url": "https://www.thefillmorenola.com/", "fallback": "ai", "render": true}]
+  },
+  {
+   "id": "broad",
+   "name": "Broadside",
+   "area": "Mid-City", "address": "600 N Broad St, New Orleans, LA 70119", "geo": [29.968938, -90.083337],
+   "aliases": ["The Broadside", "The Broadside NOLA"],
+   "site": "https://broadsidenola.com/events/",
+   "merch": "",
+   "sources": [{"type": "ai", "url": "https://broadsidenola.com/events/", "render": true}]
+  },
+  {
+   "id": "jbm",
+   "name": "Jazz & Blues Market",
+   "area": "Central City", "address": "1436 Oretha Castle Haley Blvd, New Orleans, LA 70113", "geo": [29.941191, -90.078739],
+   "aliases": ["New Orleans Jazz & Blues Market", "New Orleans Jazz Market", "Peoples Health New Orleans Jazz Market"],
+   "site": "https://jazzandbluesmarket.com/music-schedule",
+   "merch": "",
+   "sources": [{"type": "jsonld", "url": "https://jazzandbluesmarket.com/music-schedule", "follow": "jazzandbluesmarket.com/event/", "fallback": "ai"}]
+  },
+  {
+   "id": "rabbit",
+   "name": "The Rabbit Hole",
+   "area": "Central City", "address": "1228 Oretha Castle Haley Blvd, New Orleans, LA 70113", "geo": [29.942764, -90.077778],
+   "aliases": ["Rabbit Hole", "The Rabbit Hole New Orleans", "The Rabbit Hole NOLA"],
+   "site": "https://www.rabbitholenola.com/",
+   "merch": "",
+   "sources": [{"type": "jsonld", "url": "https://www.eventbrite.com/o/the-rabbit-hole-58751661813", "fallback": "ai"}]
+  },
+  {
+   "id": "dew",
+   "name": "Dew Drop Inn",
+   "area": "Central City", "address": "2836 Lasalle St, New Orleans, LA 70115", "geo": [29.937489, -90.091308],
+   "aliases": ["The Dew Drop Inn", "Dew Drop Inn Hotel & Lounge"],
+   "site": "https://www.dewdropinnnola.com/events",
+   "merch": "",
+   "sources": [{"type": "ai", "url": "https://www.dewdropinnnola.com/events"},
+    {"type": "ai", "url": "https://www.dewdropinnnola.com/dew-drop-nights-jazz-fest-after-series"}]
+  },
+  {
+   "id": "gasa",
+   "name": "Gasa Gasa",
+   "area": "Uptown", "address": "4920 Freret St, New Orleans, LA 70115", "geo": [29.934841, -90.107909],
+   "aliases": [],
+   "site": "https://www.axs.com/venues/126360/gasa-gasa-new-orleans-tickets",
+   "merch": "",
+   "sources": [{"type": "jsonld", "url": "https://www.axs.com/venues/126360/gasa-gasa-new-orleans-tickets", "fallback": "ai"}]
+  },
+  {
+   "id": "nbrew",
+   "name": "NOLA Brewing",
+   "area": "Uptown", "address": "3001 Tchoupitoulas St, New Orleans, LA 70115", "geo": [29.919952, -90.081417],
+   "aliases": ["NOLA Brewing Company", "NOLA Brewing Tap Room", "NOLA Brewing Taproom"],
+   "site": "https://nolabrewing.com/new-orleans-irish-channel-nola-brewing-live-music-and-events",
+   "merch": "",
+   "sources": [{"type": "ai", "url": "https://nolabrewing.com/new-orleans-irish-channel-nola-brewing-live-music-and-events"}]
+  },
+  {
+   "id": "csta",
+   "name": "Carrollton Station",
+   "area": "Carrollton", "address": "8140 Willow St, New Orleans, LA 70118", "geo": [29.94932, -90.129147],
+   "aliases": ["Carrollton Station Bar", "Carrollton Station Bar & Music Club"],
+   "site": "https://www.carrolltonstationnola.com/calendar",
+   "merch": "",
+   "sources": [{"type": "ai", "url": "https://www.carrolltonstationnola.com/calendar", "render": true}]
+  },
+  {
+   "id": "maison",
+   "name": "The Maison",
+   "area": "Frenchmen", "address": "508 Frenchmen St, New Orleans, LA 70116", "geo": [29.962821, -90.057802],
+   "aliases": ["Maison", "Maison Frenchmen", "Maison on Frenchmen"],
+   "site": "https://maisonfrenchmen.com/",
+   "merch": "",
+   "sources": [{"type": "ai", "url": "https://maisonfrenchmen.com/", "render": true}]
+  },
+  {
+   "id": "ist",
+   "name": "Cafe Istanbul",
+   "area": "St. Claude", "address": "2372 St Claude Ave, New Orleans, LA 70117", "geo": [29.968383, -90.052206],
+   "aliases": ["Café Istanbul", "Cafe Istanbul New Orleans"],
+   "site": "https://www.cafeistanbulnola.com/upcoming-events",
+   "merch": "",
+   "sources": [{"type": "squarespace", "url": "https://www.cafeistanbulnola.com/upcoming-events", "fallback": "ai"}]
+  },
+  {
+   "id": "hiho",
+   "name": "Hi-Ho Lounge",
+   "area": "St. Claude", "address": "2239 St Claude Ave, New Orleans, LA 70117", "geo": [29.968981, -90.055427],
+   "aliases": ["Hi Ho Lounge", "The Hi-Ho Lounge", "No Dice"],
+   "site": "https://www.hiholoungenola.com/calendar",
+   "merch": "",
+   "sources": [{"type": "ai", "url": "https://www.hiholoungenola.com/calendar", "render": true}]
+  },
+  {
+   "id": "vaugh",
+   "name": "Vaughan's",
+   "area": "Bywater", "address": "4229 Dauphine St, New Orleans, LA 70117", "geo": [29.96203, -90.034138],
+   "aliases": ["Vaughan's Lounge", "Vaughans Lounge"],
+   "site": "",
+   "merch": "",
+   "sources": []
+  },
+  {
+   "id": "mbox",
+   "name": "Music Box Village",
+   "area": "Bywater", "address": "4557 N Rampart St, New Orleans, LA 70117", "geo": [29.962982, -90.029079],
+   "aliases": ["The Music Box Village"],
+   "site": "https://www.tixr.com/groups/musicboxvillage",
+   "merch": "",
+   "sources": [{"type": "jsonld", "url": "https://www.tixr.com/groups/musicboxvillage", "fallback": "ai", "render": true}]
   }
  ]
 }
