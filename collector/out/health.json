@@ -15,7 +15,7 @@
   "venue": "Maple Leaf",
   "state": "ok",
   "calendar": "ok",
-  "listings_read": 17,
+  "listings_read": 16,
   "festival_shows": 0,
   "errors": [],
   "setup": [],
@@ -47,16 +47,13 @@
  },
  {
   "venue": "Republic",
-  "state": "error",
-  "calendar": "no",
-  "listings_read": 0,
-  "festival_shows": 0,
-  "errors": [
-   "jsonld: HTTP Error 403: Forbidden",
-   "ai: HTTP Error 403: Forbidden"
-  ],
+  "state": "ok",
+  "calendar": "ok",
+  "listings_read": 3,
+  "festival_shows": 3,
+  "errors": [],
   "setup": [],
-  "kept": 3
+  "kept": 0
  },
  {
   "venue": "House of Blues",
@@ -96,15 +93,15 @@
  },
  {
   "venue": "Civic",
-  "state": "needs setup",
-  "calendar": "no",
-  "listings_read": 0,
-  "festival_shows": 0,
+  "state": "ok",
+  "calendar": "ok",
+  "listings_read": 2,
+  "festival_shows": 2,
   "errors": [],
   "setup": [
    "ticketmaster: add TICKETMASTER_API_KEY"
   ],
-  "kept": 2
+  "kept": 0
  },
  {
   "venue": "Orpheum",
