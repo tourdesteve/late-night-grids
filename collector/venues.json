@@ -4,7 +4,7 @@
   {
    "id": "tips",
    "name": "Tipitina's",
-   "area": "Uptown", "address": "501 Napoleon Ave, New Orleans, LA 70115",
+   "area": "Uptown", "address": "501 Napoleon Ave, New Orleans, LA 70115", "geo": [29.917328, -90.100883],
    "aliases": [
     "Tipitinas",
     "Tipitina's Uptown"
@@ -21,7 +21,7 @@
   {
    "id": "maple",
    "name": "Maple Leaf",
-   "area": "Carrollton", "address": "8316 Oak St, New Orleans, LA 70118",
+   "area": "Carrollton", "address": "8316 Oak St, New Orleans, LA 70118", "geo": [29.948929, -90.132084],
    "aliases": [
     "Maple Leaf Bar",
     "The Maple Leaf"
@@ -40,7 +40,7 @@
   {
    "id": "chick",
    "name": "Chickie Wah Wah",
-   "area": "Mid-City", "address": "2828 Canal St, New Orleans, LA 70119",
+   "area": "Mid-City", "address": "2828 Canal St, New Orleans, LA 70119", "geo": [29.966827, -90.089561],
    "aliases": [
     "Chickie Wah-Wah",
     "Chickie Wah Wah New Orleans"
@@ -57,7 +57,7 @@
   {
    "id": "wolf",
    "name": "Howlin' Wolf",
-   "area": "Warehouse", "address": "907 S Peters St, New Orleans, LA 70130",
+   "area": "Warehouse", "address": "907 S Peters St, New Orleans, LA 70130", "geo": [29.942625, -90.065987],
    "aliases": [
     "The Howlin Wolf",
     "Howlin Wolf",
@@ -76,7 +76,7 @@
   {
    "id": "repub",
    "name": "Republic",
-   "area": "Warehouse", "address": "828 S Peters St, New Orleans, LA 70130",
+   "area": "Warehouse", "address": "828 S Peters St, New Orleans, LA 70130", "geo": [29.944078, -90.06572],
    "aliases": [
     "Republic NOLA",
     "Republic New Orleans"
@@ -95,7 +95,7 @@
   {
    "id": "hob",
    "name": "House of Blues",
-   "area": "French Quarter", "address": "225 Decatur St, New Orleans, LA 70130",
+   "area": "French Quarter", "address": "225 Decatur St, New Orleans, LA 70130", "geo": [29.953333, -90.066216],
    "aliases": [
     "House of Blues New Orleans",
     "The Parish at House of Blues"
@@ -112,7 +112,7 @@
   {
    "id": "joy",
    "name": "Joy Theater",
-   "area": "CBD", "address": "1200 Canal St, New Orleans, LA 70112",
+   "area": "CBD", "address": "1200 Canal St, New Orleans, LA 70112", "geo": [29.956141, -90.073872],
    "aliases": [
     "The Joy Theater",
     "Joy Theatre"
@@ -134,7 +134,7 @@
   {
    "id": "saen",
    "name": "Saenger",
-   "area": "CBD", "address": "1111 Canal St, New Orleans, LA 70112",
+   "area": "CBD", "address": "1111 Canal St, New Orleans, LA 70112", "geo": [29.956524, -90.072464],
    "aliases": [
     "Saenger Theatre",
     "Saenger Theater"
@@ -151,7 +151,7 @@
   {
    "id": "civic",
    "name": "Civic",
-   "area": "CBD", "address": "510 O'Keefe Ave, New Orleans, LA 70113",
+   "area": "CBD", "address": "510 O'Keefe Ave, New Orleans, LA 70113", "geo": [29.94961, -90.074318],
    "aliases": [
     "Civic Theatre",
     "Civic Theater"
@@ -173,7 +173,7 @@
   {
    "id": "orph",
    "name": "Orpheum",
-   "area": "CBD", "address": "129 Roosevelt Way, New Orleans, LA 70112",
+   "area": "CBD", "address": "129 Roosevelt Way, New Orleans, LA 70112", "geo": [29.954435, -90.072765],
    "aliases": [
     "Orpheum Theater",
     "Orpheum Theatre"
@@ -192,7 +192,7 @@
   {
    "id": "toul",
    "name": "Toulouse Theatre",
-   "area": "French Quarter", "address": "615 Toulouse St, New Orleans, LA 70130",
+   "area": "French Quarter", "address": "615 Toulouse St, New Orleans, LA 70130", "geo": [29.956997, -90.064728],
    "aliases": [
     "Toulouse Theater"
    ],
@@ -209,7 +209,7 @@
   {
    "id": "dba",
    "name": "d.b.a.",
-   "area": "Frenchmen", "address": "618 Frenchmen St, New Orleans, LA 70116",
+   "area": "Frenchmen", "address": "618 Frenchmen St, New Orleans, LA 70116", "geo": [29.963951, -90.057922],
    "aliases": [
     "dba",
     "d.b.a. New Orleans",
@@ -228,7 +228,7 @@
   {
    "id": "nile",
    "name": "Blue Nile",
-   "area": "Frenchmen", "address": "532 Frenchmen St, New Orleans, LA 70116",
+   "area": "Frenchmen", "address": "532 Frenchmen St, New Orleans, LA 70116", "geo": [29.963167, -90.057838],
    "aliases": [
     "The Blue Nile",
     "Blue Nile Live"
@@ -247,7 +247,7 @@
   {
    "id": "snug",
    "name": "Snug Harbor",
-   "area": "Frenchmen", "address": "626 Frenchmen St, New Orleans, LA 70116",
+   "area": "Frenchmen", "address": "626 Frenchmen St, New Orleans, LA 70116", "geo": [29.964172, -90.057877],
    "aliases": [
     "Snug Harbor Jazz Bistro",
     "Snug Harbor Jazz Club",
@@ -265,7 +265,7 @@
   {
    "id": "cat",
    "name": "Spotted Cat",
-   "area": "Frenchmen", "address": "623 Frenchmen St, New Orleans, LA 70116",
+   "area": "Frenchmen", "address": "623 Frenchmen St, New Orleans, LA 70116", "geo": [29.964062, -90.057716],
    "aliases": [
     "The Spotted Cat",
     "Spotted Cat Music Club"
@@ -283,7 +283,7 @@
   {
    "id": "pres",
    "name": "Preservation Hall",
-   "area": "French Quarter", "address": "726 St Peter St, New Orleans, LA 70116",
+   "area": "French Quarter", "address": "726 St Peter St, New Orleans, LA 70116", "geo": [29.958298, -90.065372],
    "aliases": [
     "Preservation Hall Jazz Band"
    ],
@@ -300,7 +300,7 @@
   {
    "id": "rnb",
    "name": "Rock 'n' Bowl",
-   "area": "Mid-City", "address": "3016 S Carrollton Ave, New Orleans, LA 70118",
+   "area": "Mid-City", "address": "3016 S Carrollton Ave, New Orleans, LA 70118", "geo": [29.960947, -90.115986],
    "aliases": [
     "Rock n Bowl",
     "Mid-City Lanes Rock 'n' Bowl",
@@ -319,7 +319,7 @@
   {
    "id": "lbt",
    "name": "Le Bon Temps",
-   "area": "Uptown", "address": "4801 Magazine St, New Orleans, LA 70115",
+   "area": "Uptown", "address": "4801 Magazine St, New Orleans, LA 70115", "geo": [29.920557, -90.106201],
    "aliases": [
     "Le Bon Temps Roule"
    ],

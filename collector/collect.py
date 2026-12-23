@@ -1242,7 +1242,7 @@ def write_out(shows, review, cfg, venues, artists, outdir, sample=False, found=N
         "generated": datetime.now(ZoneInfo(cfg["timezone"])).isoformat(timespec="minutes"),
         "sample": sample,
         "days": cfg["days"],
-        "venues": [{k: v[k] for k in ("id", "name", "area", "site")} | {"merch": v.get("merch", ""), "address": v.get("address", "")} for v in venues] +
+        "venues": [{k: v[k] for k in ("id", "name", "area", "site")} | {"merch": v.get("merch", ""), "address": v.get("address", ""), "geo": v.get("geo", [])} for v in venues] +
                   ([{"id": "other", "name": "Other venues", "area": "Around town", "site": "", "merch": ""}]
                    if any(s["venue"] == "other" for s in shows) else []),
         "shows": [{

@@ -481,7 +481,7 @@ function load(d){
   let grp="";GEN=d.generated;
   DAYS=d.days.map(x=>{const[y,m,dd]=x.date.split("-").map(Number);if(x.group)grp=x.group;
     return{id:x.id,date:x.date,grp,first:!!x.group,dow:DOW[x.label]||x.label.toUpperCase(),n:dd,mon:MON[m-1],y}});
-  VEN={};d.venues.forEach(v=>{VEN[v.id]={name:v.name,area:v.area,addr:v.address||"",site:safe(v.site),merch:safe(v.merch)}});
+  VEN={};d.venues.forEach(v=>{VEN[v.id]={name:v.name,area:v.area,addr:v.address||"",geo:v.geo||[],site:safe(v.site),merch:safe(v.merch)}});
   SHOWS=d.shows.filter(s=>VEN[s.venue]).map((s,i)=>({i,id:s.id,day:s.day,v:s.venue,vn:s.venue_name||"",a:s.artist,s:s.start,e:s.end,
     pr:s.price||"",sold:s.status==="sold",srcs:s.sources||[],why:s.review||[],tix:safe(s.tickets),pg:safe(s.page),
     m:{merch:safe(s.merch&&s.merch.merch),bandcamp:safe(s.merch&&s.merch.bandcamp)},est:s.end_estimated,tba:s.time_tba,
@@ -592,7 +592,12 @@ const split=a=>a.split(/\s+(perform(?:s|ing)?\s.+)$/i);
 // Getting there: Uber opens with the venue filled in, and the fan confirms the ride there.
 // Clubs near each other are quicker on foot, so a walking link sits beside it.
 const place=s=>s.v!=="other"&&VEN[s.v].addr||vname(s)+", New Orleans, LA";
-const uber=s=>"https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Bnickname%5D="+encodeURIComponent(vname(s))+"&dropoff%5Bformatted_address%5D="+encodeURIComponent(place(s));
+// Uber wants the map position as well as the address: an address alone can open with no destination.
+// The link opens in this tab, because a new tab can keep an iPhone from handing it to the Uber app.
+const uber=s=>{const g=s.v!=="other"&&VEN[s.v].geo,e=encodeURIComponent;return g&&g.length===2?`https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]=${g[0]}&dropoff[longitude]=${g[1]}&dropoff[nickname]=${e(vname(s))}&dropoff[formatted_address]=${e(place(s))}`:""};
+const maps=s=>"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(vname(s)+", New Orleans, LA");
+// a one-off room we have no map position for gets ordinary directions instead
+const rideLink=(s,c)=>uber(s)?`<a${c} href="${esc(uber(s))}">GET AN UBER</a>`:`<a${c} href="${esc(maps(s))}" target="_blank" rel="noopener">DIRECTIONS</a>`;
 const walk=s=>"https://www.google.com/maps/dir/?api=1&travelmode=walking&destination="+encodeURIComponent(vname(s)+", "+place(s).replace(vname(s)+", ",""));
 const walkLink=s=>`<a class="walk" href="${esc(walk(s))}" target="_blank" rel="noopener">WALKING DIRECTIONS</a>`;
 const bandOnly=s=>s.srcs.length&&s.srcs.every(x=>x==="artist"||x==="promoter");
@@ -791,7 +796,7 @@ function renderTonight(){
     <span class="slab worn when${feat.tba?"":""}">${feat.tba?"TIME T.B.A.":(pill==="ON NOW"?"STARTED ":"")+esc(big(feat.s))}</span>
     <span class="zil meta">${feat.tba?"Start time not announced yet":"Runs till "+esc(ends)}${feat.pr?" · "+esc(feat.pr):""}${feat.sold?" · SOLD OUT":saleNote(feat)?" · "+esc(saleNote(feat)):""}</span>
     <div class="trio"><button class="bbtn" data-star="${feat.i}" aria-pressed="${starred(feat)}">${starred(feat)?"★ SAVED":"☆ SAVE"}</button>
-      <a class="bbtn" href="${esc(uber(feat))}" target="_blank" rel="noopener">GET AN UBER</a>
+      ${rideLink(feat,' class="bbtn"')}
       <button class="bbtn" data-share="${feat.i}">SHARE</button></div>
     <div class="trio" style="grid-template-columns:1fr 1fr;margin-top:8px"><a class="bbtn redb" href="${esc(buy(feat).go)}" target="_blank" rel="noopener">${esc(buy(feat).short.toUpperCase())}</a><button class="bbtn" data-s="${feat.i}">MORE + MERCH</button></div>${walkLink(feat)}${canRemind(feat)?`<button class="bbtn" style="width:100%;margin-top:8px" data-sale="${feat.i}">REMIND ME WHEN TICKETS GO ON SALE</button>`:""}</section>`;
   const row=s=>`<div class="trow"><button data-s="${s.i}">
@@ -1008,7 +1013,7 @@ function stopCard(s){
     <div><button class="n" data-s="${s.i}">${esc(s.a)}</button><span class="v">${esc(vname(s))}${area(s)?", "+esc(area(s)):""}</span>
     ${l?`<span class="st">${esc(l)}</span>`:""}
     ${c.length?`<p class="chg">${c.map(esc).join("<br>")} <button data-ack="${esc(s.id)}">GOT IT</button></p>`:""}
-    <div class="links">${sav(s).got?"":canRemind(s)?`<button data-sale="${s.i}">REMIND ME WHEN ON SALE</button>`:`<a href="${esc(buy(s).go)}" target="_blank" rel="noopener">${esc(buy(s).short.toUpperCase())}</a>`}<a href="${esc(uber(s))}" target="_blank" rel="noopener">GET AN UBER</a><a href="${esc(walk(s))}" target="_blank" rel="noopener">WALK</a>${got(s)}</div></div>${starBtn(s)}</div>`;
+    <div class="links">${sav(s).got?"":canRemind(s)?`<button data-sale="${s.i}">REMIND ME WHEN ON SALE</button>`:`<a href="${esc(buy(s).go)}" target="_blank" rel="noopener">${esc(buy(s).short.toUpperCase())}</a>`}${rideLink(s,"")}<a href="${esc(walk(s))}" target="_blank" rel="noopener">WALK</a>${got(s)}</div></div>${starBtn(s)}</div>`;
 }
 function chooser(g){
   const [a,b]=g,m=Math.min(a.e,b.e)-b.s,guess=a.e<=b.e?a.est:b.est;
@@ -1162,7 +1167,7 @@ function open(i){
       ${canRemind(s)?`<button class="bbtn" data-sale="${s.i}">REMIND ME WHEN TICKETS GO ON SALE</button>`:""}</div>
     ${s.tix&&/\$/.test(s.pr)&&!s.sold?`<p class="zil" style="margin:0;font-size:14px">The seller may add fees to this price.</p>`:""}
     <div class="quad"><button class="bbtn" data-star="${s.i}" aria-pressed="${starred(s)}">${starred(s)?"★ IN MY SHOWS":"☆ ADD TO MY SHOWS"}</button>
-      <a class="bbtn" href="${esc(uber(s))}" target="_blank" rel="noopener">GET AN UBER</a>
+      ${rideLink(s,' class="bbtn"')}
       <button class="bbtn" data-share="${s.i}">SHARE</button><button class="bbtn" data-ics="${s.i}">ADD TO CALENDAR</button>
       ${acts(s).map(n=>`<button class="bbtn" style="grid-column:1/-1" data-follow="${esc(n)}" aria-pressed="${!!FOLLOW[fkey(n)]}">${FOLLOW[fkey(n)]?"✓ FOLLOWING":"+ FOLLOW"} ${esc(n.toUpperCase())}</button>`).join("")}</div>
     ${walkLink(s)}
