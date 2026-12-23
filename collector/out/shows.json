@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T19:11-06:00",
+ "generated": "2026-12-22T19:19-06:00",
  "sample": false,
  "days": [
   {
@@ -224,60 +224,6 @@
    }
   },
   {
-   "id": "s-f76f4512b9",
-   "was": [],
-   "day": "w1-fri",
-   "venue": "repub",
-   "artist": "Squirrel Nut Zippers",
-   "venue_name": "",
-   "start": 1260,
-   "end": 1410,
-   "end_estimated": true,
-   "time_tba": false,
-   "price": "$45",
-   "status": "",
-   "on_sale": "",
-   "tickets": "https://www.tixr.com/groups/republic/events/squirrel-nut-zippers-jazz-from-the-back-o-town-217448",
-   "page": "https://republicnola.com/event/squirrel-nut-zippers/",
-   "sources": [
-    "venue"
-   ],
-   "review": [
-    "read by AI from the venue's page; check the details"
-   ],
-   "merch": {
-    "merch": "",
-    "bandcamp": ""
-   }
-  },
-  {
-   "id": "s-4e1574b0b7",
-   "was": [],
-   "day": "w1-sat",
-   "venue": "repub",
-   "artist": "Voodoo Dead",
-   "venue_name": "",
-   "start": 1320,
-   "end": 1470,
-   "end_estimated": true,
-   "time_tba": false,
-   "price": "$52.50",
-   "status": "",
-   "on_sale": "",
-   "tickets": "https://www.tixr.com/groups/republic/events/voodoo-dead-217449",
-   "page": "https://republicnola.com/event/voodoo-dead-12/",
-   "sources": [
-    "venue"
-   ],
-   "review": [
-    "read by AI from the venue's page; check the details"
-   ],
-   "merch": {
-    "merch": "",
-    "bandcamp": ""
-   }
-  },
-  {
    "id": "s-89cab72833",
    "was": [],
    "day": "w2-thu",
@@ -327,33 +273,6 @@
    "merch": {
     "merch": "",
     "bandcamp": "https://grahamelesh.bandcamp.com"
-   }
-  },
-  {
-   "id": "s-aadd4c8f05",
-   "was": [],
-   "day": "w2-thu",
-   "venue": "repub",
-   "artist": "Dead Feat",
-   "venue_name": "",
-   "start": 1320,
-   "end": 1470,
-   "end_estimated": true,
-   "time_tba": false,
-   "price": "$52.50",
-   "status": "",
-   "on_sale": "",
-   "tickets": "https://www.tixr.com/groups/republic/events/dead-feat-217452",
-   "page": "https://republicnola.com/event/dead-feat-6/",
-   "sources": [
-    "venue"
-   ],
-   "review": [
-    "read by AI from the venue's page; check the details"
-   ],
-   "merch": {
-    "merch": "",
-    "bandcamp": ""
    }
   },
   {
@@ -424,6 +343,48 @@
    "time_tba": true,
    "why": "unlisted",
    "seen": "2026-12-22T16:50-06:00"
+  },
+  {
+   "id": "s-4e1574b0b7",
+   "was": [
+    "w1-sat|repub||voodoodead"
+   ],
+   "day": "w1-sat",
+   "venue": "repub",
+   "venue_name": "",
+   "artist": "Voodoo Dead",
+   "start": 1320,
+   "time_tba": false,
+   "why": "unchecked",
+   "seen": "2026-12-22T19:11-06:00"
+  },
+  {
+   "id": "s-aadd4c8f05",
+   "was": [
+    "w2-thu|repub||deadfeat"
+   ],
+   "day": "w2-thu",
+   "venue": "repub",
+   "venue_name": "",
+   "artist": "Dead Feat",
+   "start": 1320,
+   "time_tba": false,
+   "why": "unchecked",
+   "seen": "2026-12-22T19:11-06:00"
+  },
+  {
+   "id": "s-f76f4512b9",
+   "was": [
+    "w1-fri|repub||squirrelnutzippers"
+   ],
+   "day": "w1-fri",
+   "venue": "repub",
+   "venue_name": "",
+   "artist": "Squirrel Nut Zippers",
+   "start": 1260,
+   "time_tba": false,
+   "why": "unchecked",
+   "seen": "2026-12-22T19:11-06:00"
   }
  ],
  "artists": [
