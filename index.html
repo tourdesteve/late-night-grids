@@ -277,6 +277,7 @@ html:has(.pg){scroll-padding-top:100px}
 .links{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px}
 .links a,.links button{font:700 12px Oswald,Impact,sans-serif;letter-spacing:.04em;color:var(--blue);text-decoration:underline;border:0;background:transparent;padding:8px 0}
 .mrow .sbtn{position:static;color:var(--red)}
+.links.mid{justify-content:center;gap:4px 24px;margin-top:8px}.links.mid button{min-height:44px;font-size:14px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
 /* what's new */
 .new{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px 12px;border-top:2px solid var(--red);border-bottom:2px solid var(--red);color:var(--red);padding:12px 0;margin:0 0 16px}
@@ -459,7 +460,7 @@ const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)|
 let SAVED=LS("lng-saved")||{},GONE=[],LOST=[];
 // Followed artists: name key -> {n:name, al:other names, seen:shows already pointed out}
 let FOLLOW=LS("lng-follow")||{},ARTISTS=[];
-const save=()=>LS("lng2",{day:st.day,view:st.view,f:st.f});
+const save=()=>LS("lng2",{day:st.day,view:VIEWS.includes(st.view)?st.view:"mine",f:st.f});
 const $=id=>document.getElementById(id);
 const out=$("out"),daysEl=$("days"),q=$("q");
 
@@ -488,6 +489,7 @@ function load(d){
     st:s.status||"",on:s.on_sale||"",old:s.unread||"",was:s.was||[]}));
   SHOWS.forEach(s=>{s.k=[s.day,s.v,(s.vn+"|"+s.a).toLowerCase().replace(/[^a-z0-9|]+/g,"")].join("|");if(!/^s-/.test(s.id||""))s.id=s.k});
   GONE=d.gone||[];ARTISTS=d.artists||[];matchSaved();
+  if(LINK.h)LINK=readPlan(new URLSearchParams(LINK.h))||LINK; // an open plan link follows the new listings
   if(DAYS.length)$("fest").textContent="JAZZ FEST '"+String(DAYS[0].y).slice(2);
   const t=new Date(d.generated);GEN=isNaN(t)?"":t.toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
   $("feed").textContent="Listings updated "+GEN+(d.sample?" (sample data).":".");
@@ -659,6 +661,7 @@ function openFollow(){
 
 // sharing, calendar files
 function link(h){return location.origin+location.pathname+(h?"#"+h:"")}
+async function copyText(x){try{await navigator.clipboard.writeText(x);toast("Link copied")}catch(e){prompt("Copy this:",x)}}
 async function share(title,text,url){
   try{if(navigator.share){await navigator.share({title,text,url});return}}catch(e){if(e&&e.name==="AbortError")return}
   try{await navigator.clipboard.writeText(url?text+"\n"+url:text);toast("Copied. Paste it anywhere.")}catch(e){prompt("Copy this:",url||text)}
@@ -726,7 +729,8 @@ LS("lng-visits",(LS("lng-visits")||0)+1);
 setTimeout(()=>{if((LS("lng-visits")||0)>=2)showInstall()},4000);
 
 function renderNews(){
-  const el=$("news"),n=st.view==="mine"&&!st.q?0:unseen().length;
+  const el=$("news");if(st.view==="friend"&&!st.q){el.innerHTML="";return} // the shared plan comes first
+  const n=st.view==="mine"&&!st.q?0:unseen().length;
   let mine=n?`<div class="new"><span class="oval">YOUR SHOWS</span><span class="zil">${n===1?"A saved show has":n+" saved shows have"} changed</span><button id="seeMine">SEE</button></div>`:"";
   const fd=st.view==="mine"&&!st.q?[]:found(),who=[...new Set(fd.flatMap(s=>Object.values(FOLLOW).filter(f=>plays(f,s)).map(f=>f.n)))];
   if(fd.length)mine+=`<div class="new"><span class="oval">FOLLOWING</span><span class="zil">${esc(who.length>2?who.length+" artists you follow have":who.join(" and ")+(who.length===1?" has":" have"))} ${fd.length===1?"a new late show":fd.length+" new late shows"}</span><button id="gotFound">GOT IT</button>
@@ -738,7 +742,7 @@ function renderNews(){
     <ul>${news.slice(0,wide()?6:3).map(n=>`<li><b>${n.what}</b> · ${esc(n.s.a)}, ${esc(vname(n.s))}, ${esc(day(n.s.day).dow+" "+day(n.s.day).mon+" "+day(n.s.day).n)}</li>`).join("")}${news.length>(wide()?6:3)?`<li>and ${news.length-(wide()?6:3)} more</li>`:""}</ul></div>`;
 }
 function renderDays(){
-  daysEl.hidden=["cal","tonight","plan","mine"].includes(st.view)||!!st.q;
+  daysEl.hidden=["cal","tonight","plan","mine","friend"].includes(st.view)||!!st.q;
   daysEl.innerHTML=DAYS.map(d=>(d.first?`<span class="grp osw">★ ${esc(d.grp.toUpperCase())}</span>`:"")+
     `<button class="dbtn" data-d="${d.id}" aria-pressed="${d.id===st.day}" aria-label="${esc(label(d.id))}, ${count(d.id)} shows"><small>${esc(d.dow)}</small><b>${d.n}</b></button>`).join("");
   const on=daysEl.querySelector('[aria-pressed="true"]');if(on&&!daysEl.hidden)daysEl.scrollLeft=on.offsetLeft-daysEl.clientWidth/2+on.offsetWidth/2;
@@ -813,7 +817,7 @@ function renderTonight(){
 // sideways scroll, because a box that scrolls sideways can't pin its header to the page.
 const phoneGrid=()=>st.view==="grid"&&!wide();
 // the grid and My Shows trade the big masthead for a small one on phones
-const smallHead=()=>!wide()&&["grid","mine"].includes(st.view);
+const smallHead=()=>!wide()&&["grid","mine","friend"].includes(st.view);
 const FIND=`<button id="pgq" aria-label="Search artist or venue"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>`;
 const PG={PX:80,VW:100,day:"",left:null,start:0,more:false};
 function renderPhoneGrid(){
@@ -1053,7 +1057,7 @@ function festPlan(n){
       ${l.length?`<div class="links">${l.map(s=>`<button data-s="${s.i}">${news.has(s.id)?"NEW · ":""}${esc(label(s.day))} · ${esc(vname(s).toUpperCase())}${s.sold?" · SOLD OUT":""}${starred(s)?" · ★ SAVED":""}</button>`).join("")}</div>`:""}</div>`}).join("")}
     ${fol.length?"":`<p class="zil" style="margin:0;text-align:center">Pick your favorites now. When one of them gets a late show, it's pointed out the next time you open the app.</p>`}
     <button class="bbtn${fol.length?"":" solid"}" id="pickF">${fol.length?"FOLLOW MORE ARTISTS":"FOLLOW ARTISTS"}</button></section>`;
-  if(!n&&!LOST.length)return `<p class="empty">Tap ☆ on any show to save it here. Your shows stay on this phone or computer. No account needed.</p>${folH}`;
+  if(!n&&!LOST.length)return `<p class="empty">Tap ☆ on any show to save it here. Your shows stay on this phone or computer. No account needed.</p><div class="links mid" style="margin:-16px 0 16px">${fol.length?`<button id="backup">BACK UP MY ARTISTS</button>`:""}${PASTE}</div>${folH}`;
   const N=DAYS.map(d=>[d,nightOf(d.id)]),timed=N.flatMap(([,x])=>x.stops.flat());
   const lo=Math.floor(Math.min(20*60,...timed.map(s=>s.s))/60)*60,hi=Math.max(27*60,...timed.map(s=>s.e)),pc=m=>((m-lo)/(hi-lo)*100).toFixed(2)+"%";
   const ticks=[];for(let m=Math.ceil(lo/120)*120;m<hi;m+=120)ticks.push(m);
@@ -1066,7 +1070,8 @@ function festPlan(n){
       <span>${x.stops.length?`<span class="bars" aria-hidden="true">${ticks.map(m=>`<u style="left:${pc(m)}"></u>`).join("")}${x.stops.map(g=>g.map((s,i)=>`<i${g.length>1?` class="x"`:""} style="left:${pc(s.s)};width:calc(${((s.e-s.s)/(hi-lo)*100).toFixed(2)}% - 2px)${g.length>1?`;top:${i*100/g.length}%;bottom:${100-(i+1)*100/g.length}%`:""}"></i>`).join("")).join("")}</span>`:""}<span class="nt${warn?" r":""}">${esc(note)}</span></span><span class="go" aria-hidden="true">›</span></button>`}).join("");
   return `<div class="fest"><div class="fhead" aria-hidden="true">${ticks.map(m=>`<span style="left:${pc(m)}">${m===1440?"MIDNIGHT":big(m)}</span>`).join("")}</div>${rows}</div>
     <div class="pair"${n?"":" hidden"}><button class="bbtn solid" id="shareMine">SHARE MY PLAN</button><button class="bbtn" id="icsAll">ADD ALL TO CALENDAR</button></div>
-    <p class="fine">Tap a night to see it stop by stop. Saved on this device, no account needed.</p>${folH}`;
+    <p class="fine">Tap a night to see it stop by stop. Your shows are saved on this device, with no account. Send yourself a backup link in case you lose or change phones.</p>
+    <div class="links mid">${n?`<button id="backup">BACK UP MY SHOWS</button>`:""}${PASTE}</div>${folH}`;
 }
 function nightPlan(id){
   const x=nightOf(id),sum=[x.all.length+" saved",x.picks&&x.picks+(x.picks===1?" choice":" choices")+" to make",x.backs.length&&x.backs.length+(x.backs.length===1?" backup":" backups")].filter(Boolean).join(" · ");
@@ -1081,6 +1086,74 @@ function nightPlan(id){
     ${x.live.length?`<div class="pair"><button class="bbtn solid" id="shareNight">SHARE THIS NIGHT</button><button class="bbtn" id="icsNight">ADD TO CALENDAR</button></div>`:""}
     <button class="bbtn" id="toGrid" style="width:100%;margin-top:8px">SEE THIS NIGHT ON THE GRID</button>
     ${x.stops.length>1?`<p class="fine">Travel times are rough estimates between neighborhoods, not live traffic. Allow extra during the Fest.</p>`:""}`;
+}
+// Plan links. A plan lives in the link itself, after the #, so nothing is stored on a server and
+// the site never sees it. #plan= is for friends: show ids only. #backup= is for the owner: it also
+// carries tickets, picks and followed artists.
+let LINK={h:"",mine:false,items:[],f:[]};
+const PASTE=`<button id="paste">OPEN A PLAN LINK</button>`;
+const tok=id=>/^s-\w+$/.test(id)?id.slice(2):id,untok=x=>x.includes("|")?x:"s-"+x;
+const planHash=l=>"plan="+l.map(s=>encodeURIComponent(tok(s.id))).join(".");
+function backupHash(){
+  const l=SHOWS.filter(starred),at=id=>l.findIndex(s=>isShow(s,id));
+  const data={s:l.map(s=>{const o=sav(s),ok=(o.ok||[]).map(at).filter(i=>i>=0),bk=o.bk?at(o.bk):-1;return[tok(s.id),o.got?1:0,bk,ok]}),f:followed().map(([,f])=>f.n)};
+  return "backup="+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(data)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function readPlan(p){
+  try{
+    let raw,f=[];const mine=p.has("backup");
+    if(mine){const d=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(Uint8Array.from(atob(p.get("backup").replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))));
+      raw=d.s.map(([id,got,bk,ok])=>({id:untok(String(id)),got:!!got,bk,ok:Array.isArray(ok)?ok:[]}));f=d.f.filter(n=>typeof n==="string"&&fkey(n)).slice(0,200)}
+    else raw=p.get("plan").split(".").filter(Boolean).map(x=>({id:untok(x)}));
+    raw=raw.slice(0,300);if(!raw.length&&!f.length)return null;
+    const items=raw.map(x=>{const s=SHOWS.find(y=>y.id===x.id)||SHOWS.find(y=>isShow(y,x.id));
+      return{...x,s,gone:s?null:GONE.find(y=>y.id===x.id||y.was.includes(x.id))||null}});
+    return{h:mine?"backup="+p.get("backup"):"plan="+raw.map(x=>encodeURIComponent(tok(x.id))).join("."),mine,items,f};
+  }catch(e){return null}
+}
+const linked=()=>[...new Set(LINK.items.map(x=>x.s).filter(Boolean))].sort((a,b)=>dayIdx(a.day)-dayIdx(b.day)||byTime(a,b));
+// Adding never removes or changes what is already saved here.
+function addLinked(){
+  const had=new Set(Object.keys(SAVED)),I=LINK.items,to=i=>I[i]&&I[i].s;let n=0;
+  linked().forEach(s=>{if(!starred(s)){SAVED[s.id]=snapOf(s);n++}});
+  if(LINK.mine)I.forEach(x=>{if(!x.s)return;const o=SAVED[x.s.id];if(x.got)o.got=true;if(had.has(x.s.id))return;
+    const b=to(x.bk),ok=x.ok.map(to).filter(Boolean).map(s=>s.id);if(b&&b!==x.s)o.bk=b.id;if(ok.length)o.ok=ok});
+  let f=0;LINK.f.forEach(name=>{const k=fkey(name);if(FOLLOW[k])return;const a=ARTISTS.find(x=>fkey(x.n)===k);FOLLOW[k]={n:a?a.n:name,al:a?a.al:[],seen:[]};FOLLOW[k].seen=showsOf(FOLLOW[k]).map(s=>s.id);f++});
+  if(!storeSaved()||f&&LS("lng-follow",FOLLOW)===null)return toast("This browser can't save shows. Private browsing may be on.");
+  toast(n?`★ ${n} show${n===1?"":"s"} added to My Shows`:f?"Your followed artists are back":"These are already in My Shows");
+}
+function renderFriend(){
+  const l=linked(),have=l.filter(starred),left=l.length-have.length,off=LINK.items.filter(x=>!x.s),newF=LINK.f.filter(n=>!FOLLOW[fkey(n)]);
+  const many=(k,w)=>k+" "+w+(k===1?"":"s"),title=LINK.mine?"SAVED SHOWS":"SHARED PLAN",todo=left||newF.length;
+  const cnt=many(l.length,"show").toUpperCase();
+  const head=smallHead()?`<div class="pghead my"><h1 class="anton">${title}</h1><span class="osw">${cnt}</span>${FIND}</div>`:`<div class="mh"><h2 class="anton worn mis">${title}</h2><div class="osw">${cnt}</div><div class="dbl"></div></div>`;
+  const intro=LINK.mine?"This is a backup of saved shows. Add them to get them back on this phone or computer.":"Someone shared their Jazz Fest late nights with you on Late Night Grids. Add them all, or tap ☆ on the ones you want.";
+  const status=!l.length?"":!left?"All of these are in My Shows.":have.length?`${have.length} of these ${have.length===1?"is":"are"} already in My Shows.`:"";
+  const row=s=>{const mine=starred(s)?null:savedOn(s.day).find(x=>hits(x,s));
+    return `<div class="trow"><button data-s="${s.i}"><span class="t"><b style="${s.tba?"color:var(--red)":""}">${s.tba?"T.B.A.":hm(s.s)}</b><small>${s.tba?"TIME NOT SET":ap(s.s)}</small></span>
+      <span><span class="n">${esc(s.a)}</span><br><span class="v">☆ ${esc(vname(s))}${area(s)?" · "+esc(area(s)):""}${s.pr?" · "+esc(s.pr):""}${s.sold?" · SOLD OUT":sale(s)?" · "+esc(tixLabel(s)):s.old?" · not rechecked":flagged(s)?" · being confirmed":""}</span>${mine?`<br><span class="v" style="color:var(--red)">Overlaps your saved show ${esc(split(mine.a)[0])}, ${esc(big(mine.s))}</span>`:""}</span></button>${starBtn(s)}</div>`};
+  const known=off.filter(x=>x.gone),un=off.length-known.length;
+  out.innerHTML=`<div class="mine">${head}<p class="fine">${intro}${status?" "+status:""}</p>
+    <div class="acts">${todo?`<button class="bbtn redb" id="addAll">${LINK.mine?"PUT THEM BACK IN MY SHOWS":have.length&&left?`ADD THE OTHER ${left} TO MY SHOWS`:l.length===1?"ADD IT TO MY SHOWS":`ADD ALL ${left} TO MY SHOWS`}</button>`:""}${have.length||!todo?`<button class="bbtn${todo?"":" solid"}" id="seeAdded">SEE MY SHOWS</button>`:""}</div>
+    ${DAYS.map(d=>{const x=l.filter(s=>s.day===d.id);return x.length?`<h3 class="sect osw">${esc(label(d.id))}</h3>${x.map(row).join("")}`:""}).join("")}
+    ${off.length?`<h3 class="sect osw">NO LONGER LISTED</h3>${known.map(({gone:g})=>`<p class="fine">${esc(g.artist)}, ${esc(g.venue_name||(VEN[g.venue]||{}).name||"")}, ${esc(label(g.day))}${LOSTWHY[g.why]?": "+LOSTWHY[g.why][0].toLowerCase():": we couldn't recheck it"}</p>`).join("")}${un?`<p class="fine">${known.length?"And ":""}${many(un,"show")} that ${un===1?"is":"are"} not in the current listings.</p>`:""}`:""}
+    ${LINK.f.length?`<h3 class="sect osw">ARTISTS FOLLOWED</h3><p class="fine">${esc(LINK.f.join(", "))}</p>`:""}
+    ${ios&&!standalone()?`<p class="fine" style="margin-top:24px">Use the app from your Home Screen? Copy this link, then open My Shows there and tap Open a plan link.</p><div class="links mid"><button id="copyLink">COPY THIS LINK</button></div>`:""}</div>`;
+}
+// The iPhone keeps a Home Screen app's saved shows apart from Safari's, and links from
+// messages open in Safari, so a plan link can also be pasted in here.
+function openPaste(){
+  delete panel.dataset.i;
+  panel.innerHTML=`<div class="grab" aria-hidden="true"></div><button class="close" id="x">CLOSE</button>
+    <h2 class="anton worn misb" id="dTitle">Open a plan link</h2>
+    <p class="zil" style="margin:4px 0 0">Paste a plan a friend sent you, or your own backup link. You choose what to add.</p>
+    <form id="pf" style="width:100%"><label class="sbox" style="flex:none;width:100%;margin-top:12px"><input id="pl" placeholder="Paste the link here" aria-label="Plan link" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></label>
+    <p class="chg" id="pe" role="alert" style="text-align:center;min-height:20px"></p><button class="bbtn solid" style="width:100%">OPEN IT</button></form>`;
+  showSheet("","paste");$("pl").focus();
+  $("pf").onsubmit=e=>{e.preventDefault();
+    const m=$("pl").value.match(/#((?:plan|backup)=[^\s#]+)/),L=m&&readPlan(new URLSearchParams(m[1]));
+    if(!L){$("pe").textContent="That isn't a plan link. Copy the whole link and try again.";return}
+    hideSheet();LINK=L;MN="";st.view="friend";history.replaceState({},"","#"+L.h);render();scrollTo({top:0})};
 }
 function renderPlan(){
   if(!wide()){st.view="cal";return render()}
@@ -1104,7 +1177,7 @@ function render(){
   const pg=phoneGrid();document.body.classList.toggle("pg",smallHead());if(!smallHead())document.body.classList.remove("srch");
   $("lgOn").innerHTML=pg?'<i class="o"></i>Listed':"<i></i>On sale";$("lgMine").innerHTML=pg?"<i></i>★ Your shows":"★ Your shows";
   if(!DAYS.length){out.innerHTML=`<p class="empty">Listings are loading…</p>`;return}
-  ({tonight:renderTonight,grid:renderGrid,list:renderList,cal:renderCal,plan:renderPlan,mine:renderMine}[v]||renderGrid)();
+  ({tonight:renderTonight,grid:renderGrid,list:renderList,cal:renderCal,plan:renderPlan,mine:renderMine,friend:renderFriend}[v]||renderGrid)();
   SIG=clockSig();syncHash();
 }
 // links: #view=grid&night=w2-fri, #show=<key>
@@ -1118,7 +1191,7 @@ const keepY=()=>history.replaceState({...step1(),y:scrollY},"");
 const nav=()=>{keepY();PUSH=true}; // call before leaving the current view
 function syncHash(){
   if(sheet.classList.contains("on"))return;
-  const h=st.view==="mine"?"view=mine"+(MN?"&night="+MN:""):st.view==="plan"?"view=plan":"view="+st.view+"&night="+st.day,same=location.hash.slice(1)===h;
+  const h=st.view==="friend"?LINK.h:st.view==="mine"?"view=mine"+(MN?"&night="+MN:""):st.view==="plan"?"view=plan":"view="+st.view+"&night="+st.day,same=location.hash.slice(1)===h;
   if(PUSH&&(!same||step1().q&&!st.q))history.pushState({},"","#"+h);
   else if(!same)history.replaceState(history.state,"","#"+h);
   PUSH=false;
@@ -1130,7 +1203,7 @@ function syncSearch(){
 }
 function onPop(){
   if(!DAYS.length)return;
-  const hs=step1(),on=sheet.classList.contains("on"),key=()=>[st.view,st.day,MN,st.q].join("|"),was=key();
+  const hs=step1(),on=sheet.classList.contains("on"),key=()=>[st.view,st.day,MN,st.q,st.view==="friend"?LINK.h:""].join("|"),was=key();
   const show=new URLSearchParams(location.hash.slice(1)).get("show");
   if(on&&show&&panel.dataset.i&&SHOWS[+panel.dataset.i].id===show)return;
   if(on&&!show&&hs.sheet&&!panel.dataset.i)return;
@@ -1139,14 +1212,16 @@ function onPop(){
   document.body.classList.toggle("srch",!!st.q&&smallHead());
   if(readHash())return;
   if(key()!==was){save();render();scrollTo(0,hs.y||0)}else syncHash();
-  if(hs.sheet)openFollow();
+  if(hs.sheet==="paste")openPaste();else if(hs.sheet)openFollow();
 }
 function readHash(){
   const p=new URLSearchParams(location.hash.slice(1));
   if(VIEWS.includes(p.get("view")))st.view=p.get("view");
   if(p.get("night")&&DAYS.some(d=>d.id===p.get("night")))st.day=p.get("night");
   MN=st.view==="mine"&&DAYS.some(d=>d.id===p.get("night"))?p.get("night"):"";
-  const k=p.get("show");if(k){const s=SHOWS.find(x=>x.id===k)||SHOWS.find(x=>isShow(x,k));if(!s)setTimeout(()=>toast("That show is no longer listed."),300);if(s){st.day=s.day;if(st.view==="mine"||st.view==="plan")st.view="tonight";render();open(s.i);return true}}
+  if(p.has("plan")||p.has("backup")){const L=readPlan(p);if(L){LINK=L;st.view="friend";return false}
+    if(st.view==="friend")st.view="tonight";setTimeout(()=>toast("That link is cut off or damaged. Ask for it again."),300)}
+  const k=p.get("show");if(k){const s=SHOWS.find(x=>x.id===k)||SHOWS.find(x=>isShow(x,k));if(!s)setTimeout(()=>toast("That show is no longer listed."),300);if(s){st.day=s.day;if(["mine","plan","friend"].includes(st.view))st.view="tonight";render();open(s.i);return true}}
   return false;
 }
 // detail sheet
@@ -1185,9 +1260,9 @@ function open(i){
     </div>`;
   panel.dataset.i=i;showSheet("#show="+encodeURIComponent(s.id));
 }
-function showSheet(hash){
+function showSheet(hash,kind=1){
   if(!sheet.classList.contains("on")){lastFocus=document.activeElement;
-    if(!step1().sheet){keepY();history.pushState({sheet:1,q:st.q},"",hash||undefined)}}
+    if(!step1().sheet){keepY();history.pushState({sheet:kind,q:st.q},"",hash||undefined)}}
   if(hash)history.replaceState(history.state,"",hash);
   sheet.classList.add("on");$("x").focus();$("x").onclick=close;
 }
@@ -1256,7 +1331,12 @@ out.addEventListener("click",e=>{
     const l=(MN?[MN]:DAYS.map(d=>d.id)).flatMap(d=>nightOf(d).live);if(!l.length)return;
     if(id.startsWith("ics"))return icsFile(l);
     const name=MN?"My "+label(MN)+" late night":"My Jazz Fest late nights";
-    share(name,name+":\n"+l.map(s=>`☆ ${MN?"":label(s.day)+" "}${s.tba?"T.B.A.":big(s.s)} · ${s.a} @ ${vname(s)}`).join("\n"),link())}
+    share(name,name+". Open the link to add these shows to yours:\n"+l.map(s=>`☆ ${MN?"":label(s.day)+" "}${s.tba?"T.B.A.":big(s.s)} · ${s.a} @ ${vname(s)}`).join("\n"),link(planHash(l)))}
+  else if(id==="backup")share("Late Night Grids backup","My Late Night Grids shows and artists. Keep this link, and open it on any phone or computer to get them back.",link(backupHash()));
+  else if(id==="paste")openPaste();
+  else if(id==="addAll"){addLinked();render();$("seeAdded")?.focus({preventScroll:true})}
+  else if(id==="seeAdded")go("mine");
+  else if(id==="copyLink")copyText(link(LINK.h));
 });
 // swipe between nights (not inside the scrolling grid)
 let tx=null,ty=0;
