@@ -7,7 +7,8 @@
   "errors": [],
   "setup": [
    "ticketmaster: add TICKETMASTER_API_KEY"
-  ]
+  ],
+  "kept": 0
  },
  {
   "venue": "Maple Leaf",
@@ -15,7 +16,8 @@
   "listings_read": 17,
   "festival_shows": 0,
   "errors": [],
-  "setup": []
+  "setup": [],
+  "kept": 0
  },
  {
   "venue": "Chickie Wah Wah",
@@ -25,7 +27,8 @@
   "errors": [],
   "setup": [
    "ticketmaster: add TICKETMASTER_API_KEY"
-  ]
+  ],
+  "kept": 0
  },
  {
   "venue": "Howlin' Wolf",
@@ -35,15 +38,20 @@
   "errors": [],
   "setup": [
    "ticketmaster: add TICKETMASTER_API_KEY"
-  ]
+  ],
+  "kept": 0
  },
  {
   "venue": "Republic",
-  "state": "ok",
-  "listings_read": 3,
-  "festival_shows": 3,
-  "errors": [],
-  "setup": []
+  "state": "error",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [
+   "jsonld: HTTP Error 403: Forbidden",
+   "ai: HTTP Error 403: Forbidden"
+  ],
+  "setup": [],
+  "kept": 3
  },
  {
   "venue": "House of Blues",
@@ -53,7 +61,8 @@
   "errors": [],
   "setup": [
    "ticketmaster: add TICKETMASTER_API_KEY"
-  ]
+  ],
+  "kept": 0
  },
  {
   "venue": "Joy Theater",
@@ -63,7 +72,8 @@
   "errors": [],
   "setup": [
    "ticketmaster: add TICKETMASTER_API_KEY"
-  ]
+  ],
+  "kept": 0
  },
  {
   "venue": "Saenger",
@@ -73,17 +83,19 @@
   "errors": [],
   "setup": [
    "ticketmaster: add TICKETMASTER_API_KEY"
-  ]
+  ],
+  "kept": 0
  },
  {
   "venue": "Civic",
-  "state": "ok",
-  "listings_read": 2,
-  "festival_shows": 2,
+  "state": "needs setup",
+  "listings_read": 0,
+  "festival_shows": 0,
   "errors": [],
   "setup": [
    "ticketmaster: add TICKETMASTER_API_KEY"
-  ]
+  ],
+  "kept": 0
  },
  {
   "venue": "Orpheum",
@@ -91,7 +103,8 @@
   "listings_read": 14,
   "festival_shows": 3,
   "errors": [],
-  "setup": []
+  "setup": [],
+  "kept": 0
  },
  {
   "venue": "Toulouse Theatre",
@@ -101,7 +114,8 @@
   "errors": [
    "ai: HTTP Error 403: Forbidden"
   ],
-  "setup": []
+  "setup": [],
+  "kept": 0
  },
  {
   "venue": "d.b.a.",
@@ -109,7 +123,8 @@
   "listings_read": 0,
   "festival_shows": 0,
   "errors": [],
-  "setup": []
+  "setup": [],
+  "kept": 0
  },
  {
   "venue": "Blue Nile",
@@ -117,7 +132,8 @@
   "listings_read": 0,
   "festival_shows": 0,
   "errors": [],
-  "setup": []
+  "setup": [],
+  "kept": 0
  },
  {
   "venue": "Snug Harbor",
@@ -127,7 +143,8 @@
   "errors": [],
   "setup": [
    "ticketmaster: add TICKETMASTER_API_KEY"
-  ]
+  ],
+  "kept": 0
  },
  {
   "venue": "Spotted Cat",
@@ -135,7 +152,8 @@
   "listings_read": 0,
   "festival_shows": 0,
   "errors": [],
-  "setup": []
+  "setup": [],
+  "kept": 0
  },
  {
   "venue": "Preservation Hall",
@@ -143,7 +161,8 @@
   "listings_read": 0,
   "festival_shows": 0,
   "errors": [],
-  "setup": []
+  "setup": [],
+  "kept": 0
  },
  {
   "venue": "Rock 'n' Bowl",
@@ -151,7 +170,8 @@
   "listings_read": 0,
   "festival_shows": 0,
   "errors": [],
-  "setup": []
+  "setup": [],
+  "kept": 0
  },
  {
   "venue": "Le Bon Temps",
@@ -159,6 +179,7 @@
   "listings_read": 0,
   "festival_shows": 0,
   "errors": [],
-  "setup": []
+  "setup": [],
+  "kept": 0
  }
 ]

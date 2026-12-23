@@ -17,7 +17,7 @@
  },
  "s-4e1574b0b7": {
   "artist": "Voodoo Dead",
-  "gone": "",
+  "gone": "unchecked",
   "keys": [
    "w1-sat|repub||voodoodead"
   ],
@@ -39,7 +39,7 @@
   ],
   "night": "2027-04-29",
   "s": 1260,
-  "seen": "2026-12-22T19:39-06:00",
+  "seen": "2026-12-22T19:49-06:00",
   "sources": [
    "venue"
   ],
@@ -49,7 +49,7 @@
  },
  "s-89cab72833": {
   "artist": "Daniel Donato's Cosmic NOLA",
-  "gone": "",
+  "gone": "unchecked",
   "keys": [
    "w2-thu|civic||danieldonatoscosmicnola"
   ],
@@ -65,7 +65,7 @@
  },
  "s-aadd4c8f05": {
   "artist": "Dead Feat",
-  "gone": "",
+  "gone": "unchecked",
   "keys": [
    "w2-thu|repub||deadfeat"
   ],
@@ -81,7 +81,7 @@
  },
  "s-e7fce195c3": {
   "artist": "moe.",
-  "gone": "",
+  "gone": "unchecked",
   "keys": [
    "w2-fri|civic||moe"
   ],
@@ -103,7 +103,7 @@
   ],
   "night": "2027-04-30",
   "s": 1260,
-  "seen": "2026-12-22T19:39-06:00",
+  "seen": "2026-12-22T19:49-06:00",
   "sources": [
    "artist",
    "venue"
@@ -120,7 +120,7 @@
   ],
   "night": "2027-04-23",
   "s": 1260,
-  "seen": "2026-12-22T19:39-06:00",
+  "seen": "2026-12-22T19:49-06:00",
   "sources": [
    "venue"
   ],
@@ -130,7 +130,7 @@
  },
  "s-f76f4512b9": {
   "artist": "Squirrel Nut Zippers",
-  "gone": "",
+  "gone": "unchecked",
   "keys": [
    "w1-fri|repub||squirrelnutzippers"
   ],

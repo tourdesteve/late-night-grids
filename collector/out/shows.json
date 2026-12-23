@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T19:39-06:00",
+ "generated": "2026-12-22T19:49-06:00",
  "sample": false,
  "days": [
   {
@@ -76,7 +76,11 @@
    "area": "Uptown",
    "site": "https://tipitinas.com/calendar/",
    "merch": "",
-   "address": "501 Napoleon Ave, New Orleans, LA 70115"
+   "address": "501 Napoleon Ave, New Orleans, LA 70115",
+   "geo": [
+    29.917328,
+    -90.100883
+   ]
   },
   {
    "id": "maple",
@@ -84,7 +88,11 @@
    "area": "Carrollton",
    "site": "https://www.mapleleafbar.com/calendar",
    "merch": "",
-   "address": "8316 Oak St, New Orleans, LA 70118"
+   "address": "8316 Oak St, New Orleans, LA 70118",
+   "geo": [
+    29.948929,
+    -90.132084
+   ]
   },
   {
    "id": "chick",
@@ -92,7 +100,11 @@
    "area": "Mid-City",
    "site": "https://chickiewahwah.com/",
    "merch": "",
-   "address": "2828 Canal St, New Orleans, LA 70119"
+   "address": "2828 Canal St, New Orleans, LA 70119",
+   "geo": [
+    29.966827,
+    -90.089561
+   ]
   },
   {
    "id": "wolf",
@@ -100,7 +112,11 @@
    "area": "Warehouse",
    "site": "https://www.thehowlinwolf.com/",
    "merch": "",
-   "address": "907 S Peters St, New Orleans, LA 70130"
+   "address": "907 S Peters St, New Orleans, LA 70130",
+   "geo": [
+    29.942625,
+    -90.065987
+   ]
   },
   {
    "id": "repub",
@@ -108,7 +124,11 @@
    "area": "Warehouse",
    "site": "https://republicnola.com/calendar/upcoming-shows/",
    "merch": "",
-   "address": "828 S Peters St, New Orleans, LA 70130"
+   "address": "828 S Peters St, New Orleans, LA 70130",
+   "geo": [
+    29.944078,
+    -90.06572
+   ]
   },
   {
    "id": "hob",
@@ -116,7 +136,11 @@
    "area": "French Quarter",
    "site": "https://neworleans.houseofblues.com/",
    "merch": "",
-   "address": "225 Decatur St, New Orleans, LA 70130"
+   "address": "225 Decatur St, New Orleans, LA 70130",
+   "geo": [
+    29.953333,
+    -90.066216
+   ]
   },
   {
    "id": "joy",
@@ -124,7 +148,11 @@
    "area": "CBD",
    "site": "https://thejoytheater.com/events",
    "merch": "",
-   "address": "1200 Canal St, New Orleans, LA 70112"
+   "address": "1200 Canal St, New Orleans, LA 70112",
+   "geo": [
+    29.956141,
+    -90.073872
+   ]
   },
   {
    "id": "saen",
@@ -132,7 +160,11 @@
    "area": "CBD",
    "site": "https://www.saengernola.com/",
    "merch": "",
-   "address": "1111 Canal St, New Orleans, LA 70112"
+   "address": "1111 Canal St, New Orleans, LA 70112",
+   "geo": [
+    29.956524,
+    -90.072464
+   ]
   },
   {
    "id": "civic",
@@ -140,7 +172,11 @@
    "area": "CBD",
    "site": "https://civicnola.com/calendar/",
    "merch": "",
-   "address": "510 O'Keefe Ave, New Orleans, LA 70113"
+   "address": "510 O'Keefe Ave, New Orleans, LA 70113",
+   "geo": [
+    29.94961,
+    -90.074318
+   ]
   },
   {
    "id": "orph",
@@ -148,7 +184,11 @@
    "area": "CBD",
    "site": "https://orpheumnola.com/home/live-entertainment/",
    "merch": "",
-   "address": "129 Roosevelt Way, New Orleans, LA 70112"
+   "address": "129 Roosevelt Way, New Orleans, LA 70112",
+   "geo": [
+    29.954435,
+    -90.072765
+   ]
   },
   {
    "id": "toul",
@@ -156,7 +196,11 @@
    "area": "French Quarter",
    "site": "https://toulousetheatre.com/calendar/",
    "merch": "",
-   "address": "615 Toulouse St, New Orleans, LA 70130"
+   "address": "615 Toulouse St, New Orleans, LA 70130",
+   "geo": [
+    29.956997,
+    -90.064728
+   ]
   },
   {
    "id": "dba",
@@ -164,7 +208,11 @@
    "area": "Frenchmen",
    "site": "https://www.dbaneworleans.com/shows",
    "merch": "",
-   "address": "618 Frenchmen St, New Orleans, LA 70116"
+   "address": "618 Frenchmen St, New Orleans, LA 70116",
+   "geo": [
+    29.963951,
+    -90.057922
+   ]
   },
   {
    "id": "nile",
@@ -172,7 +220,11 @@
    "area": "Frenchmen",
    "site": "https://www.bluenilelive.com/calendar-tickets-",
    "merch": "",
-   "address": "532 Frenchmen St, New Orleans, LA 70116"
+   "address": "532 Frenchmen St, New Orleans, LA 70116",
+   "geo": [
+    29.963167,
+    -90.057838
+   ]
   },
   {
    "id": "snug",
@@ -180,7 +232,11 @@
    "area": "Frenchmen",
    "site": "https://snugjazz.com/calendar/",
    "merch": "",
-   "address": "626 Frenchmen St, New Orleans, LA 70116"
+   "address": "626 Frenchmen St, New Orleans, LA 70116",
+   "geo": [
+    29.964172,
+    -90.057877
+   ]
   },
   {
    "id": "cat",
@@ -188,7 +244,11 @@
    "area": "Frenchmen",
    "site": "https://www.spottedcatmusicclub.com/calendar",
    "merch": "",
-   "address": "623 Frenchmen St, New Orleans, LA 70116"
+   "address": "623 Frenchmen St, New Orleans, LA 70116",
+   "geo": [
+    29.964062,
+    -90.057716
+   ]
   },
   {
    "id": "pres",
@@ -196,7 +256,11 @@
    "area": "French Quarter",
    "site": "https://www.preservationhall.com/calendar/",
    "merch": "",
-   "address": "726 St Peter St, New Orleans, LA 70116"
+   "address": "726 St Peter St, New Orleans, LA 70116",
+   "geo": [
+    29.958298,
+    -90.065372
+   ]
   },
   {
    "id": "rnb",
@@ -204,7 +268,11 @@
    "area": "Mid-City",
    "site": "https://www.rocknbowl.com/live-music",
    "merch": "",
-   "address": "3016 S Carrollton Ave, New Orleans, LA 70118"
+   "address": "3016 S Carrollton Ave, New Orleans, LA 70118",
+   "geo": [
+    29.960947,
+    -90.115986
+   ]
   },
   {
    "id": "lbt",
@@ -212,7 +280,11 @@
    "area": "Uptown",
    "site": "",
    "merch": "",
-   "address": "4801 Magazine St, New Orleans, LA 70115"
+   "address": "4801 Magazine St, New Orleans, LA 70115",
+   "geo": [
+    29.920557,
+    -90.106201
+   ]
   }
  ],
  "shows": [
@@ -266,7 +338,8 @@
    "merch": {
     "merch": "",
     "bandcamp": ""
-   }
+   },
+   "unread": "2026-12-22T19:39-06:00"
   },
   {
    "id": "s-4e1574b0b7",
@@ -293,34 +366,8 @@
    "merch": {
     "merch": "",
     "bandcamp": ""
-   }
-  },
-  {
-   "id": "s-89cab72833",
-   "was": [],
-   "day": "w2-thu",
-   "venue": "civic",
-   "artist": "Daniel Donato's Cosmic NOLA",
-   "venue_name": "",
-   "start": 1320,
-   "end": 1470,
-   "end_estimated": true,
-   "time_tba": false,
-   "price": "",
-   "status": "",
-   "on_sale": "",
-   "tickets": "https://www.ticketmaster.com/daniel-donatos-cosmic-nola-new-orleans-louisiana-04-29-2027/event/1B006553BB2AE0A5",
-   "page": "",
-   "sources": [
-    "venue"
-   ],
-   "review": [
-    "read by AI from the venue's page; check the details"
-   ],
-   "merch": {
-    "merch": "https://danieldonato.store/",
-    "bandcamp": "https://danieldonato.bandcamp.com"
-   }
+   },
+   "unread": "2026-12-22T19:39-06:00"
   },
   {
    "id": "s-8883ab8a30",
@@ -372,34 +419,8 @@
    "merch": {
     "merch": "",
     "bandcamp": ""
-   }
-  },
-  {
-   "id": "s-e7fce195c3",
-   "was": [],
-   "day": "w2-fri",
-   "venue": "civic",
-   "artist": "moe.",
-   "venue_name": "",
-   "start": 1260,
-   "end": 1410,
-   "end_estimated": true,
-   "time_tba": false,
-   "price": "",
-   "status": "",
-   "on_sale": "",
-   "tickets": "https://www.ticketmaster.com/moe-new-orleans-louisiana-04-30-2027/event/1B00653C09C4C4EC",
-   "page": "https://civicnola.com/tm-event/moe/",
-   "sources": [
-    "venue"
-   ],
-   "review": [
-    "read by AI from the venue's page; check the details"
-   ],
-   "merch": {
-    "merch": "",
-    "bandcamp": ""
-   }
+   },
+   "unread": "2026-12-22T19:39-06:00"
   },
   {
    "id": "s-eb68dd39ab",
@@ -442,6 +463,34 @@
    "time_tba": true,
    "why": "unlisted",
    "seen": "2026-12-22T16:50-06:00"
+  },
+  {
+   "id": "s-89cab72833",
+   "was": [
+    "w2-thu|civic||danieldonatoscosmicnola"
+   ],
+   "day": "w2-thu",
+   "venue": "civic",
+   "venue_name": "",
+   "artist": "Daniel Donato's Cosmic NOLA",
+   "start": 1320,
+   "time_tba": false,
+   "why": "unchecked",
+   "seen": "2026-12-22T19:39-06:00"
+  },
+  {
+   "id": "s-e7fce195c3",
+   "was": [
+    "w2-fri|civic||moe"
+   ],
+   "day": "w2-fri",
+   "venue": "civic",
+   "venue_name": "",
+   "artist": "moe.",
+   "start": 1260,
+   "time_tba": false,
+   "why": "unchecked",
+   "seen": "2026-12-22T19:39-06:00"
   }
  ],
  "artists": [
