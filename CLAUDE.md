@@ -18,6 +18,7 @@ A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weeke
 - `collector/collect.py`: the collector (stdlib plus optional Playwright). `python3 collector/collect.py run --out collector/out`
 - `collector/venues.json`: venues and their sources (`jsonld` with `follow`, `squarespace`, `ticketmaster` (needs `venue_id`), `ai`, `fallback: ai`, `render: true`)
 - `collector/artists.json`: watchlist of artists (`site`, optional `tour`, `merch`, `bandcamp`, `aliases`) and promoters (`url`, `follow` regex). Merch: a link set here wins; otherwise the collector reads the store and Bandcamp links from the band's homepage (`merch_links`). Bands not on the list get merch from their listing's own links (JSON-LD performer url/sameAs, Ticketmaster attraction homepage), only if that page names the band (guards lapsed domains); cached in `out/merch_found.json`, rechecked weekly (`find_new_merch`). Billings like "X & Friends perform …" match X. squirrelnutzippers.com redirects to an unrelated site: never link it.
+- `collector/lineup.json`: names from the official Fest lineup, offered in the app's Follow list with the watchlist (`follow_list` → `artists` in shows.json). Refresh it each year. Lineup names are matched to listings only; the collector does not read those bands' own sites.
 - `collector/overrides.csv`: the owner's corrections, which always win (`add`, `fix`, `ok`, `hide`)
 - `collector/config.json`: dates, skip words, `ai_model`, `watch_every_hours`
 - `collector/out/`: run outputs committed by CI: `shows.json`, `review.csv`, `health.json`, `watch.json`, `ai_cache.json`, `watch_state.json`, `show_ids.json` (permanent show ids: never delete or edit, people's saved shows depend on it)
@@ -39,6 +40,7 @@ A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weeke
 - Ticket links (`add_ticket_links`): `tickets` is a known seller's event page (`SELLER_RE`; add new sellers there and to `SELLERS` in index.html), `page` is the show's own page on the venue's site. A link counts only when the page is clearly that show's (name in the address plus the date, or the only seller link on its page). An AI-given link must be on the page it read. Prices come from the venue's page and may leave out fees.
 - A date on an artist's homepage counts only if the year or weekday beside it matches (`confirms_year`): old Instagram posts once put a 2026 Motet show on the 2027 grid. Changing the AI rules rereads every watchlist page (`RULES`).
 - App buttons (`buy(s)`): "Buy at <seller>", "Tickets on the venue's site", "Pay at the door", or "Find tickets" (web search) when there is no link. "Remind me" makes an .ics with an alert 15 minutes before the sale. No affiliate links (owner's open choice).
+- Following (`FOLLOW`, localStorage `lng-follow`: name key → name, aliases, show ids already pointed out): `billed()` matches a followed name to how a show is billed. One-word names must stand alone ("Train" is not "Soul Train") and tributes don't count. There is no server, so fans hear about a new show when they next open the app; real push or email alerts would need one.
 
 ## Secrets and access
 
@@ -61,6 +63,7 @@ A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weeke
 
 ## Log
 
+- 2026-12-22: Follow an artist (step 3 of the UX review): Follow buttons on shows and in search, a list in My Shows, and a FOLLOWING notice when a followed artist gets a late show.
 - 2026-12-22: Direct ticket links, prices, seller-named buttons and on-sale reminders (step 2 of the UX review). Page text sent to the AI had been losing its links; fixed.
 - 2026-12-22: Saved shows survive listing changes (permanent ids, change and cancellation notes in My Shows). Ticketmaster "offsale" no longer shows as SOLD OUT; both spellings of canceled handled. Step 1 of the UX review: https://claude.ai/artifact/SCeSssp7BNX9wcM85RQYnj
 - 2026-12-22: App icon changed to H4 (fleur-de-lis in the printed oval, midnight). Install splash background midnight. Icon options live on design canvas rows F, G, H.

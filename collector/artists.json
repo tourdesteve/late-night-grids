@@ -22,7 +22,7 @@
    "bandcamp": ""
   },
   {
-   "name": "Trombone Shorty & Orleans Avenue",
+   "name": "Trombone Shorty & Orleans Avenue", "aliases": ["Trombone Shorty"],
    "site": "https://www.tromboneshorty.com",
    "tour": "https://www.tromboneshorty.com/tour",
    "merch": "",
@@ -42,7 +42,7 @@
    "bandcamp": ""
   },
   {
-   "name": "Karl Denson's Tiny Universe",
+   "name": "Karl Denson's Tiny Universe", "aliases": ["Karl Denson", "KDTU"],
    "site": "https://www.karldenson.com",
    "merch": "",
    "bandcamp": ""
@@ -54,7 +54,7 @@
    "bandcamp": ""
   },
   {
-   "name": "George Porter Jr.",
+   "name": "George Porter Jr.", "aliases": ["George Porter"],
    "site": "https://www.georgeporterjr.com",
    "merch": "",
    "bandcamp": ""
@@ -90,7 +90,7 @@
    "bandcamp": ""
   },
   {
-   "name": "Big Sam's Funky Nation",
+   "name": "Big Sam's Funky Nation", "aliases": ["Big Sam"],
    "site": "https://www.bigsamsfunkynation.com",
    "merch": "",
    "bandcamp": ""
@@ -186,7 +186,7 @@
    "bandcamp": ""
   },
   {
-   "name": "Joe Russo's Almost Dead",
+   "name": "Joe Russo's Almost Dead", "aliases": ["JRAD"],
    "site": "https://www.joerussosalmostdead.com",
    "merch": "",
    "bandcamp": ""
@@ -204,7 +204,7 @@
    "bandcamp": ""
   },
   {
-   "name": "STS9",
+   "name": "STS9", "aliases": ["Sound Tribe Sector 9"],
    "site": "https://www.sts9.com",
    "merch": "",
    "bandcamp": ""

@@ -199,6 +199,15 @@ input::placeholder{color:var(--muted)}
 .new ul{grid-column:1/-1;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font:600 14px/1.35 "Zilla Slab",Georgia,serif}
 .new li::before{content:"☆ "}
 .new button{min-height:36px;border:2px solid var(--red);background:transparent;color:var(--red);font:700 14px Oswald,Impact,sans-serif;padding:0 12px}
+.new .nlink{min-height:32px;border:0;padding:4px 0;font:inherit;text-align:left;text-decoration:underline}
+/* followed artists */
+.picks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%;margin-top:12px}
+.fol{border:2px solid var(--blue);padding:8px 12px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;background:var(--wash)}
+.fol .n{font:400 20px/1.05 Anton,Impact,sans-serif;text-transform:uppercase}
+.fol .v{font:600 14px "Zilla Slab",Georgia,serif}
+.fol .links{grid-column:1/-1;margin:0;flex-direction:column;gap:0}
+.fol .links button{text-align:left}
+.fol>button{border:0;background:transparent;color:var(--blue);font:700 12px Oswald,Impact,sans-serif;letter-spacing:.04em;text-decoration:underline;min-height:44px;padding:0}
 /* whole-fest planner */
 .plan{display:grid;grid-template-columns:190px 1fr;gap:24px;align-items:start}
 .fside{display:flex;flex-direction:column;gap:12px;position:sticky;top:12px}
@@ -362,6 +371,8 @@ const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)|
 // Saved shows: permanent show id -> what the show looked like when it was saved, so a
 // renamed, moved or canceled listing is explained instead of silently disappearing.
 let SAVED=LS("lng-saved")||{},GONE=[],LOST=[];
+// Followed artists: name key -> {n:name, al:other names, seen:shows already pointed out}
+let FOLLOW=LS("lng-follow")||{},ARTISTS=[];
 const save=()=>LS("lng2",{day:st.day,view:st.view,f:st.f});
 const $=id=>document.getElementById(id);
 const out=$("out"),daysEl=$("days"),q=$("q");
@@ -390,7 +401,7 @@ function load(d){
     m:{merch:safe(s.merch&&s.merch.merch),bandcamp:safe(s.merch&&s.merch.bandcamp)},est:s.end_estimated,tba:s.time_tba,
     st:s.status||"",on:s.on_sale||"",was:s.was||[]}));
   SHOWS.forEach(s=>{s.k=[s.day,s.v,(s.vn+"|"+s.a).toLowerCase().replace(/[^a-z0-9|]+/g,"")].join("|");if(!/^s-/.test(s.id||""))s.id=s.k});
-  GONE=d.gone||[];matchSaved();
+  GONE=d.gone||[];ARTISTS=d.artists||[];matchSaved();
   if(DAYS.length)$("fest").textContent="JAZZ FEST '"+String(DAYS[0].y).slice(2);
   const t=new Date(d.generated);GEN=isNaN(t)?"":t.toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
   $("feed").textContent="Listings updated "+GEN+(d.sample?" (sample data).":".");
@@ -501,8 +512,52 @@ function toggleStar(i){const s=SHOWS[i],on=!starred(s);
   if(on&&Object.keys(SAVED).length===1)setTimeout(()=>showInstall(),2800);
   toast(on?"★ Added to My Shows":"Removed from My Shows")}
 // another tab changed the saved shows
-addEventListener("storage",e=>{if(e.key==="lng-saved"&&SHOWS.length){matchSaved();render()}});
+addEventListener("storage",e=>{if(e.key==="lng-follow"&&SHOWS.length){FOLLOW=LS("lng-follow")||{};render()}if(e.key==="lng-saved"&&SHOWS.length){matchSaved();render()}});
 const starBtn=s=>`<button class="sbtn" data-star="${s.i}" aria-pressed="${starred(s)}" aria-label="${starred(s)?"Remove "+esc(s.a)+" from":"Add "+esc(s.a)+" to"} my shows">${starred(s)?"★":"☆"}</button>`;
+
+// following: an artist is matched to a show by the way the show is billed
+const words=t=>t.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g," and ").replace(/['’.]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const fkey=n=>words(n).replace(/^the /,"");
+const COVERS=/\b(?:(?:a )?tribute to|plays?|performs?|performing|(?:the )?music of|(?:the )?songs of|celebrat(?:es|ing|ion of)|salutes?(?: to)?)\b.*$/i; // "Tribute to X" is not X
+function billed(name,a){
+  const k=fkey(name),b=a.replace(COVERS,"");if(!k)return false;
+  if(k.includes(" "))return(" "+words(b)+" ").includes(" "+k+" ");
+  // one-word names must stand alone: "Train" is not "Soul Train"
+  return b.split(/[,/+&:;()|–—-]|\b(?:and|with|w\/|feat|ft|featuring|vs|presents?)\b/i).some(x=>{x=fkey(x);return x===k||x.startsWith(k+" ")&&/^(late|live|trio|quartet|band|dj|nola|jazz ?fest|night)\b/.test(x.slice(k.length+1))});
+}
+const plays=(f,s)=>[f.n,...(f.al||[])].some(n=>billed(n,s.a));
+const showsOf=f=>SHOWS.filter(s=>plays(f,s)).sort((a,b)=>dayIdx(a.day)-dayIdx(b.day)||byTime(a,b));
+const followed=()=>Object.entries(FOLLOW).sort((a,b)=>fkey(a[1].n)<fkey(b[1].n)?-1:1);
+// shows by followed artists that this person hasn't been told about yet
+const found=()=>SHOWS.filter(s=>!starred(s)&&Object.values(FOLLOW).some(f=>plays(f,s)&&![s.id,...s.was].some(k=>f.seen.includes(k)))).sort((a,b)=>dayIdx(a.day)-dayIdx(b.day)||byTime(a,b));
+function sawFound(){let n=0;Object.values(FOLLOW).forEach(f=>showsOf(f).forEach(s=>{if(!f.seen.includes(s.id)){f.seen.push(s.id);n++}}));if(n)LS("lng-follow",FOLLOW)}
+function toggleFollow(name){
+  const k=fkey(name),on=!FOLLOW[k];if(!k)return;
+  if(on){const a=ARTISTS.find(x=>fkey(x.n)===k),f=FOLLOW[k]={n:a?a.n:name.trim(),al:a?a.al:[],seen:[]};f.seen=showsOf(f).map(s=>s.id)}else delete FOLLOW[k];
+  if(LS("lng-follow",FOLLOW)===null)return toast("This browser can't save this. Private browsing may be on.");
+  const c=on?showsOf(FOLLOW[k]).length:0;
+  toast(on?"Following "+FOLLOW[k].n+(c?`. ${c} late show${c===1?"":"s"} listed.`:""):"No longer following "+name)}
+// the artists on a show's bill: the ones we know, or the billing itself
+function acts(s){const k=ARTISTS.filter(a=>plays(a,s)).map(a=>a.n);Object.values(FOLLOW).forEach(f=>{if(plays(f,s)&&!k.some(n=>fkey(n)===fkey(f.n)))k.push(f.n)});
+  if(k.length)return k.slice(0,3);
+  const b=s.a.replace(COVERS,"").split(/\s+(?:with|w\/|feat\.?|ft\.?|featuring)\s|[:(]/i)[0].replace(/(?:&|and) (?:friends|special guests?)\s*$/i,"").trim();return b?[b]:[]}
+const fchip=n=>`<button class="fchip" data-follow="${esc(n)}" aria-pressed="${!!FOLLOW[fkey(n)]}">${FOLLOW[fkey(n)]?"✓":"+"} ${esc(n.toUpperCase())}</button>`;
+function pickList(t){
+  const k=fkey(t),hit=ARTISTS.filter(a=>!k||(" "+fkey(a.n)).includes(" "+k)||a.al.some(x=>fkey(x).startsWith(k))).map(a=>a.n);
+  Object.values(FOLLOW).forEach(f=>{if((!k||fkey(f.n).includes(k))&&!hit.some(n=>fkey(n)===fkey(f.n)))hit.unshift(f.n)});
+  if(k.length>1&&!hit.some(n=>fkey(n)===k))hit.push(t.trim());
+  return hit}
+function openFollow(){
+  lastFocus=document.activeElement;delete panel.dataset.i;
+  panel.innerHTML=`<div class="grab" aria-hidden="true"></div><button class="close" id="x">DONE</button>
+    <h2 class="anton worn misb" id="dTitle">Follow artists</h2>
+    <p class="zil" style="margin:4px 0 0">When one of them gets a late show, it's pointed out the next time you open the app.</p>
+    <label class="sbox" style="flex:none;width:100%;margin-top:12px"><input type="search" id="fq" placeholder="Find or type an artist" aria-label="Find or type an artist" autocomplete="off" enterkeyhint="done"></label>
+    <div class="picks" id="picks" role="group" aria-label="Artists">${pickList("").map(fchip).join("")}</div>
+    <p class="note">From the 2027 Jazz Fest lineup and bands known for late shows. Type any other name to follow it.</p>`;
+  sheet.classList.add("on");$("x").focus();$("x").onclick=close;
+  $("fq").oninput=e=>$("picks").innerHTML=pickList(e.target.value).map(fchip).join("");
+}
 
 // sharing, calendar files
 function link(h){return location.origin+location.pathname+(h?"#"+h:"")}
@@ -574,11 +629,15 @@ setTimeout(()=>{if((LS("lng-visits")||0)>=2)showInstall()},4000);
 
 function renderNews(){
   const el=$("news"),n=st.view==="mine"&&!st.q?0:unseen().length;
-  const mine=n?`<div class="new"><span class="oval">YOUR SHOWS</span><span class="zil">${n===1?"A saved show has":n+" saved shows have"} changed</span><button id="seeMine">SEE</button></div>`:"";
-  if(!NEWS.length||!["tonight","plan","grid","list"].includes(st.view)||st.q){el.innerHTML=mine;return}
+  let mine=n?`<div class="new"><span class="oval">YOUR SHOWS</span><span class="zil">${n===1?"A saved show has":n+" saved shows have"} changed</span><button id="seeMine">SEE</button></div>`:"";
+  const fd=st.view==="mine"&&!st.q?[]:found(),who=[...new Set(fd.flatMap(s=>Object.values(FOLLOW).filter(f=>plays(f,s)).map(f=>f.n)))];
+  if(fd.length)mine+=`<div class="new"><span class="oval">FOLLOWING</span><span class="zil">${esc(who.length>2?who.length+" artists you follow have":who.join(" and ")+(who.length===1?" has":" have"))} ${fd.length===1?"a new late show":fd.length+" new late shows"}</span><button id="gotFound">GOT IT</button>
+    <ul>${fd.slice(0,3).map(s=>`<li><button class="nlink" data-news="${s.i}">${esc(s.a)}, ${esc(vname(s))}, ${esc(label(s.day))}</button></li>`).join("")}${fd.length>3?`<li><button class="nlink" id="seeFound">and ${fd.length-3} more in My Shows</button></li>`:""}</ul></div>`;
+  const news=NEWS.filter(n=>!fd.includes(n.s)); // already listed just above
+  if(!news.length||!["tonight","plan","grid","list"].includes(st.view)||st.q){el.innerHTML=mine;return}
   const since=new Date(NEWS.since).toLocaleDateString([],{month:"short",day:"numeric"});
-  el.innerHTML=mine+`<div class="new"><span class="oval">WHAT'S NEW</span><span class="zil">${NEWS.length} update${NEWS.length===1?"":"s"} since ${esc(since)}</span><button id="gotit">GOT IT</button>
-    <ul>${NEWS.slice(0,wide()?6:3).map(n=>`<li><b>${n.what}</b> · ${esc(n.s.a)}, ${esc(vname(n.s))}, ${esc(day(n.s.day).dow+" "+day(n.s.day).mon+" "+day(n.s.day).n)}</li>`).join("")}${NEWS.length>(wide()?6:3)?`<li>and ${NEWS.length-(wide()?6:3)} more</li>`:""}</ul></div>`;
+  el.innerHTML=mine+`<div class="new"><span class="oval">WHAT'S NEW</span><span class="zil">${news.length} update${news.length===1?"":"s"} since ${esc(since)}</span><button id="gotit">GOT IT</button>
+    <ul>${news.slice(0,wide()?6:3).map(n=>`<li><b>${n.what}</b> · ${esc(n.s.a)}, ${esc(vname(n.s))}, ${esc(day(n.s.day).dow+" "+day(n.s.day).mon+" "+day(n.s.day).n)}</li>`).join("")}${news.length>(wide()?6:3)?`<li>and ${news.length-(wide()?6:3)} more</li>`:""}</ul></div>`;
 }
 function renderDays(){
   daysEl.hidden=["cal","tonight","plan","mine"].includes(st.view)||!!st.q;
@@ -670,8 +729,10 @@ function renderList(){
   const list=SHOWS.filter(s=>t?(s.a+" "+vname(s)).toLowerCase().includes(t):s.day===st.day&&pass(s))
     .sort((a,b)=>dayIdx(a.day)-dayIdx(b.day)||byTime(a,b));
   const head=t?`<div class="night"><span class="oval">SEARCH</span><h2 class="slab">“${esc(st.q.trim())}”</h2></div>`:nightHead(st.day)+filters(false);
-  out.innerHTML=head+(list.length?`<div class="cards">${list.map(s=>card(s,!!t)).join("")}</div>`:
-    `<p class="empty">${t?"No shows match. Try another artist or venue.":count(st.day)?"Nothing matches these filters.":"No shows posted for this night yet. Venues usually post Jazz Fest shows between February and April."}</p>`);
+  const fk=t?fkey(t):"",who=fk.length>1?pickList(t).filter((n,i,a)=>i<4&&(ARTISTS.some(x=>x.n===n)||FOLLOW[fkey(n)]||(!list.length&&a.length===1))):[];
+  const fl=who.length?`<div class="picks" style="margin:0 0 16px" role="group" aria-label="Follow">${who.map(n=>fchip(n).replace("+ ","+ FOLLOW ").replace("✓ ","✓ FOLLOWING ")).join("")}</div>`:"";
+  out.innerHTML=head+fl+(list.length?`<div class="cards">${list.map(s=>card(s,!!t)).join("")}</div>`:
+    `<p class="empty">${t?"No late shows match."+(who.length?" Follow the artist and it will be pointed out when one is listed.":" Try another artist or venue."):count(st.day)?"Nothing matches these filters.":"No shows posted for this night yet. Venues usually post Jazz Fest shows between February and April."}</p>`);
 }
 function renderCal(){
   const groups=[];DAYS.forEach(d=>{if(d.first||!groups.length)groups.push({name:d.grp,days:[]});groups[groups.length-1].days.push(d)});
@@ -701,11 +762,17 @@ function lostRow(x){
 function renderMine(){
   const list=SHOWS.filter(starred).sort((a,b)=>dayIdx(a.day)-dayIdx(b.day)||byTime(a,b));
   const nights=[...new Set([...list,...LOST].map(s=>s.day))].sort((a,b)=>dayIdx(a)-dayIdx(b));
+  const news=new Set(found().map(s=>s.id));sawFound();
+  const fol=followed(),folH=`<section class="mnight"><h3><b class="worn">ARTISTS I FOLLOW</b></h3>
+    ${fol.map(([k,f])=>{const l=showsOf(f);return `<div class="fol"><span><span class="n">${esc(f.n)}</span>${l.length?"":`<br><span class="v">No late show listed yet</span>`}</span><button data-follow="${esc(f.n)}" aria-label="Unfollow ${esc(f.n)}">UNFOLLOW</button>
+      ${l.length?`<div class="links">${l.map(s=>`<button data-s="${s.i}">${news.has(s.id)?"NEW · ":""}${esc(label(s.day))} · ${esc(vname(s).toUpperCase())}${s.sold?" · SOLD OUT":""}${starred(s)?" · ★ SAVED":""}</button>`).join("")}</div>`:""}</div>`}).join("")}
+    ${fol.length?"":`<p class="zil" style="margin:0;text-align:center">Pick your favorites now. When one of them gets a late show, it's pointed out the next time you open the app.</p>`}
+    <button class="bbtn${fol.length?"":" solid"}" id="pickF">${fol.length?"FOLLOW MORE ARTISTS":"FOLLOW ARTISTS"}</button></section>`;
   const fresh=unseen();fresh.forEach(([id,t])=>SAVED[id].seen=t);if(fresh.length)storeSaved();
   let h=`<div class="mine"><div class="mh"><span class="osw" style="letter-spacing:.14em;font-size:14px">LATE NIGHT GRIDS PRESENTS</span>
     <h2 class="anton worn mis">MY SHOWS</h2>
     <div class="tag osw" style="margin:4px 0 0"><span>${list.length} SHOW${list.length===1?"":"S"}</span><span class="oval">FOR ONE FEST ONLY</span><span>${nights.length} NIGHT${nights.length===1?"":"S"}</span></div><div class="dbl"></div></div>`;
-  if(!nights.length)return out.innerHTML=h+`<p class="empty">Tap ☆ on any show to save it here. Your shows stay on this phone or computer. No account needed.</p></div>`;
+  if(!nights.length)return out.innerHTML=h+`<p class="empty">Tap ☆ on any show to save it here. Your shows stay on this phone or computer. No account needed.</p>${folH}</div>`;
   h+=nights.map(id=>{const d=day(id),ls=list.filter(s=>s.day===id),cl=clashes(ls);
     return `<section class="mnight"><h3><b class="worn">${esc(label(id))}</b><small>${esc(d.grp.toUpperCase())}</small></h3>
       ${cl.map(([x,y])=>`<div class="clash">⚠ ${esc(x.a)} and ${esc(y.a)} overlap${x.v!==y.v?`. ${esc(vname(x))} and ${esc(vname(y))} are different venues.`:"."}</div>`).join("")}
@@ -714,7 +781,7 @@ function renderMine(){
         ${changes(s).length?`<p class="chg">${changes(s).map(esc).join("<br>")} <button data-ack="${esc(s.id)}">GOT IT</button></p>`:""}
         <div class="links">${canRemind(s)?`<button data-sale="${s.i}">REMIND ME WHEN ON SALE</button>`:`<a href="${esc(buy(s).go)}" target="_blank" rel="noopener">${esc(buy(s).short.toUpperCase())}</a>`}<a href="${esc(maps(s))}" target="_blank" rel="noopener">DIRECTIONS</a><button data-ics="${s.i}">ADD TO CALENDAR</button></div></div>
         ${starBtn(s)}</div>`).join("")}${LOST.filter(x=>x.day===id).map(lostRow).join("")}</section>`}).join("");
-  out.innerHTML=h+`<div class="dbl" style="margin-top:16px"></div><div class="pair"${list.length?"":" hidden"}><button class="bbtn solid" id="shareMine">SHARE MY SCHEDULE</button><button class="bbtn" id="icsAll">ADD ALL TO CALENDAR</button></div>
+  out.innerHTML=h+folH+`<div class="dbl" style="margin-top:16px"></div><div class="pair"${list.length?"":" hidden"}><button class="bbtn solid" id="shareMine">SHARE MY SCHEDULE</button><button class="bbtn" id="icsAll">ADD ALL TO CALENDAR</button></div>
     <p class="zil" style="text-align:center;font-size:14px;margin:8px 0 0">Saved on this device. No account needed.</p></div>`;
 }
 function renderPlan(){
@@ -774,7 +841,8 @@ function open(i){
     ${s.tix&&/\$/.test(s.pr)&&!s.sold?`<p class="zil" style="margin:0;font-size:14px">The seller may add fees to this price.</p>`:""}
     <div class="quad"><button class="bbtn" data-star="${s.i}" aria-pressed="${starred(s)}">${starred(s)?"★ IN MY SHOWS":"☆ ADD TO MY SHOWS"}</button>
       <a class="bbtn" href="${esc(maps(s))}" target="_blank" rel="noopener">DIRECTIONS</a>
-      <button class="bbtn" data-share="${s.i}">SHARE</button><button class="bbtn" data-ics="${s.i}">ADD TO CALENDAR</button></div>
+      <button class="bbtn" data-share="${s.i}">SHARE</button><button class="bbtn" data-ics="${s.i}">ADD TO CALENDAR</button>
+      ${acts(s).map(n=>`<button class="bbtn" style="grid-column:1/-1" data-follow="${esc(n)}" aria-pressed="${!!FOLLOW[fkey(n)]}">${FOLLOW[fkey(n)]?"✓ FOLLOWING":"+ FOLLOW"} ${esc(n.toUpperCase())}</button>`).join("")}</div>
     <div class="acts">
       <a href="${esc(v.site||g(vn+" New Orleans calendar"))}" target="_blank" rel="noopener">Venue calendar<small>${esc(vn)}</small></a>
     </div>
@@ -792,12 +860,15 @@ sheet.addEventListener("click",e=>{if(e.target===sheet)close()});
 let sy=null;panel.addEventListener("touchstart",e=>{sy=panel.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
 panel.addEventListener("touchmove",e=>{if(sy===null)return;const d=e.touches[0].clientY-sy;if(d>0)panel.style.transform=`translateY(${d}px)`},{passive:true});
 panel.addEventListener("touchend",e=>{if(sy===null)return;const d=e.changedTouches[0].clientY-sy;sy=null;panel.style.transform="";if(d>90)close()},{passive:true});
-sheet.addEventListener("keydown",e=>{if(e.key!=="Tab")return;const f=[...panel.querySelectorAll("a[href],button")];if(!f.length)return;
+sheet.addEventListener("keydown",e=>{if(e.key!=="Tab")return;const f=[...panel.querySelectorAll("a[href],button,input")];if(!f.length)return;
   const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sheet.classList.contains("on"))close()});
 // shared actions (cards, rows, sheet)
 function act(e){
-  const t=e.target.closest("[data-star],[data-share],[data-ics],[data-sale]");if(!t)return false;
+  const t=e.target.closest("[data-star],[data-share],[data-ics],[data-sale],[data-follow]");if(!t)return false;
+  if(t.dataset.follow){const n=t.dataset.follow,y=panel.scrollTop;toggleFollow(n);render();
+    if(sheet.classList.contains("on")){if(panel.dataset.i)open(+panel.dataset.i);else $("picks").innerHTML=pickList($("fq").value).map(fchip).join("");panel.scrollTop=y}
+    const again=[...(sheet.classList.contains("on")?panel:out).querySelectorAll("[data-follow]")].find(b=>b.dataset.follow===n);if(again)again.focus({preventScroll:true});return true}
   if(t.dataset.star){toggleStar(+t.dataset.star);render();if(sheet.classList.contains("on"))open(+panel.dataset.i);
     const again=document.querySelector(`#out [data-star="${t.dataset.star}"]`);if(again&&!sheet.classList.contains("on"))again.focus();}
   else if(t.dataset.share){const s=SHOWS[+t.dataset.share];share(s.a,`${s.a} · ${vname(s)} · ${label(s.day)}${s.tba?"":" · "+big(s.s)}`,link("show="+encodeURIComponent(s.id)))}
@@ -812,7 +883,10 @@ document.querySelectorAll(".vbtn,.tabs button").forEach(b=>b.addEventListener("c
 const step=n=>{const i=dayIdx(st.day)+n;if(i<0||i>=DAYS.length)return;st.day=DAYS[i].id;save();render()};
 daysEl.addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;st.day=b.dataset.d;save();render();
   const nb=daysEl.querySelector(`[data-d="${st.day}"]`);if(nb)nb.scrollIntoView({inline:"nearest",block:"nearest"})});
-$("news").addEventListener("click",e=>{if(e.target.id==="seeMine")return go("mine");if(e.target.id!=="gotit")return;const cur={};SHOWS.forEach(s=>{cur[s.id]={s:s.s,tba:!!s.tba,sold:!!s.sold,soon:sale(s)==="soon"};s.isNew=false});
+$("news").addEventListener("click",e=>{if(e.target.id==="seeMine"||e.target.id==="seeFound")return go("mine");
+  if(e.target.dataset.news)return open(+e.target.dataset.news);if(e.target.id==="gotFound"){const f=found(),sn=LS("lng-seen");
+    if(sn&&sn.shows){f.forEach(s=>sn.shows[s.id]={s:s.s,tba:!!s.tba,sold:!!s.sold,soon:sale(s)==="soon"});LS("lng-seen",sn)}
+    NEWS=Object.assign(NEWS.filter(n=>!f.includes(n.s)),{since:NEWS.since});sawFound();render();return}if(e.target.id!=="gotit")return;const cur={};SHOWS.forEach(s=>{cur[s.id]={s:s.s,tba:!!s.tba,sold:!!s.sold,soon:sale(s)==="soon"};s.isNew=false});
   LS("lng-seen",{at:Date.now(),shows:cur});NEWS=[];render()});
 out.addEventListener("click",e=>{
   if(act(e))return;
@@ -825,6 +899,7 @@ out.addEventListener("click",e=>{
   const d=e.target.closest("[data-d]");if(d){st.day=d.dataset.d;if(d.dataset.tg){st.view="grid";save();render();scrollTo({top:0});return}
     save();render();const l=out.querySelector(".lineup");if(l)l.scrollIntoView({block:"start",behavior:reduce()?"auto":"smooth"});return}
   const id=e.target.id;
+  if(id==="pickF"){openFollow();return}
   if(id==="toGrid"){st.view="grid";save();render()}
   else if(id==="print")print();
   else if(id==="copy")share("Late Night Grids","Late Night Grids · Jazz Fest late-night shows",location.href);

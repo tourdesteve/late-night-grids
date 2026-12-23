@@ -1223,6 +1223,15 @@ def find_new_merch(shows, raw, artists, found, fx, outdir, every_days=7):
     return out
 
 
+def follow_list(artists):
+    """Artists the app offers to follow: the watchlist plus the Fest lineup (lineup.json)."""
+    out = {aname(a["name"]): {"n": a["name"], "al": a.get("aliases", [])} for a in artists}
+    path = os.path.join(CONF, "lineup.json")
+    for n in load("lineup.json")["artists"] if os.path.exists(path) else []:
+        out.setdefault(aname(n), {"n": n, "al": []})
+    return sorted(out.values(), key=lambda a: re.sub(r"^the ", "", a["n"].lower()))
+
+
 def write_out(shows, review, cfg, venues, artists, outdir, sample=False, found=None, new_merch=None, gone=()):
     os.makedirs(outdir, exist_ok=True)
     amap = artist_links(artists, found or {})
@@ -1245,6 +1254,7 @@ def write_out(shows, review, cfg, venues, artists, outdir, sample=False, found=N
             "merch": {k: find_artist(amap, s["artist"]).get(k, "") for k in ("merch", "bandcamp")},
         } for s in shows],
         "gone": list(gone),
+        "artists": follow_list(artists),
     }
     with open(os.path.join(outdir, "shows.json"), "w", encoding="utf-8") as f:
         json.dump(doc, f, indent=1, ensure_ascii=False)
