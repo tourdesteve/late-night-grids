@@ -17,13 +17,13 @@
  },
  "s-4e1574b0b7": {
   "artist": "Voodoo Dead",
-  "gone": "unchecked",
+  "gone": "",
   "keys": [
    "w1-sat|repub||voodoodead"
   ],
   "night": "2027-04-24",
   "s": 1320,
-  "seen": "2026-12-22T19:11-06:00",
+  "seen": "2026-12-22T19:39-06:00",
   "sources": [
    "venue"
   ],
@@ -39,7 +39,7 @@
   ],
   "night": "2027-04-29",
   "s": 1260,
-  "seen": "2026-12-22T19:19-06:00",
+  "seen": "2026-12-22T19:39-06:00",
   "sources": [
    "venue"
   ],
@@ -55,7 +55,7 @@
   ],
   "night": "2027-04-29",
   "s": 1320,
-  "seen": "2026-12-22T19:19-06:00",
+  "seen": "2026-12-22T19:39-06:00",
   "sources": [
    "venue"
   ],
@@ -65,13 +65,13 @@
  },
  "s-aadd4c8f05": {
   "artist": "Dead Feat",
-  "gone": "unchecked",
+  "gone": "",
   "keys": [
    "w2-thu|repub||deadfeat"
   ],
   "night": "2027-04-29",
   "s": 1320,
-  "seen": "2026-12-22T19:11-06:00",
+  "seen": "2026-12-22T19:39-06:00",
   "sources": [
    "venue"
   ],
@@ -87,7 +87,7 @@
   ],
   "night": "2027-04-30",
   "s": 1260,
-  "seen": "2026-12-22T19:19-06:00",
+  "seen": "2026-12-22T19:39-06:00",
   "sources": [
    "venue"
   ],
@@ -103,7 +103,7 @@
   ],
   "night": "2027-04-30",
   "s": 1260,
-  "seen": "2026-12-22T19:19-06:00",
+  "seen": "2026-12-22T19:39-06:00",
   "sources": [
    "artist",
    "venue"
@@ -120,7 +120,7 @@
   ],
   "night": "2027-04-23",
   "s": 1260,
-  "seen": "2026-12-22T19:19-06:00",
+  "seen": "2026-12-22T19:39-06:00",
   "sources": [
    "venue"
   ],
@@ -130,13 +130,13 @@
  },
  "s-f76f4512b9": {
   "artist": "Squirrel Nut Zippers",
-  "gone": "unchecked",
+  "gone": "",
   "keys": [
    "w1-fri|repub||squirrelnutzippers"
   ],
   "night": "2027-04-23",
   "s": 1260,
-  "seen": "2026-12-22T19:11-06:00",
+  "seen": "2026-12-22T19:39-06:00",
   "sources": [
    "venue"
   ],

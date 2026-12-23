@@ -26,5 +26,37 @@
  "c89301a83b5055cf": [],
  "1f2bb247983a903c": [],
  "af3ac441f13985a9": [],
- "ddd7715ef6ceb155": []
+ "7e80becaba45ba84": [
+  {
+   "artist": "Squirrel Nut Zippers",
+   "date": "2027-04-23",
+   "start": "21:00",
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": "https://www.tixr.com/groups/republic/events/squirrel-nut-zippers-jazz-from-the-back-o-town-217448"
+  },
+  {
+   "artist": "Voodoo Dead",
+   "date": "2027-04-24",
+   "start": "22:00",
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": "https://www.tixr.com/groups/republic/events/voodoo-dead-217449"
+  },
+  {
+   "artist": "Dead Feat",
+   "date": "2027-04-29",
+   "start": "22:00",
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": "https://www.tixr.com/groups/republic/events/dead-feat-217452"
+  }
+ ],
+ "7439c70e2844e4f4": []
 }

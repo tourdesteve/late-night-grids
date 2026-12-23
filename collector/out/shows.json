@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T19:19-06:00",
+ "generated": "2026-12-22T19:39-06:00",
  "sample": false,
  "days": [
   {
@@ -75,126 +75,144 @@
    "name": "Tipitina's",
    "area": "Uptown",
    "site": "https://tipitinas.com/calendar/",
-   "merch": ""
+   "merch": "",
+   "address": "501 Napoleon Ave, New Orleans, LA 70115"
   },
   {
    "id": "maple",
    "name": "Maple Leaf",
    "area": "Carrollton",
    "site": "https://www.mapleleafbar.com/calendar",
-   "merch": ""
+   "merch": "",
+   "address": "8316 Oak St, New Orleans, LA 70118"
   },
   {
    "id": "chick",
    "name": "Chickie Wah Wah",
    "area": "Mid-City",
    "site": "https://chickiewahwah.com/",
-   "merch": ""
+   "merch": "",
+   "address": "2828 Canal St, New Orleans, LA 70119"
   },
   {
    "id": "wolf",
    "name": "Howlin' Wolf",
    "area": "Warehouse",
    "site": "https://www.thehowlinwolf.com/",
-   "merch": ""
+   "merch": "",
+   "address": "907 S Peters St, New Orleans, LA 70130"
   },
   {
    "id": "repub",
    "name": "Republic",
    "area": "Warehouse",
    "site": "https://republicnola.com/calendar/upcoming-shows/",
-   "merch": ""
+   "merch": "",
+   "address": "828 S Peters St, New Orleans, LA 70130"
   },
   {
    "id": "hob",
    "name": "House of Blues",
    "area": "French Quarter",
    "site": "https://neworleans.houseofblues.com/",
-   "merch": ""
+   "merch": "",
+   "address": "225 Decatur St, New Orleans, LA 70130"
   },
   {
    "id": "joy",
    "name": "Joy Theater",
    "area": "CBD",
    "site": "https://thejoytheater.com/events",
-   "merch": ""
+   "merch": "",
+   "address": "1200 Canal St, New Orleans, LA 70112"
   },
   {
    "id": "saen",
    "name": "Saenger",
    "area": "CBD",
    "site": "https://www.saengernola.com/",
-   "merch": ""
+   "merch": "",
+   "address": "1111 Canal St, New Orleans, LA 70112"
   },
   {
    "id": "civic",
    "name": "Civic",
    "area": "CBD",
    "site": "https://civicnola.com/calendar/",
-   "merch": ""
+   "merch": "",
+   "address": "510 O'Keefe Ave, New Orleans, LA 70113"
   },
   {
    "id": "orph",
    "name": "Orpheum",
    "area": "CBD",
    "site": "https://orpheumnola.com/home/live-entertainment/",
-   "merch": ""
+   "merch": "",
+   "address": "129 Roosevelt Way, New Orleans, LA 70112"
   },
   {
    "id": "toul",
    "name": "Toulouse Theatre",
    "area": "French Quarter",
    "site": "https://toulousetheatre.com/calendar/",
-   "merch": ""
+   "merch": "",
+   "address": "615 Toulouse St, New Orleans, LA 70130"
   },
   {
    "id": "dba",
    "name": "d.b.a.",
    "area": "Frenchmen",
    "site": "https://www.dbaneworleans.com/shows",
-   "merch": ""
+   "merch": "",
+   "address": "618 Frenchmen St, New Orleans, LA 70116"
   },
   {
    "id": "nile",
    "name": "Blue Nile",
    "area": "Frenchmen",
    "site": "https://www.bluenilelive.com/calendar-tickets-",
-   "merch": ""
+   "merch": "",
+   "address": "532 Frenchmen St, New Orleans, LA 70116"
   },
   {
    "id": "snug",
    "name": "Snug Harbor",
    "area": "Frenchmen",
    "site": "https://snugjazz.com/calendar/",
-   "merch": ""
+   "merch": "",
+   "address": "626 Frenchmen St, New Orleans, LA 70116"
   },
   {
    "id": "cat",
    "name": "Spotted Cat",
    "area": "Frenchmen",
    "site": "https://www.spottedcatmusicclub.com/calendar",
-   "merch": ""
+   "merch": "",
+   "address": "623 Frenchmen St, New Orleans, LA 70116"
   },
   {
    "id": "pres",
    "name": "Preservation Hall",
    "area": "French Quarter",
    "site": "https://www.preservationhall.com/calendar/",
-   "merch": ""
+   "merch": "",
+   "address": "726 St Peter St, New Orleans, LA 70116"
   },
   {
    "id": "rnb",
    "name": "Rock 'n' Bowl",
    "area": "Mid-City",
    "site": "https://www.rocknbowl.com/live-music",
-   "merch": ""
+   "merch": "",
+   "address": "3016 S Carrollton Ave, New Orleans, LA 70118"
   },
   {
    "id": "lbt",
    "name": "Le Bon Temps",
    "area": "Uptown",
    "site": "",
-   "merch": ""
+   "merch": "",
+   "address": "4801 Magazine St, New Orleans, LA 70115"
   }
  ],
  "shows": [
@@ -220,6 +238,60 @@
    "review": [],
    "merch": {
     "merch": "https://www.hellomerch.com/collections/medeski-martin-wood",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-f76f4512b9",
+   "was": [],
+   "day": "w1-fri",
+   "venue": "repub",
+   "artist": "Squirrel Nut Zippers",
+   "venue_name": "",
+   "start": 1260,
+   "end": 1410,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "$45",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.tixr.com/groups/republic/events/squirrel-nut-zippers-jazz-from-the-back-o-town-217448",
+   "page": "https://republicnola.com/event/squirrel-nut-zippers/",
+   "sources": [
+    "venue"
+   ],
+   "review": [
+    "read by AI from the venue's page; check the details"
+   ],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-4e1574b0b7",
+   "was": [],
+   "day": "w1-sat",
+   "venue": "repub",
+   "artist": "Voodoo Dead",
+   "venue_name": "",
+   "start": 1320,
+   "end": 1470,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "$52.50",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.tixr.com/groups/republic/events/voodoo-dead-217449",
+   "page": "https://republicnola.com/event/voodoo-dead-12/",
+   "sources": [
+    "venue"
+   ],
+   "review": [
+    "read by AI from the venue's page; check the details"
+   ],
+   "merch": {
+    "merch": "",
     "bandcamp": ""
    }
   },
@@ -273,6 +345,33 @@
    "merch": {
     "merch": "",
     "bandcamp": "https://grahamelesh.bandcamp.com"
+   }
+  },
+  {
+   "id": "s-aadd4c8f05",
+   "was": [],
+   "day": "w2-thu",
+   "venue": "repub",
+   "artist": "Dead Feat",
+   "venue_name": "",
+   "start": 1320,
+   "end": 1470,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "$52.50",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.tixr.com/groups/republic/events/dead-feat-217452",
+   "page": "https://republicnola.com/event/dead-feat-6/",
+   "sources": [
+    "venue"
+   ],
+   "review": [
+    "read by AI from the venue's page; check the details"
+   ],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
    }
   },
   {
@@ -343,48 +442,6 @@
    "time_tba": true,
    "why": "unlisted",
    "seen": "2026-12-22T16:50-06:00"
-  },
-  {
-   "id": "s-4e1574b0b7",
-   "was": [
-    "w1-sat|repub||voodoodead"
-   ],
-   "day": "w1-sat",
-   "venue": "repub",
-   "venue_name": "",
-   "artist": "Voodoo Dead",
-   "start": 1320,
-   "time_tba": false,
-   "why": "unchecked",
-   "seen": "2026-12-22T19:11-06:00"
-  },
-  {
-   "id": "s-aadd4c8f05",
-   "was": [
-    "w2-thu|repub||deadfeat"
-   ],
-   "day": "w2-thu",
-   "venue": "repub",
-   "venue_name": "",
-   "artist": "Dead Feat",
-   "start": 1320,
-   "time_tba": false,
-   "why": "unchecked",
-   "seen": "2026-12-22T19:11-06:00"
-  },
-  {
-   "id": "s-f76f4512b9",
-   "was": [
-    "w1-fri|repub||squirrelnutzippers"
-   ],
-   "day": "w1-fri",
-   "venue": "repub",
-   "venue_name": "",
-   "artist": "Squirrel Nut Zippers",
-   "start": 1260,
-   "time_tba": false,
-   "why": "unchecked",
-   "seen": "2026-12-22T19:11-06:00"
   }
  ],
  "artists": [
