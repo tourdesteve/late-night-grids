@@ -1,6 +1,8 @@
 {
   "timezone": "America/Chicago",
   "late_night_cutoff_hour": 6,
+  "earliest_hour": 17,
+  "report_url": "",
   "default_set_minutes": 150,
   "days": [
     {
@@ -78,7 +80,10 @@
     "private event",
     "closed",
     "karaoke",
-    "nutcracker"
+    "nutcracker",
+    "bingo",
+    "workshop",
+    "poets on poets"
   ],
   "api_keys": {
     "ticketmaster": "env:TICKETMASTER_API_KEY",
