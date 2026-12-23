@@ -132,6 +132,42 @@ input::placeholder{color:var(--muted)}
 .show.tba,.show.rev{background:var(--wash);color:var(--blue);border:2px dashed var(--blue)}
 .show.sold{background:repeating-linear-gradient(135deg,var(--soldA) 0 7px,var(--soldB) 7px 14px);border-color:var(--soldA)}
 .show.mine{box-shadow:inset 0 0 0 2px var(--card)}
+/* phone grid: the night and the hours stay pinned while the page scrolls down, the venues
+   stay pinned while the hours scroll sideways. Red is a saved show here, as on Whole Fest. */
+.pg header,.pg .tag,.pg .days,.pg:not(.srch) .tools{display:none}
+.pghead{display:flex;align-items:center;justify-content:space-between;margin-top:-8px}
+.pghead h1{margin:0;padding:0;font-size:22px;transform:none;text-align:left}
+.pghead button{flex:none;width:44px;height:44px;margin-right:-10px;border:0;background:transparent;color:var(--blue);display:grid;place-items:center}
+.srch .pghead button{visibility:hidden}
+.pgnight,.pgtime{--out:max(4vw,16px);position:sticky;z-index:6;margin:0 calc(-1*var(--out));background:var(--card)}
+.pgnight{top:0;padding:env(safe-area-inset-top) 8px 0;border-top:1.5px solid var(--blue);border-bottom:4px solid var(--blue);display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center}
+.pgnight h2{margin:0;font-size:24px;line-height:1}
+.pgnight h2 button{width:100%;min-height:44px;border:0;padding:0;background:transparent;color:var(--red);font:inherit}
+.pg .fbar{margin:0 calc(-1*max(4vw,16px));padding:8px max(4vw,16px)}
+.pg .fchip{min-height:40px}
+.pgtime{top:calc(47px + env(safe-area-inset-top));z-index:5;display:flex;overflow:hidden;border-top:2px solid var(--blue);border-bottom:2px solid var(--blue)}
+.pgtime .vcol{padding:4px 8px 4px 16px}
+.pgtime .in{display:flex;position:relative;flex:none;will-change:transform}
+.pgtime .tick{padding:8px 0 6px 5px}
+.pgtime .now{position:absolute;top:50%;transform:translate(-50%,-50%);background:var(--red);color:var(--card);font:700 12px/1 Oswald,Impact,sans-serif;padding:5px 6px;white-space:nowrap}
+.pggrid{margin:0 calc(-1*max(4vw,16px));border:0;background:transparent;overscroll-behavior-x:contain}
+.pggrid .row,.pggrid .row:last-child{border-bottom:1px solid var(--rule)}
+.pggrid .vcol{padding:2px 4px 2px 16px}
+.pggrid .vcol b{font-size:14px;line-height:1.05}
+.pggrid .vcol small{line-height:1.2}
+.pggrid .nowline{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--red)}
+.pggrid .none{position:sticky;display:inline-block;transform:none;top:auto;left:calc(var(--vw) + 12px);line-height:48px}
+.pggrid .show{height:44px;padding:4px 6px;border-color:var(--blue);color:var(--blue);background:linear-gradient(var(--wash),var(--wash)),var(--card)}
+.pggrid .show b,.pggrid .show small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pggrid .show.sold{background:repeating-linear-gradient(135deg,var(--soldA) 0 7px,var(--soldB) 7px 14px);border-color:var(--soldA);color:#F1E6CC}
+.pggrid .show.mine{box-shadow:none}
+.pggrid .show.mine:not(.sold){background:var(--red);border-color:var(--red);color:var(--card)}
+.pggrid .show.mine.rev,.pggrid .show.mine.tba{border-color:var(--card)}
+.pggrid .show.over{opacity:.55}
+.pgmore{display:block;width:100%;min-height:44px;margin-top:4px;padding:0;border:0;background:transparent;text-align:left;text-decoration:underline;text-underline-offset:3px;font:700 14px Oswald,Impact,sans-serif;letter-spacing:.04em}
+.pg .legend{margin-top:8px}
+.pg .legend .o{background:transparent;border:2px solid var(--blue)}
+html:has(.pg){scroll-padding-top:100px}
 /* cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
 .cw{position:relative;display:flex}
@@ -328,7 +364,7 @@ footer .stars{color:var(--red);letter-spacing:.4em}
   <main id="out" aria-live="polite"></main>
 
   <div class="legend" id="legend">
-    <span><i></i>On sale</span><span><i class="s"></i>Sold out</span><span><i class="d"></i>Time T.B.A. or not yet confirmed</span><span>★ Your shows</span>
+    <span id="lgOn"></span><span><i class="s"></i>Sold out</span><span><i class="d"></i>Time T.B.A. or not yet confirmed</span><span id="lgMine"></span>
   </div>
   <p class="note" id="feed"></p>
   <footer>
@@ -388,7 +424,7 @@ function nolaNow(){
   if(min<360){dt=new Date(dt-864e5);min+=1440}
   return{date:dt.toISOString().slice(0,10),min};
 }
-const NOW=nolaNow();
+let NOW=nolaNow();
 const tonightId=()=>(DAYS.find(d=>d.date===NOW.date)||{}).id||"";
 
 function load(d){
@@ -652,7 +688,7 @@ function filters(side){
   if(side)return `<aside class="fside" aria-label="Filters"><div><h3>☆ NEIGHBORHOOD</h3><div class="wrapc">${["",...areas].map(a).join("")}</div></div><div class="hr"></div>
     <div>${T.map(([k,l])=>`<button class="tog" data-ft="${k}" aria-pressed="${st.f[k]}"><i></i>${l}</button>`).join("")}</div><div class="hr"></div>
     <div class="key">Dashed shows are still being checked. Solid ones match the venue's own calendar. Red ones are yours.</div></aside>`;
-  return `<div class="fbar" role="group" aria-label="Filters">${["",...areas].map(a).join("")}<span class="fsep"></span>${T.slice(0,st.view==="grid"?4:3).map(([k,l])=>`<button class="fchip" data-ft="${k}" aria-pressed="${st.f[k]}">${l.toUpperCase()}</button>`).join("")}</div>`;
+  return `<div class="fbar" role="group" aria-label="Filters">${["",...areas].map(a).join("")}<span class="fsep"></span>${T.slice(0,st.view==="grid"&&!phoneGrid()?4:3).map(([k,l])=>`<button class="fchip" data-ft="${k}" aria-pressed="${st.f[k]}">${l.toUpperCase()}</button>`).join("")}</div>`;
 }
 function card(s,showDay){
   const blue=flagged(s),p=split(s.a);
@@ -707,9 +743,69 @@ function renderTonight(){
       <span><span class="n">${esc(s.a)}</span><br><span class="v">☆ ${esc(vname(s))}${area(s)?" · "+esc(area(s)):""}${s.pr?" · "+esc(s.pr):""}${s.sold?" · SOLD OUT":sale(s)?" · "+esc(tixLabel(s)):flagged(s)?" · being confirmed":""}</span></span></button>${starBtn(s)}</div>`).join("");
   out.innerHTML=h+`<p class="zil touch" style="text-align:center;font-size:14px;margin-top:12px">Swipe ← → for other nights</p></div>`;
 }
+// The grid on a phone. The hours sit in their own pinned row that follows the grid's
+// sideways scroll, because a box that scrolls sideways can't pin its header to the page.
+const phoneGrid=()=>st.view==="grid"&&!wide();
+const PG={PX:80,VW:100,day:"",left:null,start:0,more:false};
+function renderPhoneGrid(){
+  const {PX,VW}=PG,isT=st.day===tonightId(),i=dayIdx(st.day),fx=out.querySelector(".fbar")?.scrollLeft||0;
+  const all=SHOWS.filter(s=>s.day===st.day),list=all.filter(pass);
+  const over=s=>isT&&!s.tba&&s.e<=NOW.min,on=s=>isT&&!s.tba&&s.s<=NOW.min&&NOW.min<s.e;
+  const lo=Math.min(18*60,...list.map(s=>s.s)),hi=Math.max(27*60,...list.map(s=>s.e));
+  const start=Math.floor(lo/60)*60,end=Math.ceil(hi/60)*60,W=(end-start)/60*PX;
+  let ticks="";for(let m=start;m<end;m+=60)ticks+=`<div class="tick" style="width:${PX}px">${big(m)}</div>`;
+  const vs=Object.keys(VEN).filter(v=>(!st.f.area||VEN[v].area===st.f.area)&&(v!=="other"||list.some(s=>s.v===v)));
+  const busy=vs.filter(v=>list.some(s=>s.v===v&&!over(s))),rest=vs.filter(v=>!busy.includes(v));
+  const narrowed=st.f.mine||st.f.nosold||st.f.conf,left=isT&&all.some(over);
+  const row=v=>{
+    const ends=[],placed=list.filter(s=>s.v===v).sort((a,b)=>a.s-b.s).map(s=>{
+      const x=(s.s-start)/60*PX+2,w=Math.max(PX*.9,(s.e-s.s)/60*PX-4);
+      let t=ends.findIndex(e=>e<=x);if(t<0){t=ends.length;ends.push(0)}ends[t]=x+w;return[s,t,x,w]});
+    const none=all.some(s=>s.v===v)?"Nothing matches these filters":"No shows posted yet";
+    return `<div class="row" style="min-height:${Math.max(1,ends.length)*48+1}px"><div class="vcol"><b>${esc(VEN[v].name)}</b><small>${esc(VEN[v].area)}</small></div>
+      <div class="lane" style="width:${W}px">${placed.length?"":`<span class="none">${none}</span>`}${placed.map(([s,t,x,w])=>
+      `<button class="show${s.tba?" tba":s.sold?" sold":flagged(s)?" rev":""}${starred(s)?" mine":""}${over(s)?" over":""}" data-s="${s.i}" data-x="${x}" data-w="${w}" style="top:${2+t*48}px;left:${x}px;width:${w}px"><b>${starred(s)?"★ ":""}${esc(s.a)}</b><small>${s.tba?"T.B.A.":over(s)?"Ended":s.sold?"SOLD OUT":on(s)?"till "+(s.est?"about ":"")+big(s.e):big(s.s)}${s.vn?" · "+esc(s.vn):""}</small></button>`).join("")}</div></div>`};
+  const what=narrowed?"WITH NOTHING THAT MATCHES":left?"WITH NOTHING LEFT TONIGHT":"WITH NOTHING POSTED YET",open=PG.more;
+  const empty=busy.length?"":all.length?left&&!narrowed&&!st.f.area?"Tonight's listed shows are over.":"Nothing matches these filters.":"No shows posted for this night yet. Venues usually post Jazz Fest shows between February and April.";
+  const grid=[...busy,...(open?rest:[])];
+  out.innerHTML=(st.q?"":`<div class="pghead"><h1 class="anton">LATE NIGHT GRIDS</h1><button id="pgq" aria-label="Search artist or venue"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></div>`)+
+    `<div class="pgnight"><button class="arrow" data-go="-1" ${i<=0?"disabled":""} aria-label="Previous night">‹</button>
+      <h2 class="slab"><button data-nights aria-label="${esc(label(st.day))}. Choose another night">${esc(label(st.day))}</button></h2>
+      <button class="arrow" data-go="1" ${i>=DAYS.length-1?"disabled":""} aria-label="Next night">›</button></div>`+filters(false)+
+    (empty?`<p class="empty">${empty}</p>`:"")+
+    (grid.length?`<div class="pgtime" style="--vw:${VW}px"><div class="vcol"><b>VENUE</b></div><div class="in">${ticks}${isT?`<span class="now"></span>`:""}</div></div>
+    <div class="grid pggrid" style="--vw:${VW}px"><div class="inner" style="width:${W+VW}px">${isT?`<div class="nowline"></div>`:""}${grid.map(row).join("")}</div></div>`:"")+
+    (rest.length?`<button class="pgmore" id="pgmore" aria-expanded="${open}">${open?"− HIDE":"+"} ${rest.length} VENUE${rest.length===1?"":"S"} ${what}</button>`:"");
+  const fb=out.querySelector(".fbar");if(fb)fb.scrollLeft=fx;
+  PG.start=start;PG.end=end;
+  const sc=out.querySelector(".pggrid");if(!sc)return;
+  // open at the current time tonight, or at the first show on another night
+  if(PG.day!==st.day||PG.left===null){PG.day=st.day;const f=list.filter(s=>!s.tba),first=f.length?Math.min(...f.map(s=>s.s)):list.length?list[0].s:20*60;
+    PG.left=Math.max(0,((isT&&NOW.min>=start?NOW.min-30:first-10)-start)/60*PX)}
+  sc.scrollLeft=PG.left;PG.left=sc.scrollLeft;placeNow();follow(sc);
+  let raf=0;sc.addEventListener("scroll",()=>{PG.left=sc.scrollLeft;if(!raf)raf=requestAnimationFrame(()=>{raf=0;follow(sc)})},{passive:true});
+}
+// keep the hours above their columns, and the name of a show readable while its start is off to the left
+function follow(sc){
+  const l=sc.scrollLeft;out.querySelector(".pgtime .in").style.transform=`translateX(${-l}px)`;
+  sc.querySelectorAll(".show").forEach(b=>{const hid=l-b.dataset.x,w=+b.dataset.w;b.style.paddingLeft=hid>0?Math.min(hid+6,Math.max(6,w-44))+"px":""});
+}
+function placeNow(){
+  const ln=out.querySelector(".nowline"),lb=out.querySelector(".pgtime .now");if(!ln)return;
+  const x=(NOW.min-PG.start)/60*PG.PX,show=NOW.min>=PG.start&&NOW.min<PG.end;
+  ln.hidden=lb.hidden=!show;ln.style.left=PG.VW+x+"px";lb.style.left=x+"px";lb.textContent=hm(NOW.min);
+  // an hour label the clock would half cover steps aside
+  out.querySelectorAll(".pgtime .tick").forEach((t,i)=>{t.style.color=show&&Math.abs(x-i*PG.PX-22)<42?"transparent":""});
+}
+// the clock moves on: slide the line each minute, and redraw when the app is opened again
+setInterval(()=>{if(!document.hidden){NOW=nolaNow();if(phoneGrid()&&!st.q)placeNow()}},30000);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)return;const was=NOW;NOW=nolaNow();
+  if(!phoneGrid()||st.q||!DAYS.length||(was.min===NOW.min&&was.date===NOW.date))return;
+  if(NOW.min-was.min>=30||was.date!==NOW.date)PG.left=null;render()});
 function renderGrid(){
+  if(phoneGrid())return renderPhoneGrid();
   const list=SHOWS.filter(s=>s.day===st.day&&pass(s));
-  const narrow=innerWidth<600,PX=narrow?84:120,VW=narrow?100:160,ROW=64,TR=56;
+  const PX=120,VW=160,ROW=64,TR=56;
   const lo=Math.min(18*60,...list.map(s=>s.s)),hi=Math.max(27*60,...list.map(s=>s.e));
   const start=Math.floor(lo/60)*60,end=Math.ceil(hi/60)*60,W=(end-start)/60*PX;
   let ticks="";for(let m=start;m<end;m+=60)ticks+=`<div class="tick" style="width:${PX}px">${fmt(m).toUpperCase()}</div>`;
@@ -803,6 +899,8 @@ function render(){
   document.querySelectorAll(".vbtn,.tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v||(b.dataset.v==="cal"&&v==="plan"&&!wide())));
   renderOffline();renderInstallLink();renderNews();renderDays();
   $("legend").hidden=!["grid","plan"].includes(st.view)||!!st.q;
+  const pg=phoneGrid();document.body.classList.toggle("pg",pg);if(!pg)document.body.classList.remove("srch");
+  $("lgOn").innerHTML=pg?'<i class="o"></i>Listed':"<i></i>On sale";$("lgMine").innerHTML=pg?"<i></i>★ Your shows":"★ Your shows";
   if(!DAYS.length){out.innerHTML=`<p class="empty">Listings are loading…</p>`;return}
   ({tonight:renderTonight,grid:renderGrid,list:renderList,cal:renderCal,plan:renderPlan,mine:renderMine}[v]||renderGrid)();
   syncHash();
@@ -878,7 +976,7 @@ function act(e){
 }
 panel.addEventListener("click",e=>{act(e)});
 // events
-const go=v=>{st.view=v;st.q="";q.value="";syncQ();if(v==="tonight"&&tonightId())st.day=tonightId();save();render();scrollTo({top:0,behavior:"auto"})};
+const go=v=>{PG.left=null;document.body.classList.remove("srch");st.view=v;st.q="";q.value="";syncQ();if(v==="tonight"&&tonightId())st.day=tonightId();save();render();scrollTo({top:0,behavior:"auto"})};
 document.querySelectorAll(".vbtn,.tabs button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.v)));
 const step=n=>{const i=dayIdx(st.day)+n;if(i<0||i>=DAYS.length)return;st.day=DAYS[i].id;save();render()};
 daysEl.addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;st.day=b.dataset.d;save();render();
@@ -893,7 +991,10 @@ out.addEventListener("click",e=>{
   const ok=e.target.closest("[data-ack]");if(ok){SAVED[ok.dataset.ack]=snapOf(SHOWS.find(s=>s.id===ok.dataset.ack));storeSaved();render();return}
   const dr=e.target.closest("[data-drop]");if(dr){delete SAVED[dr.dataset.drop];LOST=LOST.filter(x=>x.id!==dr.dataset.drop);storeSaved();toast("Removed from My Shows");render();return}
   const s=e.target.closest("[data-s]");if(s){open(+s.dataset.s);return}
-  const gb=e.target.closest("[data-go]");if(gb){step(+gb.dataset.go);return}
+  const gb=e.target.closest("[data-go]");if(gb){step(+gb.dataset.go);const ag=out.querySelector(`[data-go="${gb.dataset.go}"]`);if(ag)ag.focus({preventScroll:true});return}
+  if(e.target.closest("[data-nights]"))return go("cal");
+  if(e.target.closest("#pgq"))return openSearch();
+  if(e.target.id==="pgmore"){PG.more=!PG.more;render();$("pgmore").focus({preventScroll:true});return}
   const fa=e.target.closest("[data-fa]");if(fa){st.f.area=fa.dataset.fa;save();render();return}
   const ft=e.target.closest("[data-ft]");if(ft){st.f[ft.dataset.ft]=!st.f[ft.dataset.ft];save();render();return}
   const d=e.target.closest("[data-d]");if(d){st.day=d.dataset.d;if(d.dataset.tg){st.view="grid";save();render();scrollTo({top:0});return}
@@ -909,15 +1010,19 @@ out.addEventListener("click",e=>{
 });
 // swipe between nights (not inside the scrolling grid)
 let tx=null,ty=0;
-out.addEventListener("touchstart",e=>{if(!["tonight","grid","list"].includes(st.view)||st.q||e.target.closest(".grid,.fbar")){tx=null;return}tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+out.addEventListener("touchstart",e=>{if(!["tonight","grid","list"].includes(st.view)||st.q||e.target.closest(".grid,.fbar,.pgtime")){tx=null;return}tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 out.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
   if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1)},{passive:true});
+// on the phone grid the search box stays folded away until it is asked for
+const openSearch=()=>{document.body.classList.add("srch");scrollTo({top:0});q.focus()};
+q.addEventListener("blur",()=>setTimeout(()=>{if(!q.value&&document.activeElement!==q)document.body.classList.remove("srch")},150));
 let qt;const syncQ=()=>{$("qx").hidden=!q.value;$("qk").hidden=!!q.value};
 q.addEventListener("input",()=>{syncQ();clearTimeout(qt);qt=setTimeout(()=>{st.q=q.value;render()},120)});
 q.addEventListener("keydown",e=>{if(e.key==="Escape"&&q.value){q.value="";syncQ();st.q="";render()}});
 $("qx").addEventListener("click",()=>{q.value="";syncQ();st.q="";render();q.focus()});
-document.addEventListener("keydown",e=>{if(e.key==="/"&&!/input|textarea|select/i.test(document.activeElement.tagName)&&!sheet.classList.contains("on")){e.preventDefault();q.focus()}});
-let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(["grid","plan"].includes(st.view)&&!st.q)render()},150)});
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!/input|textarea|select/i.test(document.activeElement.tagName)&&!sheet.classList.contains("on")){e.preventDefault();openSearch()}});
+// width only: phones also resize when their address bar slides away
+let rt,rw=innerWidth;addEventListener("resize",()=>{if(innerWidth===rw)return;rw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{if(["grid","plan"].includes(st.view)&&!st.q)render()},150)});
 addEventListener("hashchange",()=>{if(!sheet.classList.contains("on")&&readHash()===false)render()});
 render();
 fetch("shows.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{load(d);if(!readHash())render()})
