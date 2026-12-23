@@ -149,11 +149,28 @@ input::placeholder{color:var(--muted)}
 .pgnight.tn1 h2{color:var(--red)}
 .pgnight.tn1 span{font:700 16px Oswald,Impact,sans-serif;letter-spacing:.04em}
 .seg{display:flex;gap:8px;padding:8px 0}
-.seg>div{flex:1;display:flex;border:2px solid var(--blue)}
-.seg>div button{flex:1;min-height:44px;border:0;background:transparent;font:700 15px Oswald,Impact,sans-serif;letter-spacing:.04em}
+.seg>div{flex:none;display:flex;border:2px solid var(--blue)}
+.seg>div button{min-height:44px;padding:0 9px;border:0;background:transparent;font:700 15px Oswald,Impact,sans-serif;letter-spacing:.04em}
 .seg [aria-pressed=true]{background:var(--blue);color:var(--card)}
-.seg>button{flex:1;min-height:48px;padding:0 8px;border:2px solid var(--blue);background:transparent;font:700 15px Oswald,Impact,sans-serif;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg>button{flex:1;min-width:0;min-height:48px;padding:0 8px;border:2px solid var(--blue);background:transparent;font:700 15px Oswald,Impact,sans-serif;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .seg>button svg{margin-left:8px;vertical-align:-1px}
+@media(max-width:350px){.seg>div button,.seg>button{font-size:14px!important}.seg>div button{padding:0 7px}.seg>button{padding:0 4px}.seg>button svg{margin-left:4px}}
+/* phone Whole Fest: nights across, venues down, both pinned like the grid's hours and venues */
+.pgnight.all{display:block}.pgnight.all h2{color:var(--red);line-height:44px}
+.pgtime .nt{flex:none;min-height:46px;padding:4px 2px;border:0;border-left:1px solid var(--rule);background:transparent;color:var(--blue);font:700 14px/1.1 Oswald,Impact,sans-serif;text-align:center}
+.pgtime .nt b{font:400 17px/1 Ultra,Georgia,serif;color:var(--red)}
+.pgtime .nt small{display:block;margin-top:2px;font:600 13px Archivo,sans-serif}
+.pgtime .nt.tn{background:var(--red);color:var(--card)}.pgtime .nt.tn b{color:var(--card)}
+.fest .c{flex:none;display:flex;flex-direction:column;gap:4px;padding:4px;min-height:54px;border-left:1px solid var(--rule)}
+.pgtime .nt.gs,.fest .c.gs{border-left:3px solid var(--blue)}.pgtime .nt:first-child,.fest .c.c0{border-left:0}
+.fest .c.dz{background:var(--tint)}
+.fest .c button{width:100%;min-height:46px;padding:4px 3px;border:2px solid var(--blue);background:var(--wash);color:var(--blue);text-align:center;line-height:1.1}
+.fest .c button b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:break-word;font:400 14px/1.1 Anton,Impact,sans-serif;text-transform:uppercase}
+.fest .c button small{display:block;margin-top:2px;font:700 13px Oswald,Impact,sans-serif}
+.fest .c button.rev{border-style:dashed}
+.fest .c button.mine{background:var(--red);border-color:var(--red);color:var(--card)}
+.fest .c button.sold{background:var(--soldA);border-color:var(--soldA);color:#F1E6CC}
+.fest .c button.over{opacity:.55}
 .hour{margin:16px 0 0;color:var(--red);font:700 15px/1.2 Oswald,Impact,sans-serif;letter-spacing:.1em}
 .hour span{color:var(--blue)}
 .trow.past{opacity:.6}
@@ -913,10 +930,10 @@ const DOWN='<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" f
 // the Shows tab: the night (tap for all of them), list or grid, and one button for the filters
 function showsHead(){
   const i=dayIdx(st.day),on=["mine","nosold","conf"].filter(k=>st.f[k]).length;
-  return `<div class="pgnight"><button class="arrow" data-go="-1" ${i<=0?"disabled":""} aria-label="Previous night">‹</button>
+  return (st.view==="plan"?`<div class="pgnight all"><h2 class="slab">ALL ${DAYS.length} NIGHTS</h2></div>`:`<div class="pgnight"><button class="arrow" data-go="-1" ${i<=0?"disabled":""} aria-label="Previous night">‹</button>
       <h2 class="slab"><button data-nights id="pgDate" aria-label="${esc(label(st.day))}. Choose another night">${esc(label(st.day))}${DOWN}</button></h2>
-      <button class="arrow" data-go="1" ${i>=DAYS.length-1?"disabled":""} aria-label="Next night">›</button></div>
-    <div class="seg"><div role="group" aria-label="Layout">${["list","grid"].map(v=>`<button data-lay="${v}" aria-pressed="${st.view===v}">${v.toUpperCase()}</button>`).join("")}</div>
+      <button class="arrow" data-go="1" ${i>=DAYS.length-1?"disabled":""} aria-label="Next night">›</button></div>`)+`
+    <div class="seg"><div role="group" aria-label="Layout">${[["list","LIST"],["grid","GRID"],["plan","WHOLE FEST"]].map(([v,l])=>`<button data-lay="${v}" aria-pressed="${st.view===v}">${l}</button>`).join("")}</div>
       <button id="pgArea" aria-label="Filter shows. ${esc(st.f.area||"All areas")}${on?`, ${on} more filter${on===1?"":"s"} on`:""}">${esc((st.f.area||"All areas").toUpperCase())}${on?" + "+on:""}${DOWN}</button></div>`;
 }
 let AFTER=null; // what to do once a closed panel's history step is gone
@@ -931,16 +948,16 @@ function openNights(){
 }
 function openFilters(){
   delete panel.dataset.i;
-  const areas=[...new Set(Object.keys(VEN).filter(v=>v!=="other").map(v=>VEN[v].area).filter(Boolean))].sort(),n=SHOWS.filter(s=>s.day===st.day&&pass(s)).length;
+  const areas=[...new Set(Object.keys(VEN).filter(v=>v!=="other").map(v=>VEN[v].area).filter(Boolean))].sort(),n=SHOWS.filter(s=>(st.view==="plan"||s.day===st.day)&&pass(s)).length;
   panel.innerHTML=`<div class="grab" aria-hidden="true"></div><div class="phd"><h2 class="anton" id="dTitle">FILTER SHOWS</h2><button class="close" id="x">CLOSE</button></div>
     <h3 class="hour">★ NEIGHBORHOOD</h3><div class="picks" style="justify-content:flex-start;margin:0">${["",...areas].map(x=>`<button class="fchip" data-fa="${esc(x)}" aria-pressed="${st.f.area===x}">${x?esc(x.toUpperCase()):"ALL AREAS"}</button>`).join("")}</div>
     <h3 class="hour">★ SHOW ME</h3><div style="align-self:stretch">${[["mine","Only my shows ★"],["nosold","Hide sold out"],["conf","Confirmed only"]].map(([k,l])=>`<button class="tog" style="min-height:44px;width:100%" data-ft="${k}" aria-pressed="${st.f[k]}"><i></i>${l}</button>`).join("")}</div>
-    <button class="bbtn solid" id="fdone" style="width:100%;min-height:48px;margin-top:8px">${n?`SEE ${n} SHOW${n===1?"":"S"}`:"NOTHING MATCHES THIS NIGHT"}</button>`;
+    <button class="bbtn solid" id="fdone" style="width:100%;min-height:48px;margin-top:8px">${n?`SEE ${n} SHOW${n===1?"":"S"}`:st.view==="plan"?"NOTHING MATCHES":"NOTHING MATCHES THIS NIGHT"}</button>`;
   if(!sheet.classList.contains("on"))showSheet("","filters");else $("x").onclick=close;
 }
 
 const FIND=`<button id="pgq" aria-label="Search artist or venue"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>`;
-const PG={PX:82,VW:108,day:"",left:null,start:0,more:false};
+const PG={PX:82,VW:108,NW:94,day:"",left:null,fest:null,start:0,more:false};
 function renderPhoneGrid(){
   const {PX,VW}=PG,isT=st.day===tonightId();
   const all=SHOWS.filter(s=>s.day===st.day),list=all.filter(pass);
@@ -974,6 +991,28 @@ function renderPhoneGrid(){
     PG.left=Math.max(0,((isT&&NOW.min>=start?NOW.min-30:first-10)-start)/60*PX)}
   sc.scrollLeft=PG.left;PG.left=sc.scrollLeft;placeNow();follow(sc);
   let raf=0;sc.addEventListener("scroll",()=>{PG.left=sc.scrollLeft;if(!raf)raf=requestAnimationFrame(()=>{raf=0;follow(sc)})},{passive:true});
+}
+// Whole Fest on a phone: every venue across every night. Opens at tonight, or at the first night with a show.
+function renderPhonePlan(){
+  const {NW,VW}=PG,T=tonightId(),vis=SHOWS.filter(pass),open=PG.more;
+  const vs=Object.keys(VEN).filter(v=>(!st.f.area||VEN[v].area===st.f.area)&&(v!=="other"||vis.some(s=>s.v===v)));
+  const busy=vs.filter(v=>vis.some(s=>s.v===v)),rest=vs.filter(v=>!busy.includes(v)),narrowed=st.f.mine||st.f.nosold||st.f.conf;
+  const gs=i=>i>0&&DAYS[i].first?" gs":"",past=d=>d.date<(T?day(T).date:NOW.date);
+  const over=s=>past(day(s.day))||s.day===T&&!s.tba&&s.e<=NOW.min;
+  const nights=DAYS.map((d,i)=>{const w=d.grp.match(/\d/);return `<button class="nt${gs(i)}${d.id===T?" tn":""}" style="width:${NW}px" data-d="${d.id}" data-tg="1" aria-label="Open ${esc(label(d.id))}">${esc(d.dow.replace(".",""))} <b>${d.n}</b><small>${w?"Weekend "+w[0]:"The Daze"}</small></button>`}).join("");
+  const row=v=>`<div class="row"><div class="vcol"><b>${esc(VEN[v].name)}</b><small>${esc(VEN[v].area)}</small></div>${busy.includes(v)?DAYS.map((d,i)=>
+    `<div class="c${gs(i)}${i?"":" c0"}${/daze/i.test(d.grp)?" dz":""}" style="width:${NW}px">${vis.filter(s=>s.v===v&&s.day===d.id).sort(byTime).map(s=>
+      `<button class="${starred(s)?"mine ":""}${s.sold?"sold ":flagged(s)?"rev ":""}${over(s)?"over":""}" data-s="${s.i}" aria-label="${esc(s.a)}, ${esc(vname(s))}, ${esc(label(d.id))}, ${s.tba?"time not announced":big(s.s)}${s.sold?", sold out":""}${starred(s)?", saved":""}"><b>${starred(s)?"★ ":""}${esc(s.a)}</b><small>${s.sold?"SOLD OUT":s.tba?"T.B.A.":big(s.s)}</small></button>`).join("")}</div>`).join(""):
+    `<div class="lane" style="width:${NW*DAYS.length}px"><span class="none">${SHOWS.some(s=>s.v===v)?"Nothing matches these filters":whyEmpty(v)}</span></div>`}</div>`;
+  const list=[...busy,...(open?rest:[])];
+  out.innerHTML=showsHead()+(busy.length?"":`<p class="empty">${SHOWS.length?"Nothing matches these filters.":"No shows posted yet. Venues usually post Jazz Fest shows between February and April."}</p>`)+
+    (list.length?`<div class="pgtime" style="--vw:${VW}px"><div class="vcol"><b>VENUE</b></div><div class="in">${nights}</div></div>
+    <div class="grid pggrid fest" style="--vw:${VW}px"><div class="inner" style="width:${NW*DAYS.length+VW}px">${list.map(row).join("")}</div></div>`:"")+
+    (rest.length?`<button class="pgmore" id="pgmore" aria-expanded="${open}">${open?"− HIDE":"+"} ${rest.length} VENUE${rest.length===1?"":"S"} WITH NOTHING ${narrowed?"THAT MATCHES":"LISTED YET"}</button>`:"");
+  const sc=out.querySelector(".pggrid");if(!sc)return;
+  if(PG.fest===null)PG.fest=NW*Math.max(0,T?dayIdx(T):DAYS.findIndex(d=>!past(d)&&vis.some(s=>s.day===d.id)));
+  sc.scrollLeft=PG.fest;PG.fest=sc.scrollLeft;follow(sc);
+  let raf=0;sc.addEventListener("scroll",()=>{PG.fest=sc.scrollLeft;if(!raf)raf=requestAnimationFrame(()=>{raf=0;follow(sc)})},{passive:true});
 }
 // keep the hours above their columns, and the name of a show readable while its start is off to the left
 function follow(sc){
@@ -1273,6 +1312,7 @@ function openPaste(){
     hideSheet();LINK=L;MN="";st.view="friend";history.replaceState({},"","#"+L.h);render();scrollTo({top:0})};
 }
 function renderPlan(){
+  if(!wide())return renderPhonePlan();
   const vis=SHOWS.filter(pass);
   const vs=Object.keys(VEN).filter(v=>(!st.f.area||VEN[v].area===st.f.area)&&(st.f.empty&&v!=="other"||vis.some(s=>s.v===v)));
   const gs=i=>i>0&&DAYS[i].first?" gs":"",dz=d=>/daze/i.test(d.grp)?" dz":"";
@@ -1286,13 +1326,13 @@ function renderPlan(){
     <div class="ptools"><button class="bbtn" id="print">PRINT THE GRID</button><button class="bbtn solid" id="copy">COPY LINK</button></div></div></section></div>`;
 }
 function render(){
-  if(!wide()&&["cal","plan"].includes(st.view))st.view=st.show; // on phones the date opens the calendar
+  if(!wide()&&st.view==="cal")st.view=st.show; // on phones the date opens the calendar
   if(["list","grid"].includes(st.view))st.show=st.view;
   const v=st.q?"list":st.view;
-  document.querySelectorAll(".vbtn,.tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v||b.dataset.v==="shows"&&["list","grid"].includes(v)));
+  document.querySelectorAll(".vbtn,.tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v||b.dataset.v==="shows"&&["list","grid","plan"].includes(v)));
   renderHead();renderOffline();renderInstallLink();renderNews();renderDays();
   $("legend").hidden=!["grid","plan"].includes(st.view)||!!st.q;
-  const pg=phoneGrid();document.body.classList.toggle("pg",smallHead());if(!smallHead())document.body.classList.remove("srch");
+  const pg=phoneGrid()||st.view==="plan"&&!wide();document.body.classList.toggle("pg",smallHead());if(!smallHead())document.body.classList.remove("srch");
   $("lgOn").innerHTML=pg?'<i class="o"></i>Listed':"<i></i>On sale";$("lgMine").innerHTML=pg?"<i></i>★ Your shows":"★ Your shows";
   if(!DAYS.length){out.innerHTML=`<p class="empty">Listings are loading…</p>`;return}
   ({tonight:renderTonight,grid:renderGrid,list:renderList,cal:renderCal,plan:renderPlan,mine:renderMine,friend:renderFriend}[v]||renderGrid)();
@@ -1417,7 +1457,7 @@ panel.addEventListener("click",e=>{if(act(e))return;
   if(e.target.id==="fdone")close()});
 $("phead").addEventListener("click",e=>{if(e.target.closest("#pgq"))openSearch()});
 // events
-const go=v=>{if(v==="shows")v=st.show;nav();MORE=false;if(v==="grid")PG.left=null;MN="";document.body.classList.remove("srch");st.view=v;st.q="";q.value="";syncQ();if(v==="tonight"&&tonightId())st.day=tonightId();save();render();scrollTo({top:0,behavior:"auto"})};
+const go=v=>{if(v==="shows")v=st.show;nav();MORE=false;PG.fest=null;if(v==="grid")PG.left=null;MN="";document.body.classList.remove("srch");st.view=v;st.q="";q.value="";syncQ();if(v==="tonight"&&tonightId())st.day=tonightId();save();render();scrollTo({top:0,behavior:"auto"})};
 document.querySelectorAll(".vbtn,.tabs button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.v)));
 const step=n=>{const i=dayIdx(st.day)+n;if(i<0||i>=DAYS.length)return;st.day=DAYS[i].id;save();render()};
 daysEl.addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;st.day=b.dataset.d;save();render();
@@ -1443,12 +1483,12 @@ out.addEventListener("click",e=>{
   const gb=e.target.closest("[data-go]");if(gb){step(+gb.dataset.go);const ag=out.querySelector(`[data-go="${gb.dataset.go}"]`);if(ag)ag.focus({preventScroll:true});return}
   if(e.target.closest("[data-nights]"))return openNights();
   if(e.target.closest("#pgArea"))return openFilters();
-  const ly=e.target.closest("[data-lay]");if(ly){st.view=ly.dataset.lay;PG.left=null;save();render();out.querySelector(`[data-lay="${st.view}"]`).focus({preventScroll:true});return}
+  const ly=e.target.closest("[data-lay]");if(ly){const v=ly.dataset.lay;if(v===st.view)return;if(v==="plan"||st.view==="plan"){nav();PG.fest=null}st.view=v;PG.left=null;save();render();out.querySelector(`[data-lay="${st.view}"]`).focus({preventScroll:true});return}
   if(e.target.id==="onMore"){MORE=true;const y=scrollY;render();scrollTo(0,y);return}
   if(e.target.id==="pgmore"){PG.more=!PG.more;render();$("pgmore").focus({preventScroll:true});return}
   const fa=e.target.closest("[data-fa]");if(fa){st.f.area=fa.dataset.fa;save();render();return}
   const ft=e.target.closest("[data-ft]");if(ft){st.f[ft.dataset.ft]=!st.f[ft.dataset.ft];save();render();return}
-  const d=e.target.closest("[data-d]");if(d){if(d.dataset.tg)nav();st.day=d.dataset.d;if(d.dataset.tg){st.view="grid";save();render();scrollTo({top:0});return}
+  const d=e.target.closest("[data-d]");if(d){if(d.dataset.tg)nav();st.day=d.dataset.d;if(d.dataset.tg){st.view=wide()?"grid":st.show;PG.left=null;save();render();scrollTo({top:0});return}
     save();render();const l=out.querySelector(".lineup");if(l)l.scrollIntoView({block:"start",behavior:reduce()?"auto":"smooth"});return}
   const id=e.target.id;
   if(id==="pickF"){openFollow();return}
