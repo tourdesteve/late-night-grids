@@ -371,8 +371,7 @@
    "aliases": ["The Dew Drop Inn", "Dew Drop Inn Hotel & Lounge"],
    "site": "https://www.dewdropinnnola.com/events",
    "merch": "",
-   "sources": [{"type": "ai", "url": "https://www.dewdropinnnola.com/events"},
-    {"type": "ai", "url": "https://www.dewdropinnnola.com/dew-drop-nights-jazz-fest-after-series"}]
+   "sources": [{"type": "ai", "url": "https://www.dewdropinnnola.com/events"}]
   },
   {
    "id": "gasa",
