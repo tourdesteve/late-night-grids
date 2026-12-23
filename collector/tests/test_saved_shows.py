@@ -72,6 +72,12 @@ class SavedShows(unittest.TestCase):
             self.assertTrue(b["unread"])
         (d,), _ = run(item(price="$45"))  # read again: a normal listing
         self.assertEqual((d["id"], d["price"], "unread" in d), (a["id"], "$45", False))
+        # a page that loads but reads as empty, at a venue with another source not set up (the Civic)
+        (e,), _ = run(health=dict(OK, tips={"listings": 0, "errors": [], "setup": ["ticketmaster: add key"]}))
+        self.assertEqual((e["id"], bool(e["unread"])), (a["id"], True))
+        # the venue was read and lists other shows: this one is not brought back
+        self.assertEqual(run(health=dict(OK, tips={"listings": 1, "errors": [], "setup": ["ticketmaster: add key"]}))[0], [])
+        run(item())
         # hidden by the owner, or now at another venue: not brought back
         path = os.path.join(self.tmp.name, "o.csv")
         with open(path, "w", encoding="utf-8") as f:

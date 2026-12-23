@@ -1078,7 +1078,8 @@ def assign_ids(shows, called_off, cfg, venues, health, outdir):
 
 
 def keep_unread(shows, gone, cfg, health, outdir, overrides=""):
-    """A venue that blocks us or is down says nothing about its shows, so the last good listing
+    """A venue that blocks us, is down or reads as an empty page (often a block without an
+    error code) says nothing about its shows, so the last good listing
     stays up, marked `unread` with when it was last seen. Returns (kept, still gone).
     Not kept: shows the owner hid, shows now listed elsewhere, and shows unseen for too long."""
     path = os.path.join(outdir, "shows.json")
@@ -1096,8 +1097,9 @@ def keep_unread(shows, gone, cfg, health, outdir, overrides=""):
     kept, rest = [], []
     for g in gone:
         s = before.get(g["id"])
+        h = health.get(g["venue"], {})
         moved = any(x["day"] == g["day"] and aname(x["artist"]) == aname(g["artist"]) and abs(x["s"] - g["start"]) <= 180 for x in shows)
-        if (s and g["why"] == "unchecked" and health.get(g["venue"], {}).get("errors") and not moved
+        if (s and g["why"] == "unchecked" and (h.get("errors") or not h.get("listings")) and not moved
                 and (dates[g["day"]], g["venue"], norm(g["artist"])) not in hidden
                 and datetime.fromisoformat(g["seen"]) >= oldest):
             kept.append(s | {"was": [k for k in g["was"] if k != app_key(g["day"], g["venue"], g["venue_name"], g["artist"])], "unread": g["seen"]})
