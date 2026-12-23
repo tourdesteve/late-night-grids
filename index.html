@@ -485,7 +485,7 @@ function load(d){
   SHOWS=d.shows.filter(s=>VEN[s.venue]).map((s,i)=>({i,id:s.id,day:s.day,v:s.venue,vn:s.venue_name||"",a:s.artist,s:s.start,e:s.end,
     pr:s.price||"",sold:s.status==="sold",srcs:s.sources||[],why:s.review||[],tix:safe(s.tickets),pg:safe(s.page),
     m:{merch:safe(s.merch&&s.merch.merch),bandcamp:safe(s.merch&&s.merch.bandcamp)},est:s.end_estimated,tba:s.time_tba,
-    st:s.status||"",on:s.on_sale||"",was:s.was||[]}));
+    st:s.status||"",on:s.on_sale||"",old:s.unread||"",was:s.was||[]}));
   SHOWS.forEach(s=>{s.k=[s.day,s.v,(s.vn+"|"+s.a).toLowerCase().replace(/[^a-z0-9|]+/g,"")].join("|");if(!/^s-/.test(s.id||""))s.id=s.k});
   GONE=d.gone||[];ARTISTS=d.artists||[];matchSaved();
   if(DAYS.length)$("fest").textContent="JAZZ FEST '"+String(DAYS[0].y).slice(2);
@@ -582,7 +582,9 @@ const day=id=>DAYS.find(x=>x.id===id)||{};
 const label=id=>{const d=day(id);return d.dow+" "+d.mon+" "+d.n};
 const vname=s=>s.vn||VEN[s.v].name;
 const area=s=>s.v==="other"?"":VEN[s.v].area;
-const flagged=s=>s.tba||s.why.length>0;
+const flagged=s=>s.tba||s.why.length>0||!!s.old;
+// the venue's site couldn't be read lately, so this is its last known listing
+const oldNote=s=>{const[,m,d]=s.old.slice(0,10).split("-").map(Number);return d?"Not rechecked since "+MON[m-1]+" "+d:""}; // the date is already New Orleans time
 const count=id=>SHOWS.filter(s=>s.day===id).length;
 const byTime=(a,b)=>(a.tba-b.tba)||a.s-b.s;
 const dayIdx=id=>DAYS.findIndex(d=>d.id===id);
@@ -762,7 +764,7 @@ function card(s,showDay){
     ${!s.sold&&saleNote(s)?`<span class="date">${esc(saleNote(s))}</span>`:""}
     ${s.isNew?`<span class="stamp new">NEW</span>`:""}
     ${s.sold?`<span class="stamp sold">SOLD OUT</span>`:""}
-    ${flagged(s)&&!s.sold?`<span class="stamp">${bandOnly(s)?"Announced, not yet on the venue's calendar":"Details still being confirmed"}</span>`:""}
+    ${flagged(s)&&!s.sold?`<span class="stamp">${s.old?oldNote(s):bandOnly(s)?"Announced, not yet on the venue's calendar":"Details still being confirmed"}</span>`:""}
   </button>${starBtn(s)}</div>`;
 }
 function nightHead(id,pill){
@@ -801,7 +803,7 @@ function renderTonight(){
     <div class="trio" style="grid-template-columns:1fr 1fr;margin-top:8px"><a class="bbtn redb" href="${esc(buy(feat).go)}" target="_blank" rel="noopener">${esc(buy(feat).short.toUpperCase())}</a><button class="bbtn" data-s="${feat.i}">MORE + MERCH</button></div>${walkLink(feat)}${canRemind(feat)?`<button class="bbtn" style="width:100%;margin-top:8px" data-sale="${feat.i}">REMIND ME WHEN TICKETS GO ON SALE</button>`:""}</section>`;
   const row=s=>`<div class="trow"><button data-s="${s.i}">
       <span class="t"><b style="${s.tba?"color:var(--red)":""}">${s.tba?"T.B.A.":hm(s.s)}</b><small>${s.tba?"TIME NOT SET":ap(s.s)}</small></span>
-      <span><span class="n">${esc(s.a)}</span><br><span class="v">☆ ${esc(vname(s))}${area(s)?" · "+esc(area(s)):""}${onNow(s)?" · till "+(s.est?"about ":"")+big(s.e):""}${s.pr?" · "+esc(s.pr):""}${s.sold?" · SOLD OUT":sale(s)?" · "+esc(tixLabel(s)):flagged(s)?" · being confirmed":""}</span></span></button>${starBtn(s)}</div>`;
+      <span><span class="n">${esc(s.a)}</span><br><span class="v">☆ ${esc(vname(s))}${area(s)?" · "+esc(area(s)):""}${onNow(s)?" · till "+(s.est?"about ":"")+big(s.e):""}${s.pr?" · "+esc(s.pr):""}${s.sold?" · SOLD OUT":sale(s)?" · "+esc(tixLabel(s)):s.old?" · not rechecked":flagged(s)?" · being confirmed":""}</span></span></button>${starBtn(s)}</div>`;
   const soon=s=>!s.tba&&s.s>NOW.min&&s.s-NOW.min<=60;
   const parts=isT?[["ALSO ON NOW",rest.filter(onNow)],["STARTING SOON",rest.filter(soon)],["LATER TONIGHT",rest.filter(s=>!s.tba&&s.s-NOW.min>60)],["TIME NOT ANNOUNCED",rest.filter(s=>s.tba)]]:[["ALSO THIS NIGHT",rest]];
   h+=parts.filter(x=>x[1].length).map(([n,l])=>`<h3 class="sect osw">${n}</h3>`+l.map(row).join("")).join("");
@@ -1006,7 +1008,7 @@ function leg(A,B){
   return L(hi===0?"Same venue, no travel.":lo===hi?`About ${hi} min${how}.`:`${lo?lo+" to ":"Up to "}${hi} min${how}, depending on your pick.`);
 }
 const got=s=>`<button data-got="${s.i}" aria-pressed="${!!sav(s).got}">${sav(s).got?"UNDO GOT TICKETS":"GOT TICKETS?"}</button>`;
-const stLine=s=>[sav(s).got?"✓ GOT TICKETS":s.sold?"SOLD OUT":saleNote(s),sav(s).got?"":s.pr].filter(Boolean).join(" · ");
+const stLine=s=>[sav(s).got?"✓ GOT TICKETS":s.sold?"SOLD OUT":saleNote(s),sav(s).got?"":s.pr,s.old?"Not rechecked":""].filter(Boolean).join(" · ");
 function stopCard(s){
   const c=changes(s),l=stLine(s);
   return `<div class="stop"><span class="t${!s.tba&&s.s%60?" sm":""}"><b>${s.tba?"T.B.A.":hm(s.s)}</b><small>${s.tba?"TIME NOT SET":ap(s.s)}</small></span>
@@ -1161,7 +1163,8 @@ function open(i){
     <p class="slab" style="margin:0;font-size:20px">${s.tba?"TIME T.B.A.":esc(big(s.s))}</p>
     ${s.pr?`<p class="osw" style="margin:0;font-size:16px;color:var(--red)">${esc(s.pr)}${s.sold?" · SOLD OUT":""}</p>`:s.sold?`<span class="stamp sold">SOLD OUT</span>`:""}
     ${!s.sold&&saleNote(s)?`<p class="zil" style="margin:0">${esc(saleNote(s))}</p>`:""}
-    <div class="badges">${s.srcs.map(x=>`<span class="badge">${esc(SRC[x]||x)}</span>`).join("")}${flagged(s)?`<span class="badge flag">Being confirmed</span>`:""}</div>
+    <div class="badges">${s.srcs.map(x=>`<span class="badge">${esc(SRC[x]||x)}</span>`).join("")}${s.old?`<span class="badge flag">Not rechecked</span>`:flagged(s)?`<span class="badge flag">Being confirmed</span>`:""}</div>
+    ${s.old?`<p class="why">${oldNote(s)}. We couldn't open the venue's website, so these are the last details we saw. Check with the venue before you go.</p>`:""}
     ${s.why.length?`<p class="why">${esc(s.why.join("; "))}</p>`:""}
     <div class="acts"><a class="pri" href="${esc(buy(s).go)}" target="_blank" rel="noopener">${esc(buy(s).t)}<small>${esc(buy(s).n)}</small></a>
       ${canRemind(s)?`<button class="bbtn" data-sale="${s.i}">REMIND ME WHEN TICKETS GO ON SALE</button>`:""}</div>

@@ -9,7 +9,8 @@ try:
         rows = json.load(f)
     print("| Venue | Status | Listings read | Festival shows | Notes |\n|---|---|---:|---:|---|")
     for r in rows:
-        notes = "; ".join(r.get("errors", []) + r.get("setup", []))[:160].replace("|", "/")
+        kept = [f"{r['kept']} last known shows kept"] if r.get("kept") else []
+        notes = "; ".join(kept + r.get("errors", []) + r.get("setup", []))[:160].replace("|", "/")
         print(f"| {r['venue']} | {r['state']} | {r['listings_read']} | {r['festival_shows']} | {notes} |")
 except FileNotFoundError:
     print("No status file: the collector stopped before finishing. See the log above.")

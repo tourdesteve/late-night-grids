@@ -1077,6 +1077,35 @@ def assign_ids(shows, called_off, cfg, venues, health, outdir):
     return gone
 
 
+def keep_unread(shows, gone, cfg, health, outdir, overrides=""):
+    """A venue that blocks us or is down says nothing about its shows, so the last good listing
+    stays up, marked `unread` with when it was last seen. Returns (kept, still gone).
+    Not kept: shows the owner hid, shows now listed elsewhere, and shows unseen for too long."""
+    path = os.path.join(outdir, "shows.json")
+    if not os.path.exists(path):
+        return [], gone
+    with open(path, encoding="utf-8") as f:
+        before = {s["id"]: s for s in json.load(f)["shows"]}
+    hidden = set()
+    if overrides and os.path.exists(overrides):
+        with open(overrides, newline="", encoding="utf-8") as f:
+            hidden = {(r["night"].strip(), r["venue"].strip(), norm(r["artist"])) for r in csv.DictReader(f)
+                      if (r["action"] or "").strip() == "hide"}
+    dates = {d["id"]: d["date"] for d in cfg["days"]}
+    oldest = datetime.now(ZoneInfo(cfg["timezone"])) - timedelta(days=cfg.get("keep_unread_days", 14))
+    kept, rest = [], []
+    for g in gone:
+        s = before.get(g["id"])
+        moved = any(x["day"] == g["day"] and aname(x["artist"]) == aname(g["artist"]) and abs(x["s"] - g["start"]) <= 180 for x in shows)
+        if (s and g["why"] == "unchecked" and health.get(g["venue"], {}).get("errors") and not moved
+                and (dates[g["day"]], g["venue"], norm(g["artist"])) not in hidden
+                and datetime.fromisoformat(g["seen"]) >= oldest):
+            kept.append(s | {"was": [k for k in g["was"] if k != app_key(g["day"], g["venue"], g["venue_name"], g["artist"])], "unread": g["seen"]})
+        else:
+            rest.append(g)
+    return kept, rest
+
+
 def fmt(m):
     h, mm = divmod(m, 60)
     h %= 24
@@ -1232,7 +1261,7 @@ def follow_list(artists):
     return sorted(out.values(), key=lambda a: re.sub(r"^the ", "", a["n"].lower()))
 
 
-def write_out(shows, review, cfg, venues, artists, outdir, sample=False, found=None, new_merch=None, gone=()):
+def write_out(shows, review, cfg, venues, artists, outdir, sample=False, found=None, new_merch=None, gone=(), kept=()):
     os.makedirs(outdir, exist_ok=True)
     amap = artist_links(artists, found or {})
     for k, v in (new_merch or {}).items():  # artists.json and the watchlist win
@@ -1256,6 +1285,9 @@ def write_out(shows, review, cfg, venues, artists, outdir, sample=False, found=N
         "gone": list(gone),
         "artists": follow_list(artists),
     }
+    if kept:
+        order = {d["id"]: n for n, d in enumerate(cfg["days"])}
+        doc["shows"] = sorted(doc["shows"] + list(kept), key=lambda s: (order[s["day"]], s["venue"], s["start"]))
     with open(os.path.join(outdir, "shows.json"), "w", encoding="utf-8") as f:
         json.dump(doc, f, indent=1, ensure_ascii=False)
     with open(os.path.join(outdir, "review.csv"), "w", newline="", encoding="utf-8") as f:
@@ -1270,7 +1302,7 @@ def write_out(shows, review, cfg, venues, artists, outdir, sample=False, found=N
             w.writerow([st.isoformat()[:10] if st else "", r.get("venue") or r.get("venue_hint", ""), r["artist"], "",
                         r["source"], "; ".join(r.get("reasons", [])), r.get("tickets", "")])
     flagged = sum(1 for s in shows if s["reasons"]) + len(review)
-    print(f"\n{len(shows)} shows written to {outdir}/shows.json; {flagged} items in review.csv", file=sys.stderr)
+    print(f"\n{len(shows) + len(kept)} shows written to {outdir}/shows.json ({len(kept)} not rechecked); {flagged} items in review.csv", file=sys.stderr)
 
 
 # ---------------------------------------------------------------- commands
@@ -1295,19 +1327,20 @@ def cmd_run(a):
     shows = apply_overrides(shows, cfg, os.path.join(CONF, "overrides.csv"))
     os.makedirs(a.out, exist_ok=True)
     gone = assign_ids(shows, called_off, cfg, venues, health, a.out)
+    kept, gone = keep_unread(shows, gone, cfg, health, a.out, os.path.join(CONF, "overrides.csv"))
     found = {r["name"]: r for r in watch_report if r.get("kind") == "artist"}
     fx2 = Fetcher(a.fixtures)
     try:
         new_merch = find_new_merch(shows, raw, artists, found, fx2, a.out)
     finally:
         fx2.close()
-    write_out(shows, review, cfg, venues, artists, a.out, sample=bool(a.fixtures), found=found, new_merch=new_merch, gone=gone)
+    write_out(shows, review, cfg, venues, artists, a.out, sample=bool(a.fixtures), found=found, new_merch=new_merch, gone=gone, kept=kept)
     with open(cache_path, "w", encoding="utf-8") as f:  # keep only pages seen this run
         json.dump({h: r for h, r in fx.ai_cache.items() if h in fx.ai_used}, f, indent=1)
-    report_health(health, shows, venues, a.out)
+    report_health(health, shows, venues, a.out, kept)
 
 
-def report_health(health, shows, venues, outdir):
+def report_health(health, shows, venues, outdir, kept=()):
     """Per-venue summary, so a venue that quietly stops working gets noticed."""
     rows = []
     for v in venues:
@@ -1324,7 +1357,8 @@ def report_health(health, shows, venues, outdir):
         else:
             state = "nothing found"
         rows.append({"venue": v["name"], "state": state, "listings_read": h["listings"],
-                     "festival_shows": n, "errors": h["errors"], "setup": h.get("setup", [])})
+                     "festival_shows": n, "errors": h["errors"], "setup": h.get("setup", []),
+                     "kept": sum(1 for s in kept if s["venue"] == v["id"])})
     with open(os.path.join(outdir, "health.json"), "w", encoding="utf-8") as f:
         json.dump(rows, f, indent=1)
     print("\nVenue              State          Read  Fest shows", file=sys.stderr)

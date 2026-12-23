@@ -41,6 +41,7 @@ A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weeke
 - Article prompts skip dates whose year can't be confirmed, so old recaps are never misread as next year's shows.
 
 - Show ids (`assign_ids`): a show keeps its id when its name, time or (same night, exact name) venue changes; `was` in shows.json lists its earlier app keys and merged ids. Shows that disappear go in the separate `gone` list: `cancelled`, `postponed`, `unlisted`, or `unchecked` when the venue couldn't be read, so a blocked site never looks like a cancellation.
+- Blocked venue (`keep_unread`): when a venue's site returns errors, its last known shows stay in `shows.json` with `unread` (when last seen), and the app marks them "Not rechecked since …" and dashed. Dropped after 14 days unseen (`keep_unread_days`), if hidden in overrides, or if the same act turns up elsewhere that night. The block itself is respected: nothing is retried in disguise.
 - Cancellations (either spelling, from Ticketmaster, JSON-LD or the title) remove the show even if another source still lists it, and that conflict goes to `review.csv`. If it's wrong, put the show back with an `add` row in `overrides.csv`.
 - Ticket `status`: empty (on sale), `sold`, `soon` (with `on_sale`), `ended`, `check`. Ticketmaster's `offsale` alone never means sold out. Only `sold` gets the SOLD OUT label.
 - Ticket links (`add_ticket_links`): `tickets` is a known seller's event page (`SELLER_RE`; add new sellers there and to `SELLERS` in index.html), `page` is the show's own page on the venue's site. A link counts only when the page is clearly that show's (name in the address plus the date, or the only seller link on its page). An AI-given link must be on the page it read. Prices come from the venue's page and may leave out fees.
@@ -70,6 +71,7 @@ A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weeke
 ## Log
 
 - 2026-12-22: Uber links now carry each venue's map position and open in the same tab (the first version failed on the owner's phone).
+- 2026-12-22: When a venue blocks the collector (Republic), its last known shows stay listed, marked "Not rechecked".
 - 2026-12-22: Quick fixes from the UX review: smarter search, Back button, live On now with sections, Uber button and walking link in place of Directions.
 - 2026-12-22: Night plan in My Shows (second half of step 4 of the UX review): whole-Fest overview, stop-by-stop nights, picks with backups, "got tickets", rough travel times.
 - 2026-12-22: Pinned phone grid (first half of step 4 of the UX review). Owner also picked the night plan: whole-Fest overview (Plan 3) opening stop by stop (Plan 1).

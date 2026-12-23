@@ -54,6 +54,45 @@ class SavedShows(unittest.TestCase):
         b, = self.run_once(item(venue="maple"))
         self.assertEqual((a["id"], self.gone), (b["id"], []))
 
+    def test_blocked_venue_keeps_its_last_known_shows(self):
+        blocked = dict(OK, tips={"listings": 0, "errors": ["403"]})
+
+        def run(*items, health=OK, overrides=""):
+            shows = self.run_once(*items, health=health)
+            kept, gone = c.keep_unread(shows, self.gone, CFG, health, self.tmp.name, overrides)
+            c.write_out(shows, [], CFG, VENUES, [], self.tmp.name, gone=gone, kept=kept)
+            with open(os.path.join(self.tmp.name, "shows.json"), encoding="utf-8") as f:
+                doc = c.json.load(f)
+            return doc["shows"], doc["gone"]
+
+        (a,), _ = run(item(price="$40"))
+        for _ in range(2):  # stays through one blocked run after another
+            (b,), gone = run(health=blocked)
+            self.assertEqual((b["id"], b["price"], gone), (a["id"], "$40", []))
+            self.assertTrue(b["unread"])
+        (d,), _ = run(item(price="$45"))  # read again: a normal listing
+        self.assertEqual((d["id"], d["price"], "unread" in d), (a["id"], "$45", False))
+        # hidden by the owner, or now at another venue: not brought back
+        path = os.path.join(self.tmp.name, "o.csv")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write("action,night,venue,artist\nhide,2027-04-23,tips,Galactic\n")
+        self.assertEqual(run(health=blocked, overrides=path)[0], [])
+        run(item())
+        self.assertEqual([s["venue"] for s in run(item(venue="maple"), health=blocked)[0]], ["maple"])
+        # read fine and no longer there: gone
+        run(item())
+        shows, gone = run()
+        self.assertEqual((shows, [g["why"] for g in gone if g["id"] == a["id"]]), ([], ["unlisted"]))
+        # unseen for too long: no longer shown
+        run(item())
+        book = os.path.join(self.tmp.name, "show_ids.json")
+        with open(book, encoding="utf-8") as f:
+            ids = c.json.load(f)
+        ids[a["id"]]["seen"] = (datetime.now(TZ) - timedelta(days=15)).isoformat(timespec="minutes")
+        with open(book, "w", encoding="utf-8") as f:
+            c.json.dump(ids, f)
+        self.assertEqual(run(health=blocked)[0], [])
+
     def test_early_and_late_shows_stay_apart(self):
         a = {s["s"]: s["id"] for s in self.run_once(item(start="2027-04-23T19:00"), item(start="2027-04-24T00:30"))}
         self.assertEqual(len(set(a.values())), 2)
