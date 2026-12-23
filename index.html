@@ -168,6 +168,55 @@ input::placeholder{color:var(--muted)}
 .pg .legend{margin-top:8px}
 .pg .legend .o{background:transparent;border:2px solid var(--blue)}
 html:has(.pg){scroll-padding-top:100px}
+/* my shows: the whole Fest on one screen, then one night stop by stop */
+.pghead.my{border-bottom:4px solid var(--blue);margin:-8px calc(-1*max(4vw,16px)) 0;padding:0 max(4vw,16px)}
+.pghead.my h1{font-size:28px;color:var(--red)}
+.pghead.my .osw{font-size:14px;letter-spacing:.04em}
+.fest{--lab:76px}
+.fhead{position:relative;height:28px;margin:8px 20px 0 var(--lab)}
+.fhead span{position:absolute;bottom:4px;transform:translateX(-50%);font:700 12px/1 Oswald,Impact,sans-serif;white-space:nowrap}
+.fest h3{margin:12px 0 4px;color:var(--red);font:700 14px Oswald,Impact,sans-serif;letter-spacing:.14em}
+.frow{display:grid;grid-template-columns:var(--lab) 1fr 20px;align-items:center;width:100%;min-height:56px;padding:6px 0;border:0;border-top:1px solid var(--rule);background:transparent;text-align:left}
+.frow .dn{font:700 14px Oswald,Impact,sans-serif;white-space:nowrap}
+.frow .dn b{font:400 20px/1 Ultra,Georgia,serif}
+.frow .dn em{display:block;font:700 11px Oswald,Impact,sans-serif;letter-spacing:.04em;color:var(--red)}
+.frow .bars{display:block;position:relative;height:22px;margin-bottom:4px;background-image:none}
+.frow .bars i{position:absolute;top:0;bottom:0;background:var(--red)}
+.frow .bars i.x{background:transparent;border:2px dashed var(--red)}
+.frow .bars u{position:absolute;top:0;bottom:0;width:1px;background:var(--rule)}
+.frow .nt{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 14px/1.25 "Zilla Slab",Georgia,serif}
+.frow .nt.r{white-space:normal;color:var(--red);font-weight:700}
+.frow .go{text-align:right;font:400 16px Ultra,Georgia,serif}
+.strip{display:grid;grid-template-columns:repeat(11,1fr);margin:0 calc(-1*max(4vw,16px));border-bottom:2px solid var(--blue)}
+.strip button{min-height:58px;padding:4px 0;border:0;border-left:1px solid var(--rule);background:transparent;color:var(--blue);line-height:1.2;text-align:center}
+.strip button:first-child{border-left:0}
+.strip small{display:block;font:700 11px/1.2 Oswald,Impact,sans-serif}
+.strip b{display:block;font:400 15px/1.2 Ultra,Georgia,serif}
+.strip [aria-pressed=true]{background:var(--blue);color:var(--card)}
+@media(min-width:761px){.strip{margin:0;border:2px solid var(--blue)}}
+.mback{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px}
+.mback button{min-height:44px;padding:0;border:0;background:transparent;font:700 14px Oswald,Impact,sans-serif;letter-spacing:.04em}
+.ndate{margin:0 0 12px;text-align:center;color:var(--red);font-size:28px;line-height:1.1}
+.stop{position:relative;display:grid;grid-template-columns:72px 1fr;border:2px solid var(--blue);background:var(--wash)}
+.stop>.t{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--blue);color:var(--card);text-align:center}
+.stop>.t b{font:400 20px/1 Ultra,Georgia,serif}.stop>.t.sm b{font-size:16px}
+.stop>.t small{font:700 11px/1.1 Oswald,Impact,sans-serif}
+.stop>div{padding:8px 44px 4px 12px}
+.stop .n,.opt .n{display:block;border:0;background:transparent;color:var(--blue);padding:0;text-align:left;font:400 20px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
+.stop .v,.opt .v{display:block;font:600 14px/1.3 "Zilla Slab",Georgia,serif}
+.stop .st,.opt .st{display:block;color:var(--red);font:700 14px/1.4 Oswald,Impact,sans-serif;letter-spacing:.04em}
+.stop .sbtn{position:absolute;top:0;right:0;color:var(--red)}
+.leg{display:flex;align-items:center;min-height:44px;margin-left:34px;padding:4px 0 4px 14px;border-left:4px dotted var(--blue);font:600 14px/1.3 "Zilla Slab",Georgia,serif}
+.leg.r{color:var(--red);font-weight:700;border-color:var(--red)}
+.leg button,.bk button{flex:none;min-height:44px;margin-left:12px;padding:0;border:0;background:transparent;color:var(--blue);text-decoration:underline;font:700 14px Oswald,Impact,sans-serif;letter-spacing:.04em}
+.bk{display:flex;justify-content:space-between;align-items:center;border:2px dashed var(--rule);border-top:0;padding:0 12px;font:600 14px/1.3 "Zilla Slab",Georgia,serif}
+.choose{border:2px dashed var(--red);padding:8px}
+.choose h4{margin:4px 0 8px;text-align:center;color:var(--red);font:700 16px/1.25 Oswald,Impact,sans-serif;letter-spacing:.04em}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:flex;flex-direction:column;gap:4px;border:2px solid var(--red);background:var(--wash);padding:8px}
+.opt .bbtn{margin-top:auto;width:100%}
+.choose>button{display:block;margin:4px auto 0;min-height:44px;border:0;background:transparent;text-decoration:underline;font:700 14px Oswald,Impact,sans-serif;letter-spacing:.04em}
+.fine{margin:12px 0 0;text-align:center;font:600 14px/1.35 "Zilla Slab",Georgia,serif}
 /* cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
 .cw{position:relative;display:flex}
@@ -746,6 +795,9 @@ function renderTonight(){
 // The grid on a phone. The hours sit in their own pinned row that follows the grid's
 // sideways scroll, because a box that scrolls sideways can't pin its header to the page.
 const phoneGrid=()=>st.view==="grid"&&!wide();
+// the grid and My Shows trade the big masthead for a small one on phones
+const smallHead=()=>!wide()&&["grid","mine"].includes(st.view);
+const FIND=`<button id="pgq" aria-label="Search artist or venue"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>`;
 const PG={PX:80,VW:100,day:"",left:null,start:0,more:false};
 function renderPhoneGrid(){
   const {PX,VW}=PG,isT=st.day===tonightId(),i=dayIdx(st.day),fx=out.querySelector(".fbar")?.scrollLeft||0;
@@ -768,7 +820,7 @@ function renderPhoneGrid(){
   const what=narrowed?"WITH NOTHING THAT MATCHES":left?"WITH NOTHING LEFT TONIGHT":"WITH NOTHING POSTED YET",open=PG.more;
   const empty=busy.length?"":all.length?left&&!narrowed&&!st.f.area?"Tonight's listed shows are over.":"Nothing matches these filters.":"No shows posted for this night yet. Venues usually post Jazz Fest shows between February and April.";
   const grid=[...busy,...(open?rest:[])];
-  out.innerHTML=(st.q?"":`<div class="pghead"><h1 class="anton">LATE NIGHT GRIDS</h1><button id="pgq" aria-label="Search artist or venue"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></div>`)+
+  out.innerHTML=(st.q?"":`<div class="pghead"><h1 class="anton">LATE NIGHT GRIDS</h1>${FIND}</div>`)+
     `<div class="pgnight"><button class="arrow" data-go="-1" ${i<=0?"disabled":""} aria-label="Previous night">‹</button>
       <h2 class="slab"><button data-nights aria-label="${esc(label(st.day))}. Choose another night">${esc(label(st.day))}</button></h2>
       <button class="arrow" data-go="1" ${i>=DAYS.length-1?"disabled":""} aria-label="Next night">›</button></div>`+filters(false)+
@@ -843,10 +895,6 @@ function renderCal(){
       ${lineup.length?`<button class="bbtn solid" id="toGrid" style="padding:0 16px">SEE THIS NIGHT ON THE GRID</button>`:""}
     </section>`;
 }
-function clashes(list){
-  const c=[];for(let a=0;a<list.length;a++)for(let b=a+1;b<list.length;b++){const x=list[a],y=list[b];
-    if(!x.tba&&!y.tba&&x.s<y.e&&y.s<x.e)c.push([x,y])}return c;
-}
 function lostRow(x){
   const w=LOSTWHY[x.why],site=(VEN[x.v]||{}).site||g((x.vn||x.a)+" New Orleans calendar"),t=new Date(x.seen);
   const last=isNaN(t)?"":t.toLocaleDateString([],{month:"short",day:"numeric"});
@@ -855,30 +903,125 @@ function lostRow(x){
     <p class="chg">${w?`<b>${w[0]}.</b> ${w[1]}`:`We couldn't recheck this listing. These details are ${last?"from "+esc(last):"the last ones we saw"}.`}</p>
     <div class="links"><a href="${esc(site)}" target="_blank" rel="noopener">VENUE CALENDAR</a><button data-drop="${esc(x.id)}">REMOVE</button></div></div></div>`;
 }
+// Night plan. On each saved show: got = has tickets, bk = kept as the backup to that show,
+// ok = shows it overlaps that the fan chose to keep anyway. Nothing is ever unsaved by a choice.
+let MN=""; // the night open in My Shows; empty is the whole Fest
+const sav=s=>SAVED[s.id]||{};
+const hits=(a,b)=>!a.tba&&!b.tba&&a.s<b.e&&b.s<a.e;
+const savedOn=id=>SHOWS.filter(s=>s.day===id&&starred(s)).sort(byTime);
+// a backup counts only while the show picked over it is still on, still saved and still overlaps
+function backupTo(s,n=0){const id=sav(s).bk;if(!id||n>9)return null;
+  const w=SHOWS.find(x=>x.id===id)||SHOWS.find(x=>isShow(x,id));return w&&starred(w)&&w.day===s.day&&hits(w,s)&&!backupTo(w,n+1)?w:null}
+const agreed=(a,b)=>(sav(a).ok||[]).includes(b.id)||(sav(b).ok||[]).includes(a.id);
+// one night: stops in order (a stop is one show, or a set of overlapping shows to choose from)
+function nightOf(id){
+  const all=savedOn(id),backs=all.filter(s=>backupTo(s)),live=all.filter(s=>!backs.includes(s)),tba=live.filter(s=>s.tba),stops=[];
+  live.filter(s=>!s.tba).forEach(s=>{
+    const met=stops.filter(g=>g.some(x=>hits(x,s)&&!agreed(x,s)));
+    if(!met.length)return stops.push([s]);
+    met[0].push(...met.slice(1).flat(),s);met.slice(1).forEach(g=>stops.splice(stops.indexOf(g),1));
+  });
+  stops.forEach(g=>g.sort(byTime));stops.sort((a,b)=>a[0].s-b[0].s);
+  return{all,live,backs,tba,stops,picks:stops.filter(g=>g.length>1).length,lost:LOST.filter(x=>x.day===id)};
+}
+const mins=m=>m<60?m+" min":Math.floor(m/60)+(m%60?" hr":" hour"+(m<120?"":"s"))+(m%60?" "+m%60+" min":"");
+// Rough minutes by car between neighborhoods late at night: our own estimates, not live traffic.
+const HOODS=["Uptown","Carrollton","Mid-City","Warehouse","CBD","French Quarter","Frenchmen"];
+const DRIVE=[[5],[15,5],[15,15,10],[10,15,10,5],[15,20,10,5,5],[15,20,10,10,5,5],[20,25,15,10,10,5,5]];
+const WALKS=["Warehouse","CBD","French Quarter","Frenchmen"];
+function trip(a,b){ // [minutes, on foot]
+  if(a.v===b.v&&a.v!=="other")return[0,true];
+  const i=HOODS.indexOf(area(a)),j=HOODS.indexOf(area(b));if(i<0||j<0)return null;
+  return i===j&&WALKS.includes(HOODS[i])?[10,true]:[DRIVE[Math.max(i,j)][Math.min(i,j)],false];
+}
+function leg(A,B){
+  const L=(t,red,x="")=>`<div class="leg${red?" r":""}"><span>${t}</span>${x}</div>`,T=A.flatMap(a=>B.map(b=>trip(a,b)));
+  if(A.length===1&&B.length===1){
+    const a=A[0],b=B[0],gap=b.s-a.e,ab=a.est?"about ":"",tr=T[0];
+    if(gap<0)return L(`Overlaps by ${ab}${mins(Math.min(a.e,b.e)-b.s)}.`,true,`<button data-choose="${a.i},${b.i}">CHOOSE ONE</button>`);
+    if(tr&&!tr[0])return L("Same venue, no travel.");
+    const have=gap?`You have ${ab}${mins(gap)}.`:"No time between shows.";
+    if(!tr)return L(have);
+    return L(`${tr[0]>gap?"Tight: a":"A"}bout ${tr[0]} min ${tr[1]?"on foot":"by car"}. ${have}`,tr[0]>gap);
+  }
+  if(T.some(x=>!x))return L("Travel depends on your pick.");
+  const n=T.map(x=>x[0]),lo=Math.min(...n),hi=Math.max(...n),how=T.every(x=>x[1])?" on foot":T.some(x=>x[1]&&x[0])?"":" by car";
+  return L(hi===0?"Same venue, no travel.":lo===hi?`About ${hi} min${how}.`:`${lo?lo+" to ":"Up to "}${hi} min${how}, depending on your pick.`);
+}
+const got=s=>`<button data-got="${s.i}" aria-pressed="${!!sav(s).got}">${sav(s).got?"UNDO GOT TICKETS":"GOT TICKETS?"}</button>`;
+const stLine=s=>[sav(s).got?"✓ GOT TICKETS":s.sold?"SOLD OUT":saleNote(s),sav(s).got?"":s.pr].filter(Boolean).join(" · ");
+function stopCard(s){
+  const c=changes(s),l=stLine(s);
+  return `<div class="stop"><span class="t${!s.tba&&s.s%60?" sm":""}"><b>${s.tba?"T.B.A.":hm(s.s)}</b><small>${s.tba?"TIME NOT SET":ap(s.s)}</small></span>
+    <div><button class="n" data-s="${s.i}">${esc(s.a)}</button><span class="v">${esc(vname(s))}${area(s)?", "+esc(area(s)):""}</span>
+    ${l?`<span class="st">${esc(l)}</span>`:""}
+    ${c.length?`<p class="chg">${c.map(esc).join("<br>")} <button data-ack="${esc(s.id)}">GOT IT</button></p>`:""}
+    <div class="links">${sav(s).got?"":canRemind(s)?`<button data-sale="${s.i}">REMIND ME WHEN ON SALE</button>`:`<a href="${esc(buy(s).go)}" target="_blank" rel="noopener">${esc(buy(s).short.toUpperCase())}</a>`}<a href="${esc(maps(s).replace("&travelmode=walking",""))}" target="_blank" rel="noopener">DIRECTIONS</a>${got(s)}</div></div>${starBtn(s)}</div>`;
+}
+function chooser(g){
+  const [a,b]=g,m=Math.min(a.e,b.e)-b.s,guess=a.e<=b.e?a.est:b.est;
+  const head=g.length>2?`${g.length} SHOWS OVERLAP`:a.s===b.s?"THESE START AT THE SAME TIME":`THESE ${guess?"MAY ":""}OVERLAP BY ${guess?"ABOUT ":""}${mins(m).toUpperCase()}`;
+  return `<section class="choose" aria-label="Overlapping shows"><h4>${head}</h4><div class="opts">${g.map(s=>{const c=changes(s),l=stLine(s);return `<div class="opt"><button class="n" data-s="${s.i}">${esc(s.a)}</button><span class="v">${esc(vname(s))}</span>
+      <span class="st" style="color:inherit">${big(s.s)}</span>${l?`<span class="st">${esc(l)}</span>`:""}${c.length?`<p class="chg">${c.map(esc).join("<br>")} <button data-ack="${esc(s.id)}">GOT IT</button></p>`:""}
+      <button class="bbtn redb" data-pick="${s.i}" aria-label="Pick ${esc(s.a)}">PICK THIS</button></div>`}).join("")}</div>
+    <button data-both="${g.map(s=>s.i)}">KEEP ${g.length>2?"ALL":"BOTH"} FOR NOW</button></section>`;
+}
+function pick(i){
+  const w=SHOWS[i];delete SAVED[w.id].bk;
+  savedOn(w.day).forEach(s=>{if(s===w||!hits(s,w)||backupTo(s))return;SAVED[s.id].bk=w.id;unagree(s,w)});
+  storeSaved();toast("Picked. The other one is kept as a backup.");
+}
+const unagree=(a,b)=>[[a,b],[b,a]].forEach(([x,y])=>{if(SAVED[x.id].ok)SAVED[x.id].ok=SAVED[x.id].ok.filter(k=>k!==y.id)});
+function openNight(id){
+  if(id!==MN)history.pushState(null,"","#view=mine"+(id?"&night="+id:"")); // so Back returns to the whole Fest
+  MN=id;if(id){st.day=id;save()}render();scrollTo({top:0});
+}
+function mineHead(n){
+  const c=`${n} SHOW${n===1?"":"S"}`;
+  return smallHead()?`<div class="pghead my"><h1 class="anton">MY SHOWS</h1><span class="osw">${c}</span>${FIND}</div>`
+    :`<div class="mh"><h2 class="anton worn mis">MY SHOWS</h2><div class="osw">${c}</div><div class="dbl"></div></div>`;
+}
 function renderMine(){
-  const list=SHOWS.filter(starred).sort((a,b)=>dayIdx(a.day)-dayIdx(b.day)||byTime(a,b));
-  const nights=[...new Set([...list,...LOST].map(s=>s.day))].sort((a,b)=>dayIdx(a)-dayIdx(b));
+  const n=SHOWS.filter(starred).length;
+  const fresh=unseen().filter(([id])=>!MN||(SHOWS.find(s=>s.id===id)||LOST.find(x=>x.id===id)||{}).day===MN);
+  fresh.forEach(([id,t])=>SAVED[id].seen=t);if(fresh.length)storeSaved();
+  out.innerHTML=`<div class="mine">${mineHead(n)}${MN?nightPlan(MN):festPlan(n)}</div>`;
+}
+function festPlan(n){
   const news=new Set(found().map(s=>s.id));sawFound();
   const fol=followed(),folH=`<section class="mnight"><h3><b class="worn">ARTISTS I FOLLOW</b></h3>
     ${fol.map(([k,f])=>{const l=showsOf(f);return `<div class="fol"><span><span class="n">${esc(f.n)}</span>${l.length?"":`<br><span class="v">No late show listed yet</span>`}</span><button data-follow="${esc(f.n)}" aria-label="Unfollow ${esc(f.n)}">UNFOLLOW</button>
       ${l.length?`<div class="links">${l.map(s=>`<button data-s="${s.i}">${news.has(s.id)?"NEW · ":""}${esc(label(s.day))} · ${esc(vname(s).toUpperCase())}${s.sold?" · SOLD OUT":""}${starred(s)?" · ★ SAVED":""}</button>`).join("")}</div>`:""}</div>`}).join("")}
     ${fol.length?"":`<p class="zil" style="margin:0;text-align:center">Pick your favorites now. When one of them gets a late show, it's pointed out the next time you open the app.</p>`}
     <button class="bbtn${fol.length?"":" solid"}" id="pickF">${fol.length?"FOLLOW MORE ARTISTS":"FOLLOW ARTISTS"}</button></section>`;
-  const fresh=unseen();fresh.forEach(([id,t])=>SAVED[id].seen=t);if(fresh.length)storeSaved();
-  let h=`<div class="mine"><div class="mh"><span class="osw" style="letter-spacing:.14em;font-size:14px">LATE NIGHT GRIDS PRESENTS</span>
-    <h2 class="anton worn mis">MY SHOWS</h2>
-    <div class="tag osw" style="margin:4px 0 0"><span>${list.length} SHOW${list.length===1?"":"S"}</span><span class="oval">FOR ONE FEST ONLY</span><span>${nights.length} NIGHT${nights.length===1?"":"S"}</span></div><div class="dbl"></div></div>`;
-  if(!nights.length)return out.innerHTML=h+`<p class="empty">Tap ☆ on any show to save it here. Your shows stay on this phone or computer. No account needed.</p>${folH}</div>`;
-  h+=nights.map(id=>{const d=day(id),ls=list.filter(s=>s.day===id),cl=clashes(ls);
-    return `<section class="mnight"><h3><b class="worn">${esc(label(id))}</b><small>${esc(d.grp.toUpperCase())}</small></h3>
-      ${cl.map(([x,y])=>`<div class="clash">⚠ ${esc(x.a)} and ${esc(y.a)} overlap${x.v!==y.v?`. ${esc(vname(x))} and ${esc(vname(y))} are different venues.`:"."}</div>`).join("")}
-      ${ls.map(s=>`<div class="mrow"><span class="t"><b>${s.tba?"T.B.A.":hm(s.s)}</b><small>${s.tba?"TIME NOT SET":ap(s.s)}</small></span>
-        <div><button class="n" data-s="${s.i}">${esc(s.a)}</button><span class="v">☆ ${esc(vname(s))}${s.pr?" · "+esc(s.pr):""}${s.sold?" · SOLD OUT":sale(s)?" · "+esc(saleNote(s)):""}</span>
-        ${changes(s).length?`<p class="chg">${changes(s).map(esc).join("<br>")} <button data-ack="${esc(s.id)}">GOT IT</button></p>`:""}
-        <div class="links">${canRemind(s)?`<button data-sale="${s.i}">REMIND ME WHEN ON SALE</button>`:`<a href="${esc(buy(s).go)}" target="_blank" rel="noopener">${esc(buy(s).short.toUpperCase())}</a>`}<a href="${esc(maps(s))}" target="_blank" rel="noopener">DIRECTIONS</a><button data-ics="${s.i}">ADD TO CALENDAR</button></div></div>
-        ${starBtn(s)}</div>`).join("")}${LOST.filter(x=>x.day===id).map(lostRow).join("")}</section>`}).join("");
-  out.innerHTML=h+folH+`<div class="dbl" style="margin-top:16px"></div><div class="pair"${list.length?"":" hidden"}><button class="bbtn solid" id="shareMine">SHARE MY SCHEDULE</button><button class="bbtn" id="icsAll">ADD ALL TO CALENDAR</button></div>
-    <p class="zil" style="text-align:center;font-size:14px;margin:8px 0 0">Saved on this device. No account needed.</p></div>`;
+  if(!n&&!LOST.length)return `<p class="empty">Tap ☆ on any show to save it here. Your shows stay on this phone or computer. No account needed.</p>${folH}`;
+  const N=DAYS.map(d=>[d,nightOf(d.id)]),timed=N.flatMap(([,x])=>x.stops.flat());
+  const lo=Math.floor(Math.min(20*60,...timed.map(s=>s.s))/60)*60,hi=Math.max(27*60,...timed.map(s=>s.e)),pc=m=>((m-lo)/(hi-lo)*100).toFixed(2)+"%";
+  const ticks=[];for(let m=Math.ceil(lo/120)*120;m<hi;m+=120)ticks.push(m);
+  const many=(k,w)=>k+" "+w+(k===1?"":"s"),tn=tonightId();
+  const rows=N.map(([d,x])=>{
+    const chg=x.all.filter(s=>changes(s).length).length,off=x.lost.filter(l=>l.why!=="unchecked").length,all=x.live.length;
+    const warn=[off&&many(off,"show")+" canceled or not listed",chg&&many(chg,"show")+" changed",x.picks&&many(x.picks,"choice")+" to make"].filter(Boolean).join(" · ");
+    const note=warn||(all?many(all,"show")+" · "+x.live.map(s=>split(s.a)[0]).join(", "):x.lost.length?many(x.lost.length,"show")+" we couldn't recheck":"Nothing saved");
+    return (d.first?`<h3>★ ${esc(d.grp.toUpperCase())}</h3>`:"")+`<button class="frow" data-mn="${d.id}"><span class="dn">${esc(d.dow.replace(".",""))} <b>${d.n}</b>${d.id===tn?"<em>TONIGHT</em>":""}</span>
+      <span>${x.stops.length?`<span class="bars" aria-hidden="true">${ticks.map(m=>`<u style="left:${pc(m)}"></u>`).join("")}${x.stops.map(g=>g.map((s,i)=>`<i${g.length>1?` class="x"`:""} style="left:${pc(s.s)};width:calc(${((s.e-s.s)/(hi-lo)*100).toFixed(2)}% - 2px)${g.length>1?`;top:${i*100/g.length}%;bottom:${100-(i+1)*100/g.length}%`:""}"></i>`).join("")).join("")}</span>`:""}<span class="nt${warn?" r":""}">${esc(note)}</span></span><span class="go" aria-hidden="true">›</span></button>`}).join("");
+  return `<div class="fest"><div class="fhead" aria-hidden="true">${ticks.map(m=>`<span style="left:${pc(m)}">${m===1440?"MIDNIGHT":big(m)}</span>`).join("")}</div>${rows}</div>
+    <div class="pair"${n?"":" hidden"}><button class="bbtn solid" id="shareMine">SHARE MY PLAN</button><button class="bbtn" id="icsAll">ADD ALL TO CALENDAR</button></div>
+    <p class="fine">Tap a night to see it stop by stop. Saved on this device, no account needed.</p>${folH}`;
+}
+function nightPlan(id){
+  const x=nightOf(id),sum=[x.all.length+" saved",x.picks&&x.picks+(x.picks===1?" choice":" choices")+" to make",x.backs.length&&x.backs.length+(x.backs.length===1?" backup":" backups")].filter(Boolean).join(" · ");
+  const bk=s=>x.backs.filter(b=>backupTo(b)===s).map(b=>`<div class="bk"><span><b>Backup:</b> ${esc(b.a)}, ${esc(vname(b))}, ${big(b.s)}</span><button data-pick="${b.i}" aria-label="Switch to ${esc(b.a)}">SWITCH</button></div>`).join("");
+  const body=x.stops.map((g,i)=>(i?leg(x.stops[i-1],g):"")+(g.length>1?chooser(g):stopCard(g[0]))+g.map(bk).join("")).join("");
+  const c=count(id),none=!x.all.length&&!x.lost.length;
+  return `<div class="strip" role="group" aria-label="Nights">${DAYS.map(d=>{const k=savedOn(d.id).length;return `<button data-mn="${d.id}" aria-pressed="${d.id===id}" aria-label="${esc(label(d.id))}, ${k} saved"><small>${esc(d.dow.replace(".",""))}</small><b>${d.n}</b><small>${k?"★"+k:"–"}</small></button>`}).join("")}</div>
+    <div class="mback"><button data-mn="">‹ WHOLE FEST</button><span class="zil">${none?"":sum}</span></div><h2 class="slab ndate">${esc(label(id))}</h2>
+    ${none?`<p class="empty">Nothing saved for this night yet. ${c?(c===1?"1 show is":c+" shows are")+" listed.":"No shows are posted yet either."}</p>`:""}${body}
+    ${x.tba.length?`<h3 class="sect osw">TIME NOT ANNOUNCED</h3><div style="display:grid;gap:8px">${x.tba.map(stopCard).join("")}</div>`:""}
+    ${x.lost.length?`<h3 class="sect osw">NO LONGER ON THE LIST</h3><div style="display:grid;gap:8px">${x.lost.map(lostRow).join("")}</div>`:""}
+    ${x.live.length?`<div class="pair"><button class="bbtn solid" id="shareNight">SHARE THIS NIGHT</button><button class="bbtn" id="icsNight">ADD TO CALENDAR</button></div>`:""}
+    <button class="bbtn" id="toGrid" style="width:100%;margin-top:8px">SEE THIS NIGHT ON THE GRID</button>
+    ${x.stops.length>1?`<p class="fine">Travel times are rough estimates between neighborhoods, not live traffic. Allow extra during the Fest.</p>`:""}`;
 }
 function renderPlan(){
   if(!wide()){st.view="cal";return render()}
@@ -899,7 +1042,7 @@ function render(){
   document.querySelectorAll(".vbtn,.tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v||(b.dataset.v==="cal"&&v==="plan"&&!wide())));
   renderOffline();renderInstallLink();renderNews();renderDays();
   $("legend").hidden=!["grid","plan"].includes(st.view)||!!st.q;
-  const pg=phoneGrid();document.body.classList.toggle("pg",pg);if(!pg)document.body.classList.remove("srch");
+  const pg=phoneGrid();document.body.classList.toggle("pg",smallHead());if(!smallHead())document.body.classList.remove("srch");
   $("lgOn").innerHTML=pg?'<i class="o"></i>Listed':"<i></i>On sale";$("lgMine").innerHTML=pg?"<i></i>★ Your shows":"★ Your shows";
   if(!DAYS.length){out.innerHTML=`<p class="empty">Listings are loading…</p>`;return}
   ({tonight:renderTonight,grid:renderGrid,list:renderList,cal:renderCal,plan:renderPlan,mine:renderMine}[v]||renderGrid)();
@@ -908,13 +1051,14 @@ function render(){
 // links: #view=grid&night=w2-fri, #show=<key>
 function syncHash(){
   if(sheet.classList.contains("on"))return;
-  const h=st.view==="mine"||st.view==="plan"?"view="+st.view:"view="+st.view+"&night="+st.day;
+  const h=st.view==="mine"?"view=mine"+(MN?"&night="+MN:""):st.view==="plan"?"view=plan":"view="+st.view+"&night="+st.day;
   if(location.hash.slice(1)!==h)history.replaceState(null,"","#"+h);
 }
 function readHash(){
   const p=new URLSearchParams(location.hash.slice(1));
   if(VIEWS.includes(p.get("view")))st.view=p.get("view");
   if(p.get("night")&&DAYS.some(d=>d.id===p.get("night")))st.day=p.get("night");
+  MN=st.view==="mine"&&DAYS.some(d=>d.id===p.get("night"))?p.get("night"):"";
   const k=p.get("show");if(k){const s=SHOWS.find(x=>x.id===k)||SHOWS.find(x=>isShow(x,k));if(!s)setTimeout(()=>toast("That show is no longer listed."),300);if(s){st.day=s.day;if(st.view==="mine"||st.view==="plan")st.view="tonight";render();open(s.i);return true}}
   return false;
 }
@@ -976,7 +1120,7 @@ function act(e){
 }
 panel.addEventListener("click",e=>{act(e)});
 // events
-const go=v=>{PG.left=null;document.body.classList.remove("srch");st.view=v;st.q="";q.value="";syncQ();if(v==="tonight"&&tonightId())st.day=tonightId();save();render();scrollTo({top:0,behavior:"auto"})};
+const go=v=>{PG.left=null;MN="";document.body.classList.remove("srch");st.view=v;st.q="";q.value="";syncQ();if(v==="tonight"&&tonightId())st.day=tonightId();save();render();scrollTo({top:0,behavior:"auto"})};
 document.querySelectorAll(".vbtn,.tabs button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.v)));
 const step=n=>{const i=dayIdx(st.day)+n;if(i<0||i>=DAYS.length)return;st.day=DAYS[i].id;save();render()};
 daysEl.addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;st.day=b.dataset.d;save();render();
@@ -988,8 +1132,16 @@ $("news").addEventListener("click",e=>{if(e.target.id==="seeMine"||e.target.id==
   LS("lng-seen",{at:Date.now(),shows:cur});NEWS=[];render()});
 out.addEventListener("click",e=>{
   if(act(e))return;
-  const ok=e.target.closest("[data-ack]");if(ok){SAVED[ok.dataset.ack]=snapOf(SHOWS.find(s=>s.id===ok.dataset.ack));storeSaved();render();return}
+  const ok=e.target.closest("[data-ack]");if(ok){const{got,bk,ok:kept}=SAVED[ok.dataset.ack];SAVED[ok.dataset.ack]={...snapOf(SHOWS.find(s=>s.id===ok.dataset.ack)),got,bk,ok:kept};storeSaved();render();return}
   const dr=e.target.closest("[data-drop]");if(dr){delete SAVED[dr.dataset.drop];LOST=LOST.filter(x=>x.id!==dr.dataset.drop);storeSaved();toast("Removed from My Shows");render();return}
+  const np=e.target.closest("[data-mn],[data-pick],[data-both],[data-choose],[data-got]");
+  if(np){const D=np.dataset,again=x=>{const b=out.querySelector(x);if(b)b.focus({preventScroll:true})};
+    if("mn" in D)return openNight(D.mn);
+    if(D.pick){pick(+D.pick);render();again(`.stop [data-s="${D.pick}"],.opt [data-s="${D.pick}"]`)}
+    else if(D.got){const k=SAVED[SHOWS[+D.got].id];k.got=!k.got;storeSaved();render();again(`[data-got="${D.got}"]`)}
+    else{const g=(D.both||D.choose).split(",").map(i=>SHOWS[+i]);
+      g.forEach((a,i)=>g.slice(i+1).forEach(b=>{if(D.both)SAVED[a.id].ok=[...(SAVED[a.id].ok||[]),b.id];else unagree(a,b)}));storeSaved();render();again(`[data-s="${g[0].i}"]`)}
+    return}
   const s=e.target.closest("[data-s]");if(s){open(+s.dataset.s);return}
   const gb=e.target.closest("[data-go]");if(gb){step(+gb.dataset.go);const ag=out.querySelector(`[data-go="${gb.dataset.go}"]`);if(ag)ag.focus({preventScroll:true});return}
   if(e.target.closest("[data-nights]"))return go("cal");
@@ -1001,12 +1153,15 @@ out.addEventListener("click",e=>{
     save();render();const l=out.querySelector(".lineup");if(l)l.scrollIntoView({block:"start",behavior:reduce()?"auto":"smooth"});return}
   const id=e.target.id;
   if(id==="pickF"){openFollow();return}
-  if(id==="toGrid"){st.view="grid";save();render()}
+  if(id==="toGrid"){PG.left=null;MN="";st.view="grid";save();render();scrollTo({top:0})}
   else if(id==="print")print();
   else if(id==="copy")share("Late Night Grids","Late Night Grids · Jazz Fest late-night shows",location.href);
-  else if(id==="icsAll")icsFile(SHOWS.filter(starred));
-  else if(id==="shareMine"){const l=SHOWS.filter(starred).sort((a,b)=>dayIdx(a.day)-dayIdx(b.day)||byTime(a,b));
-    share("My Jazz Fest late nights","My Jazz Fest late nights:\n"+l.map(s=>`☆ ${label(s.day)}${s.tba?"":" "+big(s.s)} · ${s.a} @ ${vname(s)}`).join("\n"),link())}
+  else if(id==="icsAll"||id==="shareMine"||id==="icsNight"||id==="shareNight"){
+    // the plan itself: backups stay out of calendars and shared lists
+    const l=(MN?[MN]:DAYS.map(d=>d.id)).flatMap(d=>nightOf(d).live);if(!l.length)return;
+    if(id.startsWith("ics"))return icsFile(l);
+    const name=MN?"My "+label(MN)+" late night":"My Jazz Fest late nights";
+    share(name,name+":\n"+l.map(s=>`☆ ${MN?"":label(s.day)+" "}${s.tba?"T.B.A.":big(s.s)} · ${s.a} @ ${vname(s)}`).join("\n"),link())}
 });
 // swipe between nights (not inside the scrolling grid)
 let tx=null,ty=0;
