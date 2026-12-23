@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T21:18-06:00",
+ "generated": "2026-12-22T21:40-06:00",
  "sample": false,
  "days": [
   {
@@ -80,7 +80,8 @@
    "geo": [
     29.917328,
     -90.100883
-   ]
+   ],
+   "calendar": "no"
   },
   {
    "id": "maple",
@@ -92,7 +93,8 @@
    "geo": [
     29.948929,
     -90.132084
-   ]
+   ],
+   "calendar": "ok"
   },
   {
    "id": "chick",
@@ -104,7 +106,8 @@
    "geo": [
     29.966827,
     -90.089561
-   ]
+   ],
+   "calendar": "no"
   },
   {
    "id": "wolf",
@@ -116,7 +119,8 @@
    "geo": [
     29.942625,
     -90.065987
-   ]
+   ],
+   "calendar": "no"
   },
   {
    "id": "repub",
@@ -128,7 +132,8 @@
    "geo": [
     29.944078,
     -90.06572
-   ]
+   ],
+   "calendar": "no"
   },
   {
    "id": "hob",
@@ -140,7 +145,8 @@
    "geo": [
     29.953333,
     -90.066216
-   ]
+   ],
+   "calendar": "no"
   },
   {
    "id": "joy",
@@ -152,7 +158,8 @@
    "geo": [
     29.956141,
     -90.073872
-   ]
+   ],
+   "calendar": "ok"
   },
   {
    "id": "saen",
@@ -164,7 +171,8 @@
    "geo": [
     29.956524,
     -90.072464
-   ]
+   ],
+   "calendar": "no"
   },
   {
    "id": "civic",
@@ -176,7 +184,8 @@
    "geo": [
     29.94961,
     -90.074318
-   ]
+   ],
+   "calendar": "no"
   },
   {
    "id": "orph",
@@ -188,7 +197,8 @@
    "geo": [
     29.954435,
     -90.072765
-   ]
+   ],
+   "calendar": "ok"
   },
   {
    "id": "toul",
@@ -200,7 +210,8 @@
    "geo": [
     29.956997,
     -90.064728
-   ]
+   ],
+   "calendar": "no"
   },
   {
    "id": "dba",
@@ -212,7 +223,8 @@
    "geo": [
     29.963951,
     -90.057922
-   ]
+   ],
+   "calendar": "no"
   },
   {
    "id": "nile",
@@ -224,7 +236,8 @@
    "geo": [
     29.963167,
     -90.057838
-   ]
+   ],
+   "calendar": "ok"
   },
   {
    "id": "snug",
@@ -236,7 +249,8 @@
    "geo": [
     29.964172,
     -90.057877
-   ]
+   ],
+   "calendar": "no"
   },
   {
    "id": "cat",
@@ -248,7 +262,8 @@
    "geo": [
     29.964062,
     -90.057716
-   ]
+   ],
+   "calendar": "no"
   },
   {
    "id": "pres",
@@ -260,7 +275,8 @@
    "geo": [
     29.958298,
     -90.065372
-   ]
+   ],
+   "calendar": "ok"
   },
   {
    "id": "rnb",
@@ -272,7 +288,8 @@
    "geo": [
     29.960947,
     -90.115986
-   ]
+   ],
+   "calendar": "no"
   },
   {
    "id": "lbt",
@@ -284,10 +301,205 @@
    "geo": [
     29.920557,
     -90.106201
-   ]
+   ],
+   "calendar": "none"
+  },
+  {
+   "id": "fill",
+   "name": "The Fillmore",
+   "area": "CBD",
+   "site": "https://www.thefillmorenola.com/",
+   "merch": "",
+   "address": "6 Canal St, New Orleans, LA 70130",
+   "geo": [
+    29.949823,
+    -90.064361
+   ],
+   "calendar": "no"
+  },
+  {
+   "id": "broad",
+   "name": "Broadside",
+   "area": "Mid-City",
+   "site": "https://broadsidenola.com/events/",
+   "merch": "",
+   "address": "600 N Broad St, New Orleans, LA 70119",
+   "geo": [
+    29.968938,
+    -90.083337
+   ],
+   "calendar": "ok"
+  },
+  {
+   "id": "jbm",
+   "name": "Jazz & Blues Market",
+   "area": "Central City",
+   "site": "https://jazzandbluesmarket.com/music-schedule",
+   "merch": "",
+   "address": "1436 Oretha Castle Haley Blvd, New Orleans, LA 70113",
+   "geo": [
+    29.941191,
+    -90.078739
+   ],
+   "calendar": "ok"
+  },
+  {
+   "id": "rabbit",
+   "name": "The Rabbit Hole",
+   "area": "Central City",
+   "site": "https://www.rabbitholenola.com/",
+   "merch": "",
+   "address": "1228 Oretha Castle Haley Blvd, New Orleans, LA 70113",
+   "geo": [
+    29.942764,
+    -90.077778
+   ],
+   "calendar": "ok"
+  },
+  {
+   "id": "dew",
+   "name": "Dew Drop Inn",
+   "area": "Central City",
+   "site": "https://www.dewdropinnnola.com/events",
+   "merch": "",
+   "address": "2836 Lasalle St, New Orleans, LA 70115",
+   "geo": [
+    29.937489,
+    -90.091308
+   ],
+   "calendar": "ok"
+  },
+  {
+   "id": "gasa",
+   "name": "Gasa Gasa",
+   "area": "Uptown",
+   "site": "https://www.axs.com/venues/126360/gasa-gasa-new-orleans-tickets",
+   "merch": "",
+   "address": "4920 Freret St, New Orleans, LA 70115",
+   "geo": [
+    29.934841,
+    -90.107909
+   ],
+   "calendar": "no"
+  },
+  {
+   "id": "nbrew",
+   "name": "NOLA Brewing",
+   "area": "Uptown",
+   "site": "https://nolabrewing.com/new-orleans-irish-channel-nola-brewing-live-music-and-events",
+   "merch": "",
+   "address": "3001 Tchoupitoulas St, New Orleans, LA 70115",
+   "geo": [
+    29.919952,
+    -90.081417
+   ],
+   "calendar": "ok"
+  },
+  {
+   "id": "csta",
+   "name": "Carrollton Station",
+   "area": "Carrollton",
+   "site": "https://www.carrolltonstationnola.com/calendar",
+   "merch": "",
+   "address": "8140 Willow St, New Orleans, LA 70118",
+   "geo": [
+    29.94932,
+    -90.129147
+   ],
+   "calendar": "no"
+  },
+  {
+   "id": "maison",
+   "name": "The Maison",
+   "area": "Frenchmen",
+   "site": "https://maisonfrenchmen.com/",
+   "merch": "",
+   "address": "508 Frenchmen St, New Orleans, LA 70116",
+   "geo": [
+    29.962821,
+    -90.057802
+   ],
+   "calendar": "no"
+  },
+  {
+   "id": "ist",
+   "name": "Cafe Istanbul",
+   "area": "St. Claude",
+   "site": "https://www.cafeistanbulnola.com/upcoming-events",
+   "merch": "",
+   "address": "2372 St Claude Ave, New Orleans, LA 70117",
+   "geo": [
+    29.968383,
+    -90.052206
+   ],
+   "calendar": "ok"
+  },
+  {
+   "id": "hiho",
+   "name": "Hi-Ho Lounge",
+   "area": "St. Claude",
+   "site": "https://www.hiholoungenola.com/calendar",
+   "merch": "",
+   "address": "2239 St Claude Ave, New Orleans, LA 70117",
+   "geo": [
+    29.968981,
+    -90.055427
+   ],
+   "calendar": "no"
+  },
+  {
+   "id": "vaugh",
+   "name": "Vaughan's",
+   "area": "Bywater",
+   "site": "",
+   "merch": "",
+   "address": "4229 Dauphine St, New Orleans, LA 70117",
+   "geo": [
+    29.96203,
+    -90.034138
+   ],
+   "calendar": "none"
+  },
+  {
+   "id": "mbox",
+   "name": "Music Box Village",
+   "area": "Bywater",
+   "site": "https://www.tixr.com/groups/musicboxvillage",
+   "merch": "",
+   "address": "4557 N Rampart St, New Orleans, LA 70117",
+   "geo": [
+    29.962982,
+    -90.029079
+   ],
+   "calendar": "no"
   }
  ],
  "shows": [
+  {
+   "id": "s-7e277d75f3",
+   "was": [],
+   "day": "w1-thu",
+   "venue": "jbm",
+   "artist": "Cyril Neville Plays The Dead",
+   "venue_name": "",
+   "start": 1200,
+   "end": 1350,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketmaster.com/cyril-neville-plays-the-dead-new-orleans-louisiana-04-22-2027/event/1B006573BDB45599",
+   "page": "https://jazzandbluesmarket.com/event/cyril-neville/",
+   "sources": [
+    "venue"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
   {
    "id": "s-f5ccc489f4",
    "was": [],
@@ -338,6 +550,34 @@
    "merch": {
     "merch": "",
     "bandcamp": ""
+   },
+   "unread": "2026-12-22T21:18-06:00"
+  },
+  {
+   "id": "s-55d57e2d0b",
+   "was": [],
+   "day": "w1-sat",
+   "venue": "dew",
+   "artist": "Shamarr allen",
+   "venue_name": "",
+   "start": 1230,
+   "end": 1380,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.eventbrite.com/e/ratchet-jazz-album-release-party-tickets-1986556072690",
+   "page": "",
+   "sources": [
+    "venue"
+   ],
+   "review": [
+    "read by AI from the venue's page; check the details"
+   ],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
    }
   },
   {
@@ -362,6 +602,59 @@
    "review": [
     "read by AI from the venue's page; check the details"
    ],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   },
+   "unread": "2026-12-22T21:18-06:00"
+  },
+  {
+   "id": "s-f20300c6af",
+   "was": [],
+   "day": "w1-sun",
+   "venue": "dew",
+   "artist": "Ha Sizzle",
+   "venue_name": "",
+   "start": 1200,
+   "end": 1350,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/dew-drop-nights-hasizzle-dew-drop-inn-hotel-tickets/14858273",
+   "page": "",
+   "sources": [
+    "venue"
+   ],
+   "review": [
+    "read by AI from the venue's page; check the details"
+   ],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-b212c49f1a",
+   "was": [],
+   "day": "dz-tue",
+   "venue": "jbm",
+   "artist": "Fred Tackett & Scott Sharrard (From Little Feat)",
+   "venue_name": "",
+   "start": 1200,
+   "end": 1350,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketmaster.com/fred-tackett-scott-sharrard-from-little-new-orleans-louisiana-04-27-2027/event/1B00657E96BF822A",
+   "page": "https://jazzandbluesmarket.com/event/fred-tackett-scott-sharrard-from-little-feat/",
+   "sources": [
+    "venue"
+   ],
+   "review": [],
    "merch": {
     "merch": "",
     "bandcamp": ""
@@ -392,6 +685,34 @@
    "merch": {
     "merch": "https://danieldonato.store/",
     "bandcamp": "https://danieldonato.bandcamp.com"
+   },
+   "unread": "2026-12-22T21:18-06:00"
+  },
+  {
+   "id": "s-53a722ee09",
+   "was": [],
+   "day": "w2-thu",
+   "venue": "dew",
+   "artist": "Chris Thomas King",
+   "venue_name": "",
+   "start": 1200,
+   "end": 1350,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.eventbrite.com/e/the-drop-inn-jam-session-tickets-1143508267009?aff=ebdssbdestsearch",
+   "page": "",
+   "sources": [
+    "venue"
+   ],
+   "review": [
+    "read by AI from the venue's page; check the details"
+   ],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
    }
   },
   {
@@ -444,7 +765,8 @@
    "merch": {
     "merch": "",
     "bandcamp": ""
-   }
+   },
+   "unread": "2026-12-22T21:18-06:00"
   },
   {
    "id": "s-e7fce195c3",
@@ -471,7 +793,8 @@
    "merch": {
     "merch": "",
     "bandcamp": ""
-   }
+   },
+   "unread": "2026-12-22T21:18-06:00"
   },
   {
    "id": "s-eb68dd39ab",
@@ -496,6 +819,33 @@
    "review": [],
    "merch": {
     "merch": "https://shop.themerchcollective.com/collections/little-feat",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-a57d74c0dd",
+   "was": [],
+   "day": "w2-sun",
+   "venue": "dew",
+   "artist": "sugar hill gang",
+   "venue_name": "",
+   "start": 1230,
+   "end": 1380,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/dew-drop-nights-the-sugarhill-dew-drop-inn-hotel-tickets/14858053",
+   "page": "",
+   "sources": [
+    "venue"
+   ],
+   "review": [
+    "read by AI from the venue's page; check the details"
+   ],
+   "merch": {
+    "merch": "",
     "bandcamp": ""
    }
   }
@@ -1233,5 +1583,6 @@
    "n": "The Zion Harmonizers",
    "al": []
   }
- ]
+ ],
+ "report": ""
 }

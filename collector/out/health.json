@@ -2,6 +2,7 @@
  {
   "venue": "Tipitina's",
   "state": "needs setup",
+  "calendar": "no",
   "listings_read": 0,
   "festival_shows": 0,
   "errors": [],
@@ -13,6 +14,7 @@
  {
   "venue": "Maple Leaf",
   "state": "ok",
+  "calendar": "ok",
   "listings_read": 17,
   "festival_shows": 0,
   "errors": [],
@@ -22,6 +24,7 @@
  {
   "venue": "Chickie Wah Wah",
   "state": "needs setup",
+  "calendar": "no",
   "listings_read": 0,
   "festival_shows": 0,
   "errors": [],
@@ -33,6 +36,7 @@
  {
   "venue": "Howlin' Wolf",
   "state": "needs setup",
+  "calendar": "no",
   "listings_read": 0,
   "festival_shows": 0,
   "errors": [],
@@ -43,16 +47,21 @@
  },
  {
   "venue": "Republic",
-  "state": "ok",
-  "listings_read": 3,
-  "festival_shows": 3,
-  "errors": [],
+  "state": "error",
+  "calendar": "no",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [
+   "jsonld: HTTP Error 403: Forbidden",
+   "ai: HTTP Error 403: Forbidden"
+  ],
   "setup": [],
-  "kept": 0
+  "kept": 3
  },
  {
   "venue": "House of Blues",
   "state": "needs setup",
+  "calendar": "no",
   "listings_read": 0,
   "festival_shows": 0,
   "errors": [],
@@ -64,6 +73,7 @@
  {
   "venue": "Joy Theater",
   "state": "needs setup",
+  "calendar": "ok",
   "listings_read": 0,
   "festival_shows": 0,
   "errors": [],
@@ -75,6 +85,7 @@
  {
   "venue": "Saenger",
   "state": "needs setup",
+  "calendar": "no",
   "listings_read": 0,
   "festival_shows": 0,
   "errors": [],
@@ -85,18 +96,20 @@
  },
  {
   "venue": "Civic",
-  "state": "ok",
-  "listings_read": 2,
-  "festival_shows": 2,
+  "state": "needs setup",
+  "calendar": "no",
+  "listings_read": 0,
+  "festival_shows": 0,
   "errors": [],
   "setup": [
    "ticketmaster: add TICKETMASTER_API_KEY"
   ],
-  "kept": 0
+  "kept": 2
  },
  {
   "venue": "Orpheum",
   "state": "ok",
+  "calendar": "ok",
   "listings_read": 14,
   "festival_shows": 3,
   "errors": [],
@@ -106,6 +119,7 @@
  {
   "venue": "Toulouse Theatre",
   "state": "error",
+  "calendar": "no",
   "listings_read": 0,
   "festival_shows": 0,
   "errors": [
@@ -117,6 +131,7 @@
  {
   "venue": "d.b.a.",
   "state": "nothing found",
+  "calendar": "no",
   "listings_read": 0,
   "festival_shows": 0,
   "errors": [],
@@ -126,6 +141,7 @@
  {
   "venue": "Blue Nile",
   "state": "nothing found",
+  "calendar": "ok",
   "listings_read": 0,
   "festival_shows": 0,
   "errors": [],
@@ -135,6 +151,7 @@
  {
   "venue": "Snug Harbor",
   "state": "needs setup",
+  "calendar": "no",
   "listings_read": 0,
   "festival_shows": 0,
   "errors": [],
@@ -146,6 +163,7 @@
  {
   "venue": "Spotted Cat",
   "state": "nothing found",
+  "calendar": "no",
   "listings_read": 0,
   "festival_shows": 0,
   "errors": [],
@@ -155,6 +173,7 @@
  {
   "venue": "Preservation Hall",
   "state": "nothing found",
+  "calendar": "ok",
   "listings_read": 0,
   "festival_shows": 0,
   "errors": [],
@@ -164,6 +183,7 @@
  {
   "venue": "Rock 'n' Bowl",
   "state": "nothing found",
+  "calendar": "no",
   "listings_read": 0,
   "festival_shows": 0,
   "errors": [],
@@ -173,9 +193,148 @@
  {
   "venue": "Le Bon Temps",
   "state": "manual only",
+  "calendar": "none",
   "listings_read": 0,
   "festival_shows": 0,
   "errors": [],
+  "setup": [],
+  "kept": 0
+ },
+ {
+  "venue": "The Fillmore",
+  "state": "error",
+  "calendar": "no",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [
+   "ai: HTTP Error 429"
+  ],
+  "setup": [
+   "ticketmaster: add TICKETMASTER_API_KEY"
+  ],
+  "kept": 0
+ },
+ {
+  "venue": "Broadside",
+  "state": "nothing found",
+  "calendar": "ok",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [],
+  "setup": [],
+  "kept": 0
+ },
+ {
+  "venue": "Jazz & Blues Market",
+  "state": "ok",
+  "calendar": "ok",
+  "listings_read": 9,
+  "festival_shows": 2,
+  "errors": [],
+  "setup": [],
+  "kept": 0
+ },
+ {
+  "venue": "The Rabbit Hole",
+  "state": "nothing found",
+  "calendar": "ok",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [],
+  "setup": [],
+  "kept": 0
+ },
+ {
+  "venue": "Dew Drop Inn",
+  "state": "ok",
+  "calendar": "ok",
+  "listings_read": 4,
+  "festival_shows": 4,
+  "errors": [],
+  "setup": [],
+  "kept": 0
+ },
+ {
+  "venue": "Gasa Gasa",
+  "state": "error",
+  "calendar": "no",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [
+   "ai: HTTP Error 403: Forbidden"
+  ],
+  "setup": [],
+  "kept": 0
+ },
+ {
+  "venue": "NOLA Brewing",
+  "state": "nothing found",
+  "calendar": "ok",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [],
+  "setup": [],
+  "kept": 0
+ },
+ {
+  "venue": "Carrollton Station",
+  "state": "nothing found",
+  "calendar": "no",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [],
+  "setup": [],
+  "kept": 0
+ },
+ {
+  "venue": "The Maison",
+  "state": "nothing found",
+  "calendar": "no",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [],
+  "setup": [],
+  "kept": 0
+ },
+ {
+  "venue": "Cafe Istanbul",
+  "state": "ok",
+  "calendar": "ok",
+  "listings_read": 6,
+  "festival_shows": 0,
+  "errors": [],
+  "setup": [],
+  "kept": 0
+ },
+ {
+  "venue": "Hi-Ho Lounge",
+  "state": "nothing found",
+  "calendar": "no",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [],
+  "setup": [],
+  "kept": 0
+ },
+ {
+  "venue": "Vaughan's",
+  "state": "manual only",
+  "calendar": "none",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [],
+  "setup": [],
+  "kept": 0
+ },
+ {
+  "venue": "Music Box Village",
+  "state": "error",
+  "calendar": "no",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [
+   "ai: HTTP Error 403"
+  ],
   "setup": [],
   "kept": 0
  }

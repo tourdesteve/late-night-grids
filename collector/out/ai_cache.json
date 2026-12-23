@@ -4,59 +4,55 @@
  "c89301a83b5055cf": [],
  "1f2bb247983a903c": [],
  "af3ac441f13985a9": [],
- "7e80becaba45ba84": [
+ "1064542020ae0f9c": [],
+ "e9b17a6c86f08e07": [],
+ "1955d893bc836cab": [],
+ "20d87582a37e4829": [],
+ "17fb8ce0112146eb": [],
+ "76dd1a2f7948167d": [
   {
-   "artist": "Squirrel Nut Zippers",
-   "date": "2027-04-23",
-   "start": "21:00",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.tixr.com/groups/republic/events/squirrel-nut-zippers-jazz-from-the-back-o-town-217448"
-  },
-  {
-   "artist": "Voodoo Dead",
+   "artist": "Shamarr allen",
    "date": "2027-04-24",
-   "start": "22:00",
+   "start": "20:30",
    "end": null,
    "price": null,
    "sold_out": false,
    "on_sale": null,
-   "ticket_url": "https://www.tixr.com/groups/republic/events/voodoo-dead-217449"
+   "ticket_url": "https://www.eventbrite.com/e/ratchet-jazz-album-release-party-tickets-1986556072690"
   },
   {
-   "artist": "Dead Feat",
-   "date": "2027-04-29",
-   "start": "22:00",
+   "artist": "Ha Sizzle",
+   "date": "2027-04-25",
+   "start": "20:00",
    "end": null,
    "price": null,
    "sold_out": false,
    "on_sale": null,
-   "ticket_url": "https://www.tixr.com/groups/republic/events/dead-feat-217452"
-  }
- ],
- "e23fccc5f5838a23": [
-  {
-   "artist": "Daniel Donato's Cosmic NOLA",
-   "date": "2027-04-29",
-   "start": "22:00",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.ticketmaster.com/daniel-donatos-cosmic-nola-new-orleans-louisiana-04-29-2027/event/1B006553BB2AE0A5"
+   "ticket_url": "https://www.ticketweb.com/event/dew-drop-nights-hasizzle-dew-drop-inn-hotel-tickets/14858273"
   },
   {
-   "artist": "moe.",
-   "date": "2027-04-30",
-   "start": "21:00",
+   "artist": "Chris Thomas King",
+   "date": "2027-04-29",
+   "start": "20:00",
    "end": null,
    "price": null,
    "sold_out": false,
    "on_sale": null,
-   "ticket_url": "https://www.ticketmaster.com/moe-new-orleans-louisiana-04-30-2027/event/1B00653C09C4C4EC"
+   "ticket_url": "https://www.eventbrite.com/e/the-drop-inn-jam-session-tickets-1143508267009?aff=ebdssbdestsearch"
+  },
+  {
+   "artist": "sugar hill gang",
+   "date": "2027-05-02",
+   "start": "20:30",
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": "https://www.ticketweb.com/event/dew-drop-nights-the-sugarhill-dew-drop-inn-hotel-tickets/14858053"
   }
  ],
- "1064542020ae0f9c": []
+ "f0f5390663fe040b": [],
+ "ddc2c98af9188e37": [],
+ "d44240cd010ca9a5": [],
+ "25a13a67ab4c8cb7": []
 }

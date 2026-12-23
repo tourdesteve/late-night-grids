@@ -17,7 +17,7 @@
  },
  "s-4e1574b0b7": {
   "artist": "Voodoo Dead",
-  "gone": "",
+  "gone": "unchecked",
   "keys": [
    "w1-sat|repub||voodoodead"
   ],
@@ -31,6 +31,54 @@
   "venue": "repub",
   "venue_hint": ""
  },
+ "s-53a722ee09": {
+  "artist": "Chris Thomas King",
+  "gone": "",
+  "keys": [
+   "w2-thu|dew||christhomasking"
+  ],
+  "night": "2027-04-29",
+  "s": 1200,
+  "seen": "2026-12-22T21:40-06:00",
+  "sources": [
+   "venue"
+  ],
+  "tba": false,
+  "venue": "dew",
+  "venue_hint": ""
+ },
+ "s-55d57e2d0b": {
+  "artist": "Shamarr allen",
+  "gone": "",
+  "keys": [
+   "w1-sat|dew||shamarrallen"
+  ],
+  "night": "2027-04-24",
+  "s": 1230,
+  "seen": "2026-12-22T21:40-06:00",
+  "sources": [
+   "venue"
+  ],
+  "tba": false,
+  "venue": "dew",
+  "venue_hint": ""
+ },
+ "s-7e277d75f3": {
+  "artist": "Cyril Neville Plays The Dead",
+  "gone": "",
+  "keys": [
+   "w1-thu|jbm||cyrilnevilleplaysthedead"
+  ],
+  "night": "2027-04-22",
+  "s": 1200,
+  "seen": "2026-12-22T21:40-06:00",
+  "sources": [
+   "venue"
+  ],
+  "tba": false,
+  "venue": "jbm",
+  "venue_hint": ""
+ },
  "s-8883ab8a30": {
   "artist": "Grahame Lesh and Friends",
   "gone": "",
@@ -39,7 +87,7 @@
   ],
   "night": "2027-04-29",
   "s": 1260,
-  "seen": "2026-12-22T21:18-06:00",
+  "seen": "2026-12-22T21:40-06:00",
   "sources": [
    "venue"
   ],
@@ -49,7 +97,7 @@
  },
  "s-89cab72833": {
   "artist": "Daniel Donato's Cosmic NOLA",
-  "gone": "",
+  "gone": "unchecked",
   "keys": [
    "w2-thu|civic||danieldonatoscosmicnola"
   ],
@@ -63,9 +111,25 @@
   "venue": "civic",
   "venue_hint": ""
  },
+ "s-a57d74c0dd": {
+  "artist": "sugar hill gang",
+  "gone": "",
+  "keys": [
+   "w2-sun|dew||sugarhillgang"
+  ],
+  "night": "2027-05-02",
+  "s": 1230,
+  "seen": "2026-12-22T21:40-06:00",
+  "sources": [
+   "venue"
+  ],
+  "tba": false,
+  "venue": "dew",
+  "venue_hint": ""
+ },
  "s-aadd4c8f05": {
   "artist": "Dead Feat",
-  "gone": "",
+  "gone": "unchecked",
   "keys": [
    "w2-thu|repub||deadfeat"
   ],
@@ -79,9 +143,25 @@
   "venue": "repub",
   "venue_hint": ""
  },
+ "s-b212c49f1a": {
+  "artist": "Fred Tackett & Scott Sharrard (From Little Feat)",
+  "gone": "",
+  "keys": [
+   "dz-tue|jbm||fredtackettscottsharrardfromlittlefeat"
+  ],
+  "night": "2027-04-27",
+  "s": 1200,
+  "seen": "2026-12-22T21:40-06:00",
+  "sources": [
+   "venue"
+  ],
+  "tba": false,
+  "venue": "jbm",
+  "venue_hint": ""
+ },
  "s-e7fce195c3": {
   "artist": "moe.",
-  "gone": "",
+  "gone": "unchecked",
   "keys": [
    "w2-fri|civic||moe"
   ],
@@ -103,13 +183,29 @@
   ],
   "night": "2027-04-30",
   "s": 1260,
-  "seen": "2026-12-22T21:18-06:00",
+  "seen": "2026-12-22T21:40-06:00",
   "sources": [
    "artist",
    "venue"
   ],
   "tba": false,
   "venue": "orph",
+  "venue_hint": ""
+ },
+ "s-f20300c6af": {
+  "artist": "Ha Sizzle",
+  "gone": "",
+  "keys": [
+   "w1-sun|dew||hasizzle"
+  ],
+  "night": "2027-04-25",
+  "s": 1200,
+  "seen": "2026-12-22T21:40-06:00",
+  "sources": [
+   "venue"
+  ],
+  "tba": false,
+  "venue": "dew",
   "venue_hint": ""
  },
  "s-f5ccc489f4": {
@@ -120,7 +216,7 @@
   ],
   "night": "2027-04-23",
   "s": 1260,
-  "seen": "2026-12-22T21:18-06:00",
+  "seen": "2026-12-22T21:40-06:00",
   "sources": [
    "venue"
   ],
@@ -130,7 +226,7 @@
  },
  "s-f76f4512b9": {
   "artist": "Squirrel Nut Zippers",
-  "gone": "",
+  "gone": "unchecked",
   "keys": [
    "w1-fri|repub||squirrelnutzippers"
   ],
