@@ -1,13 +1,35 @@
 {
- "bcc4ae5ca025b3ae": [],
- "377273372e3cc565": [],
- "c89301a83b5055cf": [],
- "1f2bb247983a903c": [],
- "af3ac441f13985a9": [],
- "1955d893bc836cab": [],
- "20d87582a37e4829": [],
- "17fb8ce0112146eb": [],
- "76dd1a2f7948167d": [
+ "98200318b2d8c61d": [],
+ "ef4b0bc610c7aab8": [
+  {
+   "artist": "Daniel Donato's Cosmic NOLA",
+   "date": "2027-04-29",
+   "start": "22:00",
+   "end": "null",
+   "price": null,
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": "https://www.ticketmaster.com/daniel-donatos-cosmic-nola-new-orleans-louisiana-04-29-2027/event/1B006553BB2AE0A5"
+  },
+  {
+   "artist": "moe.",
+   "date": "2027-04-30",
+   "start": "21:00",
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": "https://www.ticketmaster.com/moe-new-orleans-louisiana-04-30-2027/event/1B00653C09C4C4EC"
+  }
+ ],
+ "fe6224d4d1ec1aca": [],
+ "292cf8f3968f0804": [],
+ "0a9cce0c8ce2fc7e": [],
+ "422913c9759a6263": [],
+ "d67b37ae424542a7": [],
+ "dc5e0b138bb211a7": [],
+ "812704eba38ad8e4": [],
+ "6b44bae37ea63751": [
   {
    "artist": "Shamarr allen",
    "date": "2027-04-24",
@@ -49,117 +71,10 @@
    "ticket_url": "https://www.ticketweb.com/event/dew-drop-nights-the-sugarhill-dew-drop-inn-hotel-tickets/14858053"
   }
  ],
- "f0f5390663fe040b": [],
- "ddc2c98af9188e37": [],
- "25a13a67ab4c8cb7": [],
- "e23fccc5f5838a23": [
-  {
-   "artist": "Daniel Donato's Cosmic NOLA",
-   "date": "2027-04-29",
-   "start": "22:00",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.ticketmaster.com/daniel-donatos-cosmic-nola-new-orleans-louisiana-04-29-2027/event/1B006553BB2AE0A5"
-  },
-  {
-   "artist": "moe.",
-   "date": "2027-04-30",
-   "start": "21:00",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.ticketmaster.com/moe-new-orleans-louisiana-04-30-2027/event/1B00653C09C4C4EC"
-  }
- ],
- "c92a8668aae82fa3": [],
- "8a9796525d481395": [],
- "cb2b23128089e835": [
-  {
-   "artist": "Squirrel Nut Zippers",
-   "date": "2027-04-23",
-   "start": "21:00",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.tixr.com/groups/republic/events/squirrel-nut-zippers-jazz-from-the-back-o-town-217448"
-  },
-  {
-   "artist": "Voodoo Dead",
-   "date": "2027-04-24",
-   "start": "22:00",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.tixr.com/groups/republic/events/voodoo-dead-217449"
-  },
-  {
-   "artist": "Dead Feat",
-   "date": "2027-04-29",
-   "start": "22:00",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.tixr.com/groups/republic/events/dead-feat-217452"
-  }
- ],
- "753623f6b17538ce": [],
- "22e9da53b4ddf938": [],
- "81bac724bfec8d2d": [],
- "65d8fdc37912840a": [],
- "e8a3325cee107ff8": [],
- "f4dc9a05b4a0dc91": [],
- "fe9bd68dde6c1812": [],
- "f696a423559c99bd": [],
- "9fced89b06b9745f": [],
- "c2739ffb947b1885": [],
- "ff22b4cab86a0630": [],
- "b9522f414de01b33": [],
- "24c6e48d007cf591": [
-  {
-   "artist": "Pimps of Joytime",
-   "venue": null,
-   "date": "2027-05-02",
-   "start": null,
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": null
-  }
- ],
- "41141633ebf65603": [],
- "eee02293f521d6e3": [],
- "e5fc5dabef32cfb2": [],
- "5017523a0b731c2b": [],
- "f35b0f4f2824fb90": [
-  {
-   "artist": "LF & Friends Perform Waiting for Columbus",
-   "venue": "Orpheum Theater",
-   "date": "2027-04-30",
-   "start": null,
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": null
-  }
- ],
- "6118a5a69fc8a1cd": [],
- "dd528f5b15e57d10": [],
- "262661d6dc366b05": [],
- "fb251ebe1c0e1474": [],
- "2d5265d121c5f199": [],
- "4632c30a63487817": [],
- "f6f6d39dc34c8cc5": [],
- "336daa1048186495": [],
- "d7f578235538a02c": [],
- "fb4caaca771cb6bb": [],
- "711b70bf8f3834ef": [],
- "a66c6389259241b1": []
+ "8c3883e1a7ec6ac3": [],
+ "38c5a61456f0c19c": [],
+ "86f35fe41ac1904b": [],
+ "a45a4face70f662d": [],
+ "dcb8a3b507903af8": [],
+ "1071a758af11e9a3": []
 }

@@ -47,13 +47,13 @@
  },
  {
   "venue": "Republic",
-  "state": "ok",
-  "calendar": "ok",
-  "listings_read": 3,
-  "festival_shows": 3,
+  "state": "nothing found",
+  "calendar": "no",
+  "listings_read": 0,
+  "festival_shows": 0,
   "errors": [],
   "setup": [],
-  "kept": 0
+  "kept": 3
  },
  {
   "venue": "House of Blues",
@@ -295,11 +295,14 @@
  },
  {
   "venue": "Cafe Istanbul",
-  "state": "ok",
-  "calendar": "ok",
-  "listings_read": 6,
+  "state": "error",
+  "calendar": "no",
+  "listings_read": 0,
   "festival_shows": 0,
-  "errors": [],
+  "errors": [
+   "squarespace: HTTP Error 404: Not Found",
+   "ai: HTTP Error 404: Not Found"
+  ],
   "setup": [],
   "kept": 0
  },
