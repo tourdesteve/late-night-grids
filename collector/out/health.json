@@ -47,14 +47,11 @@
  },
  {
   "venue": "Republic",
-  "state": "error",
+  "state": "nothing found",
   "calendar": "no",
   "listings_read": 0,
   "festival_shows": 0,
-  "errors": [
-   "jsonld: HTTP Error 403: Forbidden",
-   "ai: HTTP Error 403: Forbidden"
-  ],
+  "errors": [],
   "setup": [],
   "kept": 3
  },
@@ -298,11 +295,14 @@
  },
  {
   "venue": "Cafe Istanbul",
-  "state": "ok",
-  "calendar": "ok",
-  "listings_read": 5,
+  "state": "error",
+  "calendar": "no",
+  "listings_read": 0,
   "festival_shows": 0,
-  "errors": [],
+  "errors": [
+   "squarespace: HTTP Error 404: Not Found",
+   "ai: HTTP Error 404: Not Found"
+  ],
   "setup": [],
   "kept": 0
  },
