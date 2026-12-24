@@ -70,10 +70,11 @@ class Fetcher:
     def json(self, url):
         return json.loads(self.get(url))
 
-    def render(self, url):
+    def render(self, url, calendar=False):
         """Opens a page in a headless browser and returns the HTML after its
         scripts have run, for tour widgets and calendars that load with
-        JavaScript. Needs: pip install playwright; python -m playwright install chromium"""
+        JavaScript. With calendar=True it also reads embedded calendars (frames)
+        and gives a slow one up to 12 more seconds to show some dates. Needs: pip install playwright; python -m playwright install chromium"""
         if self.fixtures:
             return self.get(url)
         ck = "render:" + url
@@ -97,6 +98,11 @@ class Fetcher:
                 raise IOError(f"HTTP Error {resp.status}")
             page.wait_for_timeout(4000)  # let tour widgets finish loading
             body = page.content()
+            for _ in range(6 if calendar else 0):
+                body = "\n".join([page.content()] + [frame_html(f) for f in page.frames[1:]])
+                if DATED.search(page_text(body, url)):
+                    break
+                page.wait_for_timeout(2000)
         finally:
             page.close()
             self.last = time.time()
@@ -124,6 +130,14 @@ class Fetcher:
                                      headers={"content-type": "application/json", **headers})
         with urllib.request.urlopen(req, timeout=180) as r:
             return json.loads(r.read())
+
+
+def frame_html(frame):
+    """An embedded frame's HTML, or nothing if it went away while loading."""
+    try:
+        return frame.content()
+    except Exception:
+        return ""
 
 
 class SetupNeeded(Exception):
@@ -521,13 +535,15 @@ def read_ai(src, venue, fx, tz, cfg):
     flyer captions) with Claude."""
     if not key(cfg, "anthropic"):
         raise SetupNeeded("add ANTHROPIC_API_KEY for the AI reader")
-    html_ = fx.render(src["url"]) if src.get("render") else fx.get(src["url"])
+    html_ = fx.render(src["url"], calendar=True) if src.get("render") else fx.get(src["url"])
     text = page_text(html_, src["url"])
     if DATED.search(text):
         fx.dated.add(src["url"])
     d0, d1 = window(cfg)
     prompt = AI_PROMPT.format(venue=venue["name"], today=date.today().isoformat(), d0=d0, d1=d1, text=text)
     rows = ask_ai(prompt, venue["id"], fx, cfg, "ai:" + src["url"])
+    if isinstance(rows, list):  # last year's page still up: the weekday or year beside the date gives it away
+        rows = [r for r in rows if not (isinstance(r, dict) and wrong_year(text, r.get("date")))]
     return rows_to_listings(real_links(rows, text) if isinstance(rows, list) else rows, src["url"], "venue", tz, cfg, ai=True)
 
 
@@ -611,6 +627,22 @@ def confirms_year(text, day):
     when = rf"\b{mon[:3]}(?:{mon[3:]})?\.?\s+0?{d.day}(?:st|nd|rd|th)?\b|\b0?{d.month}[/.]0?{d.day}\b|{d.isoformat()}"
     proof = rf"\b{d.year}\b|\b{dow[:3]}(?:{dow[3:]})?\b|\b0?{d.month}[/.]0?{d.day}[/.]{d.year % 100}\b"
     return any(re.search(proof, text[max(0, m.start() - 40):m.end() + 40], re.I) for m in re.finditer(when, text, re.I))
+
+
+def wrong_year(text, day):
+    """True when the page shows this date only beside a weekday or year that doesn't fit it,
+    as on a calendar left over from an earlier year."""
+    try:
+        d = date.fromisoformat(str(day))
+    except ValueError:
+        return False
+    if confirms_year(text, day):
+        return False
+    mon = d.strftime("%B")
+    when = rf"\b{mon[:3]}(?:{mon[3:]})?\.?\s+0?{d.day}(?:st|nd|rd|th)?\b|\b0?{d.month}/0?{d.day}\b"
+    other = r"\b20\d\d\b|\b(?:mon|tues?|wed(?:nes)?|thu(?:rs?)?|fri|sat(?:ur)?|sun)(?:day)?\b"
+    near = [text[max(0, m.start() - 14):m.end() + 14] for m in re.finditer(when, text, re.I)]
+    return bool(near) and all(re.search(other, n, re.I) for n in near)
 
 
 def real_links(rows, text):
@@ -1176,6 +1208,8 @@ def apply_overrides(shows, cfg, path):
                     s["e"], s["est_end"] = end_of(r["end"], s["s"]), False
                 s["sources"].append("manual")
                 s["reasons"] = []
+        elif r["action"] == "add" and target:
+            continue  # the collector has found it by itself since; no need for a second copy
         elif r["action"] == "add" and r["night"] in days:
             s0 = nm(r["start"])
             e0 = end_of(r["end"], s0) if r["end"] else s0 + cfg["default_set_minutes"]

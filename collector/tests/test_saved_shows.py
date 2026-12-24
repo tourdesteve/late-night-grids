@@ -194,6 +194,11 @@ class TicketStatus(unittest.TestCase):
         self.assertEqual(state("<body>Loading events</body>"), "no")
         self.assertEqual(state("<body>Sat Jan 2 The Zips</body>"), "ok")
 
+    def test_last_years_page_is_not_this_years(self):
+        for text, wrong in (("Sat, Apr 25 HaSizzle", True), ("April 25, 2026 HaSizzle", True), ("Sun, Apr 25 HaSizzle", False),
+                            ("April 25, 2027 HaSizzle", False), ("Apr 25 HaSizzle at 8 PM", False), ("Someone else", False)):
+            self.assertEqual(c.wrong_year(text, "2027-04-25"), wrong, text)
+
     def test_daytime_events_are_left_out(self):
         def kept(**kw):
             return len(c.build([item(**kw)], dict(CFG, earliest_hour=17), VENUES)[0])
