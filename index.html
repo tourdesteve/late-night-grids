@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Late Night Grids">
-<script>try{localStorage.removeItem("lng-theme");var t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==="dark"?"#0F1A4A":"#1F3FA6"}catch(e){}</script>
+<script>try{localStorage.removeItem("lng-theme");var t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==="dark"?"#0E2B24":"#1F3FA6"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Ultra&family=Zilla+Slab:wght@600;700&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -31,9 +31,18 @@
    club cards; no real poster, logo or photo is reproduced. */
 :root{--blue:#1F3FA6;--red:#D63A22;--card:#F1E6CC;--tint:rgba(31,63,166,.08);--rule:rgba(31,63,166,.35);--wash:rgba(255,250,235,.45);
   --field:rgba(255,255,255,.35);--muted:#5a6aa8;--speck:rgba(120,90,40,.10);--speck2:rgba(120,90,40,.06);--edge:rgba(150,110,40,.24);--stain:rgba(170,120,40,.13);--ghost:rgba(31,63,166,.22);--soldA:#8d3a37;--soldB:#a4423e;color-scheme:light}
-/* Night print: the reference posters' royal blue deepened into the card stock, their cream paper as the ink, a brighter vermilion for accents */
-:root[data-theme=dark]{--blue:#F1E6CC;--red:#F0674C;--card:#0F1A4A;--tint:rgba(241,230,204,.07);--rule:rgba(241,230,204,.28);--wash:rgba(241,230,204,.05);
-  --field:rgba(241,230,204,.06);--muted:#aeb3cf;--speck:rgba(241,230,204,.05);--speck2:rgba(241,230,204,.03);--edge:rgba(0,0,0,.45);--stain:rgba(31,63,166,.35);--ghost:rgba(240,103,76,.25);--soldA:#7a2a22;--soldB:#93352b;color-scheme:dark}
+/* Gaslight (night): French Quarter shutter green as the card stock, cream ink, lamplight orange accents, verdigris iron as the second ink */
+:root[data-theme=dark]{--blue:#F4E8CC;--red:#FFA544;--card:#0E2B24;--alt:#9AD1B8;--deep:#081D18;--tint:rgba(244,232,204,.08);--rule:rgba(244,232,204,.28);--wash:rgba(244,232,204,.05);--field:rgba(244,232,204,.06);--muted:#A9C4B6;--speck:rgba(244,232,204,.045);--speck2:rgba(244,232,204,.03);--edge:rgba(0,0,0,.45);--stain:rgba(255,165,68,.13);--ghost:rgba(255,165,68,.25);--soldA:#5B3A20;--soldB:#6F4828;color-scheme:dark}
+/* night only: a band of cast-iron gallery lace with gas lanterns (original drawing) across the top */
+@media screen{
+  :root[data-theme=dark] :is(.oval,.oval.blue,.grp){color:var(--alt)}
+  :root[data-theme=dark] :is(.show.sold,.mx .c button.sold){color:var(--blue)}
+  :root[data-theme=dark] .sheet{background:rgba(3,13,10,.66)}
+  :root[data-theme=dark] :is(header,#phead)::before{content:"";display:block;height:46px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22130%22%20height%3D%2244%22%20viewBox%3D%220%200%20130%2044%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFB04A%22%20stop-opacity%3D%22.6%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FFB04A%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M0%203h130M0%208.5h130%22%20stroke%3D%22%235E9C84%22%20stroke-width%3D%222.6%22/%3E%3Cpath%20d%3D%22M0%203h130%22%20stroke%3D%22%235E9C84%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%222%204%22%20/%3E%3Cg%20transform%3D%22translate%280%200%29%22%20fill%3D%22none%22%20stroke%3D%22%235E9C84%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M0%2010C2%2030%2012%2033%2024%2034C36%2033%2046%2030%2048%2010%22/%3E%3Cpath%20d%3D%22M6%2010C8%2024%2014%2028%2024%2028C34%2028%2040%2024%2042%2010%22/%3E%3Cg%20transform%3D%22%22%3E%3Cpath%20d%3D%22M24%2028V17M24%2022C16%2023%2011%2019%2012%2014.5C13%2011.5%2017.5%2012%2017%2015C16.7%2016.6%2015%2016.4%2015%2015.2%22/%3E%3Cpath%20d%3D%22M0%2024C5%2024%205%2018%202%2017%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2848%200%29%20scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M24%2028V17M24%2022C16%2023%2011%2019%2012%2014.5C13%2011.5%2017.5%2012%2017%2015C16.7%2016.6%2015%2016.4%2015%2015.2%22/%3E%3Cpath%20d%3D%22M0%2024C5%2024%205%2018%202%2017%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2214.5%22%20r%3D%222%22%20fill%3D%22%235E9C84%22/%3E%3Cpath%20d%3D%22M24%2034v4%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2239.5%22%20r%3D%221.6%22%20fill%3D%22%235E9C84%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2882%200%29%22%20fill%3D%22none%22%20stroke%3D%22%235E9C84%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M0%2010C2%2030%2012%2033%2024%2034C36%2033%2046%2030%2048%2010%22/%3E%3Cpath%20d%3D%22M6%2010C8%2024%2014%2028%2024%2028C34%2028%2040%2024%2042%2010%22/%3E%3Cg%20transform%3D%22%22%3E%3Cpath%20d%3D%22M24%2028V17M24%2022C16%2023%2011%2019%2012%2014.5C13%2011.5%2017.5%2012%2017%2015C16.7%2016.6%2015%2016.4%2015%2015.2%22/%3E%3Cpath%20d%3D%22M0%2024C5%2024%205%2018%202%2017%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2848%200%29%20scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M24%2028V17M24%2022C16%2023%2011%2019%2012%2014.5C13%2011.5%2017.5%2012%2017%2015C16.7%2016.6%2015%2016.4%2015%2015.2%22/%3E%3Cpath%20d%3D%22M0%2024C5%2024%205%2018%202%2017%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2214.5%22%20r%3D%222%22%20fill%3D%22%235E9C84%22/%3E%3Cpath%20d%3D%22M24%2034v4%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2239.5%22%20r%3D%221.6%22%20fill%3D%22%235E9C84%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2265%22%20cy%3D%2226%22%20r%3D%2224%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M65%209v5M57%2018l8-5%208%205z%22%20stroke%3D%22%238CC4AE%22%20stroke-width%3D%221.6%22%20fill%3D%22%230A1E19%22/%3E%3Cpath%20d%3D%22M57.500%2018h15l-2.500%2017h-10z%22%20fill%3D%22%23FFC56B%22%20fill-opacity%3D%22.3%22%20stroke%3D%22%238CC4AE%22%20stroke-width%3D%221.6%22/%3E%3Cpath%20d%3D%22M65%2020.500c4%205%203.600%206.500%203.600%208.500a3.600%203.600%200%200%201-7.200%200c0-2%200-3.500%203.600-8.500z%22%20fill%3D%22%23FFD37A%22/%3E%3Cpath%20d%3D%22M62%2038h6%22%20stroke%3D%22%238CC4AE%22%20stroke-width%3D%221.8%22/%3E%3C/svg%3E") repeat-x center top}
+  :root[data-theme=dark] header::before{width:100vw;margin:-12px 0 0 calc(50% - 50vw)}
+  :root[data-theme=dark] #phead::before{display:none}
+}
+@media screen and (max-width:760px){:root[data-theme=dark] #phead::before{display:block;margin:-12px calc(-1*max(4vw,16px)) 8px}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:16px}
@@ -414,8 +423,8 @@ footer .stars{color:var(--red);letter-spacing:.4em}
   .tabs button[aria-pressed=true]{opacity:1}
   .tabs button[aria-pressed=true]::after{background:var(--red)}
   .card{padding-left:12px}
-  :root[data-theme=dark] .tabs{background:#0A1236;color:#F1E6CC;border-top:1.5px solid var(--rule)}
-  :root[data-theme=dark] .tabs button{color:#F1E6CC}
+  :root[data-theme=dark] .tabs{background:var(--deep);color:var(--blue);border-top:1.5px solid var(--rule)}
+  :root[data-theme=dark] .tabs button{color:var(--blue)}
 }
 /* phones: nothing under 13px, and a deeper red so small red type is easy to read on the card */
 @media(max-width:760px){
@@ -784,7 +793,7 @@ addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;rende
 addEventListener("appinstalled",()=>{$("inst").hidden=true;installEvt=null;renderInstallLink();toast("Added to your Home Screen")});
 addEventListener("online",renderOffline);addEventListener("offline",renderOffline);
 // colors follow the phone or computer's own light/dark setting
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change",e=>{const t=e.matches?"dark":"light";document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==="dark"?"#0F1A4A":"#1F3FA6"});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",e=>{const t=e.matches?"dark":"light";document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==="dark"?"#0E2B24":"#1F3FA6"});
 // a second visit, or a first saved show, is a good moment to offer it
 LS("lng-visits",(LS("lng-visits")||0)+1);
 setTimeout(()=>{if((LS("lng-visits")||0)>=2)showInstall()},4000);
