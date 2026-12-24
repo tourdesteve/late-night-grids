@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T15:27-06:00",
+ "generated": "2026-12-24T00:35-06:00",
  "sample": false,
  "days": [
   {
@@ -185,7 +185,7 @@
     29.94961,
     -90.074318
    ],
-   "calendar": "no"
+   "calendar": "ok"
   },
   {
    "id": "orph",
@@ -685,8 +685,7 @@
    "merch": {
     "merch": "https://danieldonato.store/",
     "bandcamp": "https://danieldonato.bandcamp.com"
-   },
-   "unread": "2026-12-23T10:04-06:00"
+   }
   },
   {
    "id": "s-53a722ee09",
@@ -793,8 +792,7 @@
    "merch": {
     "merch": "",
     "bandcamp": ""
-   },
-   "unread": "2026-12-23T10:04-06:00"
+   }
   },
   {
    "id": "s-eb68dd39ab",

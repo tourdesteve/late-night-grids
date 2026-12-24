@@ -15,7 +15,7 @@
   "venue": "Maple Leaf",
   "state": "ok",
   "calendar": "ok",
-  "listings_read": 17,
+  "listings_read": 16,
   "festival_shows": 0,
   "errors": [],
   "setup": [],
@@ -96,15 +96,15 @@
  },
  {
   "venue": "Civic",
-  "state": "needs setup",
-  "calendar": "no",
-  "listings_read": 0,
-  "festival_shows": 0,
+  "state": "ok",
+  "calendar": "ok",
+  "listings_read": 2,
+  "festival_shows": 2,
   "errors": [],
   "setup": [
    "ticketmaster: add TICKETMASTER_API_KEY"
   ],
-  "kept": 2
+  "kept": 0
  },
  {
   "venue": "Orpheum",
@@ -300,7 +300,7 @@
   "venue": "Cafe Istanbul",
   "state": "ok",
   "calendar": "ok",
-  "listings_read": 6,
+  "listings_read": 5,
   "festival_shows": 0,
   "errors": [],
   "setup": [],

@@ -1,13 +1,36 @@
 {
- "bcc4ae5ca025b3ae": [],
- "377273372e3cc565": [],
- "c89301a83b5055cf": [],
- "1f2bb247983a903c": [],
- "af3ac441f13985a9": [],
- "1955d893bc836cab": [],
- "20d87582a37e4829": [],
- "17fb8ce0112146eb": [],
- "76dd1a2f7948167d": [
+ "98200318b2d8c61d": [],
+ "ef4b0bc610c7aab8": [
+  {
+   "artist": "Daniel Donato's Cosmic NOLA",
+   "date": "2027-04-29",
+   "start": "22:00",
+   "end": "null",
+   "price": null,
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": "https://www.ticketmaster.com/daniel-donatos-cosmic-nola-new-orleans-louisiana-04-29-2027/event/1B006553BB2AE0A5"
+  },
+  {
+   "artist": "moe.",
+   "date": "2027-04-30",
+   "start": "21:00",
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": "https://www.ticketmaster.com/moe-new-orleans-louisiana-04-30-2027/event/1B00653C09C4C4EC"
+  }
+ ],
+ "fe6224d4d1ec1aca": [],
+ "08159c85f25fee56": [],
+ "292cf8f3968f0804": [],
+ "0a9cce0c8ce2fc7e": [],
+ "422913c9759a6263": [],
+ "d67b37ae424542a7": [],
+ "dc5e0b138bb211a7": [],
+ "812704eba38ad8e4": [],
+ "6b44bae37ea63751": [
   {
    "artist": "Shamarr allen",
    "date": "2027-04-24",
@@ -49,10 +72,52 @@
    "ticket_url": "https://www.ticketweb.com/event/dew-drop-nights-the-sugarhill-dew-drop-inn-hotel-tickets/14858053"
   }
  ],
- "f0f5390663fe040b": [],
- "ddc2c98af9188e37": [],
- "25a13a67ab4c8cb7": [],
- "e9b17a6c86f08e07": [],
- "d44240cd010ca9a5": [],
- "2caed0c6115a3fe2": []
+ "8c3883e1a7ec6ac3": [],
+ "38c5a61456f0c19c": [],
+ "86f35fe41ac1904b": [],
+ "a45a4face70f662d": [],
+ "74d280fd5253cb71": [],
+ "1b7b1efb606f6899": [],
+ "27d8d2fc78a2d22d": [],
+ "ba051b2ba255a337": [],
+ "bde1aeacfa51b479": [],
+ "8d585cd3970d4fd9": [],
+ "2cd90c19a23e2ac7": [],
+ "724e9e4559bc9dac": [],
+ "8c223e2d9e18506f": [],
+ "38de5443f74ce3b0": [],
+ "5ec471c55dbf3423": [],
+ "768d836629bba838": [
+  {
+   "artist": "Pimps of Joytime",
+   "venue": null,
+   "date": "2027-05-02",
+   "start": null,
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": null
+  }
+ ],
+ "93b7e57603e8f46a": [],
+ "b4225141a3886580": [],
+ "4ac75674bc9264b1": [],
+ "98f54d26a2e3116e": [],
+ "17a51a2fb72fc4c0": [
+  {
+   "artist": "LF & Friends Perform Waiting for Columbus: The Last Farewell Tour",
+   "venue": "Orpheum Theater",
+   "date": "2027-04-30",
+   "start": null,
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": null
+  }
+ ],
+ "4af395a75fec6d61": [],
+ "6ec2fca76f8c4c9e": [],
+ "5e15b7024f0a118a": []
 }
