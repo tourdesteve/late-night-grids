@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T09:57-06:00",
+ "generated": "2026-12-24T10:05-06:00",
  "sample": false,
  "days": [
   {
@@ -578,7 +578,8 @@
    "merch": {
     "merch": "",
     "bandcamp": ""
-   }
+   },
+   "unread": "2026-12-24T09:57-06:00"
   },
   {
    "id": "s-4e1574b0b7",
@@ -633,7 +634,8 @@
    "merch": {
     "merch": "",
     "bandcamp": ""
-   }
+   },
+   "unread": "2026-12-24T09:57-06:00"
   },
   {
    "id": "s-b212c49f1a",
@@ -712,7 +714,8 @@
    "merch": {
     "merch": "",
     "bandcamp": ""
-   }
+   },
+   "unread": "2026-12-24T09:57-06:00"
   },
   {
    "id": "s-8883ab8a30",
@@ -821,6 +824,31 @@
    }
   },
   {
+   "id": "s-a1a67eb407",
+   "was": [],
+   "day": "w2-sat",
+   "venue": "fill",
+   "artist": "Joe Russo's Almost Dead",
+   "venue_name": "",
+   "start": 1200,
+   "end": 1350,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketmaster.com/joe-russos-almost-dead-new-orleans-louisiana-05-01-2027/event/1B006562E2C018E7",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
    "id": "s-a57d74c0dd",
    "was": [],
    "day": "w2-sun",
@@ -845,7 +873,8 @@
    "merch": {
     "merch": "",
     "bandcamp": ""
-   }
+   },
+   "unread": "2026-12-24T09:57-06:00"
   }
  ],
  "gone": [

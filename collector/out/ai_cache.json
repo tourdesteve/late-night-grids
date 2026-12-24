@@ -25,56 +25,14 @@
  "fe6224d4d1ec1aca": [],
  "292cf8f3968f0804": [],
  "0a9cce0c8ce2fc7e": [],
- "422913c9759a6263": [],
  "d67b37ae424542a7": [],
  "dc5e0b138bb211a7": [],
  "812704eba38ad8e4": [],
- "6b44bae37ea63751": [
-  {
-   "artist": "Shamarr allen",
-   "date": "2027-04-24",
-   "start": "20:30",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.eventbrite.com/e/ratchet-jazz-album-release-party-tickets-1986556072690"
-  },
-  {
-   "artist": "Ha Sizzle",
-   "date": "2027-04-25",
-   "start": "20:00",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.ticketweb.com/event/dew-drop-nights-hasizzle-dew-drop-inn-hotel-tickets/14858273"
-  },
-  {
-   "artist": "Chris Thomas King",
-   "date": "2027-04-29",
-   "start": "20:00",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.eventbrite.com/e/the-drop-inn-jam-session-tickets-1143508267009?aff=ebdssbdestsearch"
-  },
-  {
-   "artist": "sugar hill gang",
-   "date": "2027-05-02",
-   "start": "20:30",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.ticketweb.com/event/dew-drop-nights-the-sugarhill-dew-drop-inn-hotel-tickets/14858053"
-  }
- ],
  "8c3883e1a7ec6ac3": [],
  "38c5a61456f0c19c": [],
  "86f35fe41ac1904b": [],
  "a45a4face70f662d": [],
  "dcb8a3b507903af8": [],
- "1071a758af11e9a3": []
+ "1071a758af11e9a3": [],
+ "1b9cd51f21f0c268": []
 }

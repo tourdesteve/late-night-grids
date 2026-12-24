@@ -202,7 +202,7 @@
   "state": "error",
   "calendar": "no",
   "listings_read": 0,
-  "festival_shows": 0,
+  "festival_shows": 1,
   "errors": [
    "ai: HTTP Error 429"
   ],
@@ -243,13 +243,13 @@
  },
  {
   "venue": "Dew Drop Inn",
-  "state": "ok",
+  "state": "nothing found",
   "calendar": "ok",
-  "listings_read": 4,
-  "festival_shows": 4,
+  "listings_read": 0,
+  "festival_shows": 0,
   "errors": [],
   "setup": [],
-  "kept": 0
+  "kept": 4
  },
  {
   "venue": "Gasa Gasa",

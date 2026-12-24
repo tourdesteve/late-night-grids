@@ -33,7 +33,7 @@
  },
  "s-53a722ee09": {
   "artist": "Chris Thomas King",
-  "gone": "",
+  "gone": "unchecked",
   "keys": [
    "w2-thu|dew||christhomasking"
   ],
@@ -49,7 +49,7 @@
  },
  "s-55d57e2d0b": {
   "artist": "Shamarr allen",
-  "gone": "",
+  "gone": "unchecked",
   "keys": [
    "w1-sat|dew||shamarrallen"
   ],
@@ -71,7 +71,7 @@
   ],
   "night": "2027-04-22",
   "s": 1200,
-  "seen": "2026-12-24T09:57-06:00",
+  "seen": "2026-12-24T10:05-06:00",
   "sources": [
    "venue"
   ],
@@ -87,7 +87,7 @@
   ],
   "night": "2027-04-29",
   "s": 1260,
-  "seen": "2026-12-24T09:57-06:00",
+  "seen": "2026-12-24T10:05-06:00",
   "sources": [
    "venue"
   ],
@@ -103,7 +103,7 @@
   ],
   "night": "2027-04-29",
   "s": 1320,
-  "seen": "2026-12-24T09:57-06:00",
+  "seen": "2026-12-24T10:05-06:00",
   "sources": [
    "venue"
   ],
@@ -111,9 +111,25 @@
   "venue": "civic",
   "venue_hint": ""
  },
+ "s-a1a67eb407": {
+  "artist": "Joe Russo's Almost Dead",
+  "gone": "",
+  "keys": [
+   "w2-sat|fill||joerussosalmostdead"
+  ],
+  "night": "2027-05-01",
+  "s": 1200,
+  "seen": "2026-12-24T10:05-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "fill",
+  "venue_hint": ""
+ },
  "s-a57d74c0dd": {
   "artist": "sugar hill gang",
-  "gone": "",
+  "gone": "unchecked",
   "keys": [
    "w2-sun|dew||sugarhillgang"
   ],
@@ -151,7 +167,7 @@
   ],
   "night": "2027-04-27",
   "s": 1200,
-  "seen": "2026-12-24T09:57-06:00",
+  "seen": "2026-12-24T10:05-06:00",
   "sources": [
    "venue"
   ],
@@ -167,7 +183,7 @@
   ],
   "night": "2027-04-30",
   "s": 1260,
-  "seen": "2026-12-24T09:57-06:00",
+  "seen": "2026-12-24T10:05-06:00",
   "sources": [
    "venue"
   ],
@@ -183,7 +199,7 @@
   ],
   "night": "2027-04-30",
   "s": 1260,
-  "seen": "2026-12-24T09:57-06:00",
+  "seen": "2026-12-24T10:05-06:00",
   "sources": [
    "artist",
    "venue"
@@ -194,7 +210,7 @@
  },
  "s-f20300c6af": {
   "artist": "Ha Sizzle",
-  "gone": "",
+  "gone": "unchecked",
   "keys": [
    "w1-sun|dew||hasizzle"
   ],
@@ -216,7 +232,7 @@
   ],
   "night": "2027-04-23",
   "s": 1260,
-  "seen": "2026-12-24T09:57-06:00",
+  "seen": "2026-12-24T10:05-06:00",
   "sources": [
    "venue"
   ],
