@@ -1,111 +1,15 @@
 {
- "48f419f285c9319b": [
-  {
-   "artist": "Squirrel Nut Zippers",
-   "date": "2027-04-23",
-   "start": "21:00",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.tixr.com/groups/republic/events/squirrel-nut-zippers-jazz-from-the-back-o-town-217448"
-  },
-  {
-   "artist": "Voodoo Dead",
-   "date": "2027-04-24",
-   "start": "22:00",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.tixr.com/groups/republic/events/voodoo-dead-217449"
-  },
-  {
-   "artist": "Dead Feat",
-   "date": "2027-04-29",
-   "start": "22:00",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.tixr.com/groups/republic/events/dead-feat-217452"
-  }
- ],
  "86f5090eaf876816": [],
- "9b117d9255c9dedb": [
-  {
-   "artist": "Daniel Donato's Cosmic NOLA",
-   "date": "2027-04-29",
-   "start": "22:00",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.ticketmaster.com/daniel-donatos-cosmic-nola-new-orleans-louisiana-04-29-2027/event/1B006553BB2AE0A5"
-  },
-  {
-   "artist": "moe.",
-   "date": "2027-04-30",
-   "start": "21:00",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.ticketmaster.com/moe-new-orleans-louisiana-04-30-2027/event/1B00653C09C4C4EC"
-  }
- ],
  "4e288761ab34ced3": [],
  "c6c91836cbccbc2f": [],
  "e307d514cca38282": [],
  "642626555eb16a55": [],
  "7f6953d8ed91f457": [],
  "2890efb90d53de20": [],
- "4238836beb9394e5": [],
  "d9e4389be3f52433": [],
  "50c00c8a5fefb1a7": [],
- "adc6c44ac2089d67": [],
  "bf03b1c0605e634e": [],
- "652253550b0df2a3": [],
- "1eb35c934cda78e9": [],
- "e1b089dd8f06299c": [],
- "51d99fab910f7a74": [],
- "d33dc25acd808746": [],
- "814f6eaea08f6222": [],
- "0dbd2f02f8bd7f9f": [],
- "b2f876efd46b0477": [],
- "2ba17713001ee8f2": [],
- "1f550aedc013b95d": [],
- "625d0e31098610a2": [],
- "d35a1a5ebfb161d7": [],
- "1e6ef91c5e45436f": [],
- "4de2afde56cb0927": [],
- "ff7b1f83b4722d71": [],
- "ea356e7b5379d708": [],
- "123ed5719086b25a": [],
- "8cc9971ac5960905": [],
- "8b08bacc9260fd0e": [
-  {
-   "artist": "LF & Friends Perform Waiting for Columbus: The Last Farewell Tour",
-   "venue": "Orpheum Theater",
-   "date": "2027-04-30",
-   "start": null,
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": null
-  }
- ],
- "b0d38481ca38f3bb": [],
- "4857066b4fb6d6bf": [],
- "8ad4df03ef5d3a63": [],
- "868dbfe08ded8f6d": [],
- "7078942bf9200afb": [],
- "a7b1cb1fda442fee": [],
- "cd7be1ec1ca87128": [],
- "9026756c7a19a255": [],
- "05db82091d294c24": [],
- "f6c9232069bfd1c0": [],
- "c73102524bc479e0": [],
- "18126d157bb39e03": []
+ "d173350628cb5b2d": [],
+ "307d136539045f8d": [],
+ "cdc27aeb28a5e40e": []
 }
