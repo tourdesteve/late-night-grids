@@ -15,7 +15,7 @@
   "venue": "Maple Leaf",
   "state": "ok",
   "calendar": "ok",
-  "listings_read": 16,
+  "listings_read": 15,
   "festival_shows": 0,
   "errors": [],
   "setup": [],
@@ -47,13 +47,13 @@
  },
  {
   "venue": "Republic",
-  "state": "nothing found",
-  "calendar": "no",
-  "listings_read": 0,
-  "festival_shows": 0,
+  "state": "ok",
+  "calendar": "ok",
+  "listings_read": 3,
+  "festival_shows": 3,
   "errors": [],
   "setup": [],
-  "kept": 3
+  "kept": 0
  },
  {
   "venue": "House of Blues",
@@ -107,7 +107,7 @@
   "venue": "Orpheum",
   "state": "ok",
   "calendar": "ok",
-  "listings_read": 14,
+  "listings_read": 13,
   "festival_shows": 3,
   "errors": [],
   "setup": [],
