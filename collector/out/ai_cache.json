@@ -65,5 +65,59 @@
    "on_sale": null,
    "ticket_url": "https://www.ticketmaster.com/moe-new-orleans-louisiana-04-30-2027/event/1B00653C09C4C4EC"
   }
- ]
+ ],
+ "537c13acb5440d2e": [],
+ "4a290fab1863083e": [],
+ "10c17fff4ca1652a": [],
+ "a90651b22ba28ec1": [],
+ "cd81c35f73535c93": [],
+ "617b1cfac4250d3a": [],
+ "b2d864d291134a29": [],
+ "15a4134631f90942": [],
+ "cda705fb420bf4e6": [],
+ "b92ae7f1d9d9303c": [],
+ "88caeb6618fca194": [],
+ "0eee8b1882fff8d4": [],
+ "cf31d2401b86b994": [
+  {
+   "artist": "Pimps of Joytime",
+   "venue": null,
+   "date": "2027-05-02",
+   "start": null,
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": null
+  }
+ ],
+ "851dac4c909e58f4": [],
+ "f6db55fd5f8a8c55": [],
+ "617489934840af28": [],
+ "b0413fa159d3c44c": [],
+ "cdfe70bb3b434f67": [
+  {
+   "artist": "LF & Friends Perform Waiting for Columbus: The Last Farewell Tour",
+   "venue": "Orpheum Theater",
+   "date": "2027-04-30",
+   "start": null,
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": null
+  }
+ ],
+ "2f81324458e5f552": [],
+ "3369a5d420119b64": [],
+ "ffb377c15b3b0f2c": [],
+ "6119777fec9630ad": [],
+ "a31b56ec0b62b31a": [],
+ "357afa77ef450f44": [],
+ "54d209810538c902": [],
+ "e0ad8030cba35232": [],
+ "76c343124e93e344": [],
+ "692ba6b6bc9a38a1": [],
+ "d87ae5c9c9a2063f": [],
+ "76a5af4cffeac79e": []
 }

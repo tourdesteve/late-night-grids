@@ -5,7 +5,7 @@
   "status": "no New Orleans dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://galactic-merch.myshopify.com/collections/audience-with-the-queen",
   "bandcamp": ""
  },
@@ -15,7 +15,7 @@
   "status": "error",
   "listings": 0,
   "error": "Page.goto: net::ERR_SSL_UNRECOGNIZED_NAME_ALERT at https://www.dumpstaphunk.com/\nCall log:\n  - navigating to \"https://www.dumpstaphunk.com/\", waiting until \"domcontentloaded\"\n",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "",
   "bandcamp": ""
  },
@@ -25,7 +25,7 @@
   "status": "no New Orleans dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://merchandise.lettucefunk.com",
   "bandcamp": ""
  },
@@ -35,7 +35,7 @@
   "status": "no New Orleans dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "",
   "bandcamp": ""
  },
@@ -45,7 +45,7 @@
   "status": "no New Orleans dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://www.joncleary.com/funkmart",
   "bandcamp": ""
  },
@@ -55,7 +55,7 @@
   "status": "no New Orleans dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://www.soulive.com/shop",
   "bandcamp": ""
  },
@@ -65,7 +65,7 @@
   "status": "no festival-week dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://kdtu-merch.myshopify.com/",
   "bandcamp": ""
  },
@@ -75,7 +75,7 @@
   "status": "no New Orleans dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://erickrasno1.bandcamp.com",
   "bandcamp": "https://erickrasno1.bandcamp.com"
  },
@@ -85,7 +85,7 @@
   "status": "no New Orleans dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://www.georgeporterjr.com/products",
   "bandcamp": ""
  },
@@ -95,17 +95,17 @@
   "status": "error",
   "listings": 0,
   "error": "Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://www.ivanneville.com/\", waiting until \"domcontentloaded\"\n",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "",
   "bandcamp": ""
  },
  {
   "name": "Rebirth Brass Band",
   "kind": "artist",
-  "status": "error",
+  "status": "no festival-week dates",
   "listings": 0,
-  "error": "<urlopen error [Errno 101] Network is unreachable>",
-  "checked": "2026-12-26T00:20-06:00",
+  "error": "",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://rebirthbrassband.bandcamp.com/merch",
   "bandcamp": "https://rebirthbrassband.bandcamp.com"
  },
@@ -115,7 +115,7 @@
   "status": "no festival-week dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://www.thesoulrebels.com/store",
   "bandcamp": ""
  },
@@ -125,7 +125,7 @@
   "status": "no New Orleans dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://shop.tankandthebangas.com/?utm_campaign=nav&utm_medium=referral&utm_source=tankandthebangas.com",
   "bandcamp": ""
  },
@@ -135,7 +135,7 @@
   "status": "no festival-week dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://store.bigfreedia.com",
   "bandcamp": ""
  },
@@ -145,7 +145,7 @@
   "status": "no festival-week dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "",
   "bandcamp": ""
  },
@@ -155,7 +155,7 @@
   "status": "no New Orleans dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://chawaband.square.site",
   "bandcamp": ""
  },
@@ -165,7 +165,7 @@
   "status": "no New Orleans dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://anders-osborne.myshopify.com/collections/anders-art",
   "bandcamp": ""
  },
@@ -175,7 +175,7 @@
   "status": "no festival-week dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://dirtydozenbrassband.bandcamp.com",
   "bandcamp": "https://dirtydozenbrassband.bandcamp.com"
  },
@@ -185,7 +185,7 @@
   "status": "no festival-week dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://tabb-store.myshopify.com/",
   "bandcamp": ""
  },
@@ -195,7 +195,7 @@
   "status": "error",
   "listings": 0,
   "error": "Page.goto: net::ERR_CONNECTION_REFUSED at https://www.kermitruffins.com/\nCall log:\n  - navigating to \"https://www.kermitruffins.com/\", waiting until \"domcontentloaded\"\n",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "",
   "bandcamp": ""
  },
@@ -205,7 +205,7 @@
   "status": "error",
   "listings": 0,
   "error": "HTTP Error 403",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "",
   "bandcamp": ""
  },
@@ -215,7 +215,7 @@
   "status": "no New Orleans dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://stanton-moore.myshopify.com/collections/music",
   "bandcamp": ""
  },
@@ -225,7 +225,7 @@
   "status": "no festival-week dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://www.zigaboo.com/shop/",
   "bandcamp": ""
  },
@@ -235,7 +235,7 @@
   "status": "error",
   "listings": 0,
   "error": "HTTP Error 429",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://marcobenevento.com/merch/",
   "bandcamp": ""
  },
@@ -245,7 +245,7 @@
   "status": "no New Orleans dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://danieldonato.store/",
   "bandcamp": "https://danieldonato.bandcamp.com"
  },
@@ -255,7 +255,7 @@
   "status": "no festival-week dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://shop.regime72.com/collections/pimps-of-joytime-reachin-up",
   "bandcamp": ""
  },
@@ -265,7 +265,7 @@
   "status": "no festival-week dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://merch.themotet.com",
   "bandcamp": "https://themotet.bandcamp.com"
  },
@@ -275,7 +275,7 @@
   "status": "no festival-week dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "http://store.snarkypuppy.com",
   "bandcamp": ""
  },
@@ -285,7 +285,7 @@
   "status": "error",
   "listings": 0,
   "error": "Page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://www.marcuskingband.com/\nCall log:\n  - navigating to \"https://www.marcuskingband.com/\", waiting until \"domcontentloaded\"\n",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "",
   "bandcamp": ""
  },
@@ -295,7 +295,7 @@
   "status": "no New Orleans dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://thecbpstore.com/collections/karina-rykman",
   "bandcamp": ""
  },
@@ -305,7 +305,7 @@
   "status": "no New Orleans dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "",
   "bandcamp": ""
  },
@@ -315,7 +315,7 @@
   "status": "no New Orleans dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://govt-mule-mt.myshopify.com/",
   "bandcamp": ""
  },
@@ -325,7 +325,7 @@
   "status": "no New Orleans dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://warrenhaynes.themerchcollective.com/",
   "bandcamp": ""
  },
@@ -335,7 +335,7 @@
   "status": "no New Orleans dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://www.sts9.com/collections/all",
   "bandcamp": "https://sts9.bandcamp.com"
  },
@@ -345,7 +345,7 @@
   "status": "no New Orleans dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://store.goosetheband.com",
   "bandcamp": "https://goosetheband.bandcamp.com"
  },
@@ -355,7 +355,7 @@
   "status": "no festival-week dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://www.hellomerch.com/collections/medeski-martin-wood",
   "bandcamp": ""
  },
@@ -365,7 +365,7 @@
   "status": "found shows",
   "listings": 1,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "https://shop.themerchcollective.com/collections/little-feat",
   "bandcamp": ""
  },
@@ -375,7 +375,7 @@
   "status": "no New Orleans dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00",
+  "checked": "2026-12-26T14:16-06:00",
   "merch": "",
   "bandcamp": "https://grahamelesh.bandcamp.com"
  },
@@ -385,7 +385,7 @@
   "status": "no festival-week dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00"
+  "checked": "2026-12-26T14:16-06:00"
  },
  {
   "name": "Live For Live Music (Fest by Nite)",
@@ -393,7 +393,7 @@
   "status": "no festival-week dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00"
+  "checked": "2026-12-26T14:16-06:00"
  },
  {
   "name": "OffBeat Magazine",
@@ -401,6 +401,6 @@
   "status": "no festival-week dates",
   "listings": 0,
   "error": "",
-  "checked": "2026-12-26T00:20-06:00"
+  "checked": "2026-12-26T14:16-06:00"
  }
 ]
