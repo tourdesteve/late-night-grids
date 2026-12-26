@@ -15,7 +15,7 @@
   "venue": "Maple Leaf",
   "state": "ok",
   "calendar": "ok",
-  "listings_read": 15,
+  "listings_read": 14,
   "festival_shows": 0,
   "errors": [],
   "setup": [],
@@ -47,16 +47,13 @@
  },
  {
   "venue": "Republic",
-  "state": "error",
-  "calendar": "no",
-  "listings_read": 0,
-  "festival_shows": 0,
-  "errors": [
-   "jsonld: HTTP Error 403: Forbidden",
-   "ai: HTTP Error 403: Forbidden"
-  ],
+  "state": "ok",
+  "calendar": "ok",
+  "listings_read": 3,
+  "festival_shows": 3,
+  "errors": [],
   "setup": [],
-  "kept": 3
+  "kept": 0
  },
  {
   "venue": "House of Blues",
@@ -288,13 +285,11 @@
  },
  {
   "venue": "The Maison",
-  "state": "error",
+  "state": "nothing found",
   "calendar": "no",
   "listings_read": 0,
   "festival_shows": 0,
-  "errors": [
-   "ai: Page.content: Unable to retrieve content because the page is navigating and changing the content."
-  ],
+  "errors": [],
   "setup": [],
   "kept": 0
  },
