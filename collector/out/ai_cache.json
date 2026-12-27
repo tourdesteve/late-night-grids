@@ -1,5 +1,38 @@
 {
- "b7c37dc05b3eebda": [
+ "df50638d7ceffac8": [],
+ "d8069503f38e602b": [
+  {
+   "artist": "Daniel Donato's Cosmic NOLA",
+   "date": "2027-04-29",
+   "start": "22:00",
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": "https://www.ticketmaster.com/daniel-donatos-cosmic-nola-new-orleans-louisiana-04-29-2027/event/1B006553BB2AE0A5"
+  },
+  {
+   "artist": "moe.",
+   "date": "2027-04-30",
+   "start": "21:00",
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": "https://www.ticketmaster.com/moe-new-orleans-louisiana-04-30-2027/event/1B00653C09C4C4EC"
+  }
+ ],
+ "4177bf2cc26366f6": [],
+ "126f4d46ac807e1b": [],
+ "99f1d8dc09397b67": [],
+ "c41f3aa51419487f": [],
+ "c14eadacc3dd49d6": [],
+ "3589effcdf4ff3d8": [],
+ "39c060f3e22578c0": [],
+ "2c101ad32e43e123": [],
+ "cb251bb39bb6c3ea": [],
+ "930d29f54e2699f6": [],
+ "01e6678cc6ccec92": [
   {
    "artist": "Squirrel Nut Zippers",
    "date": "2027-04-23",
@@ -31,39 +64,60 @@
    "ticket_url": "https://www.tixr.com/groups/republic/events/dead-feat-217452"
   }
  ],
- "df50638d7ceffac8": [],
- "d8069503f38e602b": [
+ "ecc29ef1bf7f0e94": [],
+ "f34fd9aa02e968dc": [],
+ "ec030128c5ab8da8": [],
+ "5caea3c9ab0979fb": [],
+ "6c95e5294def7f7d": [],
+ "034062381e59b82f": [],
+ "9510323d00a28f3b": [],
+ "c29d6bb78d510137": [],
+ "cb8e8cde9f80f8fe": [],
+ "ab47ac5148f21599": [],
+ "a0ed9faf64d35f49": [],
+ "d6447ddae79cd9ac": [],
+ "71ebd179eb6a9a61": [],
+ "06085cddb4c89adf": [],
+ "b88678fd4c49433e": [
   {
-   "artist": "Daniel Donato's Cosmic NOLA",
-   "date": "2027-04-29",
-   "start": "22:00",
+   "artist": "Pimps of Joytime",
+   "venue": null,
+   "date": "2027-05-02",
+   "start": null,
    "end": null,
    "price": null,
    "sold_out": false,
    "on_sale": null,
-   "ticket_url": "https://www.ticketmaster.com/daniel-donatos-cosmic-nola-new-orleans-louisiana-04-29-2027/event/1B006553BB2AE0A5"
-  },
-  {
-   "artist": "moe.",
-   "date": "2027-04-30",
-   "start": "21:00",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.ticketmaster.com/moe-new-orleans-louisiana-04-30-2027/event/1B00653C09C4C4EC"
+   "ticket_url": null
   }
  ],
- "4177bf2cc26366f6": [],
- "d817bebf47ce13bb": [],
- "126f4d46ac807e1b": [],
- "99f1d8dc09397b67": [],
- "c41f3aa51419487f": [],
- "c14eadacc3dd49d6": [],
- "3589effcdf4ff3d8": [],
- "39c060f3e22578c0": [],
- "76f2ff300ae61c10": [],
- "2c101ad32e43e123": [],
- "cb251bb39bb6c3ea": [],
- "930d29f54e2699f6": []
+ "e7f36eefcd31069f": [],
+ "d8d74c5e2f6d89a8": [],
+ "b0fcaabe4e7731c0": [],
+ "782f89f30ee80e8e": [],
+ "c039a037d90f9d79": [
+  {
+   "artist": "LF & Friends Perform Waiting for Columbus: The Last Farewell Tour",
+   "venue": "Orpheum Theater",
+   "date": "2027-04-30",
+   "start": null,
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": null
+  }
+ ],
+ "b4a80ff8471493e7": [],
+ "20b32e31ed8cedc0": [],
+ "4cc2a050b3309d5d": [],
+ "bead5436610e85d5": [],
+ "3288bf4f91fa3c5f": [],
+ "47d5f0cfeec956fb": [],
+ "25f759926420e576": [],
+ "2d6de7458ca8855c": [],
+ "8696cfb1a29ab0cb": [],
+ "c31b5781b232ab72": [],
+ "dccd55400376d31f": [],
+ "a7d884cd4ce5e794": []
 }
