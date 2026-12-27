@@ -15,7 +15,7 @@
   "venue": "Maple Leaf",
   "state": "ok",
   "calendar": "ok",
-  "listings_read": 14,
+  "listings_read": 12,
   "festival_shows": 0,
   "errors": [],
   "setup": [],
@@ -93,15 +93,15 @@
  },
  {
   "venue": "Civic",
-  "state": "needs setup",
-  "calendar": "no",
-  "listings_read": 0,
-  "festival_shows": 0,
+  "state": "ok",
+  "calendar": "ok",
+  "listings_read": 2,
+  "festival_shows": 2,
   "errors": [],
   "setup": [
    "ticketmaster: add TICKETMASTER_API_KEY"
   ],
-  "kept": 2
+  "kept": 0
  },
  {
   "venue": "Orpheum",
@@ -225,7 +225,7 @@
   "venue": "Jazz & Blues Market",
   "state": "ok",
   "calendar": "ok",
-  "listings_read": 9,
+  "listings_read": 8,
   "festival_shows": 2,
   "errors": [],
   "setup": [],

@@ -1,5 +1,5 @@
 {
- "a56fb542ece502df": [
+ "b7c37dc05b3eebda": [
   {
    "artist": "Squirrel Nut Zippers",
    "date": "2027-04-23",
@@ -31,18 +31,39 @@
    "ticket_url": "https://www.tixr.com/groups/republic/events/dead-feat-217452"
   }
  ],
- "576a312a30d32c83": [],
- "7952e37e9f58090e": [],
- "e50ed59ac4ba3b5f": [],
- "f42f980e421988ae": [],
- "afe0be924081432d": [],
- "5e8bce774df9b17e": [],
- "f90ab5986ed4841b": [],
- "3b3911ad9daf7f63": [],
- "a4ad09dae2a2116e": [],
- "2000070f77d4c3c7": [],
- "a1f90d3cfb06d7a3": [],
- "53a9421c532b9e68": [],
- "271489871fac6950": [],
- "91a9ebf03bd3c91b": []
+ "df50638d7ceffac8": [],
+ "d8069503f38e602b": [
+  {
+   "artist": "Daniel Donato's Cosmic NOLA",
+   "date": "2027-04-29",
+   "start": "22:00",
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": "https://www.ticketmaster.com/daniel-donatos-cosmic-nola-new-orleans-louisiana-04-29-2027/event/1B006553BB2AE0A5"
+  },
+  {
+   "artist": "moe.",
+   "date": "2027-04-30",
+   "start": "21:00",
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": "https://www.ticketmaster.com/moe-new-orleans-louisiana-04-30-2027/event/1B00653C09C4C4EC"
+  }
+ ],
+ "4177bf2cc26366f6": [],
+ "d817bebf47ce13bb": [],
+ "126f4d46ac807e1b": [],
+ "99f1d8dc09397b67": [],
+ "c41f3aa51419487f": [],
+ "c14eadacc3dd49d6": [],
+ "3589effcdf4ff3d8": [],
+ "39c060f3e22578c0": [],
+ "76f2ff300ae61c10": [],
+ "2c101ad32e43e123": [],
+ "cb251bb39bb6c3ea": [],
+ "930d29f54e2699f6": []
 }
