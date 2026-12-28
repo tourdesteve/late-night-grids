@@ -47,13 +47,16 @@
  },
  {
   "venue": "Republic",
-  "state": "ok",
-  "calendar": "ok",
-  "listings_read": 3,
-  "festival_shows": 3,
-  "errors": [],
+  "state": "error",
+  "calendar": "no",
+  "listings_read": 0,
+  "festival_shows": 0,
+  "errors": [
+   "jsonld: HTTP Error 403: Forbidden",
+   "ai: HTTP Error 403: Forbidden"
+  ],
   "setup": [],
-  "kept": 0
+  "kept": 3
  },
  {
   "venue": "House of Blues",

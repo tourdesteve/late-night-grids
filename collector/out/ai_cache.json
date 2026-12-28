@@ -9,38 +9,6 @@
  "f894137a7eb0ecd7": [],
  "1ceeaf7f0d41367c": [],
  "926fdb7315e32dc5": [],
- "cf4a492b520496e2": [
-  {
-   "artist": "Squirrel Nut Zippers",
-   "date": "2027-04-23",
-   "start": "21:00",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.tixr.com/groups/republic/events/squirrel-nut-zippers-jazz-from-the-back-o-town-217448"
-  },
-  {
-   "artist": "Voodoo Dead",
-   "date": "2027-04-24",
-   "start": "22:00",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.tixr.com/groups/republic/events/voodoo-dead-217449"
-  },
-  {
-   "artist": "Dead Feat",
-   "date": "2027-04-29",
-   "start": "22:00",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.tixr.com/groups/republic/events/dead-feat-217452"
-  }
- ],
  "bf696ba357e56e3d": [
   {
    "artist": "Daniel Donato's Cosmic NOLA",
@@ -66,12 +34,8 @@
  "698314fa229cf171": [],
  "5849d51cde1d7fbd": [],
  "310c66d3cc5e10a6": [],
- "9357da1b22ea6dfd": [],
- "9e9333aa127dfb45": [],
- "3365aae2c4821a6a": [],
  "9255c86408e423c0": [],
  "ba0784caa6f47204": [],
- "658a8be1c48273ab": [],
  "293e81a8d689eb5b": [],
  "17a35db14bc2163d": [],
  "ebeeb38c0f949c75": [],
@@ -97,15 +61,8 @@
   }
  ],
  "9d7021abf680663d": [],
- "fdec6fc6d7370727": [],
- "a8cd37b62d9693c8": [],
- "2c836541f4e18bc1": [],
- "09c5841c15094709": [],
- "aa10a9a85ee093de": [],
- "64ce313843528cbd": [],
- "8e656b1e97205462": [],
- "2754c0271e110dca": [],
- "8ee3784a4a8dbc37": [],
  "2ae87270ef0d2f7f": [],
- "36367fa17d2083c3": []
+ "36367fa17d2083c3": [],
+ "b0cedd31ad550c2b": [],
+ "727a4e42dd8e820c": []
 }
