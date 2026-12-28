@@ -1072,7 +1072,7 @@ def assign_ids(shows, called_off, cfg, venues, health, outdir):
         if set(r["sources"]) <= {"artist", "promoter", "manual"}:
             return True
         h = health.get(r["venue"], {})
-        return bool(h.get("listings")) and not h.get("errors") and not h.get("setup")
+        return bool(h.get("listings") or h.get("read")) and not h.get("errors") and not h.get("setup")
 
     # best matches first: same place and name, then similar name, then same name at a new venue
     pairs = []
@@ -1127,6 +1127,7 @@ def keep_unread(shows, gone, cfg, health, outdir, overrides=""):
     """A venue that blocks us, is down or reads as an empty page (often a block without an
     error code) says nothing about its shows, so the last good listing
     stays up, marked `unread` with when it was last seen. Returns (kept, still gone).
+    A page that did show dates (`read`) but no Fest shows was really read, so nothing is kept.
     Not kept: shows the owner hid, shows now listed elsewhere, and shows unseen for too long."""
     path = os.path.join(outdir, "shows.json")
     if not os.path.exists(path):
@@ -1145,7 +1146,7 @@ def keep_unread(shows, gone, cfg, health, outdir, overrides=""):
         s = before.get(g["id"])
         h = health.get(g["venue"], {})
         moved = any(x["day"] == g["day"] and aname(x["artist"]) == aname(g["artist"]) and abs(x["s"] - g["start"]) <= 180 for x in shows)
-        if (s and g["why"] == "unchecked" and (h.get("errors") or not h.get("listings")) and not moved
+        if (s and g["why"] == "unchecked" and (h.get("errors") or not (h.get("listings") or h.get("read"))) and not moved
                 and (dates[g["day"]], g["venue"], norm(g["artist"])) not in hidden
                 and datetime.fromisoformat(g["seen"]) >= oldest):
             kept.append(s | {"was": [k for k in g["was"] if k != app_key(g["day"], g["venue"], g["venue_name"], g["artist"])], "unread": g["seen"]})

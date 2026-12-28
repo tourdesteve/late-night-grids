@@ -78,6 +78,13 @@ class SavedShows(unittest.TestCase):
         # the venue was read and lists other shows: this one is not brought back
         self.assertEqual(run(health=dict(OK, tips={"listings": 1, "errors": [], "setup": ["ticketmaster: add key"]}))[0], [])
         run(item())
+        # the page showed dates, just none for the Fest (Dew Drop Inn): the show was taken down
+        for setup in ([], ["ticketmaster: add key"]):
+            run(item())
+            self.assertEqual(run(health=dict(OK, tips={"listings": 0, "read": True, "errors": [], "setup": setup}))[0], [])
+        run(item())
+        self.assertEqual(len(run(health=dict(OK, tips={"listings": 0, "read": True, "errors": ["403"]}))[0]), 1)
+        run(item())
         # hidden by the owner, or now at another venue: not brought back
         path = os.path.join(self.tmp.name, "o.csv")
         with open(path, "w", encoding="utf-8") as f:
