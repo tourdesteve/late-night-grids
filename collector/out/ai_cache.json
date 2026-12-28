@@ -1,69 +1,15 @@
 {
- "df50638d7ceffac8": [],
- "d8069503f38e602b": [
-  {
-   "artist": "Daniel Donato's Cosmic NOLA",
-   "date": "2027-04-29",
-   "start": "22:00",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.ticketmaster.com/daniel-donatos-cosmic-nola-new-orleans-louisiana-04-29-2027/event/1B006553BB2AE0A5"
-  },
-  {
-   "artist": "moe.",
-   "date": "2027-04-30",
-   "start": "21:00",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.ticketmaster.com/moe-new-orleans-louisiana-04-30-2027/event/1B00653C09C4C4EC"
-  }
- ],
- "4177bf2cc26366f6": [],
- "126f4d46ac807e1b": [],
- "c41f3aa51419487f": [],
- "c14eadacc3dd49d6": [],
- "39c060f3e22578c0": [],
- "2c101ad32e43e123": [],
- "cb251bb39bb6c3ea": [],
- "930d29f54e2699f6": [],
- "01e6678cc6ccec92": [
-  {
-   "artist": "Squirrel Nut Zippers",
-   "date": "2027-04-23",
-   "start": "21:00",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.tixr.com/groups/republic/events/squirrel-nut-zippers-jazz-from-the-back-o-town-217448"
-  },
-  {
-   "artist": "Voodoo Dead",
-   "date": "2027-04-24",
-   "start": "22:00",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.tixr.com/groups/republic/events/voodoo-dead-217449"
-  },
-  {
-   "artist": "Dead Feat",
-   "date": "2027-04-29",
-   "start": "22:00",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.tixr.com/groups/republic/events/dead-feat-217452"
-  }
- ],
- "ecc29ef1bf7f0e94": [],
- "f34fd9aa02e968dc": [],
- "c5b045c3580a165a": [],
- "2ce970373c2c0754": []
+ "cd88d5e392110f3a": [],
+ "7a42722d2e0fd37b": [],
+ "c5985cb373d6f687": [],
+ "1218a0e22de5d139": [],
+ "a0f445c75ab90d91": [],
+ "bba6d432f463a848": [],
+ "57da7357af18163e": [],
+ "5c333e334dd29aa8": [],
+ "5bb626d1ce4809a7": [],
+ "4c180d6c69d2c410": [],
+ "f894137a7eb0ecd7": [],
+ "1ceeaf7f0d41367c": [],
+ "926fdb7315e32dc5": []
 }
