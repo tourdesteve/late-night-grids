@@ -1,15 +1,38 @@
 {
- "cd88d5e392110f3a": [],
- "c5985cb373d6f687": [],
- "1218a0e22de5d139": [],
- "a0f445c75ab90d91": [],
- "57da7357af18163e": [],
- "5c333e334dd29aa8": [],
- "4c180d6c69d2c410": [],
- "f894137a7eb0ecd7": [],
- "1ceeaf7f0d41367c": [],
- "926fdb7315e32dc5": [],
- "bf696ba357e56e3d": [
+ "76caf27563a9b99e": [
+  {
+   "artist": "Squirrel Nut Zippers",
+   "date": "2027-04-23",
+   "start": "21:00",
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": "https://www.tixr.com/groups/republic/events/squirrel-nut-zippers-jazz-from-the-back-o-town-217448"
+  },
+  {
+   "artist": "Voodoo Dead",
+   "date": "2027-04-24",
+   "start": "22:00",
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": "https://www.tixr.com/groups/republic/events/voodoo-dead-217449"
+  },
+  {
+   "artist": "Dead Feat",
+   "date": "2027-04-29",
+   "start": "22:00",
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": "https://www.tixr.com/groups/republic/events/dead-feat-217452"
+  }
+ ],
+ "76b71a4770b9dc9c": [],
+ "b32032b93c639ad6": [
   {
    "artist": "Daniel Donato's Cosmic NOLA",
    "date": "2027-04-29",
@@ -31,38 +54,16 @@
    "ticket_url": "https://www.ticketmaster.com/moe-new-orleans-louisiana-04-30-2027/event/1B00653C09C4C4EC"
   }
  ],
- "698314fa229cf171": [],
- "5849d51cde1d7fbd": [],
- "310c66d3cc5e10a6": [],
- "9255c86408e423c0": [],
- "ba0784caa6f47204": [],
- "293e81a8d689eb5b": [],
- "17a35db14bc2163d": [],
- "ebeeb38c0f949c75": [],
- "f0b898478d928033": [],
- "7bbd2cd3a341d851": [],
- "150cbd0b6cb7ee2c": [],
- "21a7d934541b84df": [],
- "fdd6cc397c09ee85": [],
- "56fd13eb41ad187d": [],
- "70bd14c07c069869": [],
- "3ac9eddb7e44880c": [],
- "ed44bfd44dce308c": [
-  {
-   "artist": "LF & Friends Perform Waiting for Columbus: The Last Farewell Tour",
-   "venue": "Orpheum Theater",
-   "date": "2027-04-30",
-   "start": null,
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": null
-  }
- ],
- "9d7021abf680663d": [],
- "2ae87270ef0d2f7f": [],
- "36367fa17d2083c3": [],
- "b0cedd31ad550c2b": [],
- "727a4e42dd8e820c": []
+ "b735658a9b0d3a08": [],
+ "7383e317b1b19b00": [],
+ "ef1830aa8195ba64": [],
+ "87720431c4f7584d": [],
+ "cde501a3f0f0714a": [],
+ "c3873ca7c9af2356": [],
+ "560bb2cdfe27b331": [],
+ "39d8ec2425e9811e": [],
+ "958bffecd651fafc": [],
+ "a7676ca0991d5cc9": [],
+ "c9e4c4d851fdf378": [],
+ "efbff4c22ff0db76": []
 }
