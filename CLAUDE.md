@@ -6,7 +6,7 @@ Read this first. It's the project's memory between chat sessions. The owner (Ste
 
 A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weekend 1, the Daze Between, Weekend 2), similar in purpose to jazzfestgrids.com, but filled in automatically instead of by hand. Every show links to tickets, the venue's calendar and merch.
 
-- Live: https://latenightgrids.com/ (GitHub Pages custom domain, set Dec 22, 2026; also https://tourdesteve.github.io/late-night-grids/). Domain registered at GoDaddy for 3 years (to Dec 2029).
+- Live: https://latenightgrids.com/ (Cloudflare Pages since Dec 30, 2026; project `late-night-grids`, test address https://late-night-grids.pages.dev/). www and the old https://tourdesteve.github.io/late-night-grids/ redirect there. Domain registered at GoDaddy for 3 years (to Dec 2029).
 - Festival dates are in `collector/config.json` (2027: Apr 22–25, Daze Apr 26–28, Apr 29–May 2)
 
 ## Layout
@@ -32,7 +32,7 @@ A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weeke
 - `collector/out/`: run outputs committed by CI: `shows.json`, `review.csv`, `health.json`, `watch.json`, `ai_cache.json`, `watch_state.json`, `show_ids.json` (permanent show ids: never delete or edit, people's saved shows depend on it)
 - `collector/summary.py`: writes the run-page summary
 - `collector/tests/`: offline fixtures. `python3 collector/tests/make_fixtures.py`, then `TICKETMASTER_API_KEY=t BANDSINTOWN_APP_ID=t ANTHROPIC_API_KEY=t python3 collector/collect.py --config-dir collector/tests/cfg run --fixtures collector/tests/fixtures --out collector/tests/out` (delete `tests/out` afterwards). Run `python3 collector/tests/test_saved_shows.py` after any change to ids, merging or ticket status, `python3 collector/tests/test_tickets.py` after any change to ticket links, prices or on-sale times, and `python3 collector/tests/test_livenation.py` after any change to the Live Nation or Saenger readers.
-- `.github/workflows/collect.yml`: every 4 hours, plus a manual run. Installs Playwright, collects, commits `collector/out`, deploys `index.html` + `shows.json` to Pages.
+- `.github/workflows/collect.yml`: every 4 hours, plus a manual run. Installs Playwright, collects, commits `collector/out`, deploys `index.html` + `shows.json` to GitHub Pages (now only a fallback, and what keeps old github.io links redirecting: don't remove it). Cloudflare builds the live site itself on every push to `main`, with this command set in its dashboard: `mkdir -p _site && cp -r index.html sw.js manifest.webmanifest og.png icons collector/out/shows.json _site/` (output `_site`). A new top-level file must be added both there and in the workflow.
 
 ## How the collector decides
 
@@ -72,17 +72,18 @@ A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weeke
 
 - Don't disguise the collector (user agent, residential proxies) to get past sites that block it. Use official feeds, ask the venue, or add shows by hand. Republic and Toulouse Theatre block it at times.
 - No copying of other sites' or posters' artwork or branding.
-- Keep hosting free (GitHub Pages). Don't move the app to Squarespace or GoDaddy hosting, which would break the auto-updates.
+- Keep hosting free (Cloudflare Pages, owner's choice Dec 30). Don't move the app to Squarespace or GoDaddy hosting, which would break the auto-updates.
 
 ## Open items (Dec 22, 2026)
 
-1. DONE Dec 22: GoDaddy DNS (A @ → 185.199.108.153 / .109.153 / .110.153 / .111.153, CNAME www → tourdesteve.github.io) and custom domain saved in Pages settings. DNS check passed and Enforce HTTPS is on. The owner's Chrome (Claude in Chrome extension) is signed in to GoDaddy and GitHub, which is how these settings were changed.
+1. DONE Dec 30: DNS is at Cloudflare (nameservers jay/marissa.ns.cloudflare.com, changed at GoDaddy). To go back to GitHub Pages: in Cloudflare DNS, point @ and www at tourdesteve.github.io (DNS only) and turn off the www redirect rule; the domain is still set in GitHub's Pages settings.
 2. Ticketmaster key, then the venue IDs (above).
-3. From Feb 21, 2027: transfer the domain to Squarespace (a chat reminder is scheduled). Squarespace refused to register this name before, so the transfer may fail too.
-4. Ideas in reserve: move tourdesteve.com off Squarespace onto free GitHub hosting, an in-app review screen, My Schedule, alerts, an official-lineup tie-in, affiliate links.
+3. After Feb 20, 2027: transfer the domain registration from GoDaddy to Cloudflare (a reminder is set).
+4. Ideas in reserve: an in-app review screen, My Schedule, alerts, an official-lineup tie-in, affiliate links.
 
 ## Log
 
+- 2026-12-30: The live site moved from GitHub Pages to Cloudflare Pages (owner's choice, to keep all sites in one place). Same address, so saved shows carried over. The collector still runs on GitHub.
 - 2026-12-30: The hand-added shows now update themselves: eight venues are read from Live Nation or ATG pages (owner's ask). 28 of the 32 hand rows removed, plus Joe Russo's Almost Dead; 4 stay by hand.
 - 2026-12-30: Added 32 shows by hand from TicketWeb, Live Nation and ATG public pages, because there is no Ticketmaster key yet and Claude's Ticketmaster connector would not connect. moe. at Chickie Wah Wah (May 1) is sold only as a two-day pass with their Civic show. Snug Harbor had posted only through Jan 31. d.b.a. shows seen on nola.show were not added (not confirmed at the source).
 - 2026-12-24: Dark mode is now Gaslight (shutter green, lamplight, iron lace band), picked from four New Orleans options. Light mode unchanged.

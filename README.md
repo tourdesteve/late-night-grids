@@ -28,4 +28,4 @@ To confirm, fix, add or hide a show, edit `collector/overrides.csv` right on Git
 
 ## Costs
 
-GitHub Actions and Pages are free for public repositories. The AI reader sends each calendar page to Claude only when the page has changed since the last run.
+GitHub Actions is free for public repositories, and the live site runs on Cloudflare Pages' free plan. The AI reader sends each calendar page to Claude only when the page has changed since the last run.
