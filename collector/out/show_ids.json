@@ -1,4 +1,36 @@
 {
+ "s-00ccc30320": {
+  "artist": "Let The Horns Blow",
+  "gone": "",
+  "keys": [
+   "dz-mon|chick||letthehornsblow"
+  ],
+  "night": "2027-04-26",
+  "s": 1350,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "chick",
+  "venue_hint": ""
+ },
+ "s-0668bc450c": {
+  "artist": "Galactic",
+  "gone": "",
+  "keys": [
+   "w1-sat|tips||galactic"
+  ],
+  "night": "2027-04-24",
+  "s": 1260,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "tips",
+  "venue_hint": ""
+ },
  "s-06cc22154d": {
   "artist": "The Motet",
   "gone": "unlisted",
@@ -15,6 +47,230 @@
   "venue": "wolf",
   "venue_hint": ""
  },
+ "s-0f10176f3c": {
+  "artist": "Andrew Duhon",
+  "gone": "",
+  "keys": [
+   "dz-wed|chick||andrewduhon"
+  ],
+  "night": "2027-04-28",
+  "s": 1200,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "chick",
+  "venue_hint": ""
+ },
+ "s-106a4d46cc": {
+  "artist": "Beck",
+  "gone": "",
+  "keys": [
+   "w2-thu|saen||beck"
+  ],
+  "night": "2027-04-29",
+  "s": 1170,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "saen",
+  "venue_hint": ""
+ },
+ "s-141ddd43b7": {
+  "artist": "The Dip",
+  "gone": "",
+  "keys": [
+   "w1-fri|tips||thedip"
+  ],
+  "night": "2027-04-23",
+  "s": 1260,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "tips",
+  "venue_hint": ""
+ },
+ "s-191fd6c200": {
+  "artist": "River Eckert",
+  "gone": "",
+  "keys": [
+   "w2-thu|chick||rivereckert"
+  ],
+  "night": "2027-04-29",
+  "s": 1200,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "chick",
+  "venue_hint": ""
+ },
+ "s-1a3aa4b7d8": {
+  "artist": "Jammy Buffet",
+  "gone": "",
+  "keys": [
+   "w1-sun|chick||jammybuffet"
+  ],
+  "night": "2027-04-25",
+  "s": 1500,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "chick",
+  "venue_hint": ""
+ },
+ "s-1ca0270db4": {
+  "artist": "Dan Penn & Spooner Oldham",
+  "gone": "",
+  "keys": [
+   "w1-thu|chick||danpennspooneroldham"
+  ],
+  "night": "2027-04-22",
+  "s": 1170,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "chick",
+  "venue_hint": ""
+ },
+ "s-1f6c577654": {
+  "artist": "Galactic",
+  "gone": "",
+  "keys": [
+   "w2-fri|tips||galactic"
+  ],
+  "night": "2027-04-30",
+  "s": 1260,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "tips",
+  "venue_hint": ""
+ },
+ "s-2a91b4e5f7": {
+  "artist": "Hot 8 Brass Band",
+  "gone": "",
+  "keys": [
+   "w1-sun|wolf||hot8brassband"
+  ],
+  "night": "2027-04-25",
+  "s": 1350,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "wolf",
+  "venue_hint": ""
+ },
+ "s-2de3950c7d": {
+  "artist": "Neal Francis",
+  "gone": "",
+  "keys": [
+   "w2-sat|tips||nealfrancis"
+  ],
+  "night": "2027-05-01",
+  "s": 1260,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "tips",
+  "venue_hint": ""
+ },
+ "s-34a2c3d15c": {
+  "artist": "St. Paul & The Broken Bones",
+  "gone": "",
+  "keys": [
+   "w1-thu|tips||stpaulthebrokenbones"
+  ],
+  "night": "2027-04-22",
+  "s": 1260,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "tips",
+  "venue_hint": ""
+ },
+ "s-38aae5795d": {
+  "artist": "Jon Cleary & the Absolute Monster Gentlemen: Second Show",
+  "gone": "",
+  "keys": [
+   "w1-sat|chick||jonclearytheabsolutemonstergentlemensecondshow"
+  ],
+  "night": "2027-04-24",
+  "s": 1350,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "chick",
+  "venue_hint": ""
+ },
+ "s-40acd4bb0b": {
+  "artist": "Jammy Buffet",
+  "gone": "",
+  "keys": [
+   "w1-sat|chick||jammybuffet"
+  ],
+  "night": "2027-04-24",
+  "s": 1500,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "chick",
+  "venue_hint": ""
+ },
+ "s-41f2a216cd": {
+  "artist": "Anders Osborne, John Fohl & Johnny Sansone",
+  "gone": "",
+  "keys": [
+   "dz-tue|chick||andersosbornejohnfohljohnnysansone"
+  ],
+  "night": "2027-04-27",
+  "s": 1200,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "chick",
+  "venue_hint": ""
+ },
+ "s-4cb758efac": {
+  "artist": "moe.",
+  "gone": "",
+  "keys": [
+   "w2-sat|chick||moe"
+  ],
+  "night": "2027-05-01",
+  "s": 1395,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "chick",
+  "venue_hint": ""
+ },
  "s-4e1574b0b7": {
   "artist": "Voodoo Dead",
   "gone": "",
@@ -23,12 +279,28 @@
   ],
   "night": "2027-04-24",
   "s": 1320,
-  "seen": "2026-12-30T10:22-06:00",
+  "seen": "2026-12-30T13:08-06:00",
   "sources": [
    "venue"
   ],
   "tba": false,
   "venue": "repub",
+  "venue_hint": ""
+ },
+ "s-4fad5b36ec": {
+  "artist": "Prince Tribute Night with Helen Gillet & Nikki Glaspie",
+  "gone": "",
+  "keys": [
+   "w1-sun|chick||princetributenightwithhelengilletnikkiglaspie"
+  ],
+  "night": "2027-04-25",
+  "s": 1200,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "chick",
   "venue_hint": ""
  },
  "s-53a722ee09": {
@@ -47,6 +319,22 @@
   "venue": "dew",
   "venue_hint": ""
  },
+ "s-54137419d5": {
+  "artist": "George Porter Jr & Runnin' Pardners",
+  "gone": "",
+  "keys": [
+   "w2-fri|chick||georgeporterjrrunninpardners"
+  ],
+  "night": "2027-04-30",
+  "s": 1350,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "chick",
+  "venue_hint": ""
+ },
  "s-55d57e2d0b": {
   "artist": "Shamarr allen",
   "gone": "unlisted",
@@ -63,6 +351,38 @@
   "venue": "dew",
   "venue_hint": ""
  },
+ "s-5d5a066bc9": {
+  "artist": "Lost Bayou Ramblers",
+  "gone": "",
+  "keys": [
+   "w2-fri|chick||lostbayouramblers"
+  ],
+  "night": "2027-04-30",
+  "s": 1200,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "chick",
+  "venue_hint": ""
+ },
+ "s-638717bdb7": {
+  "artist": "Pollo Asado: A New Orleans Ween Tribute",
+  "gone": "",
+  "keys": [
+   "w1-thu|chick||polloasadoaneworleansweentribute"
+  ],
+  "night": "2027-04-22",
+  "s": 1500,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "chick",
+  "venue_hint": ""
+ },
  "s-7e277d75f3": {
   "artist": "Cyril Neville Plays The Dead",
   "gone": "",
@@ -71,12 +391,28 @@
   ],
   "night": "2027-04-22",
   "s": 1200,
-  "seen": "2026-12-30T10:22-06:00",
+  "seen": "2026-12-30T13:08-06:00",
   "sources": [
    "venue"
   ],
   "tba": false,
   "venue": "jbm",
+  "venue_hint": ""
+ },
+ "s-7f0ab4e364": {
+  "artist": "Louisiana Calling ft. Sonny Landreth & The Iguanas",
+  "gone": "",
+  "keys": [
+   "w2-sun|chick||louisianacallingftsonnylandreththeiguanas"
+  ],
+  "night": "2027-05-02",
+  "s": 1200,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "chick",
   "venue_hint": ""
  },
  "s-8883ab8a30": {
@@ -87,7 +423,7 @@
   ],
   "night": "2027-04-29",
   "s": 1260,
-  "seen": "2026-12-30T10:22-06:00",
+  "seen": "2026-12-30T13:08-06:00",
   "sources": [
    "venue"
   ],
@@ -96,19 +432,51 @@
   "venue_hint": ""
  },
  "s-89cab72833": {
-  "artist": "Daniel Donato’s Cosmic NOLA",
-  "gone": "unchecked",
+  "artist": "Daniel Donato's Cosmic NOLA",
+  "gone": "",
   "keys": [
    "w2-thu|civic||danieldonatoscosmicnola"
   ],
   "night": "2027-04-29",
   "s": 1320,
-  "seen": "2026-12-30T01:03-06:00",
+  "seen": "2026-12-30T13:08-06:00",
   "sources": [
    "venue"
   ],
   "tba": false,
   "venue": "civic",
+  "venue_hint": ""
+ },
+ "s-8dea594b60": {
+  "artist": "Hot 8 Brass Band",
+  "gone": "",
+  "keys": [
+   "w2-sun|wolf||hot8brassband"
+  ],
+  "night": "2027-05-02",
+  "s": 1350,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "wolf",
+  "venue_hint": ""
+ },
+ "s-9a5e0a9078": {
+  "artist": "FiyaPowa!",
+  "gone": "",
+  "keys": [
+   "w2-sat|tips||fiyapowa"
+  ],
+  "night": "2027-05-01",
+  "s": 1560,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "tips",
   "venue_hint": ""
  },
  "s-a1a67eb407": {
@@ -119,7 +487,7 @@
   ],
   "night": "2027-05-01",
   "s": 1200,
-  "seen": "2026-12-30T10:22-06:00",
+  "seen": "2026-12-30T13:08-06:00",
   "sources": [
    "manual"
   ],
@@ -143,6 +511,22 @@
   "venue": "dew",
   "venue_hint": ""
  },
+ "s-a65995b034": {
+  "artist": "North Mississippi Allstars",
+  "gone": "",
+  "keys": [
+   "w1-thu|chick||northmississippiallstars"
+  ],
+  "night": "2027-04-22",
+  "s": 1320,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "chick",
+  "venue_hint": ""
+ },
  "s-aadd4c8f05": {
   "artist": "Dead Feat",
   "gone": "",
@@ -151,7 +535,7 @@
   ],
   "night": "2027-04-29",
   "s": 1320,
-  "seen": "2026-12-30T10:22-06:00",
+  "seen": "2026-12-30T13:08-06:00",
   "sources": [
    "venue"
   ],
@@ -167,7 +551,7 @@
   ],
   "night": "2027-04-27",
   "s": 1200,
-  "seen": "2026-12-30T10:22-06:00",
+  "seen": "2026-12-30T13:08-06:00",
   "sources": [
    "venue"
   ],
@@ -175,20 +559,116 @@
   "venue": "jbm",
   "venue_hint": ""
  },
+ "s-b8a07fc080": {
+  "artist": "Steel Pulse",
+  "gone": "",
+  "keys": [
+   "w1-sat|hob||steelpulse"
+  ],
+  "night": "2027-04-24",
+  "s": 1200,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "hob",
+  "venue_hint": ""
+ },
+ "s-bad278ed19": {
+  "artist": "Jon Cleary & the Absolute Monster Gentlemen",
+  "gone": "",
+  "keys": [
+   "w1-sat|chick||jonclearytheabsolutemonstergentlemen"
+  ],
+  "night": "2027-04-24",
+  "s": 1200,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "chick",
+  "venue_hint": ""
+ },
+ "s-c255aa781b": {
+  "artist": "Dragon Smoke",
+  "gone": "",
+  "keys": [
+   "dz-tue|tips||dragonsmoke"
+  ],
+  "night": "2027-04-27",
+  "s": 1260,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "tips",
+  "venue_hint": ""
+ },
+ "s-d81544d079": {
+  "artist": "The Walrus",
+  "gone": "",
+  "keys": [
+   "dz-mon|chick||thewalrus"
+  ],
+  "night": "2027-04-26",
+  "s": 1200,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "chick",
+  "venue_hint": ""
+ },
+ "s-e017bfe240": {
+  "artist": "Durand Jones",
+  "gone": "",
+  "keys": [
+   "w1-fri|chick||durandjones"
+  ],
+  "night": "2027-04-23",
+  "s": 1200,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "chick",
+  "venue_hint": ""
+ },
  "s-e7fce195c3": {
   "artist": "moe.",
-  "gone": "unchecked",
+  "gone": "",
   "keys": [
    "w2-fri|civic||moe"
   ],
   "night": "2027-04-30",
   "s": 1260,
-  "seen": "2026-12-30T01:03-06:00",
+  "seen": "2026-12-30T13:08-06:00",
   "sources": [
    "venue"
   ],
   "tba": false,
   "venue": "civic",
+  "venue_hint": ""
+ },
+ "s-ea6cb50745": {
+  "artist": "Papa Mali's Birthday Bash",
+  "gone": "",
+  "keys": [
+   "w2-sun|chick||papamalisbirthdaybash"
+  ],
+  "night": "2027-05-02",
+  "s": 1380,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "chick",
   "venue_hint": ""
  },
  "s-eb68dd39ab": {
@@ -199,7 +679,7 @@
   ],
   "night": "2027-04-30",
   "s": 1260,
-  "seen": "2026-12-30T10:22-06:00",
+  "seen": "2026-12-30T13:08-06:00",
   "sources": [
    "artist",
    "venue"
@@ -224,6 +704,38 @@
   "venue": "dew",
   "venue_hint": ""
  },
+ "s-f2e8811cea": {
+  "artist": "Zachary Richard",
+  "gone": "",
+  "keys": [
+   "w2-sat|chick||zacharyrichard"
+  ],
+  "night": "2027-05-01",
+  "s": 1200,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "chick",
+  "venue_hint": ""
+ },
+ "s-f4ac17f997": {
+  "artist": "Neal Francis Late Show",
+  "gone": "",
+  "keys": [
+   "w2-fri|tips||nealfrancislateshow"
+  ],
+  "night": "2027-04-30",
+  "s": 1560,
+  "seen": "2026-12-30T13:08-06:00",
+  "sources": [
+   "manual"
+  ],
+  "tba": false,
+  "venue": "tips",
+  "venue_hint": ""
+ },
  "s-f5ccc489f4": {
   "artist": "Medeski, Martin & Wood",
   "gone": "",
@@ -232,7 +744,7 @@
   ],
   "night": "2027-04-23",
   "s": 1260,
-  "seen": "2026-12-30T10:22-06:00",
+  "seen": "2026-12-30T13:08-06:00",
   "sources": [
    "venue"
   ],
@@ -248,7 +760,7 @@
   ],
   "night": "2027-04-23",
   "s": 1260,
-  "seen": "2026-12-30T10:22-06:00",
+  "seen": "2026-12-30T13:08-06:00",
   "sources": [
    "venue"
   ],
