@@ -1,5 +1,5 @@
 {
- "_help": "One entry per venue. 'sources' lists where the collector looks, in order. Types: jsonld (any page with schema.org Event data; 'follow' also opens each link containing that text, such as ticket pages), squarespace (Squarespace events page), ticketmaster (needs venue_id: run `python collect.py find-venue \"Civic\"`), ai (Claude reads the page text; needs ANTHROPIC_API_KEY). 'fallback': 'ai' means: if the structured read finds nothing, let Claude read the page. 'aliases' are other spellings ticketing and artist sites use, so their listings land on the right row. Tipitina's, Chickie Wah Wah, Howlin' Wolf and Snug Harbor sell through TicketWeb (owned by Ticketmaster), so they're read from Ticketmaster's official feed; their own sites block automated visitors. 'render': true opens the page in a headless browser first, for calendars that load with scripts.",
+ "_help": "One entry per venue. 'sources' lists where the collector looks, in order. Types: jsonld (any page with schema.org Event data; 'follow' also opens each link containing that text, such as ticket pages), squarespace (Squarespace events page), ticketmaster (needs venue_id: run `python collect.py find-venue \"Civic\"`), ai (Claude reads the page text; needs ANTHROPIC_API_KEY). 'fallback': 'ai' means: if the structured read finds nothing, let Claude read the page. 'aliases' are other spellings ticketing and artist sites use, so their listings land on the right row. livenation (a venue's public Live Nation page, which also lists TicketWeb and Ticketmaster shows; the code in its address is the venue's Ticketmaster id). 'optional': true skips a ticketmaster source quietly until the key exists. 'skip' leaves out followed links containing that text. TicketWeb, tipitinas.com and chickiewahwah.com turn automated visitors away, so those venues are read from Live Nation. 'render': true opens the page in a headless browser first, for calendars that load with scripts.",
  "venues": [
   {
    "id": "tips",
@@ -12,10 +12,8 @@
    "site": "https://tipitinas.com/calendar/",
    "merch": "",
    "sources": [
-    {
-     "type": "ticketmaster",
-     "venue_id": "SET_ME"
-    }
+    {"type": "livenation", "url": "https://www.livenation.com/venue/KovZpZA1n61A/tipitinas-events"},
+    {"type": "ticketmaster", "venue_id": "KovZpZA1n61A", "optional": true}
    ]
   },
   {
@@ -48,10 +46,8 @@
    "site": "https://chickiewahwah.com/",
    "merch": "",
    "sources": [
-    {
-     "type": "ticketmaster",
-     "venue_id": "SET_ME"
-    }
+    {"type": "livenation", "url": "https://www.livenation.com/venue/KovZ917AYuy/chickie-wah-wah-events"},
+    {"type": "ticketmaster", "venue_id": "KovZ917AYuy", "optional": true}
    ]
   },
   {
@@ -67,10 +63,8 @@
    "site": "https://www.thehowlinwolf.com/",
    "merch": "",
    "sources": [
-    {
-     "type": "ticketmaster",
-     "venue_id": "SET_ME"
-    }
+    {"type": "livenation", "url": "https://www.livenation.com/venue/KovZpZA1nttA/the-howlin-wolf-events"},
+    {"type": "ticketmaster", "venue_id": "KovZpZA1nttA", "optional": true}
    ]
   },
   {
@@ -103,10 +97,8 @@
    "site": "https://neworleans.houseofblues.com/",
    "merch": "",
    "sources": [
-    {
-     "type": "ticketmaster",
-     "venue_id": "SET_ME"
-    }
+    {"type": "livenation", "url": "https://www.livenation.com/venue/KovZpZAE6vtA/house-of-blues-new-orleans-events"},
+    {"type": "ticketmaster", "venue_id": "KovZpZAE6vtA", "optional": true}
    ]
   },
   {
@@ -120,15 +112,8 @@
    "site": "https://thejoytheater.com/events",
    "merch": "",
    "sources": [
-    {
-     "type": "ticketmaster",
-     "venue_id": "SET_ME"
-    },
-    {
-     "type": "jsonld",
-     "url": "https://thejoytheater.com/events",
-     "fallback": "ai"
-    }
+    {"type": "livenation", "url": "https://www.livenation.com/venue/KovZpa3tGe/the-joy-theater-events"},
+    {"type": "ticketmaster", "venue_id": "KovZpa3tGe", "optional": true}
    ]
   },
   {
@@ -142,10 +127,8 @@
    "site": "https://www.saengernola.com/",
    "merch": "",
    "sources": [
-    {
-     "type": "ticketmaster",
-     "venue_id": "KovZpZAJ7e1A"
-    }
+    {"type": "jsonld", "url": "https://us.atgtickets.com/venues/saenger-theatre/whats-on/", "follow": "/saenger-theatre/", "skip": "/calendar/"},
+    {"type": "ticketmaster", "venue_id": "KovZpZAJ7e1A", "optional": true}
    ]
   },
   {
@@ -256,10 +239,8 @@
    "site": "https://snugjazz.com/calendar/",
    "merch": "",
    "sources": [
-    {
-     "type": "ticketmaster",
-     "venue_id": "SET_ME"
-    }
+    {"type": "livenation", "url": "https://www.livenation.com/venue/rZ7HnEZ174zuz/snug-harbor-jazz-bistro-events"},
+    {"type": "ticketmaster", "venue_id": "rZ7HnEZ174zuz", "optional": true}
    ]
   },
   {
@@ -334,8 +315,10 @@
    "aliases": ["Fillmore New Orleans", "The Fillmore New Orleans", "Fillmore NOLA"],
    "site": "https://www.thefillmorenola.com/",
    "merch": "",
-   "sources": [{"type": "ticketmaster", "venue_id": "KovZ917ALJx"},
-    {"type": "jsonld", "url": "https://www.thefillmorenola.com/", "fallback": "ai", "render": true}]
+   "sources": [
+    {"type": "livenation", "url": "https://www.livenation.com/venue/KovZ917ALJx/the-fillmore-new-orleans-events"},
+    {"type": "ticketmaster", "venue_id": "KovZ917ALJx", "optional": true}
+   ]
   },
   {
    "id": "broad",
