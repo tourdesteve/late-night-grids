@@ -6,16 +6,14 @@ def get(u):
         with urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":UA,"Accept":"text/html,application/json"}),timeout=20) as r: return r.status,re.sub(r"\s+"," ",r.read().decode("utf-8","replace"))
     except urllib.error.HTTPError as e: return e.code,""
     except Exception as e: return 0,repr(e)
-s,b=get("https://tipitinas.com/calendar/"); print("TIPS",s)
-i=b.find("event/14454514/galactic"); print("BLOCK",b[i-300:i+6500])
-for k in ("tw_soldout","radiators-20"): print("NAV",k,b.count(k))
-for m in list(re.finditer(r"(?i)pagination|page-numbers|>\s*next|tw-page",b))[:6]: print("PG",b[max(0,m.start()-300):m.end()+300])
-print("LINKS",len(re.findall(r"ticketweb\.com/event/[\w-]+/\d+",b)),len(set(re.findall(r"ticketweb\.com/event/[\w-]+/\d+",b))))
-print("CLS",sorted(set(re.findall(r'tw-buy-tix-btn (\w+)"[^>]*>\s*([^<]*?)\s*<',b))))
-s,b=get("https://chickiewahwah.com/calendar/"); print("CHICK",s); i=b.find("Louisiana Calling"); print("BLOCK",b[i-700:i+2600])
-print("CLS",sorted(set(re.findall(r'button-primary (tw_\w+)">(.{0,80}?)</a>',b)))); print("PG",[b[m.start()-100:m.end()+150] for m in list(re.finditer(r"(?i)page-numbers|pagination",b))[:3]])
-print("TWURL",len(set(re.findall(r"ticketweb\.com/event/[\w-]+/\d+",b))),len(set(re.findall(r"tm-event/[^\"/]+",b))))
-s,b=get("https://us.atgtickets.com/venues/saenger-theatre/whats-on/"); print("ATG",s,sorted(set(re.findall(r'href="([^"]*events/[^"]*)"',b)))[:60])
-for n in("KovZpZA1nttA/the-howlin-wolf-events","rZ7HnEZ174zuz/snug-harbor-jazz-bistro-events","KovZ917AYuy/chickie-wah-wah-events"):
-    s,b=get("https://www.livenation.com/venue/"+n); ld=re.findall(r'ld\+json"[^>]*>(.*?)</script>',b); print("LN",n,s,len(ld),[x[:1500] for x in ld if "Hot 8" in x][:1]); st=re.findall(r'\\"status_code\\":\\"(\w+)',b); print({x:st.count(x) for x in set(st)}); print(re.findall(r'\\"url\\":\\"(https://www\.ticket[^\\]+)',b)[:3]); 
-    ds=re.findall(r'"startDate":"([^"]+)',b); print(ds[:1],ds[-1:])
+L="https://www.livenation.com"
+def dates(b): d=re.findall(r'"startDate":"([^"]+)',b); return len(d),d[:1],d[-1:]
+s,b=get(L+"/venue/rZ7HnEZ174zuz/snug-harbor-jazz-bistro-events"); print("SNUG",s,dates(b)); print("PAGER",sorted(set(re.findall(r'href="([^"]*page=[^"]*)"',b)))[:5],[b[m.start()-60:m.end()+80] for m in list(re.finditer(r'(?i)total(_pages|Pages|_count|Count|_results)|load.?more|"offset|has_?next',b))[:8]])
+s,b=get(L+"/venue/rZ7HnEZ174zuz/snug-harbor-jazz-bistro-events?page=2"); print("SNUG2",s,dates(b))
+s,b=get(L+"/venue/KovZ917AYuy/chickie-wah-wah-events"); 
+i=b.find('Louisiana Calling'); 
+for m in re.finditer(r'\{\\"event_data_type\\"',b):
+    x=b[m.start():m.start()+1400]
+    if "2027-04-2" in x or "2027-05-0" in x: print("EV",{k:re.findall(r'\\"%s\\":\\"([^\\]*)'%k,x)[:1] for k in("name","url","start_date_local","start_time_local","status_code","type")})
+for q in ("/search?q=Tipitina%27s","/search?query=Tipitinas","/artist/K8vZ9175Zq0/galactic-events"):
+    s,b=get(L+q); print("Q",q,s,len(b),sorted(set(re.findall(r'(?:venue/|discovery_id\\":\\")[^"\\]*ipitin[^"\\]*',b)))[:5], sorted(set(re.findall(r'/artist/[^"\\]*(?:galactic|dragon-smoke|broken-bones)[^"\\]*',b)))[:5])
