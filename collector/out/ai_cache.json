@@ -1,38 +1,5 @@
 {
- "b32032b93c639ad6": [
-  {
-   "artist": "Daniel Donato's Cosmic NOLA",
-   "date": "2027-04-29",
-   "start": "22:00",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.ticketmaster.com/daniel-donatos-cosmic-nola-new-orleans-louisiana-04-29-2027/event/1B006553BB2AE0A5"
-  },
-  {
-   "artist": "moe.",
-   "date": "2027-04-30",
-   "start": "21:00",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.ticketmaster.com/moe-new-orleans-louisiana-04-30-2027/event/1B00653C09C4C4EC"
-  }
- ],
- "b735658a9b0d3a08": [],
- "7383e317b1b19b00": [],
- "ef1830aa8195ba64": [],
- "cde501a3f0f0714a": [],
- "c3873ca7c9af2356": [],
- "560bb2cdfe27b331": [],
- "39d8ec2425e9811e": [],
- "a7676ca0991d5cc9": [],
- "c9e4c4d851fdf378": [],
- "efbff4c22ff0db76": [],
- "a575e2ff4511263f": [],
- "c54f47085dc1dbc5": [
+ "9bf6a71ba9a91b82": [
   {
    "artist": "Squirrel Nut Zippers",
    "date": "2027-04-23",
@@ -64,6 +31,91 @@
    "ticket_url": "https://www.tixr.com/groups/republic/events/dead-feat-217452"
   }
  ],
- "81df439a5c1ceb12": [],
- "acbbebbf8057f6a5": []
+ "75c493cea9a6c158": [],
+ "d85fe53980ac440b": [
+  {
+   "artist": "Daniel Donato\u2019s Cosmic NOLA",
+   "date": "2027-04-29",
+   "start": "22:00",
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": "https://www.ticketmaster.com/daniel-donatos-cosmic-nola-new-orleans-louisiana-04-29-2027/event/1B006553BB2AE0A5"
+  },
+  {
+   "artist": "moe.",
+   "date": "2027-04-30",
+   "start": "21:00",
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": "https://www.ticketmaster.com/moe-new-orleans-louisiana-04-30-2027/event/1B00653C09C4C4EC"
+  }
+ ],
+ "11a2e62e14e63707": [],
+ "5910bb9df4a3da7c": [],
+ "7d27fa753a03ba2c": [],
+ "6b0c13b0580c926f": [],
+ "16a49d4bad4f4314": [],
+ "ff2f993ae442fddd": [],
+ "ee425758ab4eb5f1": [],
+ "0910d1cceeec9cac": [],
+ "03e7240245bb4c27": [],
+ "9ed3f72ab3fa7fc4": [],
+ "0b7eb802ec9214de": [],
+ "3e0b7e9bf042b4fa": [],
+ "e3cda6074fe2b801": [],
+ "dd3bc8ce9ae488e5": [],
+ "9013b566b576ca17": [],
+ "af722582a46ed5a7": [],
+ "6e75a87632726c58": [],
+ "acb36fa5b7c5b209": [],
+ "bbcab4a70be1790a": [],
+ "7a3546afff72924b": [],
+ "3cd1a44d2b24c27b": [],
+ "1b65231a298780bc": [],
+ "4d0ae37580219a4c": [],
+ "9d1e689ac0edfea5": [],
+ "ded8896112d420f3": [
+  {
+   "artist": "Pimps of Joytime",
+   "venue": null,
+   "date": "2027-05-02",
+   "start": null,
+   "end": null,
+   "price": null,
+   "sold_out": null,
+   "on_sale": null,
+   "ticket_url": null
+  }
+ ],
+ "c8ee4246e8137b10": [],
+ "740b185c1bdc5689": [],
+ "b9a8ed9e688f8a36": [],
+ "b67c9687dbfc75c3": [],
+ "f19e7fe991950bde": [
+  {
+   "artist": "LF & Friends Perform Waiting for Columbus: The Last Farewell Tour",
+   "venue": "Orpheum Theater",
+   "date": "2027-04-30",
+   "start": null,
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": null
+  }
+ ],
+ "6e9516d2c54a0474": [],
+ "e45611560da82a17": [],
+ "df8c7ac2c5fbed63": [],
+ "4458086af4a82a79": [],
+ "6bacbd9d78c5576a": [],
+ "bb5bddf705e77224": [],
+ "0d247d855de76c42": [],
+ "26d0c105ccdcd72b": [],
+ "36c46275f3c245ef": [],
+ "609288fca19cb20b": []
 }

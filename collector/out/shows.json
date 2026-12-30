@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T16:22-06:00",
+ "generated": "2026-12-30T01:03-06:00",
  "sample": false,
  "days": [
   {
@@ -609,7 +609,7 @@
    "was": [],
    "day": "w2-thu",
    "venue": "civic",
-   "artist": "Daniel Donato's Cosmic NOLA",
+   "artist": "Daniel Donato’s Cosmic NOLA",
    "venue_name": "",
    "start": 1320,
    "end": 1470,
@@ -619,7 +619,7 @@
    "status": "",
    "on_sale": "",
    "tickets": "https://www.ticketmaster.com/daniel-donatos-cosmic-nola-new-orleans-louisiana-04-29-2027/event/1B006553BB2AE0A5",
-   "page": "",
+   "page": "https://civicnola.com/tm-event/daniel-donatos-cosmic-nola-2/",
    "sources": [
     "venue"
    ],
@@ -627,8 +627,8 @@
     "read by AI from the venue's page; check the details"
    ],
    "merch": {
-    "merch": "https://danieldonato.store/",
-    "bandcamp": "https://danieldonato.bandcamp.com"
+    "merch": "",
+    "bandcamp": ""
    }
   },
   {
