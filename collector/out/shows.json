@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T13:08-06:00",
+ "generated": "2026-12-30T14:08-06:00",
  "sample": false,
  "days": [
   {
@@ -81,7 +81,7 @@
     29.917328,
     -90.100883
    ],
-   "calendar": "no"
+   "calendar": "ok"
   },
   {
    "id": "maple",
@@ -107,7 +107,7 @@
     29.966827,
     -90.089561
    ],
-   "calendar": "no"
+   "calendar": "ok"
   },
   {
    "id": "wolf",
@@ -120,7 +120,7 @@
     29.942625,
     -90.065987
    ],
-   "calendar": "no"
+   "calendar": "ok"
   },
   {
    "id": "repub",
@@ -146,7 +146,7 @@
     29.953333,
     -90.066216
    ],
-   "calendar": "no"
+   "calendar": "ok"
   },
   {
    "id": "joy",
@@ -172,7 +172,7 @@
     29.956524,
     -90.072464
    ],
-   "calendar": "no"
+   "calendar": "ok"
   },
   {
    "id": "civic",
@@ -315,7 +315,7 @@
     29.949823,
     -90.064361
    ],
-   "calendar": "no"
+   "calendar": "ok"
   },
   {
    "id": "broad",
@@ -480,7 +480,7 @@
    "was": [],
    "day": "w1-thu",
    "venue": "chick",
-   "artist": "Dan Penn & Spooner Oldham",
+   "artist": "Dan Penn, Spooner Oldham",
    "venue_name": "",
    "start": 1170,
    "end": 1320,
@@ -492,7 +492,7 @@
    "tickets": "https://www.ticketweb.com/event/dan-penn-spooner-oldham-chickie-wah-wah-tickets/15111383",
    "page": "",
    "sources": [
-    "manual"
+    "ticketing"
    ],
    "review": [],
    "merch": {
@@ -517,7 +517,7 @@
    "tickets": "https://www.ticketweb.com/event/north-mississippi-allstars-chickie-wah-wah-tickets/15111443",
    "page": "",
    "sources": [
-    "manual"
+    "ticketing"
    ],
    "review": [],
    "merch": {
@@ -530,7 +530,7 @@
    "was": [],
    "day": "w1-thu",
    "venue": "chick",
-   "artist": "Pollo Asado: A New Orleans Ween Tribute",
+   "artist": "Pollo Asado - A New Orleans WEEN Tribute",
    "venue_name": "",
    "start": 1500,
    "end": 1650,
@@ -542,7 +542,7 @@
    "tickets": "https://www.ticketweb.com/event/pollo-asado-a-chickie-wah-wah-tickets/15111453",
    "page": "",
    "sources": [
-    "manual"
+    "ticketing"
    ],
    "review": [],
    "merch": {
@@ -592,7 +592,7 @@
    "tickets": "https://www.ticketweb.com/event/st-paul-the-broken-tipitinas-tickets/14990933",
    "page": "",
    "sources": [
-    "manual"
+    "ticketing"
    ],
    "review": [],
    "merch": {
@@ -617,7 +617,7 @@
    "tickets": "https://www.ticketweb.com/event/durand-jones-with-support-from-chickie-wah-wah-tickets/15111463",
    "page": "",
    "sources": [
-    "manual"
+    "ticketing"
    ],
    "review": [],
    "merch": {
@@ -694,7 +694,7 @@
    "tickets": "https://www.ticketweb.com/event/the-dip-tipitinas-tickets/14990943",
    "page": "",
    "sources": [
-    "manual"
+    "ticketing"
    ],
    "review": [],
    "merch": {
@@ -719,7 +719,7 @@
    "tickets": "https://www.ticketweb.com/event/jon-cleary-the-absolute-chickie-wah-wah-tickets/15111473",
    "page": "",
    "sources": [
-    "manual"
+    "ticketing"
    ],
    "review": [],
    "merch": {
@@ -729,10 +729,12 @@
   },
   {
    "id": "s-38aae5795d",
-   "was": [],
+   "was": [
+    "w1-sat|chick||jonclearytheabsolutemonstergentlemensecondshow"
+   ],
    "day": "w1-sat",
    "venue": "chick",
-   "artist": "Jon Cleary & the Absolute Monster Gentlemen: Second Show",
+   "artist": "Jon Cleary & the Absolute Monster Gentlemen",
    "venue_name": "",
    "start": 1350,
    "end": 1500,
@@ -744,7 +746,7 @@
    "tickets": "https://www.ticketweb.com/event/jon-cleary-the-absolute-chickie-wah-wah-tickets/15111483",
    "page": "",
    "sources": [
-    "manual"
+    "ticketing"
    ],
    "review": [],
    "merch": {
@@ -779,10 +781,12 @@
   },
   {
    "id": "s-b8a07fc080",
-   "was": [],
+   "was": [
+    "w1-sat|hob||steelpulse"
+   ],
    "day": "w1-sat",
    "venue": "hob",
-   "artist": "Steel Pulse",
+   "artist": "Steel Pulse: Reggae Against Racism Tour",
    "venue_name": "",
    "start": 1200,
    "end": 1350,
@@ -794,7 +798,7 @@
    "tickets": "https://www.ticketmaster.com/steel-pulse-reggae-against-racism-tour-new-orleans-louisiana-04-24-2027/event/1B006588AD62C412",
    "page": "",
    "sources": [
-    "manual"
+    "ticketing"
    ],
    "review": [],
    "merch": {
@@ -846,7 +850,7 @@
    "tickets": "https://www.ticketweb.com/event/galactic-tipitinas-tickets/14454504",
    "page": "",
    "sources": [
-    "manual"
+    "ticketing"
    ],
    "review": [],
    "merch": {
@@ -856,10 +860,12 @@
   },
   {
    "id": "s-4fad5b36ec",
-   "was": [],
+   "was": [
+    "w1-sun|chick||princetributenightwithhelengilletnikkiglaspie"
+   ],
    "day": "w1-sun",
    "venue": "chick",
-   "artist": "Prince Tribute Night with Helen Gillet & Nikki Glaspie",
+   "artist": "Prince Tribute Night with Helen Gillet and Nikki Glaspie Duo",
    "venue_name": "",
    "start": 1200,
    "end": 1350,
@@ -871,7 +877,7 @@
    "tickets": "https://www.ticketweb.com/event/prince-tribute-night-with-helen-chickie-wah-wah-tickets/15111553",
    "page": "",
    "sources": [
-    "manual"
+    "ticketing"
    ],
    "review": [],
    "merch": {
@@ -921,7 +927,7 @@
    "tickets": "https://www.ticketweb.com/event/the-grammy-winning-hot-8-howlin-wolf-tickets/15146193",
    "page": "",
    "sources": [
-    "manual"
+    "ticketing"
    ],
    "review": [],
    "merch": {
@@ -946,7 +952,7 @@
    "tickets": "https://www.ticketweb.com/event/the-walrus-chickie-wah-wah-tickets/15111563",
    "page": "",
    "sources": [
-    "manual"
+    "ticketing"
    ],
    "review": [],
    "merch": {
@@ -984,7 +990,7 @@
    "was": [],
    "day": "dz-tue",
    "venue": "chick",
-   "artist": "Anders Osborne, John Fohl & Johnny Sansone",
+   "artist": "Anders Osborne, John Fohl, Johnny Sansone",
    "venue_name": "",
    "start": 1200,
    "end": 1350,
@@ -996,7 +1002,7 @@
    "tickets": "https://www.ticketweb.com/event/anders-osborne-john-fohl-johnny-chickie-wah-wah-tickets/15111583",
    "page": "",
    "sources": [
-    "manual"
+    "ticketing"
    ],
    "review": [],
    "merch": {
@@ -1046,7 +1052,7 @@
    "tickets": "https://www.ticketweb.com/event/dragon-smoke-tipitinas-tickets/14330224",
    "page": "",
    "sources": [
-    "manual"
+    "ticketing"
    ],
    "review": [],
    "merch": {
@@ -1071,7 +1077,7 @@
    "tickets": "https://www.ticketweb.com/event/andrew-duhon-chickie-wah-wah-tickets/15111603",
    "page": "",
    "sources": [
-    "manual"
+    "ticketing"
    ],
    "review": [],
    "merch": {
@@ -1185,10 +1191,12 @@
   },
   {
    "id": "s-106a4d46cc",
-   "was": [],
+   "was": [
+    "w2-thu|saen||beck"
+   ],
    "day": "w2-thu",
    "venue": "saen",
-   "artist": "Beck",
+   "artist": "Beck: Ride Lonesome Tour",
    "venue_name": "",
    "start": 1170,
    "end": 1320,
@@ -1197,10 +1205,10 @@
    "price": "",
    "status": "",
    "on_sale": "",
-   "tickets": "https://us.atgtickets.com/events/beck/saenger-theatre/",
-   "page": "",
+   "tickets": "https://us.atgtickets.com/events/beck/saenger-theatre/tickets/C03FB3D5-3078-4B37-9BED-79A6E82C34E3/",
+   "page": "https://us.atgtickets.com/events/beck/saenger-theatre/",
    "sources": [
-    "manual"
+    "venue"
    ],
    "review": [],
    "merch": {
@@ -1225,7 +1233,7 @@
    "tickets": "https://www.ticketweb.com/event/lost-bayou-ramblers-chickie-wah-wah-tickets/15111623",
    "page": "",
    "sources": [
-    "manual"
+    "ticketing"
    ],
    "review": [],
    "merch": {
@@ -1238,7 +1246,7 @@
    "was": [],
    "day": "w2-fri",
    "venue": "chick",
-   "artist": "George Porter Jr & Runnin' Pardners",
+   "artist": "George Porter Jr & Runnin Pardners",
    "venue_name": "",
    "start": 1350,
    "end": 1500,
@@ -1250,7 +1258,7 @@
    "tickets": "https://www.ticketweb.com/event/george-porter-jr-chickie-wah-wah-tickets/15111633",
    "page": "",
    "sources": [
-    "manual"
+    "ticketing"
    ],
    "review": [],
    "merch": {
@@ -1328,7 +1336,7 @@
    "tickets": "https://www.ticketweb.com/event/galactic-tipitinas-tickets/14454514",
    "page": "",
    "sources": [
-    "manual"
+    "ticketing"
    ],
    "review": [],
    "merch": {
@@ -1353,7 +1361,7 @@
    "tickets": "https://www.ticketweb.com/event/neal-francis-late-show-tipitinas-tickets/14370424",
    "page": "",
    "sources": [
-    "manual"
+    "ticketing"
    ],
    "review": [],
    "merch": {
@@ -1378,7 +1386,7 @@
    "tickets": "https://www.ticketweb.com/event/zachary-richard-chickie-wah-wah-tickets/15111643",
    "page": "",
    "sources": [
-    "manual"
+    "ticketing"
    ],
    "review": [],
    "merch": {
@@ -1403,7 +1411,8 @@
    "tickets": "https://www.ticketweb.com/event/moe-chickie-wah-wah-tickets/14349814",
    "page": "",
    "sources": [
-    "manual"
+    "manual",
+    "ticketing"
    ],
    "review": [],
    "merch": {
@@ -1428,7 +1437,7 @@
    "tickets": "https://www.ticketmaster.com/joe-russos-almost-dead-new-orleans-louisiana-05-01-2027/event/1B006562E2C018E7",
    "page": "",
    "sources": [
-    "manual"
+    "ticketing"
    ],
    "review": [],
    "merch": {
@@ -1453,7 +1462,7 @@
    "tickets": "https://www.ticketweb.com/event/neal-francis-tipitinas-tickets/14370394",
    "page": "",
    "sources": [
-    "manual"
+    "ticketing"
    ],
    "review": [],
    "merch": {
@@ -1478,7 +1487,7 @@
    "tickets": "https://www.ticketweb.com/event/fiyapowa-featuring-members-tipitinas-tickets/14410504",
    "page": "",
    "sources": [
-    "manual"
+    "ticketing"
    ],
    "review": [],
    "merch": {
@@ -1488,10 +1497,12 @@
   },
   {
    "id": "s-7f0ab4e364",
-   "was": [],
+   "was": [
+    "w2-sun|chick||louisianacallingftsonnylandreththeiguanas"
+   ],
    "day": "w2-sun",
    "venue": "chick",
-   "artist": "Louisiana Calling ft. Sonny Landreth & The Iguanas",
+   "artist": "Louisiana Calling Ft Sonny Landreth and The Iguanas",
    "venue_name": "",
    "start": 1200,
    "end": 1350,
@@ -1503,7 +1514,7 @@
    "tickets": "https://www.ticketweb.com/event/louisiana-calling-ft-sonny-landreth-chickie-wah-wah-tickets/15111653",
    "page": "",
    "sources": [
-    "manual"
+    "ticketing"
    ],
    "review": [],
    "merch": {
@@ -1516,7 +1527,7 @@
    "was": [],
    "day": "w2-sun",
    "venue": "chick",
-   "artist": "Papa Mali's Birthday Bash",
+   "artist": "Papa Mali’s Birthday Bash",
    "venue_name": "",
    "start": 1380,
    "end": 1530,
@@ -1528,7 +1539,7 @@
    "tickets": "https://www.ticketweb.com/event/papa-malis-birthday-bash-chickie-wah-wah-tickets/15111663",
    "page": "",
    "sources": [
-    "manual"
+    "ticketing"
    ],
    "review": [],
    "merch": {
@@ -1553,7 +1564,7 @@
    "tickets": "https://www.ticketweb.com/event/the-grammy-winning-hot-8-howlin-wolf-tickets/15146563",
    "page": "",
    "sources": [
-    "manual"
+    "ticketing"
    ],
    "review": [],
    "merch": {

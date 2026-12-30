@@ -7,7 +7,7 @@
   ],
   "night": "2027-04-26",
   "s": 1350,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
    "manual"
   ],
@@ -23,9 +23,9 @@
   ],
   "night": "2027-04-24",
   "s": 1260,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "ticketing"
   ],
   "tba": false,
   "venue": "tips",
@@ -55,25 +55,26 @@
   ],
   "night": "2027-04-28",
   "s": 1200,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "ticketing"
   ],
   "tba": false,
   "venue": "chick",
   "venue_hint": ""
  },
  "s-106a4d46cc": {
-  "artist": "Beck",
+  "artist": "Beck: Ride Lonesome Tour",
   "gone": "",
   "keys": [
-   "w2-thu|saen||beck"
+   "w2-thu|saen||beck",
+   "w2-thu|saen||beckridelonesometour"
   ],
   "night": "2027-04-29",
   "s": 1170,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "venue"
   ],
   "tba": false,
   "venue": "saen",
@@ -87,9 +88,9 @@
   ],
   "night": "2027-04-23",
   "s": 1260,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "ticketing"
   ],
   "tba": false,
   "venue": "tips",
@@ -103,7 +104,7 @@
   ],
   "night": "2027-04-29",
   "s": 1200,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
    "manual"
   ],
@@ -119,7 +120,7 @@
   ],
   "night": "2027-04-25",
   "s": 1500,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
    "manual"
   ],
@@ -128,16 +129,16 @@
   "venue_hint": ""
  },
  "s-1ca0270db4": {
-  "artist": "Dan Penn & Spooner Oldham",
+  "artist": "Dan Penn, Spooner Oldham",
   "gone": "",
   "keys": [
    "w1-thu|chick||danpennspooneroldham"
   ],
   "night": "2027-04-22",
   "s": 1170,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "ticketing"
   ],
   "tba": false,
   "venue": "chick",
@@ -151,9 +152,9 @@
   ],
   "night": "2027-04-30",
   "s": 1260,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "ticketing"
   ],
   "tba": false,
   "venue": "tips",
@@ -167,9 +168,9 @@
   ],
   "night": "2027-04-25",
   "s": 1350,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "ticketing"
   ],
   "tba": false,
   "venue": "wolf",
@@ -183,9 +184,9 @@
   ],
   "night": "2027-05-01",
   "s": 1260,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "ticketing"
   ],
   "tba": false,
   "venue": "tips",
@@ -199,25 +200,26 @@
   ],
   "night": "2027-04-22",
   "s": 1260,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "ticketing"
   ],
   "tba": false,
   "venue": "tips",
   "venue_hint": ""
  },
  "s-38aae5795d": {
-  "artist": "Jon Cleary & the Absolute Monster Gentlemen: Second Show",
+  "artist": "Jon Cleary & the Absolute Monster Gentlemen",
   "gone": "",
   "keys": [
-   "w1-sat|chick||jonclearytheabsolutemonstergentlemensecondshow"
+   "w1-sat|chick||jonclearytheabsolutemonstergentlemensecondshow",
+   "w1-sat|chick||jonclearytheabsolutemonstergentlemen"
   ],
   "night": "2027-04-24",
   "s": 1350,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "ticketing"
   ],
   "tba": false,
   "venue": "chick",
@@ -231,7 +233,7 @@
   ],
   "night": "2027-04-24",
   "s": 1500,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
    "manual"
   ],
@@ -240,16 +242,16 @@
   "venue_hint": ""
  },
  "s-41f2a216cd": {
-  "artist": "Anders Osborne, John Fohl & Johnny Sansone",
+  "artist": "Anders Osborne, John Fohl, Johnny Sansone",
   "gone": "",
   "keys": [
    "dz-tue|chick||andersosbornejohnfohljohnnysansone"
   ],
   "night": "2027-04-27",
   "s": 1200,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "ticketing"
   ],
   "tba": false,
   "venue": "chick",
@@ -263,9 +265,10 @@
   ],
   "night": "2027-05-01",
   "s": 1395,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "manual",
+   "ticketing"
   ],
   "tba": false,
   "venue": "chick",
@@ -279,7 +282,7 @@
   ],
   "night": "2027-04-24",
   "s": 1320,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
    "venue"
   ],
@@ -288,16 +291,17 @@
   "venue_hint": ""
  },
  "s-4fad5b36ec": {
-  "artist": "Prince Tribute Night with Helen Gillet & Nikki Glaspie",
+  "artist": "Prince Tribute Night with Helen Gillet and Nikki Glaspie Duo",
   "gone": "",
   "keys": [
-   "w1-sun|chick||princetributenightwithhelengilletnikkiglaspie"
+   "w1-sun|chick||princetributenightwithhelengilletnikkiglaspie",
+   "w1-sun|chick||princetributenightwithhelengilletandnikkiglaspieduo"
   ],
   "night": "2027-04-25",
   "s": 1200,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "ticketing"
   ],
   "tba": false,
   "venue": "chick",
@@ -320,16 +324,16 @@
   "venue_hint": ""
  },
  "s-54137419d5": {
-  "artist": "George Porter Jr & Runnin' Pardners",
+  "artist": "George Porter Jr & Runnin Pardners",
   "gone": "",
   "keys": [
    "w2-fri|chick||georgeporterjrrunninpardners"
   ],
   "night": "2027-04-30",
   "s": 1350,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "ticketing"
   ],
   "tba": false,
   "venue": "chick",
@@ -359,25 +363,25 @@
   ],
   "night": "2027-04-30",
   "s": 1200,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "ticketing"
   ],
   "tba": false,
   "venue": "chick",
   "venue_hint": ""
  },
  "s-638717bdb7": {
-  "artist": "Pollo Asado: A New Orleans Ween Tribute",
+  "artist": "Pollo Asado - A New Orleans WEEN Tribute",
   "gone": "",
   "keys": [
    "w1-thu|chick||polloasadoaneworleansweentribute"
   ],
   "night": "2027-04-22",
   "s": 1500,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "ticketing"
   ],
   "tba": false,
   "venue": "chick",
@@ -391,7 +395,7 @@
   ],
   "night": "2027-04-22",
   "s": 1200,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
    "venue"
   ],
@@ -400,16 +404,17 @@
   "venue_hint": ""
  },
  "s-7f0ab4e364": {
-  "artist": "Louisiana Calling ft. Sonny Landreth & The Iguanas",
+  "artist": "Louisiana Calling Ft Sonny Landreth and The Iguanas",
   "gone": "",
   "keys": [
-   "w2-sun|chick||louisianacallingftsonnylandreththeiguanas"
+   "w2-sun|chick||louisianacallingftsonnylandreththeiguanas",
+   "w2-sun|chick||louisianacallingftsonnylandrethandtheiguanas"
   ],
   "night": "2027-05-02",
   "s": 1200,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "ticketing"
   ],
   "tba": false,
   "venue": "chick",
@@ -423,7 +428,7 @@
   ],
   "night": "2027-04-29",
   "s": 1260,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
    "venue"
   ],
@@ -439,7 +444,7 @@
   ],
   "night": "2027-04-29",
   "s": 1320,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
    "venue"
   ],
@@ -455,9 +460,9 @@
   ],
   "night": "2027-05-02",
   "s": 1350,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "ticketing"
   ],
   "tba": false,
   "venue": "wolf",
@@ -471,9 +476,9 @@
   ],
   "night": "2027-05-01",
   "s": 1560,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "ticketing"
   ],
   "tba": false,
   "venue": "tips",
@@ -487,9 +492,9 @@
   ],
   "night": "2027-05-01",
   "s": 1200,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "ticketing"
   ],
   "tba": false,
   "venue": "fill",
@@ -519,9 +524,9 @@
   ],
   "night": "2027-04-22",
   "s": 1320,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "ticketing"
   ],
   "tba": false,
   "venue": "chick",
@@ -535,7 +540,7 @@
   ],
   "night": "2027-04-29",
   "s": 1320,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
    "venue"
   ],
@@ -551,7 +556,7 @@
   ],
   "night": "2027-04-27",
   "s": 1200,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
    "venue"
   ],
@@ -560,16 +565,17 @@
   "venue_hint": ""
  },
  "s-b8a07fc080": {
-  "artist": "Steel Pulse",
+  "artist": "Steel Pulse: Reggae Against Racism Tour",
   "gone": "",
   "keys": [
-   "w1-sat|hob||steelpulse"
+   "w1-sat|hob||steelpulse",
+   "w1-sat|hob||steelpulsereggaeagainstracismtour"
   ],
   "night": "2027-04-24",
   "s": 1200,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "ticketing"
   ],
   "tba": false,
   "venue": "hob",
@@ -583,9 +589,9 @@
   ],
   "night": "2027-04-24",
   "s": 1200,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "ticketing"
   ],
   "tba": false,
   "venue": "chick",
@@ -599,9 +605,9 @@
   ],
   "night": "2027-04-27",
   "s": 1260,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "ticketing"
   ],
   "tba": false,
   "venue": "tips",
@@ -615,9 +621,9 @@
   ],
   "night": "2027-04-26",
   "s": 1200,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "ticketing"
   ],
   "tba": false,
   "venue": "chick",
@@ -631,9 +637,9 @@
   ],
   "night": "2027-04-23",
   "s": 1200,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "ticketing"
   ],
   "tba": false,
   "venue": "chick",
@@ -647,7 +653,7 @@
   ],
   "night": "2027-04-30",
   "s": 1260,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
    "venue"
   ],
@@ -656,16 +662,16 @@
   "venue_hint": ""
  },
  "s-ea6cb50745": {
-  "artist": "Papa Mali's Birthday Bash",
+  "artist": "Papa Mali’s Birthday Bash",
   "gone": "",
   "keys": [
    "w2-sun|chick||papamalisbirthdaybash"
   ],
   "night": "2027-05-02",
   "s": 1380,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "ticketing"
   ],
   "tba": false,
   "venue": "chick",
@@ -679,7 +685,7 @@
   ],
   "night": "2027-04-30",
   "s": 1260,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
    "artist",
    "venue"
@@ -712,9 +718,9 @@
   ],
   "night": "2027-05-01",
   "s": 1200,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "ticketing"
   ],
   "tba": false,
   "venue": "chick",
@@ -728,9 +734,9 @@
   ],
   "night": "2027-04-30",
   "s": 1560,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
-   "manual"
+   "ticketing"
   ],
   "tba": false,
   "venue": "tips",
@@ -744,7 +750,7 @@
   ],
   "night": "2027-04-23",
   "s": 1260,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
    "venue"
   ],
@@ -760,7 +766,7 @@
   ],
   "night": "2027-04-23",
   "s": 1260,
-  "seen": "2026-12-30T13:08-06:00",
+  "seen": "2026-12-30T14:08-06:00",
   "sources": [
    "venue"
   ],

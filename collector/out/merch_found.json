@@ -20,6 +20,13 @@
   "bandcamp": "",
   "checked": "2026-12-29T03:07"
  },
+ "beck ride lonesome tour": {
+  "name": "Beck: Ride Lonesome Tour",
+  "site": "",
+  "merch": "",
+  "bandcamp": "",
+  "checked": "2026-12-30T20:08"
+ },
  "moe": {
   "name": "moe.",
   "site": "",
@@ -40,13 +47,6 @@
   "merch": "",
   "bandcamp": "",
   "checked": "2026-12-30T07:03"
- },
- "joe russo s almost dead": {
-  "name": "Joe Russo's Almost Dead",
-  "site": "",
-  "merch": "",
-  "bandcamp": "",
-  "checked": "2026-12-24T16:05"
  },
  "st paul broken bones": {
   "name": "St. Paul & The Broken Bones",
@@ -118,19 +118,12 @@
   "bandcamp": "",
   "checked": "2026-12-30T19:08"
  },
- "jammy buffet": {
-  "name": "Jammy Buffet",
+ "prince tribute night with helen gillet nikki glaspie duo": {
+  "name": "Prince Tribute Night with Helen Gillet and Nikki Glaspie Duo",
   "site": "",
   "merch": "",
   "bandcamp": "",
-  "checked": "2026-12-30T19:08"
- },
- "prince tribute night with helen gillet nikki glaspie": {
-  "name": "Prince Tribute Night with Helen Gillet & Nikki Glaspie",
-  "site": "",
-  "merch": "",
-  "bandcamp": "",
-  "checked": "2026-12-30T19:08"
+  "checked": "2026-12-30T20:08"
  },
  "walrus": {
   "name": "The Walrus",
@@ -139,22 +132,8 @@
   "bandcamp": "",
   "checked": "2026-12-30T19:08"
  },
- "let horns blow": {
-  "name": "Let The Horns Blow",
-  "site": "",
-  "merch": "",
-  "bandcamp": "",
-  "checked": "2026-12-30T19:08"
- },
  "andrew duhon": {
   "name": "Andrew Duhon",
-  "site": "",
-  "merch": "",
-  "bandcamp": "",
-  "checked": "2026-12-30T19:08"
- },
- "river eckert": {
-  "name": "River Eckert",
   "site": "",
   "merch": "",
   "bandcamp": "",
@@ -181,12 +160,12 @@
   "bandcamp": "",
   "checked": "2026-12-30T19:08"
  },
- "papa mali s birthday bash": {
-  "name": "Papa Mali's Birthday Bash",
+ "papa malis birthday bash": {
+  "name": "Papa Mali’s Birthday Bash",
   "site": "",
   "merch": "",
   "bandcamp": "",
-  "checked": "2026-12-30T19:08"
+  "checked": "2026-12-30T20:08"
  },
  "hot 8 brass band": {
   "name": "Hot 8 Brass Band",
@@ -195,15 +174,36 @@
   "bandcamp": "",
   "checked": "2026-12-30T19:08"
  },
- "steel pulse": {
-  "name": "Steel Pulse",
+ "steel pulse reggae against racism tour": {
+  "name": "Steel Pulse: Reggae Against Racism Tour",
+  "site": "",
+  "merch": "",
+  "bandcamp": "",
+  "checked": "2026-12-30T20:08"
+ },
+ "joe russo s almost dead": {
+  "name": "Joe Russo's Almost Dead",
+  "site": "",
+  "merch": "",
+  "bandcamp": "",
+  "checked": "2026-12-24T16:05"
+ },
+ "jammy buffet": {
+  "name": "Jammy Buffet",
   "site": "",
   "merch": "",
   "bandcamp": "",
   "checked": "2026-12-30T19:08"
  },
- "beck": {
-  "name": "Beck",
+ "let horns blow": {
+  "name": "Let The Horns Blow",
+  "site": "",
+  "merch": "",
+  "bandcamp": "",
+  "checked": "2026-12-30T19:08"
+ },
+ "river eckert": {
+  "name": "River Eckert",
   "site": "",
   "merch": "",
   "bandcamp": "",

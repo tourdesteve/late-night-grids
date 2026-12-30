@@ -1,14 +1,12 @@
 [
  {
   "venue": "Tipitina's",
-  "state": "needs setup",
-  "calendar": "no",
-  "listings_read": 0,
+  "state": "ok",
+  "calendar": "ok",
+  "listings_read": 28,
   "festival_shows": 8,
   "errors": [],
-  "setup": [
-   "ticketmaster: add TICKETMASTER_API_KEY"
-  ],
+  "setup": [],
   "kept": 0
  },
  {
@@ -23,26 +21,22 @@
  },
  {
   "venue": "Chickie Wah Wah",
-  "state": "needs setup",
-  "calendar": "no",
-  "listings_read": 0,
+  "state": "ok",
+  "calendar": "ok",
+  "listings_read": 44,
   "festival_shows": 20,
   "errors": [],
-  "setup": [
-   "ticketmaster: add TICKETMASTER_API_KEY"
-  ],
+  "setup": [],
   "kept": 0
  },
  {
   "venue": "Howlin' Wolf",
-  "state": "needs setup",
-  "calendar": "no",
-  "listings_read": 0,
+  "state": "ok",
+  "calendar": "ok",
+  "listings_read": 48,
   "festival_shows": 2,
   "errors": [],
-  "setup": [
-   "ticketmaster: add TICKETMASTER_API_KEY"
-  ],
+  "setup": [],
   "kept": 0
  },
  {
@@ -57,38 +51,32 @@
  },
  {
   "venue": "House of Blues",
-  "state": "needs setup",
-  "calendar": "no",
-  "listings_read": 0,
+  "state": "ok",
+  "calendar": "ok",
+  "listings_read": 25,
   "festival_shows": 1,
   "errors": [],
-  "setup": [
-   "ticketmaster: add TICKETMASTER_API_KEY"
-  ],
+  "setup": [],
   "kept": 0
  },
  {
   "venue": "Joy Theater",
-  "state": "needs setup",
+  "state": "ok",
   "calendar": "ok",
-  "listings_read": 0,
+  "listings_read": 19,
   "festival_shows": 0,
   "errors": [],
-  "setup": [
-   "ticketmaster: add TICKETMASTER_API_KEY"
-  ],
+  "setup": [],
   "kept": 0
  },
  {
   "venue": "Saenger",
-  "state": "needs setup",
-  "calendar": "no",
-  "listings_read": 0,
+  "state": "ok",
+  "calendar": "ok",
+  "listings_read": 50,
   "festival_shows": 1,
   "errors": [],
-  "setup": [
-   "ticketmaster: add TICKETMASTER_API_KEY"
-  ],
+  "setup": [],
   "kept": 0
  },
  {
@@ -147,14 +135,14 @@
  },
  {
   "venue": "Snug Harbor",
-  "state": "needs setup",
+  "state": "partly ok",
   "calendar": "no",
-  "listings_read": 0,
+  "listings_read": 48,
   "festival_shows": 0,
-  "errors": [],
-  "setup": [
-   "ticketmaster: add TICKETMASTER_API_KEY"
+  "errors": [
+   "livenation: the page only lists shows through 2027-01-18"
   ],
+  "setup": [],
   "kept": 0
  },
  {
@@ -199,16 +187,12 @@
  },
  {
   "venue": "The Fillmore",
-  "state": "error",
-  "calendar": "no",
-  "listings_read": 0,
+  "state": "ok",
+  "calendar": "ok",
+  "listings_read": 17,
   "festival_shows": 1,
-  "errors": [
-   "ai: HTTP Error 429"
-  ],
-  "setup": [
-   "ticketmaster: add TICKETMASTER_API_KEY"
-  ],
+  "errors": [],
+  "setup": [],
   "kept": 0
  },
  {
