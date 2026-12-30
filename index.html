@@ -616,7 +616,7 @@ const tixLabel=s=>s.sold?"Resale / waitlist":({soon:onSale(s)?"On sale "+onSale(
 // who sells the ticket, so every button says where it goes
 const SELLERS=[["ticketmaster","Ticketmaster"],["livenation","Live Nation"],["ticketweb","TicketWeb"],["tixr","Tixr"],["etix","Etix"],["axs","AXS"],["eventbrite","Eventbrite"],["dice","DICE"],
   ["seetickets","See Tickets"],["showclix","ShowClix"],["showpass","Showpass"],["prekindle","Prekindle"],["freshtix","Freshtix"],["bigtickets","Big Tickets"],["simpletix","SimpleTix"],
-  ["holdmyticket","HoldMyTicket"],["universe","Universe"],["ticketleap","TicketLeap"],["tickettailor","Ticket Tailor"],["eventim","Eventim"]];
+  ["holdmyticket","HoldMyTicket"],["universe","Universe"],["ticketleap","TicketLeap"],["tickettailor","Ticket Tailor"],["eventim","Eventim"],["atgtickets","ATG Tickets"]];
 const seller=u=>{try{const h=new URL(u).hostname.split(".");return(SELLERS.find(x=>h.at(-2)===x[0])||[])[1]||""}catch(e){return""}};
 // the ticket button: where it goes, what it says, and a short note
 function buy(s){

@@ -11,7 +11,7 @@ Jazz Fest late-night club and theater shows, collected automatically from venue 
 1. **Turn on publishing.** In the repo, open Settings → Pages and set Source to **GitHub Actions**.
 2. **Add your keys.** In Settings → Secrets and variables → Actions → New repository secret, add any you have:
    - `ANTHROPIC_API_KEY`: from console.anthropic.com. This turns on the AI reader for venues without structured calendars.
-   - `TICKETMASTER_API_KEY`: from developer.ticketmaster.com. This is for House of Blues, Joy, Saenger and the Civic, plus Tipitina's, Chickie Wah Wah, Howlin' Wolf and Snug Harbor, which sell through Ticketmaster-owned TicketWeb.
+   - `TICKETMASTER_API_KEY`: from developer.ticketmaster.com. This is for the Civic. It is also a second source for Tipitina's, Chickie Wah Wah, Howlin' Wolf, Snug Harbor, House of Blues, Joy and The Fillmore (read from Live Nation's public pages without it) and the Saenger (read from its own ticket seller).
    - `BANDSINTOWN_APP_ID`: from Bandsintown's artist platform. This adds artists' own tour listings.
 
    The collector runs without these keys. It just skips those sources, and the run page marks them "needs setup".
