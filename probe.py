@@ -1,19 +1,20 @@
-import re,json,time,urllib.request,urllib.error
-from collect import UA
-def get(u):
-    time.sleep(1.1)
-    try:
-        with urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":UA,"Accept":"text/html,application/json"}),timeout=20) as r: return r.status,re.sub(r"\s+"," ",r.read().decode("utf-8","replace"))
-    except urllib.error.HTTPError as e: return e.code,""
-    except Exception as e: return 0,repr(e)
-L="https://www.livenation.com"
-def dates(b): d=re.findall(r'"startDate":"([^"]+)',b); return len(d),d[:1],d[-1:]
-s,b=get(L+"/venue/rZ7HnEZ174zuz/snug-harbor-jazz-bistro-events"); print("SNUG",s,dates(b)); print("PAGER",sorted(set(re.findall(r'href="([^"]*page=[^"]*)"',b)))[:5],[b[m.start()-60:m.end()+80] for m in list(re.finditer(r'(?i)total(_pages|Pages|_count|Count|_results)|load.?more|"offset|has_?next',b))[:8]])
-s,b=get(L+"/venue/rZ7HnEZ174zuz/snug-harbor-jazz-bistro-events?page=2"); print("SNUG2",s,dates(b))
-s,b=get(L+"/venue/KovZ917AYuy/chickie-wah-wah-events"); 
-i=b.find('Louisiana Calling'); 
-for m in re.finditer(r'\{\\"event_data_type\\"',b):
-    x=b[m.start():m.start()+1400]
-    if "2027-04-2" in x or "2027-05-0" in x: print("EV",{k:re.findall(r'\\"%s\\":\\"([^\\]*)'%k,x)[:1] for k in("name","url","start_date_local","start_time_local","status_code","type")})
-for q in ("/search?q=Tipitina%27s","/search?query=Tipitinas","/artist/K8vZ9175Zq0/galactic-events"):
-    s,b=get(L+q); print("Q",q,s,len(b),sorted(set(re.findall(r'(?:venue/|discovery_id\\":\\")[^"\\]*ipitin[^"\\]*',b)))[:5], sorted(set(re.findall(r'/artist/[^"\\]*(?:galactic|dragon-smoke|broken-bones)[^"\\]*',b)))[:5])
+import sys,json,re,collections
+sys.path.insert(0,"collector")
+import collect as c
+from datetime import datetime
+cfg=c.load("config.json"); V=c.load("venues.json")["venues"]
+W=[v for v in V if v["id"] in("tips","chick","wolf","hob","joy","fill","snug","civic","saen")]
+fx=c.Fetcher(); h={}
+raw=c.collect(cfg,W,[],fx,h)
+print("HEALTH",json.dumps(h))
+print("STATUS",collections.Counter((r["venue"],r["status"],r.get("off","")) for r in raw))
+for r in raw:
+    if r["status"] or r.get("off"): print("ODD",r["venue"],r["artist"],r["start"],r["status"],r["on_sale"],r["off"])
+for u,b in fx.cache.items():
+    if "livenation" in u:
+        d="".join(json.loads(x) for x in c.NEXT_DATA.findall(b)); print("CODES",u[-40:],collections.Counter(re.findall(r'"status_code":"(\w+)',d)),re.findall(r'"totalPages":\d+',d)[:1])
+        ld=re.findall(r'"name":"([^"]*(?:Jammy|Horns|River Eckert|Radiators|Sylvan)[^"]*)"',b+d); print("  names",sorted(set(ld))[:8])
+json.dump([{**r,"start":r["start"].isoformat() if r["start"] else None,"end":r["end"].isoformat() if r.get("end") else None} for r in raw],open("/tmp/raw.json","w"))
+shows,review,off=c.build(raw,cfg,V)
+print("RAWSTART")
+for s in sorted(shows,key=lambda s:(s["venue"],s["night"],s["s"])): print("SHOW",json.dumps({k:s.get(k) for k in("venue","night","s","artist","status","price","tickets","page","reasons")}))

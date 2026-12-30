@@ -8,4 +8,4 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - run: curl -sf https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/probe.py -o probe.py && curl -sf https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/collector/collect.py -o collect.py && python3 probe.py
+      - run: curl -sfL https://github.com/${{ github.repository }}/archive/${{ github.sha }}.tar.gz | tar xz --strip-components=1 && python3 probe.py

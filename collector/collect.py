@@ -144,6 +144,14 @@ class SetupNeeded(Exception):
     """A source that can't run until a key or id is filled in."""
 
 
+class PartRead(Exception):
+    """A calendar that only showed its first dates. `got` holds what it did show."""
+
+    def __init__(self, got, why):
+        super().__init__(why)
+        self.got = got
+
+
 # ---------------------------------------------------------------- readers
 # Each reader returns raw listings: dict(artist, start (aware datetime or date),
 # end, price, status, tickets, venue_hint, source, url)
@@ -211,7 +219,7 @@ SELLER_RE = re.compile(r"""^https?://(?:[\w-]+\.)*(?:
     etix\.com/ticket/[^?#]+ | axs\.com/(?:[\w-]+/)?events/\d+ | eventbrite\.com/e/[^/?#]+ | dice\.fm/(?:event|partner)/[^?#]+ |
     seetickets\.us/(?:event/)?[^/?#]+/ | showclix\.com/event/[^/?#]+ | showpass\.com/[^/?#]+ | prekindle\.com/event/[^/?#]+ |
     freshtix\.com/events/[^/?#]+ | bigtickets\.com/e(?:vents)?/[^?#]+ | simpletix\.com/e/[^/?#]+ | holdmyticket\.com/event/\d+ |
-    universe\.com/events/[^/?#]+ | ticketleap\.com/[^/?#]+ | tickettailor\.com/events/[^?#]+ | eventim\.us/event/[^?#]+ )""", re.I | re.X)
+    atgtickets\.com/events/[^?#]+ | universe\.com/events/[^/?#]+ | ticketleap\.com/[^/?#]+ | tickettailor\.com/events/[^?#]+ | eventim\.us/event/[^?#]+ )""", re.I | re.X)
 ANY_URL = re.compile(r"https?:(?:\\?/){2}[^\s\"'<>]+", re.I)
 
 
@@ -360,7 +368,7 @@ def read_jsonld(src, fx, tz):
     if src.get("follow"):
         body = fx.get(src["url"])
         links = {urllib.parse.urljoin(src["url"], html.unescape(h)) for h in HREF_RE.findall(body)}
-        pages += sorted(l for l in links if src["follow"] in l)[:src.get("max_follow", 150)]
+        pages += sorted(l for l in links if src["follow"] in l and not (src.get("skip") and src["skip"] in l))[:src.get("max_follow", 150)]
     out = []
     for p in pages:
         try:
@@ -377,6 +385,9 @@ def read_jsonld(src, fx, tz):
                 price, status, turl, on_sale = offer_info(ev.get("offers"))
                 own = [u for u in (turl, ev.get("url", "")) if isinstance(u, str) and u.startswith("http")]
                 direct = next((u for u in own if is_seller(u)), "")
+                begins = parse_dt(ev.get("startDate"), tz)
+                if status == "soon" and isinstance(begins, datetime) and parse_dt(on_sale, tz) >= begins:
+                    status, on_sale = "", ""  # some sites put the show time where the on-sale time goes
                 state = str(ev.get("eventStatus", ""))
                 off = "cancelled" if "EventCancelled" in state else "postponed" if "EventPostponed" in state else ""
                 loc = ev.get("location") or {}
@@ -437,6 +448,59 @@ def read_ticketmaster(src, fx, tz, cfg):
         out.append(dict(artist=ev.get("name", ""), start=start, end=None, links=links,
                         price=(("From " if hi and hi > lo else "") + money(lo)) if lo else "", status=status, on_sale=on_sale, off=CALLED_OFF.get(code, ""),
                         tickets=ev.get("url", ""), venue_hint="", source="ticketing", url="ticketmaster"))
+    return out
+
+
+NEXT_DATA = re.compile(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)')
+DAY_PASS = re.compile(r"(?i)\b(?:\d|two|three|four)[- ]day\b|not a concert ticket")
+
+
+def tidy_title(t):
+    """Shortens a ticket seller's long billing to the act: "X (Late Show Friday)" -> "X"."""
+    t = re.sub(r"\s*\([^)]*\blate (?:show|night)\b[^)]*\)", "", " ".join(t.split()), flags=re.I)
+    t = re.split(r"(?i)\s+with (?:special )?(?:support|guests?)\b", t)[0]
+    if len(t) > 60:
+        t = re.split(r"(?i)\s*\(?\bfeat(?:uring|\.)?\s", t)[0]
+    while len(t) > 60 and re.search(r"\s[-\u2013]\s", t):
+        t = re.split(r"\s[-\u2013]\s(?!.*\s[-\u2013]\s)", t)[0]
+    if re.fullmatch(r'["\u201c][^"\u201c\u201d]*["\u201d]', t):
+        t = t[1:-1]
+    return t.strip()
+
+
+def read_livenation(src, fx, tz, cfg):
+    """A venue's public Live Nation page. It also lists TicketWeb and Ticketmaster
+    shows, with their ticket links, and says when one is canceled or postponed.
+    It never says "sold out": "offsale" only means tickets aren't selling."""
+    data = "".join(json.loads(x) for x in NEXT_DATA.findall(fx.get(src["url"])))
+    now, out, seen, dec, last = datetime.now(tz), [], set(), json.JSONDecoder(), None
+    for m in re.finditer(r'\{"event_data_type"', data):
+        try:
+            ev, _ = dec.raw_decode(data, m.start())
+        except ValueError:
+            continue
+        name, eid = ev.get("name") or "", ev.get("discovery_id") or ev.get("url")
+        day, at = ev.get("start_date_local"), ev.get("start_time_local")
+        if not name or not day or eid in seen:
+            continue
+        seen.add(eid)
+        last = max(last or day, day)
+        if ev.get("span_multiple_days") or DAY_PASS.search(name):
+            continue
+        code = str(ev.get("status_code") or "").lower()
+        opens = parse_dt(ev.get("sales_start_datetime_utc"), tz)
+        status = "check" if code == "offsale" else ""
+        on_sale = ""
+        if isinstance(opens, datetime) and opens > now:
+            status, on_sale = "soon", opens.isoformat()
+        out.append(dict(artist=tidy_title(name), start=parse_dt(f"{day}T{at}" if at else day, tz), end=None, links=[],
+                        price="", status=status, on_sale=on_sale, off=CALLED_OFF.get(code, ""),
+                        tickets=ev.get("url") or "", venue_hint="", source="ticketing", url=src["url"]))
+    if not seen:
+        raise IOError("no listings on the Live Nation page")
+    more = re.search(r'"totalPages":(\d+)', data)
+    if more and int(more.group(1)) > 1 and last <= window(cfg)[1].isoformat():
+        raise PartRead(out, f"the page only lists shows through {last}")
     return out
 
 
@@ -869,6 +933,8 @@ def read_source(src, v, fx, tz, cfg):
         return read_squarespace(src, fx, tz)
     if t == "ticketmaster":
         return read_ticketmaster(src, fx, tz, cfg)
+    if t == "livenation":
+        return read_livenation(src, fx, tz, cfg)
     if t == "ai":
         return read_ai(src, v, fx, tz, cfg)
     print(f"  ! unknown source type {t}", file=sys.stderr)
@@ -885,7 +951,14 @@ def collect(cfg, venues, artists, fx, health):
             failed = False
             try:
                 got = read_source(src, v, fx, tz, cfg)
+            except PartRead as e:
+                print(f"  ! {v['name']} {src['type']}: {e}", file=sys.stderr)
+                hv["errors"].append(f"{src['type']}: {e}")
+                hv["partial"] = True
+                got = e.got
             except SetupNeeded as e:
+                if src.get("optional"):  # another source covers this venue until the key arrives
+                    continue
                 print(f"  - needs setup: {e}", file=sys.stderr)
                 hv.setdefault("setup", []).append(f"{src['type']}: {e}")
                 got, failed = [], src["type"] == "ticketmaster"
@@ -906,7 +979,7 @@ def collect(cfg, venues, artists, fx, health):
             add_ticket_links(got, src, fx, tz, cfg)
             hv["listings"] += len(got)
             # Did this source really show us a calendar? An empty answer from a page with no dates did not.
-            if got or not failed and (src["type"] == "ticketmaster" or src.get("url") in fx.dated):
+            if not hv.get("partial") and (got or not failed and (src["type"] == "ticketmaster" or src.get("url") in fx.dated)):
                 hv["read"] = True
             for g in got:
                 # A venue page can list shows at other rooms; trust its venue tag when present.
@@ -970,7 +1043,7 @@ def build(raw, cfg, venues, fx_now=None):
     for it in sorted(shows, key=lambda x: -SOURCE_RANK[x["source"]]):
         hit = None
         for m in merged:
-            if same_show(m, it):
+            if same_show(m, it) and not two_sets(m, it):
                 hit = m
                 break
         if hit:
@@ -1030,6 +1103,12 @@ def similar(a, b):
 
 def same_show(a, b):
     return same_place(a, b) and a["night"] == b["night"] and abs(a["s"] - b["s"]) <= 180 and similar(a["artist"], b["artist"])
+
+
+def two_sets(a, b):
+    """An early and a late show by one act: one page sells each on its own ticket link."""
+    return bool(a.get("url") and a.get("url") == b.get("url") and a["s"] != b["s"]
+                and is_seller(a.get("tickets")) and is_seller(b.get("tickets")) and a["tickets"] != b["tickets"])
 
 
 def calls_off(off, show):
