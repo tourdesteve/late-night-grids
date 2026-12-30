@@ -142,8 +142,15 @@
    "site": "https://civicnola.com/calendar/",
    "merch": "",
    "sources": [
-    {"type": "livenation", "url": "https://www.livenation.com/venue/KovZpZAEeA7A/the-civic-theatre-events"},
-    {"type": "ticketmaster", "venue_id": "KovZpZAEeA7A", "optional": true}
+    {
+     "type": "ticketmaster",
+     "venue_id": "KovZpZAEeA7A"
+    },
+    {
+     "type": "jsonld",
+     "url": "https://civicnola.com/calendar/",
+     "fallback": "ai"
+    }
    ]
   },
   {

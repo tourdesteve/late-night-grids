@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T10:22-06:00",
+ "generated": "2026-12-30T13:08-06:00",
  "sample": false,
  "days": [
   {
@@ -185,7 +185,7 @@
     29.94961,
     -90.074318
    ],
-   "calendar": "no"
+   "calendar": "ok"
   },
   {
    "id": "orph",
@@ -476,6 +476,81 @@
  ],
  "shows": [
   {
+   "id": "s-1ca0270db4",
+   "was": [],
+   "day": "w1-thu",
+   "venue": "chick",
+   "artist": "Dan Penn & Spooner Oldham",
+   "venue_name": "",
+   "start": 1170,
+   "end": 1320,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/dan-penn-spooner-oldham-chickie-wah-wah-tickets/15111383",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-a65995b034",
+   "was": [],
+   "day": "w1-thu",
+   "venue": "chick",
+   "artist": "North Mississippi Allstars",
+   "venue_name": "",
+   "start": 1320,
+   "end": 1470,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/north-mississippi-allstars-chickie-wah-wah-tickets/15111443",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-638717bdb7",
+   "was": [],
+   "day": "w1-thu",
+   "venue": "chick",
+   "artist": "Pollo Asado: A New Orleans Ween Tribute",
+   "venue_name": "",
+   "start": 1500,
+   "end": 1650,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/pollo-asado-a-chickie-wah-wah-tickets/15111453",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
    "id": "s-7e277d75f3",
    "was": [],
    "day": "w1-thu",
@@ -493,6 +568,56 @@
    "page": "https://jazzandbluesmarket.com/event/cyril-neville/",
    "sources": [
     "venue"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-34a2c3d15c",
+   "was": [],
+   "day": "w1-thu",
+   "venue": "tips",
+   "artist": "St. Paul & The Broken Bones",
+   "venue_name": "",
+   "start": 1260,
+   "end": 1410,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/st-paul-the-broken-tipitinas-tickets/14990933",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-e017bfe240",
+   "was": [],
+   "day": "w1-fri",
+   "venue": "chick",
+   "artist": "Durand Jones",
+   "venue_name": "",
+   "start": 1200,
+   "end": 1350,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/durand-jones-with-support-from-chickie-wah-wah-tickets/15111463",
+   "page": "",
+   "sources": [
+    "manual"
    ],
    "review": [],
    "merch": {
@@ -553,6 +678,131 @@
    }
   },
   {
+   "id": "s-141ddd43b7",
+   "was": [],
+   "day": "w1-fri",
+   "venue": "tips",
+   "artist": "The Dip",
+   "venue_name": "",
+   "start": 1260,
+   "end": 1410,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/the-dip-tipitinas-tickets/14990943",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-bad278ed19",
+   "was": [],
+   "day": "w1-sat",
+   "venue": "chick",
+   "artist": "Jon Cleary & the Absolute Monster Gentlemen",
+   "venue_name": "",
+   "start": 1200,
+   "end": 1350,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/jon-cleary-the-absolute-chickie-wah-wah-tickets/15111473",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "https://www.joncleary.com/funkmart",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-38aae5795d",
+   "was": [],
+   "day": "w1-sat",
+   "venue": "chick",
+   "artist": "Jon Cleary & the Absolute Monster Gentlemen: Second Show",
+   "venue_name": "",
+   "start": 1350,
+   "end": 1500,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/jon-cleary-the-absolute-chickie-wah-wah-tickets/15111483",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "https://www.joncleary.com/funkmart",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-40acd4bb0b",
+   "was": [],
+   "day": "w1-sat",
+   "venue": "chick",
+   "artist": "Jammy Buffet",
+   "venue_name": "",
+   "start": 1500,
+   "end": 1650,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/jammy-buffet-late-night-saturday-chickie-wah-wah-tickets/15111493",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-b8a07fc080",
+   "was": [],
+   "day": "w1-sat",
+   "venue": "hob",
+   "artist": "Steel Pulse",
+   "venue_name": "",
+   "start": 1200,
+   "end": 1350,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketmaster.com/steel-pulse-reggae-against-racism-tour-new-orleans-louisiana-04-24-2027/event/1B006588AD62C412",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
    "id": "s-4e1574b0b7",
    "was": [],
    "day": "w1-sat",
@@ -576,6 +826,181 @@
    ],
    "merch": {
     "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-0668bc450c",
+   "was": [],
+   "day": "w1-sat",
+   "venue": "tips",
+   "artist": "Galactic",
+   "venue_name": "",
+   "start": 1260,
+   "end": 1410,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/galactic-tipitinas-tickets/14454504",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "https://galactic-merch.myshopify.com/collections/audience-with-the-queen",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-4fad5b36ec",
+   "was": [],
+   "day": "w1-sun",
+   "venue": "chick",
+   "artist": "Prince Tribute Night with Helen Gillet & Nikki Glaspie",
+   "venue_name": "",
+   "start": 1200,
+   "end": 1350,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/prince-tribute-night-with-helen-chickie-wah-wah-tickets/15111553",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-1a3aa4b7d8",
+   "was": [],
+   "day": "w1-sun",
+   "venue": "chick",
+   "artist": "Jammy Buffet",
+   "venue_name": "",
+   "start": 1500,
+   "end": 1650,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/jammy-buffet-late-night-sunday-chickie-wah-wah-tickets/15111503",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-2a91b4e5f7",
+   "was": [],
+   "day": "w1-sun",
+   "venue": "wolf",
+   "artist": "Hot 8 Brass Band",
+   "venue_name": "",
+   "start": 1350,
+   "end": 1500,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/the-grammy-winning-hot-8-howlin-wolf-tickets/15146193",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-d81544d079",
+   "was": [],
+   "day": "dz-mon",
+   "venue": "chick",
+   "artist": "The Walrus",
+   "venue_name": "",
+   "start": 1200,
+   "end": 1350,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/the-walrus-chickie-wah-wah-tickets/15111563",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-00ccc30320",
+   "was": [],
+   "day": "dz-mon",
+   "venue": "chick",
+   "artist": "Let The Horns Blow",
+   "venue_name": "",
+   "start": 1350,
+   "end": 1500,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/let-the-horns-blow-featuring-chickie-wah-wah-tickets/15111573",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-41f2a216cd",
+   "was": [],
+   "day": "dz-tue",
+   "venue": "chick",
+   "artist": "Anders Osborne, John Fohl & Johnny Sansone",
+   "venue_name": "",
+   "start": 1200,
+   "end": 1350,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/anders-osborne-john-fohl-johnny-chickie-wah-wah-tickets/15111583",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "https://anders-osborne.myshopify.com/collections/anders-art",
     "bandcamp": ""
    }
   },
@@ -605,11 +1030,86 @@
    }
   },
   {
+   "id": "s-c255aa781b",
+   "was": [],
+   "day": "dz-tue",
+   "venue": "tips",
+   "artist": "Dragon Smoke",
+   "venue_name": "",
+   "start": 1260,
+   "end": 1410,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/dragon-smoke-tipitinas-tickets/14330224",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-0f10176f3c",
+   "was": [],
+   "day": "dz-wed",
+   "venue": "chick",
+   "artist": "Andrew Duhon",
+   "venue_name": "",
+   "start": 1200,
+   "end": 1350,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/andrew-duhon-chickie-wah-wah-tickets/15111603",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-191fd6c200",
+   "was": [],
+   "day": "w2-thu",
+   "venue": "chick",
+   "artist": "River Eckert",
+   "venue_name": "",
+   "start": 1200,
+   "end": 1350,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/river-eckert-chickie-wah-wah-tickets/15111613",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
    "id": "s-89cab72833",
    "was": [],
    "day": "w2-thu",
    "venue": "civic",
-   "artist": "Daniel Donato’s Cosmic NOLA",
+   "artist": "Daniel Donato's Cosmic NOLA",
    "venue_name": "",
    "start": 1320,
    "end": 1470,
@@ -619,7 +1119,7 @@
    "status": "",
    "on_sale": "",
    "tickets": "https://www.ticketmaster.com/daniel-donatos-cosmic-nola-new-orleans-louisiana-04-29-2027/event/1B006553BB2AE0A5",
-   "page": "https://civicnola.com/tm-event/daniel-donatos-cosmic-nola-2/",
+   "page": "",
    "sources": [
     "venue"
    ],
@@ -627,10 +1127,9 @@
     "read by AI from the venue's page; check the details"
    ],
    "merch": {
-    "merch": "",
-    "bandcamp": ""
-   },
-   "unread": "2026-12-30T01:03-06:00"
+    "merch": "https://danieldonato.store/",
+    "bandcamp": "https://danieldonato.bandcamp.com"
+   }
   },
   {
    "id": "s-8883ab8a30",
@@ -685,6 +1184,81 @@
    }
   },
   {
+   "id": "s-106a4d46cc",
+   "was": [],
+   "day": "w2-thu",
+   "venue": "saen",
+   "artist": "Beck",
+   "venue_name": "",
+   "start": 1170,
+   "end": 1320,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://us.atgtickets.com/events/beck/saenger-theatre/",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-5d5a066bc9",
+   "was": [],
+   "day": "w2-fri",
+   "venue": "chick",
+   "artist": "Lost Bayou Ramblers",
+   "venue_name": "",
+   "start": 1200,
+   "end": 1350,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/lost-bayou-ramblers-chickie-wah-wah-tickets/15111623",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-54137419d5",
+   "was": [],
+   "day": "w2-fri",
+   "venue": "chick",
+   "artist": "George Porter Jr & Runnin' Pardners",
+   "venue_name": "",
+   "start": 1350,
+   "end": 1500,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/george-porter-jr-chickie-wah-wah-tickets/15111633",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "https://www.georgeporterjr.com/products",
+    "bandcamp": ""
+   }
+  },
+  {
    "id": "s-e7fce195c3",
    "was": [],
    "day": "w2-fri",
@@ -709,8 +1283,7 @@
    "merch": {
     "merch": "",
     "bandcamp": ""
-   },
-   "unread": "2026-12-30T01:03-06:00"
+   }
   },
   {
    "id": "s-eb68dd39ab",
@@ -739,6 +1312,106 @@
    }
   },
   {
+   "id": "s-1f6c577654",
+   "was": [],
+   "day": "w2-fri",
+   "venue": "tips",
+   "artist": "Galactic",
+   "venue_name": "",
+   "start": 1260,
+   "end": 1410,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/galactic-tipitinas-tickets/14454514",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "https://galactic-merch.myshopify.com/collections/audience-with-the-queen",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-f4ac17f997",
+   "was": [],
+   "day": "w2-fri",
+   "venue": "tips",
+   "artist": "Neal Francis Late Show",
+   "venue_name": "",
+   "start": 1560,
+   "end": 1710,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/neal-francis-late-show-tipitinas-tickets/14370424",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-f2e8811cea",
+   "was": [],
+   "day": "w2-sat",
+   "venue": "chick",
+   "artist": "Zachary Richard",
+   "venue_name": "",
+   "start": 1200,
+   "end": 1350,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/zachary-richard-chickie-wah-wah-tickets/15111643",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-4cb758efac",
+   "was": [],
+   "day": "w2-sat",
+   "venue": "chick",
+   "artist": "moe.",
+   "venue_name": "",
+   "start": 1395,
+   "end": 1545,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "Two-day pass only",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/moe-chickie-wah-wah-tickets/14349814",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
    "id": "s-a1a67eb407",
    "was": [],
    "day": "w2-sat",
@@ -753,6 +1426,131 @@
    "status": "",
    "on_sale": "",
    "tickets": "https://www.ticketmaster.com/joe-russos-almost-dead-new-orleans-louisiana-05-01-2027/event/1B006562E2C018E7",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-2de3950c7d",
+   "was": [],
+   "day": "w2-sat",
+   "venue": "tips",
+   "artist": "Neal Francis",
+   "venue_name": "",
+   "start": 1260,
+   "end": 1410,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/neal-francis-tipitinas-tickets/14370394",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-9a5e0a9078",
+   "was": [],
+   "day": "w2-sat",
+   "venue": "tips",
+   "artist": "FiyaPowa!",
+   "venue_name": "",
+   "start": 1560,
+   "end": 1710,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/fiyapowa-featuring-members-tipitinas-tickets/14410504",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-7f0ab4e364",
+   "was": [],
+   "day": "w2-sun",
+   "venue": "chick",
+   "artist": "Louisiana Calling ft. Sonny Landreth & The Iguanas",
+   "venue_name": "",
+   "start": 1200,
+   "end": 1350,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/louisiana-calling-ft-sonny-landreth-chickie-wah-wah-tickets/15111653",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-ea6cb50745",
+   "was": [],
+   "day": "w2-sun",
+   "venue": "chick",
+   "artist": "Papa Mali's Birthday Bash",
+   "venue_name": "",
+   "start": 1380,
+   "end": 1530,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/papa-malis-birthday-bash-chickie-wah-wah-tickets/15111663",
+   "page": "",
+   "sources": [
+    "manual"
+   ],
+   "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-8dea594b60",
+   "was": [],
+   "day": "w2-sun",
+   "venue": "wolf",
+   "artist": "Hot 8 Brass Band",
+   "venue_name": "",
+   "start": 1350,
+   "end": 1500,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketweb.com/event/the-grammy-winning-hot-8-howlin-wolf-tickets/15146563",
    "page": "",
    "sources": [
     "manual"

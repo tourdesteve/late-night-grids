@@ -452,13 +452,15 @@ def read_ticketmaster(src, fx, tz, cfg):
 
 
 NEXT_DATA = re.compile(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)')
+LN_PAGE = 48  # a venue page shows at most this many events, soonest first
 DAY_PASS = re.compile(r"(?i)\b(?:\d|two|three|four)[- ]day\b|not a concert ticket")
 
 
 def tidy_title(t):
     """Shortens a ticket seller's long billing to the act: "X (Late Show Friday)" -> "X"."""
     t = re.sub(r"\s*\([^)]*\blate (?:show|night)\b[^)]*\)", "", " ".join(t.split()), flags=re.I)
-    t = re.split(r"(?i)\s+with (?:special )?(?:support|guests?)\b", t)[0]
+    t = re.sub(r"^(?:the )?grammy[- ]winning\s+", "", t.replace("*", ""), flags=re.I)
+    t = re.split(r"(?i)\s+with (?:special )?(?:support|guests?)\b|\s+[-\u2013]\s+featuring\b", t)[0]
     if len(t) > 60:
         t = re.split(r"(?i)\s*\(?\bfeat(?:uring|\.)?\s", t)[0]
     while len(t) > 60 and re.search(r"\s[-\u2013]\s", t):
@@ -498,8 +500,7 @@ def read_livenation(src, fx, tz, cfg):
                         tickets=ev.get("url") or "", venue_hint="", source="ticketing", url=src["url"]))
     if not seen:
         raise IOError("no listings on the Live Nation page")
-    more = re.search(r'"totalPages":(\d+)', data)
-    if more and int(more.group(1)) > 1 and last <= window(cfg)[1].isoformat():
+    if len(seen) >= LN_PAGE and last <= window(cfg)[1].isoformat():
         raise PartRead(out, f"the page only lists shows through {last}")
     return out
 
