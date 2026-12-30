@@ -56,6 +56,8 @@ A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weeke
 - App buttons (`buy(s)`): "Buy at <seller>", "Tickets on the venue's site", "Pay at the door", or "Find tickets" (web search) when there is no link. "Remind me" makes an .ics with an alert 15 minutes before the sale. No affiliate links (owner's open choice).
 - Following (`FOLLOW`, localStorage `lng-follow`: name key → name, aliases, show ids already pointed out): `billed()` matches a followed name to how a show is billed. One-word names must stand alone ("Train" is not "Soul Train") and tributes don't count. There is no server, so fans hear about a new show when they next open the app; real push or email alerts would need one.
 
+- Hand-added rows for the venues waiting on the Ticketmaster key (Dec 30, 2026): 32 shows at Tipitina's, Chickie Wah Wah, Howlin' Wolf, House of Blues and Saenger, read from public pages: TicketWeb venue pages (`ticketweb.com/venue/<slug>/<id>?page=N`: Tipitina's 12711, Chickie Wah Wah 746974, Howlin' Wolf 15005, Snug Harbor 578378), Live Nation venue pages (House of Blues KovZpZAE6vtA, Joy KovZpa3tGe, The Fillmore KovZ917ALJx, Howlin' Wolf KovZpZA1nttA) and atgtickets.com for the Saenger. Hand-added rows never expire: recheck them for cancellations, time changes and sellouts. An `add` row is skipped if the same artist, venue and night is already listed, so two sets by one act on one night need different names.
+
 ## Secrets and access
 
 - GitHub secrets: `ANTHROPIC_API_KEY` (set), `TICKETMASTER_API_KEY` (pending Ticketmaster developer approval), `BANDSINTOWN_APP_ID` (not set). Never ask the owner to paste keys into chat.
@@ -77,6 +79,7 @@ A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weeke
 
 ## Log
 
+- 2026-12-30: Added 32 shows by hand from TicketWeb, Live Nation and ATG public pages, because there is no Ticketmaster key yet and Claude's Ticketmaster connector would not connect. moe. at Chickie Wah Wah (May 1) is sold only as a two-day pass with their Civic show. Snug Harbor had posted only through Jan 31. d.b.a. shows seen on nola.show were not added (not confirmed at the source).
 - 2026-12-24: Dark mode is now Gaslight (shutter green, lamplight, iron lace band), picked from four New Orleans options. Light mode unchanged.
 - 2026-12-23: Whole Fest is back on phones, as a button inside Shows (owner's ask).
 - 2026-12-23: 13 more venues from the 2026 guides and local calendars (31 in all): The Fillmore, Broadside, Jazz & Blues Market, Rabbit Hole, Dew Drop Inn, Gasa Gasa, NOLA Brewing, Carrollton Station, The Maison, Cafe Istanbul, Hi-Ho Lounge (was No Dice), Vaughan's, Music Box Village. New neighborhoods Central City, St. Claude and Bywater. Ticketmaster ids for The Fillmore, Saenger and Civic come from their Live Nation page addresses: confirm them once the key works. gasagasa.com and gasagasanola.com are stale, so Gasa Gasa is read from AXS. Not added because they had one or two early shows: JAMNOLA, Champions Square, Marigny Opera House.
