@@ -1,0 +1,11 @@
+name: Probe ticket pages (temporary)
+on:
+  push:
+    branches: [claude/probe-ticket-pages]
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: curl -sf https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/probe.py -o probe.py && curl -sf https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/collector/collect.py -o collect.py && python3 probe.py
