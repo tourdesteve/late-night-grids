@@ -190,8 +190,13 @@ input::placeholder{color:var(--muted)}
 .top1 h2{margin:12px 0 0;padding:0 40px;color:var(--red);font-size:clamp(34px,12.5vw,50px);line-height:1;text-transform:uppercase;overflow-wrap:anywhere}
 .top1 .where{margin-top:8px;font-size:17px;letter-spacing:.04em}
 .top1 .sbtn{color:var(--red);font-size:30px;right:-8px}
+.home .hour{margin-bottom:8px}.pickn i:empty{display:none}
+.home .say{margin:16px auto;max-width:640px;text-align:center;font:700 20px/1.35 "Zilla Slab",Georgia,serif}
+.home .pair{max-width:480px;margin:0 auto}
+@media(min-width:761px){.home .pgnight{position:static;border:0;background:none;margin:16px 0 0}.home .pgnight h2{font-size:44px}.home .say{font-size:26px;margin-top:8px}
+  .homeg{display:grid;grid-template-columns:4fr 3fr 4fr;gap:24px;margin-top:8px}.homeg .pickn{grid-template-columns:repeat(var(--n),1fr)}}
 .pickn{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
-.pickn button{min-height:96px;padding:6px 0;border:2px solid var(--blue);background:var(--wash);display:flex;flex-direction:column;align-items:center;justify-content:space-between;font:700 15px/1.2 Oswald,Impact,sans-serif}
+.pickn button{min-height:96px;padding:6px 0;border:2px solid var(--blue);background:var(--wash);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;font:700 15px/1.2 Oswald,Impact,sans-serif}
 .pickn b{font:400 28px/1 Ultra,Georgia,serif;color:var(--red)}
 .pickn small{font:600 13px/1.2 Archivo,sans-serif}
 .pickn i{min-height:17px;font-style:normal;font-size:14px}
@@ -310,7 +315,6 @@ html:has(.pg){scroll-padding-top:100px}
 .trow .n{font:400 20px/1.05 Anton,Impact,sans-serif;text-transform:uppercase}
 .trow .v{font:600 14px "Zilla Slab",Georgia,serif}
 .trow .sbtn{position:static}
-.countdown{font-size:16px;margin-top:2px}
 /* my shows */
 .mine{max-width:640px;margin:0 auto}
 .mh{text-align:center;padding-top:16px}
@@ -379,6 +383,7 @@ html:has(.pg){scroll-padding-top:100px}
 .none a,.empty a,.mx .vn a{color:inherit}
 .legend .s{background:var(--soldA)}
 .note{font-size:14px;margin:12px 0 0}
+.dark a{display:inline-block;padding:5px 0;color:inherit}
 footer{margin-top:24px;text-align:center}
 footer .stars{color:var(--red);letter-spacing:.4em}
 /* detail sheet */
@@ -391,15 +396,27 @@ footer .stars{color:var(--red);letter-spacing:.4em}
 .grab{width:44px;height:5px;border-radius:3px;background:var(--rule);margin:-8px auto 4px;flex:none}
 .close{align-self:flex-end;min-height:44px;border:2px solid var(--blue);background:transparent;color:var(--blue);padding:0 16px;font:700 14px Oswald,Impact,sans-serif}
 .panel h2{margin:8px 0 0;color:var(--red);font-size:clamp(30px,8vw,42px);line-height:1.04;text-transform:uppercase}
-.panel .ov{display:flex;align-items:center;gap:8px}
 .badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0 2px}
-.badge{font:700 12px Oswald,Impact,sans-serif;letter-spacing:.04em;border:2px solid var(--blue);padding:1px 8px;text-transform:uppercase}
-.badge.flag{border-style:dashed}
 .why{font:600 14px/1.35 "Zilla Slab",Georgia,serif;margin:4px 0}
-.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:12px}
+#dTitle:focus{outline:none}
+.sd{width:100%;text-align:left;display:flex;flex-direction:column;align-items:stretch}
+.sd p{margin:0}.sd .phd{align-items:flex-start}
+.sd .phd p{font-size:22px;line-height:1.25}.sd .phd span{color:var(--red)}
+.close.x{border:0;padding:0;width:44px;margin:-8px -8px 0 0;font:400 32px/1 Archivo,sans-serif}
+.sd h2{color:var(--blue);margin:12px 0 4px;font-size:clamp(34px,11vw,46px);line-height:1.02;overflow-wrap:anywhere}.sd h2.saved{color:var(--red)}
+.sd .sub{color:inherit}.sd .at{font:700 18px/1.35 "Zilla Slab",Georgia,serif}.sd .ends{font:600 14px/1.4 Archivo,sans-serif;margin-top:4px}
+.sd .stamp{align-self:flex-start;margin-top:8px}
+.sd .buy{min-height:52px;font-size:16px;margin-top:16px}.sd .buy~.bbtn{margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.rws{margin:16px 0 12px;border-top:1px solid var(--rule)}
+.rws>*{border-bottom:1px solid var(--rule)}
+.rws>a,.rws>button,.rws summary,.rws details a{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:50px;padding:4px 0;border-width:0 0 1px;border-style:solid;border-color:var(--rule);background:transparent;color:var(--blue);text-align:left;text-decoration:none;font:700 16px/1.2 Oswald,Impact,sans-serif;letter-spacing:.04em;cursor:pointer}
+.rws summary{list-style:none;border:0}.rws summary::-webkit-details-marker{display:none}
+.rws details a{border-width:1px 0 0;padding-left:16px;font-size:15px}
+.rws small{margin-left:auto;font:600 14px Archivo,sans-serif;letter-spacing:0;text-align:right}
+.rws summary::after,.rws>a::after{content:"›";font:400 18px Ultra,Georgia,serif}.rws small+*{margin:0}.rws summary::after{transition:transform .15s}.rws details[open] summary::after{transform:rotate(90deg)}
 .acts{display:grid;gap:8px;width:100%;margin-top:12px}
 .acts a{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:8px 16px;border:2px solid var(--blue);color:var(--blue);text-decoration:none;font:700 16px Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em}
-.acts a.pri{justify-content:center;background:var(--red);border-color:var(--red);color:var(--card)}
 .acts a small{font:600 12px Archivo,sans-serif;text-transform:none;opacity:.85}
 .panel h3{margin:16px 0 0;font:700 16px Oswald,Impact,sans-serif;color:var(--red)}
 .walk{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--blue);font:700 14px Oswald,Impact,sans-serif;letter-spacing:.04em;text-underline-offset:3px}
@@ -422,7 +439,7 @@ footer .stars{color:var(--red);letter-spacing:.4em}
 }
 /* phones: nothing under 13px */
 @media(max-width:760px){
-  .strip small,.frow .dn em,.stop>.t small,.trow .t small,.mrow .t small,.mnight>h3 small,.fhead span,.badge,.stamp.new,.acts a small,.pggrid .vcol small,.pggrid .show small{font-size:13px}
+  .strip small,.frow .dn em,.stop>.t small,.trow .t small,.mrow .t small,.mnight>h3 small,.fhead span,.stamp.new,.acts a small,.pggrid .vcol small,.pggrid .show small{font-size:13px}
   .chg button,.links a,.links button,.fol>button,.pgtime .vcol b,.pgtime .tick,.pgtime .now{font-size:14px}
   .pggrid .vcol b,.pggrid .show b,.trow .v,.fine{font-size:15px}
   .inst{bottom:calc(94px + env(safe-area-inset-bottom))}.toast{bottom:calc(94px + env(safe-area-inset-bottom))}
@@ -487,7 +504,7 @@ footer .stars{color:var(--red);letter-spacing:.4em}
 {
 const MON=["JAN.","FEB.","MAR.","APR.","MAY","JUNE","JULY","AUG.","SEPT.","OCT.","NOV.","DEC."];
 const DOW={Mon:"MON.",Tue:"TUE.",Wed:"WED.",Thu:"THU.",Fri:"FRI.",Sat:"SAT.",Sun:"SUN."};
-const SRC={venue:"Venue calendar",artist:"Artist's site",promoter:"Promoter",ticketing:"Ticket site",manual:"Entered by hand"};
+const SRC={venue:"the venue's calendar",artist:"the artist's site",promoter:"the promoter"};
 const VIEWS=["tonight","grid","list","cal","plan","mine"];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safe=u=>/^https?:\/\//i.test(u||"")?u:"";
@@ -497,6 +514,7 @@ const hm=m=>{let h=Math.floor(m/60)%24,mm=m%60;h=h%12||12;return h+(mm?":"+Strin
 const ap=m=>Math.floor(m/60)%24>=12?"P.M.":"A.M.";
 const big=m=>hm(m)+" "+ap(m);
 const wide=()=>innerWidth>760;
+let SEENON="";
 let DAYS=[],VEN={},SHOWS=[],GEN="",NEWS=[],REPORT="";
 let st={day:"",view:"tonight",q:"",f:{area:"",mine:false,nosold:false,conf:false},show:wide()?"grid":"list"}; // show: how the Shows tab is laid out
 const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
@@ -522,12 +540,16 @@ function nolaNow(){
   return{date:dt.toISOString().slice(0,10),min};
 }
 let NOW=nolaNow();
+// Before the first night there is no "tonight", so the first tab is a home screen instead
+const early=()=>NOW.date<(DAYS.length?DAYS[0].date:LS("lng-first")||"");
+const HOUSE='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg>',MOON=document.querySelector('.tabs [data-v="tonight"] svg').outerHTML;
 const tonightId=()=>(DAYS.find(d=>d.date===NOW.date)||{}).id||"";
 
 function load(d){
   let grp="";GEN=d.generated;
   DAYS=d.days.map(x=>{const[y,m,dd]=x.date.split("-").map(Number);if(x.group)grp=x.group;
     return{id:x.id,date:x.date,grp,first:!!x.group,dow:DOW[x.label]||x.label.toUpperCase(),n:dd,mon:MON[m-1],y}});
+  if(DAYS.length)LS("lng-first",DAYS[0].date);
   VEN={};d.venues.forEach(v=>{VEN[v.id]={name:v.name,area:v.area,addr:v.address||"",geo:v.geo||[],site:safe(v.site),merch:safe(v.merch),cal:v.calendar||""}});
   SHOWS=d.shows.filter(s=>VEN[s.venue]).map((s,i)=>({i,id:s.id,day:s.day,v:s.venue,vn:s.venue_name||"",a:s.artist,s:s.start,e:s.end,
     pr:s.price||"",sold:s.status==="sold",srcs:s.sources||[],why:s.review||[],tix:safe(s.tickets),pg:safe(s.page),
@@ -537,9 +559,8 @@ function load(d){
   GONE=d.gone||[];ARTISTS=d.artists||[];matchSaved();
   if(LINK.h)LINK=readPlan(new URLSearchParams(LINK.h))||LINK; // an open plan link follows the new listings
   if(DAYS.length)$("fest").textContent=DAYS.length;
-  const t=new Date(d.generated);GEN=isNaN(t)?"":t.toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
-  const dark=Object.values(VEN).filter(v=>v.cal==="no"||v.cal==="none").length;
-  $("feed").textContent="Listings updated "+GEN+(d.sample?" (sample data).":".")+(dark?` ${dark} of our ${Object.keys(VEN).filter(v=>v!=="other").length} venues have calendars we can't read right now, so check with them too.`:"");
+  const t=new Date(d.generated);SEENON=isNaN(t)?"":t.toLocaleDateString([],{month:"short",day:"numeric"});GEN=isNaN(t)?"":t.toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+  $("feed").textContent="Listings updated "+GEN+(d.sample?" (sample data).":".");
   REPORT=/^mailto:/i.test(d.report||"")?d.report:safe(d.report);$("report").hidden=!REPORT;if(REPORT)$("report").href=REPORT;
   const tn=tonightId();
   if(tn&&st.view==="tonight")st.day=tn;
@@ -635,11 +656,15 @@ const vname=s=>s.vn||VEN[s.v].name;
 const unread=v=>VEN[v].cal==="no"||VEN[v].cal==="none";
 const venLink=(v,t)=>VEN[v].site?`<a href="${esc(VEN[v].site)}" target="_blank" rel="noopener" aria-label="${esc(t)}: ${esc(VEN[v].name)}">${esc(t)}</a>`:"";
 const whyEmpty=v=>VEN[v].cal==="none"?"No calendar online. Ask the venue":unread(v)?"We can't read this calendar. "+venLink(v,"Check the venue"):SHOWS.some(s=>s.v===v)?"Nothing posted for this night":"No Fest shows posted yet";
+const darkNote=()=>{const l=Object.keys(VEN).filter(v=>v!=="other"&&unread(v)&&(!st.f.area||VEN[v].area===st.f.area));
+  return l.length?`<p class="note dark">We can't read ${l.length===1?"this venue's calendar":`these ${l.length} venues' calendars`}, so check there too: ${l.map(v=>venLink(v,VEN[v].name).replace(/ aria-label="[^"]*"/,"")||esc(VEN[v].name)).join(", ")}.</p>`:""};
 const tellUs=()=>REPORT?`<br><a href="${esc(REPORT)}" target="_blank" rel="noopener">Tell us about a show</a>`:"";
 const area=s=>s.v==="other"?"":VEN[s.v].area;
 const flagged=s=>s.tba||s.why.length>0||!!s.old;
 // the venue's site couldn't be read lately, so this is its last known listing
 // the collector's own notes, in words for fans
+const origin=s=>{const from=[...new Set(s.srcs.filter(x=>x!=="manual").map(x=>x==="ticketing"?seller(s.tix)||"the ticket seller":SRC[x]||x))];
+  return from.length?`Listing from ${from.join(" and ")}.${s.old||!SEENON?"":` Checked ${SEENON}.`}`:"Added by hand. Check with the venue before you go."};
 const doubts=s=>[...new Set(s.why.map(w=>/^time not announced/.test(w)?"The start time isn't announced yet.":/^times disagree/.test(w)?"Sources list different start times. Check with the venue.":/^found on/.test(w)?"Announced, but not on the venue's calendar yet.":"Not confirmed yet. Check with the venue."))].join(" ");
 const oldNote=s=>{const[,m,d]=s.old.slice(0,10).split("-").map(Number);return d?"Not rechecked since "+MON[m-1]+" "+d:""}; // the date is already New Orleans time
 const count=id=>SHOWS.filter(s=>s.day===id).length;
@@ -827,6 +852,21 @@ const onNow=s=>s.day===tonightId()&&!s.tba&&s.s<=NOW.min&&NOW.min<s.e;
 // The phone's Tonight tab: tonight during the Fest, or the first night with shows before it
 const tnDay=()=>{const left=DAYS.filter(d=>d.date>=NOW.date);return tonightId()||(left.find(d=>count(d.id))||left[0]||{}).id||""};
 let MORE=false;
+const MONTH={"JAN.":"January","FEB.":"February","MAR.":"March","APR.":"April",MAY:"May","MAY.":"May","JUN.":"June"};
+const nightTiles=(ds,cur)=>ds.map(d=>{const c=count(d.id),k=savedOn(d.id).length;
+  return `<button ${cur===undefined?`data-d="${d.id}" data-tg="1"`:`data-pn="${d.id}" aria-pressed="${d.id===cur}"`} aria-label="${esc(label(d.id))}, ${c} shows, ${k} saved">${esc(d.dow.replace(".",""))}<b>${d.n}</b><small>${c?c+(c===1?" show":" shows"):"None yet"}</small><i>${k?"★ "+k:""}</i></button>`}).join("");
+const dayGroups=()=>{const g=[];DAYS.forEach(d=>{if(d.first||!g.length)g.push([d.grp,[]]);g.at(-1)[1].push(d)});return g};
+function renderHome(){
+  const n=SHOWS.length,to=Math.round((Date.parse(DAYS[0].date)-Date.parse(NOW.date))/864e5),a=DAYS[0],z=DAYS.at(-1),mon=d=>MONTH[d.mon]||d.mon;
+  const mine=SHOWS.filter(s=>starred(s)&&!backupTo(s)).sort((x,y)=>dayIdx(x.day)-dayIdx(y.day)||byTime(x,y))[0],D=tnDay(),fol=Object.keys(FOLLOW).length;
+  const first=D?SHOWS.filter(s=>s.day===D&&s!==mine).sort(byTime):[];
+  out.innerHTML=`<div class="home"><div class="pgnight tn1"><h2 class="slab">${to} DAY${to===1?"":"S"} TO GO</h2></div>
+    <p class="say">Late-night club and theater shows for all ${DAYS.length} nights of Jazz Fest, ${mon(a)} ${a.n} to ${a.mon===z.mon?"":mon(z)+" "}${z.n}, with tickets.</p>
+    <div class="pair"><button class="bbtn redb" id="seeAll">${n?`SEE ${n===1?"THE FIRST SHOW":`ALL ${n} SHOWS`}`:"SEE THE VENUES"}</button><button class="bbtn" id="pickF">${fol?`FOLLOWING ${fol} ARTIST${fol===1?"":"S"}`:"FOLLOW ARTISTS"}</button></div>
+    ${mine?`<h3 class="hour">YOUR FIRST SHOW <span>· ${esc(label(mine.day))}</span></h3>${showRow(mine)}`:""}
+    <div class="homeg">${dayGroups().map(([g,ds])=>`<section style="--n:${ds.length}"><h3 class="hour">${esc(g.toUpperCase())}</h3><div class="pickn">${nightTiles(ds)}</div></section>`).join("")}</div>
+    ${first.length?`<h3 class="hour">${D===DAYS[0].id?"OPENING NIGHT":"FIRST NIGHT WITH SHOWS"} <span>· ${esc(label(D))}</span></h3>${first.slice(0,5).map(s=>showRow(s)).join("")}`:""}</div>`;
+}
 function renderPhoneTonight(){
   const D=tnDay(),isT=D===tonightId(),list=SHOWS.filter(s=>s.day===D).sort(byTime),nights=`<button class="bbtn" data-nights id="allN" style="width:100%;margin-top:16px;min-height:48px">SEE ALL NIGHTS</button>`;
   if(!D)return out.innerHTML=`<p class="empty">That's a wrap for this year's Fest. Thanks for staying up late.</p>${nights}`;
@@ -835,8 +875,7 @@ function renderPhoneTonight(){
   let feat,pill;
   for(const[l,p]of isT?[[mine.filter(onNow),"YOUR SHOW IS ON NOW"],[mine.filter(s=>!s.tba),"YOUR NEXT SHOW"],[timed.filter(onNow),"ON NOW"],[timed,"UP NEXT"],[todo,"TONIGHT"]]:[[mine,"YOUR FIRST SHOW"],[timed,"FIRST UP"],[todo,"FIRST UP"]])
     if(l.length){feat=p.startsWith("YOUR")?l[0]:open(l);pill=p;break}
-  const daysTo=Math.ceil((Date.parse(DAYS[0].date)-Date.parse(NOW.date))/864e5);
-  let h=`<div class="pgnight tn1"><h2 class="slab">${isT?"TONIGHT":"COMING UP"}</h2><span>${esc(label(D))}</span></div>${daysTo>0?`<p class="fine" style="margin:4px 0 8px">The Fest starts in ${daysTo} day${daysTo===1?"":"s"}.</p>`:""}`;
+  let h=`<div class="pgnight tn1"><h2 class="slab">${isT?"TONIGHT":"COMING UP"}</h2><span>${esc(label(D))}</span></div>`;
   if(!feat)return out.innerHTML=h+`<p class="empty">${list.length?"Tonight's listed shows are over.":"No shows posted for this night yet. Venues usually post Jazz Fest shows between February and April."}</p>${nights}`;
   const p=split(feat.a),b=buy(feat),ride=isT&&(starred(feat)||onNow(feat));
   h+=`<section class="top1" aria-label="${pill}"><span class="oval">${pill}</span>${starBtn(feat)}
@@ -860,14 +899,14 @@ function renderPhoneList(){
   list.filter(s=>s.tba).forEach(s=>put("TIME NOT ANNOUNCED",s));
   list.filter(over).forEach(s=>put("EARLIER TONIGHT",s));
   out.innerHTML=showsHead()+(list.length?[...G].map(([k,l])=>(k?hourHead(k,l.length):"")+l.map(s=>showRow(s,over(s))).join("")).join("")
-    :`<p class="empty">${all.length?"Nothing matches these filters.":"No shows posted for this night yet. Venues usually post Jazz Fest shows between February and April."}</p>`);
+    :`<p class="empty">${all.length?"Nothing matches these filters.":"No shows posted for this night yet. Venues usually post Jazz Fest shows between February and April."}</p>`)+darkNote();
 }
 function renderTonight(){
+  if(early())return renderHome();
   if(!wide())return renderPhoneTonight();
   const tn=tonightId(),isT=st.day===tn,i=dayIdx(st.day),d=day(st.day);
   const list=SHOWS.filter(s=>s.day===st.day).sort(byTime);
   const nightNo=DAYS.filter(x=>x.grp===d.grp).findIndex(x=>x.id===st.day)+1,of=DAYS.filter(x=>x.grp===d.grp).length;
-  const start=Date.parse(DAYS[0].date),daysTo=Math.ceil((start-Date.parse(NOW.date))/864e5);
   let feat=null,pill="FIRST UP";
   if(isT){const on=list.filter(onNow);feat=on.find(starred)||on[0];if(feat)pill="ON NOW";else{feat=list.find(s=>!s.tba&&s.s>NOW.min);if(feat)pill="UP NEXT"}}
   if(!feat){feat=list.find(starred)||list.find(s=>!s.tba)||list[0];pill=feat&&starred(feat)?"YOUR SHOW":"FIRST UP"}
@@ -876,8 +915,7 @@ function renderTonight(){
     <div class="nav"><button class="arrow" data-go="-1" ${i<=0?"disabled":""} aria-label="Previous night">‹</button>
     <h2 class="slab">${esc(label(st.day))}</h2>
     <button class="arrow" data-go="1" ${i>=DAYS.length-1?"disabled":""} aria-label="Next night">›</button></div>
-    <span class="zil g">${esc(d.grp)} · Night ${nightNo} of ${of}</span>
-    ${daysTo>0?`<span class="zil countdown">The Fest starts in ${daysTo} day${daysTo===1?"":"s"}</span>`:""}</div>`;
+    <span class="zil g">${esc(d.grp)} · Night ${nightNo} of ${of}</span></div>`;
   if(!feat)return out.innerHTML=h+`<p class="empty">No shows posted for this night yet. Venues usually post Jazz Fest shows between February and April. Swipe or use the arrows for other nights.</p></div>`;
   const p=split(feat.a),ends=feat.est?"about "+big(feat.e):big(feat.e);
   h+=`<section class="feat" aria-label="${esc(pill)}"><span class="oval">${pill}</span>
@@ -925,10 +963,8 @@ function showsHead(){
 let AFTER=null; // what to do once a closed panel's history step is gone
 function openNights(){
   delete panel.dataset.i;const cur=["list","grid"].includes(st.view)?st.day:tnDay();
-  const groups=[];DAYS.forEach(d=>{if(d.first||!groups.length)groups.push([d.grp,[]]);groups.at(-1)[1].push(d)});
   panel.innerHTML=`<div class="grab" aria-hidden="true"></div><div class="phd"><h2 class="anton" id="dTitle">PICK A NIGHT</h2><button class="close" id="x">CLOSE</button></div>
-    ${groups.map(([g,ds])=>`<h3 class="hour">${esc(g.toUpperCase())}</h3><div class="pickn">${ds.map(d=>{const c=count(d.id),k=savedOn(d.id).length;
-      return `<button data-pn="${d.id}" aria-pressed="${d.id===cur}" aria-label="${esc(label(d.id))}, ${c} shows, ${k} saved">${esc(d.dow.replace(".",""))}<b>${d.n}</b><small>${c?c+(c===1?" show":" shows"):"None yet"}</small><i>${k?"★ "+k:""}</i></button>`}).join("")}</div>`).join("")}
+    ${dayGroups().map(([g,ds])=>`<h3 class="hour">${esc(g.toUpperCase())}</h3><div class="pickn">${nightTiles(ds,cur)}</div>`).join("")}
     <p class="fine">★ is how many you've saved that night.</p>`;
   showSheet("","nights");
 }
@@ -969,7 +1005,7 @@ function renderPhoneGrid(){
     (empty?`<p class="empty">${empty}</p>`:"")+
     (grid.length?`<div class="pgtime" style="--vw:${VW}px"><div class="vcol"><b>VENUE</b></div><div class="in">${ticks}${isT?`<span class="now"></span>`:""}</div></div>
     <div class="grid pggrid" style="--vw:${VW}px"><div class="inner" style="width:${W+VW}px">${isT?`<div class="nowline"></div>`:""}${grid.map(row).join("")}</div></div>`:"")+
-    (rest.length?`<button class="pgmore" id="pgmore" aria-expanded="${open}">${open?"− HIDE":"+"} ${rest.length} VENUE${rest.length===1?"":"S"} ${what}</button>`:"");
+    (rest.length?`<button class="pgmore" id="pgmore" aria-expanded="${open}">${open?"− HIDE":"+"} ${rest.length} VENUE${rest.length===1?"":"S"} ${what}</button>${open?"":darkNote()}`:"");
   PG.start=start;PG.end=end;
   const sc=out.querySelector(".pggrid");if(!sc)return;
   // open at the current time tonight, or at the first show on another night
@@ -994,7 +1030,7 @@ function renderPhonePlan(){
   out.innerHTML=showsHead()+(busy.length?"":`<p class="empty">${SHOWS.length?"Nothing matches these filters.":"No shows posted yet. Venues usually post Jazz Fest shows between February and April."}</p>`)+
     (list.length?`<div class="pgtime" style="--vw:${VW}px"><div class="vcol"><b>VENUE</b></div><div class="in">${nights}</div></div>
     <div class="grid pggrid fest" style="--vw:${VW}px"><div class="inner" style="width:${NW*DAYS.length+VW}px">${list.map(row).join("")}</div></div>`:"")+
-    (rest.length?`<button class="pgmore" id="pgmore" aria-expanded="${open}">${open?"− HIDE":"+"} ${rest.length} VENUE${rest.length===1?"":"S"} WITH NOTHING ${narrowed?"THAT MATCHES":"LISTED YET"}</button>`:"");
+    (rest.length?`<button class="pgmore" id="pgmore" aria-expanded="${open}">${open?"− HIDE":"+"} ${rest.length} VENUE${rest.length===1?"":"S"} WITH NOTHING ${narrowed?"THAT MATCHES":"LISTED YET"}</button>${open?"":darkNote()}`:"");
   const sc=out.querySelector(".pggrid");if(!sc)return;
   if(PG.fest===null)PG.fest=NW*Math.max(0,T?dayIdx(T):DAYS.findIndex(d=>!past(d)&&vis.some(s=>s.day===d.id)));
   sc.scrollLeft=PG.fest;PG.fest=sc.scrollLeft;follow(sc);
@@ -1053,7 +1089,7 @@ function renderGrid(){
 }
 const NONE="No shows posted for this night yet. Venues usually post Jazz Fest shows between February and April.";
 // venues with nothing to show fold behind one button
-const moreVenues=n=>n?`<button class="pgmore" id="pgmore" aria-expanded="${PG.more}">${PG.more?"− HIDE":"+"} ${n} VENUE${n===1?"":"S"} WITH NOTHING ${st.f.mine||st.f.nosold||st.f.conf?"THAT MATCHES":"LISTED YET"}</button>`:"";
+const moreVenues=n=>n?`<button class="pgmore" id="pgmore" aria-expanded="${PG.more}">${PG.more?"− HIDE":"+"} ${n} VENUE${n===1?"":"S"} WITH NOTHING ${st.f.mine||st.f.nosold||st.f.conf?"THAT MATCHES":"LISTED YET"}</button>${PG.more?"":darkNote()}`:"";
 // Search reads names the way people type them: no punctuation, any word order, nicknames,
 // neighborhoods and nights. Months and weekends are glued to their number, so "May 1" is not "May 2, Weekend 1".
 const NICK={tips:"tips",repub:"republic nola",hob:"hob",rnb:"rocknroll bowl",pres:"pres hall",lbt:"lbt roule",dba:"dba",orph:"orpheum theatre",saen:"saenger theatre",civic:"civic theatre",wolf:"howling wolf",fill:"fillmore nola",jbm:"jazz market",ist:"istanbul",hiho:"hiho no dice",vaugh:"vaughans lounge",nbrew:"brewery brewing company",mbox:"musicbox"};
@@ -1092,7 +1128,7 @@ function renderList(){
   const fl=who.length?`<div class="picks" style="margin:0 0 16px" role="group" aria-label="Follow">${who.map(n=>fchip(n).replace("+ ","+ FOLLOW ").replace("✓ ","✓ FOLLOWING ")).join("")}</div>`:"";
   const known=R&&!list.length&&(R.vs.length===1&&unread(R.vs[0])?`<p class="empty">${VEN[R.vs[0]].cal==="none"?`${esc(VEN[R.vs[0]].name)} has no calendar online, so ask the venue.`:`We can't read the calendar for ${esc(VEN[R.vs[0]].name)} right now, so shows may be missing. ${venLink(R.vs[0],"Check the venue")}`}${tellUs()}</p>`:R.vs.length?`<p class="empty">No shows posted yet at ${esc(R.vs.length>3?"those venues":R.vs.map(v=>VEN[v].name).join(" or "))}.${R.vs.length===1&&VEN[R.vs[0]].site?` <a style="color:inherit" href="${esc(VEN[R.vs[0]].site)}" target="_blank" rel="noopener">See the venue's calendar</a>`:""}</p>`:R.nights.length?`<p class="empty">No shows posted yet for ${esc(R.nights.length>1?"those nights":label(R.nights[0].id))}.</p>`:"");
   out.innerHTML=head+fl+(known||"")+(known?"":R&&R.loose?`<p class="fine" style="margin:0 0 12px">No exact match. These are close.</p>`:"")+(known?"":list.length?`<div class="cards">${list.map(s=>card(s,!!t)).join("")}</div>`:
-    `<p class="empty">${t?"No late shows match."+(who.length?" Follow the artist and it will be pointed out when one is listed.":" Try another artist or venue.")+tellUs():count(st.day)?"Nothing matches these filters.":"No shows posted for this night yet. Venues usually post Jazz Fest shows between February and April."}</p>`);
+    `<p class="empty">${t?"No late shows match."+(who.length?" Follow the artist and it will be pointed out when one is listed.":" Try another artist or venue.")+tellUs():count(st.day)?"Nothing matches these filters.":"No shows posted for this night yet. Venues usually post Jazz Fest shows between February and April."}</p>`)+(t?"":darkNote());
 }
 function lostRow(x){
   const w=LOSTWHY[x.why],site=(VEN[x.v]||{}).site||g((x.vn||x.a)+" New Orleans calendar"),t=new Date(x.seen);
@@ -1312,6 +1348,8 @@ function render(){
   if(["list","grid"].includes(st.view))st.show=st.view;
   const v=st.q?"list":st.view;
   document.querySelectorAll(".vbtn,.tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v||b.dataset.v==="shows"&&["list","grid","plan"].includes(v)));
+  const home=early();document.querySelector('.vbtn[data-v="tonight"]').textContent=home?"HOME":"TONIGHT";
+  const tb=document.querySelector('.tabs [data-v="tonight"]'),was=tb.dataset.home;if(was!==String(home)){tb.dataset.home=home;tb.innerHTML=home?HOUSE+"HOME":MOON+"TONIGHT"}
   renderHead();renderOffline();renderInstallLink();renderNews();renderDays();
   $("legend").hidden=!["grid","plan"].includes(st.view)||!!st.q;
   document.body.classList.toggle("pg",smallHead());if(!smallHead())document.body.classList.remove("srch");
@@ -1330,7 +1368,7 @@ const keepY=()=>history.replaceState({...step1(),y:scrollY},"");
 const nav=()=>{keepY();PUSH=true}; // call before leaving the current view
 function syncHash(){
   if(sheet.classList.contains("on"))return;
-  const h=st.view==="friend"?LINK.h:st.view==="mine"?"view=mine"+(MN?"&night="+MN:""):st.view==="plan"?"view=plan":st.view==="tonight"&&!wide()?"view=tonight":"view="+st.view+"&night="+st.day,same=location.hash.slice(1)===h;
+  const h=st.view==="friend"?LINK.h:st.view==="mine"?"view=mine"+(MN?"&night="+MN:""):st.view==="plan"?"view=plan":st.view==="tonight"&&(!wide()||early())?"view=tonight":"view="+st.view+"&night="+st.day,same=location.hash.slice(1)===h;
   if(PUSH&&(!same||step1().q&&!st.q))history.pushState({},"","#"+h);
   else if(!same)history.replaceState(history.state,"","#"+h);
   PUSH=false;
@@ -1358,54 +1396,44 @@ function readHash(){
   if(VIEWS.includes(p.get("view")))st.view=p.get("view");
   if(p.get("night")&&DAYS.some(d=>d.id===p.get("night")))st.day=p.get("night");
   // the phone's Tonight is only ever tonight, so an older link to another night opens in Shows
-  if(!wide()&&st.view==="tonight"&&p.get("view")&&p.get("night")&&st.day!==tnDay())st.view=st.show;
+  if((early()||!wide()&&st.day!==tnDay())&&st.view==="tonight"&&p.get("view")&&p.get("night"))st.view=st.show;
   MN=st.view==="mine"&&DAYS.some(d=>d.id===p.get("night"))?p.get("night"):"";
   if(p.has("plan")||p.has("backup")){const L=readPlan(p);if(L){LINK=L;st.view="friend";return false}
     if(st.view==="friend")st.view="tonight";setTimeout(()=>toast("That link is cut off or damaged. Ask for it again."),300)}
-  const k=p.get("show");if(k){const s=SHOWS.find(x=>x.id===k)||SHOWS.find(x=>isShow(x,k));if(!s)setTimeout(()=>toast("That show is no longer listed."),300);if(s){st.day=s.day;if(["mine","plan","friend"].includes(st.view)||!wide()&&st.view==="tonight"&&s.day!==tnDay())st.view=wide()?"tonight":st.show;render();open(s.i);return true}}
+  const k=p.get("show");if(k){const s=SHOWS.find(x=>x.id===k)||SHOWS.find(x=>isShow(x,k));if(!s)setTimeout(()=>toast("That show is no longer listed."),300);if(s){st.day=s.day;if(["mine","plan","friend"].includes(st.view)||(early()||!wide()&&s.day!==tnDay())&&st.view==="tonight")st.view=wide()&&!early()?"tonight":st.show;render();open(s.i);return true}}
   return false;
 }
 // detail sheet
 const sheet=$("sheet"),panel=$("panel");let lastFocus=null;
 function open(i){
   const s=SHOWS[i],v=VEN[s.v],vn=vname(s),p=split(s.a);
-  panel.innerHTML=`<div class="grab" aria-hidden="true"></div><button class="close" id="x">CLOSE</button>
-    <div class="ov"><span class="oval blue">IN PERSON</span></div>
-    <h2 class="anton misb" id="dTitle">${esc(p[0])}</h2>
-    ${p[1]?`<p class="sub" style="margin:0">${esc(p[1])}</p>`:""}
-    <p class="osw" style="margin:4px 0 0;font-size:16px">${esc(vn.toUpperCase())}${area(s)?", "+esc(area(s).toUpperCase()):""}</p>
-    <div class="hr" style="width:60%"></div>
-    <p class="slab" style="margin:0;font-size:20px;line-height:1.1;color:var(--red)">${esc(label(s.day))}</p>
-    <p class="slab" style="margin:0;font-size:20px">${s.tba?"TIME T.B.A.":esc(big(s.s))}</p>
-    ${s.pr?`<p class="osw" style="margin:0;font-size:16px;color:var(--red)">${esc(s.pr)}${s.sold?" · SOLD OUT":""}</p>`:s.sold?`<span class="stamp sold">SOLD OUT</span>`:""}
-    ${!s.sold&&saleNote(s)?`<p class="zil" style="margin:0">${esc(saleNote(s))}</p>`:""}
-    <div class="badges">${s.srcs.map(x=>`<span class="badge">${esc(SRC[x]||x)}</span>`).join("")}${s.old?`<span class="badge flag">Not rechecked</span>`:flagged(s)?`<span class="badge flag">Being confirmed</span>`:""}</div>
-    ${s.old?`<p class="why">${oldNote(s)}. We couldn't open the venue's website, so these are the last details we saw. Check with the venue before you go.</p>`:""}
-    ${s.why.length?`<p class="why">${esc(doubts(s))}</p>`:""}
-    <div class="acts"><a class="pri" href="${esc(buy(s).go)}" target="_blank" rel="noopener">${esc(buy(s).t)}<small>${esc(buy(s).n)}</small></a>
-      ${canRemind(s)?`<button class="bbtn" data-sale="${s.i}">REMIND ME WHEN TICKETS GO ON SALE</button>`:""}</div>
-    ${s.tix&&/\$/.test(s.pr)&&!s.sold?`<p class="zil" style="margin:0;font-size:14px">The seller may add fees to this price.</p>`:""}
-    <div class="quad"><button class="bbtn" data-star="${s.i}" aria-pressed="${starred(s)}">${starred(s)?"★ IN MY SHOWS":"☆ ADD TO MY SHOWS"}</button>
-      ${rideLink(s,' class="bbtn"')}
-      <button class="bbtn" data-share="${s.i}">SHARE</button><button class="bbtn" data-ics="${s.i}">ADD TO CALENDAR</button>
-      ${acts(s).map(n=>`<button class="bbtn" style="grid-column:1/-1" data-follow="${esc(n)}" aria-pressed="${!!FOLLOW[fkey(n)]}">${FOLLOW[fkey(n)]?"✓ FOLLOWING":"+ FOLLOW"} ${esc(n.toUpperCase())}</button>`).join("")}</div>
-    ${walkLink(s)}
-    <div class="acts">
-      <a href="${esc(v.site||g(vn+" New Orleans calendar"))}" target="_blank" rel="noopener">Venue calendar<small>${esc(vn)}</small></a>
-    </div>
-    <h3>MERCH</h3>
-    <div class="acts">
-      <a href="${esc(s.m.merch||(s.m.bandcamp?s.m.bandcamp+"/merch":g(s.a+" official merch store")))}" target="_blank" rel="noopener">${esc(p[0])} merch<small>${s.m.merch?"Official store":s.m.bandcamp?"Band's Bandcamp":"Search"}</small></a>
-      <a href="${esc(s.m.bandcamp||g(s.a+" bandcamp"))}" target="_blank" rel="noopener">Music &amp; vinyl<small>${s.m.bandcamp?"Bandcamp":"Search"}</small></a>
-      <a href="${esc(v.merch||g(vn+" New Orleans merch"))}" target="_blank" rel="noopener">${esc(vn)} merch<small>${v.merch?"Venue shop":"Search"}</small></a>
-    </div>`;
+  const tonight=s.day===tonightId(),shop=[[s.m.merch,p[0]+" merch","Official store"],[s.m.bandcamp,"Music and vinyl","Bandcamp"],[v.merch,vn+" merch","Venue shop"]].filter(x=>x[0]);
+  panel.innerHTML=`<div class="grab" aria-hidden="true"></div><div class="sd"><div class="phd"><p class="slab"><span>${esc(label(s.day))}</span><br>${s.tba?"TIME T.B.A.":esc(big(s.s))}</p><button class="close x" id="x" aria-label="Close">×</button></div>
+    <h2 class="anton${starred(s)?" saved":""}" id="dTitle">${esc(p[0])}</h2>
+    ${p[1]?`<p class="sub">${esc(p[1])}</p>`:""}
+    <p class="at">${esc(vn)}${area(s)?", "+esc(area(s)):""}</p>
+    ${s.tba?"":`<p class="ends">Till ${s.est?"about ":""}${esc(big(s.e))}</p>`}
+    ${s.sold?`<span class="stamp sold">SOLD OUT</span>`:""}
+    ${s.pr?`<p class="at">${esc(s.pr)}</p>`:""}${s.tix&&/\$/.test(s.pr)&&!s.sold?`<p class="ends">The seller may add fees to this price.</p>`:""}
+    ${!s.sold&&saleNote(s)?`<p class="at">${esc(saleNote(s))}</p>`:""}
+    ${s.old?`<p class="stamp">${oldNote(s)}. We couldn't open the venue's website, so these are the last details we saw. Check with the venue before you go.</p>`:s.why.length?`<p class="stamp">${esc(doubts(s))}</p>`:""}
+    <a class="bbtn redb buy" href="${esc(buy(s).go)}" target="_blank" rel="noopener">${esc(buy(s).t.toUpperCase())}</a>
+    ${canRemind(s)?`<button class="bbtn" data-sale="${s.i}">REMIND ME WHEN TICKETS GO ON SALE</button>`:""}
+    <div class="two"><button class="bbtn" data-star="${s.i}" aria-pressed="${starred(s)}">${starred(s)?"★ SAVED":"☆ SAVE"}</button><button class="bbtn" data-share="${s.i}">SHARE</button></div>
+    ${tonight?`<div class="two">${rideLink(s,' class="bbtn"')}<a class="bbtn" href="${esc(walk(s))}" target="_blank" rel="noopener">WALK</a></div>`:""}
+    <div class="rws">${tonight?"":`<details><summary>GET THERE<small>${uber(s)?"Uber or walk":"Directions"}</small></summary>${rideLink(s,"")}<a href="${esc(walk(s))}" target="_blank" rel="noopener">WALKING DIRECTIONS</a></details>`}
+      <button data-ics="${s.i}">ADD TO CALENDAR</button>
+      ${acts(s).map(n=>`<button data-follow="${esc(n)}" aria-pressed="${!!FOLLOW[fkey(n)]}">${FOLLOW[fkey(n)]?"✓ FOLLOWING":"FOLLOW"} ${esc(n.toUpperCase())}</button>`).join("")}
+      <a href="${esc(v.site||g(vn+" New Orleans calendar"))}" target="_blank" rel="noopener">VENUE CALENDAR<small>${esc(vn)}</small></a>
+      ${shop.length?`<details><summary>MERCH AND MUSIC</summary>${shop.map(([u,t,w])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t.toUpperCase())}<small>${w}</small></a>`).join("")}</details>`:""}</div>
+    <p class="ends">${esc(origin(s))}</p></div>`;
   panel.dataset.i=i;showSheet("#show="+encodeURIComponent(s.id));
 }
 function showSheet(hash,kind=1){
   if(!sheet.classList.contains("on")){lastFocus=document.activeElement;
     if(!step1().sheet){keepY();history.pushState({sheet:kind,q:st.q},"",hash||undefined)}}
   if(hash)history.replaceState(history.state,"",hash);
-  sheet.classList.add("on");$("x").focus();$("x").onclick=close;
+  sheet.classList.add("on");$("dTitle").tabIndex=-1;$("dTitle").focus({preventScroll:true});$("x").onclick=close;
 }
 function hideSheet(){sheet.classList.remove("on");if(lastFocus&&document.contains(lastFocus))try{lastFocus.focus({preventScroll:true})}catch(e){}
   else if(lastFocus&&lastFocus.id&&$(lastFocus.id))$(lastFocus.id).focus({preventScroll:true})}
@@ -1414,8 +1442,8 @@ sheet.addEventListener("click",e=>{if(e.target===sheet)close()});
 let sy=null;panel.addEventListener("touchstart",e=>{sy=panel.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
 panel.addEventListener("touchmove",e=>{if(sy===null)return;const d=e.touches[0].clientY-sy;if(d>0)panel.style.transform=`translateY(${d}px)`},{passive:true});
 panel.addEventListener("touchend",e=>{if(sy===null)return;const d=e.changedTouches[0].clientY-sy;sy=null;panel.style.transform="";if(d>90)close()},{passive:true});
-sheet.addEventListener("keydown",e=>{if(e.key!=="Tab")return;const f=[...panel.querySelectorAll("a[href],button,input")];if(!f.length)return;
-  const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
+sheet.addEventListener("keydown",e=>{if(e.key!=="Tab")return;const f=[...panel.querySelectorAll("a[href],button,input,summary")].filter(x=>x.getClientRects().length);if(!f.length)return;
+  const a=f[0],z=f[f.length-1];if(e.shiftKey&&[a,$("dTitle")].includes(document.activeElement)){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sheet.classList.contains("on"))close()});
 // shared actions (cards, rows, sheet)
 function act(e){
@@ -1474,6 +1502,7 @@ out.addEventListener("click",e=>{
     save();render();return}
   const id=e.target.id;
   if(id==="pickF"){openFollow();return}
+  if(id==="seeAll"){nav();PG.fest=null;st.view="plan";save();render();scrollTo({top:0});return}
   if(id==="toGrid"){nav();PG.left=null;MN="";st.view="grid";save();render();scrollTo({top:0})}
   else if(id==="print")print();
   else if(id==="copy")share("Late Night Grids","Late Night Grids · Jazz Fest late-night shows",location.href);
@@ -1491,7 +1520,7 @@ out.addEventListener("click",e=>{
 });
 // swipe between nights (not inside the scrolling grid)
 let tx=null,ty=0;
-out.addEventListener("touchstart",e=>{if(!["tonight","grid","list"].includes(st.view)||!wide()&&st.view==="tonight"||st.q||e.target.closest(".grid,.pgtime")){tx=null;return}tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+out.addEventListener("touchstart",e=>{if(!["tonight","grid","list"].includes(st.view)||(!wide()||early())&&st.view==="tonight"||st.q||e.target.closest(".grid,.pgtime")){tx=null;return}tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 out.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
   if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1)},{passive:true});
 // on the phone grid the search box stays folded away until it is asked for
