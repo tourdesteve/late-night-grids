@@ -13,7 +13,7 @@
   "venue": "Maple Leaf",
   "state": "ok",
   "calendar": "ok",
-  "listings_read": 9,
+  "listings_read": 8,
   "festival_shows": 0,
   "errors": [],
   "setup": [],
@@ -23,7 +23,7 @@
   "venue": "Chickie Wah Wah",
   "state": "ok",
   "calendar": "ok",
-  "listings_read": 44,
+  "listings_read": 43,
   "festival_shows": 20,
   "errors": [],
   "setup": [],
@@ -73,7 +73,7 @@
   "venue": "Saenger",
   "state": "ok",
   "calendar": "ok",
-  "listings_read": 49,
+  "listings_read": 47,
   "festival_shows": 1,
   "errors": [],
   "setup": [],
@@ -140,7 +140,7 @@
   "listings_read": 48,
   "festival_shows": 0,
   "errors": [
-   "livenation: the page only lists shows through 2027-01-18"
+   "livenation: the page only lists shows through 2027-01-19"
   ],
   "setup": [],
   "kept": 0
