@@ -1,6 +1,7 @@
-action,night,venue,artist,start,end,price,status,tickets,note
-add,2027-04-24,chick,Jammy Buffet,01:00,,,,https://www.ticketweb.com/event/jammy-buffet-late-night-saturday-chickie-wah-wah-tickets/15111493,Listed on TicketWeb and chickiewahwah.com Dec 30 2026
-add,2027-04-25,chick,Jammy Buffet,01:00,,,,https://www.ticketweb.com/event/jammy-buffet-late-night-sunday-chickie-wah-wah-tickets/15111503,Listed on TicketWeb and chickiewahwah.com Dec 30 2026
-add,2027-04-26,chick,Let The Horns Blow,22:30,,,,https://www.ticketweb.com/event/let-the-horns-blow-featuring-chickie-wah-wah-tickets/15111573,Listed on TicketWeb and chickiewahwah.com Dec 30 2026
-add,2027-04-29,chick,River Eckert,20:00,,,,https://www.ticketweb.com/event/river-eckert-chickie-wah-wah-tickets/15111613,Listed on TicketWeb and chickiewahwah.com Dec 30 2026
-fix,2027-05-01,chick,moe.,,,Two-day pass only,,,Sold only as a two-day pass with the Civic show (TicketWeb Dec 30 2026)
+action,night,venue,artist,start,end,price,status,tickets,note,rename
+add,2027-04-24,chick,Jammy Buffet,01:00,,,,https://www.ticketweb.com/event/jammy-buffet-late-night-saturday-chickie-wah-wah-tickets/15111493,Listed on TicketWeb and chickiewahwah.com Dec 30 2026,
+add,2027-04-25,chick,Jammy Buffet,01:00,,,,https://www.ticketweb.com/event/jammy-buffet-late-night-sunday-chickie-wah-wah-tickets/15111503,Listed on TicketWeb and chickiewahwah.com Dec 30 2026,
+add,2027-04-26,chick,Let The Horns Blow,22:30,,,,https://www.ticketweb.com/event/let-the-horns-blow-featuring-chickie-wah-wah-tickets/15111573,Listed on TicketWeb and chickiewahwah.com Dec 30 2026,
+add,2027-04-29,chick,River Eckert,20:00,,,,https://www.ticketweb.com/event/river-eckert-chickie-wah-wah-tickets/15111613,Listed on TicketWeb and chickiewahwah.com Dec 30 2026,
+fix,2027-05-01,chick,moe.,,,Two-day pass only,,,Sold only as a two-day pass with the Civic show (TicketWeb Dec 30 2026),
+rename,2027-04-30,orph,Little Feat & Friends perform Waiting For Columbus: The Last Farwell Tour,,,,,,The venue misspells the tour name,Little Feat & Friends perform Waiting For Columbus: The Last Farewell Tour
