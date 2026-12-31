@@ -88,6 +88,7 @@ A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weeke
 
 ## Log
 
+- 2026-12-31: Advertising poster: a gallery house with 11 lit windows (4, 3, 4: one per night), an instrument in each. `og.png` is the wide version. When that picture changes, raise the `?v=` on `og:image` so phones fetch the new one. Dates on it are 2027: redo each year.
 - 2026-12-31: Brand: gas lantern icon and mark, tagline "The lights are still on.", new share picture that no longer promises every show.
 - 2026-12-31: First round of the design review (https://claude.ai/artifact/J3TiQ5QkyXBdQmFdouAMoD): desktop gets the phone's three tabs, a small header and one filter button, Calendar removed (the nights strip has show counts); red blocks mean saved shows everywhere; stars only mean saving; worn texture off dates and times; My Shows offers pairs of overlapping shows that work together (PICK BOTH). Second round: home screen before the Fest, calmer show details, unreadable venues named beside the empty ones.
 - 2026-12-30: Desktop view buttons (`.vbtn`) are now as wide as their words, so CALENDAR, WHOLE FEST and MY SHOWS no longer get cut off or run into the search box. When the row doesn't fit (under about 935px) search drops to its own line.
