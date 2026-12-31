@@ -197,7 +197,8 @@ input::placeholder{color:var(--muted)}
 .top1 .where{margin-top:8px;font-size:17px;letter-spacing:.04em}
 .top1 .sbtn{color:var(--red);font-size:30px;right:-8px}
 .home .hour{margin-bottom:8px}.pickn i:empty{display:none}
-.home .say{margin:16px auto;max-width:640px;text-align:center;font:700 20px/1.35 "Zilla Slab",Georgia,serif}
+.home .pgnight h2{font-size:min(24px,5.9vw);white-space:nowrap}
+.home .say{text-wrap:balance;margin:16px auto;max-width:640px;text-align:center;font:700 20px/1.35 "Zilla Slab",Georgia,serif}
 .home .pair{max-width:480px;margin:0 auto}
 @media(min-width:761px){.home .pgnight{position:static;border:0;background:none;margin:16px 0 0}.home .pgnight h2{font-size:44px}.home .say{font-size:26px;margin-top:8px}
   .homeg{display:grid;grid-template-columns:4fr 3fr 4fr;gap:24px;margin-top:8px}.homeg .pickn{grid-template-columns:repeat(var(--n),1fr)}}
@@ -465,7 +466,7 @@ footer{margin-top:24px;text-align:center}
   <div class="top">
   <header>
     <h1 class="anton"><svg class="lan" aria-hidden="true"><use href="#lan"/></svg>LATE NIGHT GRIDS</h1>
-    <p>The lights are still on. All <span id="fest">11</span> nights of Jazz Fest after dark.</p>
+    <p>The lights are still on. New Orleans, all <span id="fest">11</span> nights of Jazz Fest.</p>
   </header>
   <div id="phead"></div>
   <div class="tools">
@@ -866,8 +867,8 @@ function renderHome(){
   const n=SHOWS.length,to=Math.round((Date.parse(DAYS[0].date)-Date.parse(NOW.date))/864e5),a=DAYS[0],z=DAYS.at(-1),mon=d=>MONTH[d.mon]||d.mon;
   const mine=SHOWS.filter(s=>starred(s)&&!backupTo(s)).sort((x,y)=>dayIdx(x.day)-dayIdx(y.day)||byTime(x,y))[0],D=tnDay(),fol=Object.keys(FOLLOW).length;
   const first=D?SHOWS.filter(s=>s.day===D&&s!==mine).sort(byTime):[];
-  out.innerHTML=`<div class="home"><div class="pgnight tn1"><h2 class="slab">${to} DAY${to===1?"":"S"} TO GO</h2></div>
-    <p class="say">Late-night club and theater shows for all ${DAYS.length} nights of Jazz Fest, ${mon(a)} ${a.n} to ${a.mon===z.mon?"":mon(z)+" "}${z.n}, with tickets.</p>
+  out.innerHTML=`<div class="home"><div class="pgnight tn1"><h2 class="slab">${to} DAY${to===1?"":"S"} TO JAZZ FEST</h2></div>
+    <p class="say">Late-night shows in New&nbsp;Orleans clubs and theaters, all ${DAYS.length} nights, ${mon(a)} ${a.n} to ${a.mon===z.mon?"":mon(z)+" "}${z.n}.</p>
     <div class="pair"><button class="bbtn redb" id="seeAll">${n?`SEE ${n===1?"THE FIRST SHOW":`ALL ${n} SHOWS`}`:"SEE THE VENUES"}</button><button class="bbtn" id="pickF">${fol?`FOLLOWING ${fol} ARTIST${fol===1?"":"S"}`:"FOLLOW ARTISTS"}</button></div>
     ${mine?`<h3 class="hour">YOUR FIRST SHOW <span>· ${esc(label(mine.day))}</span></h3>${showRow(mine)}`:""}
     <div class="homeg">${dayGroups().map(([g,ds])=>`<section style="--n:${ds.length}"><h3 class="hour">${esc(g.toUpperCase())}</h3><div class="pickn">${nightTiles(ds)}</div></section>`).join("")}</div>
