@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T00:58-06:00",
+ "generated": "2026-12-31T08:28-06:00",
  "sample": false,
  "days": [
   {
@@ -1295,10 +1295,12 @@
   },
   {
    "id": "s-eb68dd39ab",
-   "was": [],
+   "was": [
+    "w2-fri|orph||littlefeatfriendsperformwaitingforcolumbusthelastfarwelltour"
+   ],
    "day": "w2-fri",
    "venue": "orph",
-   "artist": "Little Feat & Friends perform Waiting For Columbus: The Last Farwell Tour",
+   "artist": "Little Feat & Friends perform Waiting For Columbus: The Last Farewell Tour",
    "venue_name": "",
    "start": 1260,
    "end": 1410,
