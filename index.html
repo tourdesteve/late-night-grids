@@ -1533,7 +1533,7 @@ panel.addEventListener("click",e=>{if(act(e))return;
   if(e.target.id==="fdone")close()});
 $("phead").addEventListener("click",e=>{if(e.target.closest("#pgq"))openSearch()});
 // events
-const go=v=>{if(v==="shows")v=st.show;nav();MORE=false;PG.fest=null;if(v==="grid")PG.left=null;MN="";document.body.classList.remove("srch");st.view=v;st.q="";q.value="";syncQ();if(v==="tonight"&&tonightId())st.day=tonightId();save();render();scrollTo({top:0,behavior:"auto"})};
+const go=v=>{if(v==="shows")v="plan";nav();MORE=false;PG.fest=null;if(v==="grid")PG.left=null;MN="";document.body.classList.remove("srch");st.view=v;st.q="";q.value="";syncQ();if(v==="tonight"&&tonightId())st.day=tonightId();save();render();scrollTo({top:0,behavior:"auto"})};
 document.querySelectorAll(".vbtn,.tabs button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.v)));
 const step=n=>{const i=dayIdx(st.day)+n;if(i<0||i>=DAYS.length)return;st.day=DAYS[i].id;save();render()};
 daysEl.addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;st.day=b.dataset.d;save();render();
