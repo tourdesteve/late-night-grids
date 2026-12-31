@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Late Night Grids">
 <meta property="og:title" content="Late Night Grids · Jazz Fest late-night shows">
-<meta property="og:description" content="Every New Orleans club and theater show during Jazz Fest, night by night, with tickets and merch.">
+<meta property="og:description" content="Late shows in New Orleans clubs and theaters during Jazz Fest, night by night, with tickets.">
 <meta property="og:url" content="https://latenightgrids.com/">
 <meta property="og:image" content="https://latenightgrids.com/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -76,6 +76,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(min-width:761px){.inst{bottom:24px}}
 h1{margin:0;font-size:32px;line-height:1;letter-spacing:.02em;white-space:nowrap}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px;margin-top:4px;padding-bottom:12px;border-bottom:5px double var(--blue)}
+.lan{width:.8em;height:1.1em;vertical-align:-.2em;margin-right:.3em}
+.sign{display:flex;align-items:center;justify-content:center;margin:16px 0;font:700 20px/1.3 "Zilla Slab",Georgia,serif}.sign .lan{width:29px;height:40px;margin-right:10px}
 .top header p{margin:4px 0 0;font:700 14px/1.3 "Zilla Slab",Georgia,serif}
 .dbl{margin:8px 0 12px}.dbl::before,.dbl::after{content:"";display:block;background:var(--blue)}
 .dbl::before{height:5px}.dbl::after{height:1.5px;margin-top:2px}
@@ -385,7 +387,6 @@ html:has(.pg){scroll-padding-top:100px}
 .note{font-size:14px;margin:12px 0 0}
 .dark a{display:inline-block;padding:5px 0;color:inherit}
 footer{margin-top:24px;text-align:center}
-footer .stars{color:var(--red);letter-spacing:.4em}
 /* detail sheet */
 .sheet{position:fixed;inset:0;background:rgba(20,24,60,.55);display:none;align-items:flex-end;justify-content:center;z-index:30}
 .sheet.on{display:flex}
@@ -455,11 +456,12 @@ footer .stars{color:var(--red);letter-spacing:.4em}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lan" viewBox="17 5 66 91"><circle cx="50" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="4"/><path fill="#FFA544" stroke="currentColor" stroke-width="5" stroke-linejoin="round" d="M26 41H74L66 79H34Z"/><path fill="#FFF6DC" d="M50.5 45C52 52 60 56.5 60 65.5A10 10 0 0 1 40 65.5C40 60.5 43.5 58 45 53.5C46.5 55 47 56.5 47.3 58C50 55 51 50 50.5 45Z"/><path fill="currentColor" d="M50 17C52 24 63 26 74 33.5Q79 37 80.5 42H19.5Q21 37 26 33.5C37 26 48 24 50 17ZM31 77.5H69L64.5 85.5H35.5ZM44 85H56L53.5 91.5A3.6 3.6 0 0 1 46.5 91.5Z"/></symbol></svg>
 <div class="wrap">
   <div class="top">
   <header>
-    <h1 class="anton">LATE NIGHT GRIDS</h1>
-    <p>Jazz Fest after dark. All <span id="fest">11</span> nights, every room we can find.</p>
+    <h1 class="anton"><svg class="lan" aria-hidden="true"><use href="#lan"/></svg>LATE NIGHT GRIDS</h1>
+    <p>The lights are still on. All <span id="fest">11</span> nights of Jazz Fest after dark.</p>
   </header>
   <div id="phead"></div>
   <div class="tools">
@@ -485,7 +487,7 @@ footer .stars{color:var(--red);letter-spacing:.4em}
   <p class="note" id="feed"></p>
   <footer>
     <div class="dbl red"></div>
-    <div class="stars">★ ★ ★</div>
+    <p class="sign"><svg class="lan" aria-hidden="true"><use href="#lan"/></svg>The lights are still on.</p>
     <a class="flink" id="report" target="_blank" rel="noopener" hidden>TELL US ABOUT A SHOW</a>
     <button class="flink" id="installLink" hidden>ADD LATE NIGHT GRIDS TO YOUR HOME SCREEN</button>
     <p class="note">Shows are collected automatically from venue calendars, ticketing sites, artists and promoters. Check the venue before you go. Not affiliated with the New Orleans Jazz &amp; Heritage Festival.</p>
@@ -878,7 +880,7 @@ function renderPhoneTonight(){
   let h=`<div class="pgnight tn1"><h2 class="slab">${isT?"TONIGHT":"COMING UP"}</h2><span>${esc(label(D))}</span></div>`;
   if(!feat)return out.innerHTML=h+`<p class="empty">${list.length?"Tonight's listed shows are over.":"No shows posted for this night yet. Venues usually post Jazz Fest shows between February and April."}</p>${nights}`;
   const p=split(feat.a),b=buy(feat),ride=isT&&(starred(feat)||onNow(feat));
-  h+=`<section class="top1" aria-label="${pill}"><span class="oval">${pill}</span>${starBtn(feat)}
+  h+=`<section class="top1" aria-label="${pill}"><span class="oval">${lit(pill)}</span>${starBtn(feat)}
     <h2 class="anton">${esc(p[0])}</h2>${p[1]?`<span class="sub">${esc(p[1])}</span>`:""}
     <span class="osw where">${esc(vname(feat).toUpperCase())}${area(feat)?", "+esc(area(feat).toUpperCase()):""}</span>
     <span class="zil">${feat.tba?"Start time not announced yet":onNow(feat)?`Started ${esc(big(feat.s))} · till ${feat.est?"about ":""}${esc(big(feat.e))}`:esc(big(feat.s))}${feat.pr?" · "+esc(feat.pr):""}${feat.sold?" · SOLD OUT":saleNote(feat)?" · "+esc(saleNote(feat)):""}</span>
@@ -888,7 +890,9 @@ function renderPhoneTonight(){
   const parts=isT?[["ALSO ON NOW",on],["STARTING SOON",rest.filter(soon)],["LATER TONIGHT",rest.filter(s=>!s.tba&&s.s-NOW.min>60)],["TIME NOT ANNOUNCED",rest.filter(s=>s.tba)]]:[["ALSO THIS NIGHT",rest]];
   out.innerHTML=h+parts.filter(x=>x[1].length).map(([n,l])=>hourHead(n,l.length)+(l===on&&cut?l.slice(0,3):l).map(s=>showRow(s)).join("")+(l===on&&cut?`<button class="pgmore" id="onMore">SHOW ALL ${l.length}</button>`:"")).join("")+nights;
 }
-const hourHead=(t,n)=>`<h3 class="hour">${t} <span>· ${n} SHOW${n===1?"":"S"}</span></h3>`;
+// the lit lantern means playing right now
+const lit=t=>/ON NOW/.test(t)?LAN+t:t;
+const hourHead=(t,n)=>`<h3 class="hour">${lit(t)} <span>· ${n} SHOW${n===1?"":"S"}</span></h3>`;
 // the Shows tab as a list: what's on now first, then hour by hour
 function renderPhoneList(){
   const isT=st.day===tonightId(),all=SHOWS.filter(s=>s.day===st.day),list=all.filter(pass).sort(byTime),over=s=>isT&&!s.tba&&s.e<=NOW.min;
@@ -918,7 +922,7 @@ function renderTonight(){
     <span class="zil g">${esc(d.grp)} · Night ${nightNo} of ${of}</span></div>`;
   if(!feat)return out.innerHTML=h+`<p class="empty">No shows posted for this night yet. Venues usually post Jazz Fest shows between February and April. Swipe or use the arrows for other nights.</p></div>`;
   const p=split(feat.a),ends=feat.est?"about "+big(feat.e):big(feat.e);
-  h+=`<section class="feat" aria-label="${esc(pill)}"><span class="oval">${pill}</span>
+  h+=`<section class="feat" aria-label="${esc(pill)}"><span class="oval">${lit(pill)}</span>
     <div class="burst" aria-hidden="true"></div>
     <h2 class="anton worn misb">${esc(p[0])}</h2>${p[1]?`<span class="sub">${esc(p[1])}</span>`:""}
     <span class="osw where">${esc(vname(feat).toUpperCase())}${area(feat)?", "+esc(area(feat).toUpperCase()):""}</span>
@@ -931,11 +935,12 @@ function renderTonight(){
     <div class="trio" style="grid-template-columns:1fr 1fr;margin-top:8px"><a class="bbtn redb" href="${esc(buy(feat).go)}" target="_blank" rel="noopener">${esc(buy(feat).short.toUpperCase())}</a><button class="bbtn" data-s="${feat.i}">MORE + MERCH</button></div>${walkLink(feat)}${canRemind(feat)?`<button class="bbtn" style="width:100%;margin-top:8px" data-sale="${feat.i}">REMIND ME WHEN TICKETS GO ON SALE</button>`:""}</section>`;
   const soon=s=>!s.tba&&s.s>NOW.min&&s.s-NOW.min<=60;
   const parts=isT?[["ALSO ON NOW",rest.filter(onNow)],["STARTING SOON",rest.filter(soon)],["LATER TONIGHT",rest.filter(s=>!s.tba&&s.s-NOW.min>60)],["TIME NOT ANNOUNCED",rest.filter(s=>s.tba)]]:[["ALSO THIS NIGHT",rest]];
-  h+=parts.filter(x=>x[1].length).map(([n,l])=>`<h3 class="sect osw">${n}</h3>`+l.map(s=>showRow(s)).join("")).join("");
+  h+=parts.filter(x=>x[1].length).map(([n,l])=>`<h3 class="sect osw">${lit(n)}</h3>`+l.map(s=>showRow(s)).join("")).join("");
   out.innerHTML=h+`<p class="zil touch" style="text-align:center;font-size:14px;margin-top:12px">Swipe ← → for other nights</p></div>`;
 }
 // The grid on a phone. The hours sit in their own pinned row that follows the grid's
 // sideways scroll, because a box that scrolls sideways can't pin its header to the page.
+const LAN='<svg class="lan" aria-hidden="true"><use href="#lan"/></svg>';
 const phoneGrid=()=>st.view==="grid"&&!wide();
 // phones trade the big masthead for one slim line
 const smallHead=()=>!wide();
@@ -943,7 +948,7 @@ function renderHead(){
   const n=st.view==="mine"?SHOWS.filter(starred).length:linked().length,c=`<span class="osw">${n} SHOW${n===1?"":"S"}</span>`;
   $("phead").innerHTML=!smallHead()?"":st.view==="mine"&&!st.q?`<div class="pghead my"><h1 class="anton">MY SHOWS</h1>${c}${FIND}</div>`
     :st.view==="friend"&&!st.q?`<div class="pghead my"><h1 class="anton">${LINK.mine?"SAVED SHOWS":"SHARED PLAN"}</h1>${c}${FIND}</div>`
-    :`<div class="pghead"><h1 class="anton">LATE NIGHT GRIDS</h1>${FIND}</div>`;
+    :`<div class="pghead"><h1 class="anton">${LAN}LATE NIGHT GRIDS</h1>${FIND}</div>`;
 }
 const DOWN='<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="m4 8 8 8 8-8"/></svg>';
 // the Shows tab: the night (tap for all of them), list or grid, and one button for the filters
