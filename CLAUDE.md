@@ -83,6 +83,7 @@ A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weeke
 
 ## Log
 
+- 2026-12-30: Desktop view buttons (`.vbtn`) are now as wide as their words, so CALENDAR, WHOLE FEST and MY SHOWS no longer get cut off or run into the search box. When the row doesn't fit (under about 935px) search drops to its own line.
 - 2026-12-30: The live site moved from GitHub Pages to Cloudflare Pages (owner's choice, to keep all sites in one place). Same address, so saved shows carried over. The collector still runs on GitHub.
 - 2026-12-30: The hand-added shows now update themselves: eight venues are read from Live Nation or ATG pages (owner's ask). 28 of the 32 hand rows removed, plus Joe Russo's Almost Dead; 4 stay by hand.
 - 2026-12-30: Added 32 shows by hand from TicketWeb, Live Nation and ATG public pages, because there is no Ticketmaster key yet and Claude's Ticketmaster connector would not connect. moe. at Chickie Wah Wah (May 1) is sold only as a two-day pass with their Civic show. Snug Harbor had posted only through Jan 31. d.b.a. shows seen on nola.show were not added (not confirmed at the source).
