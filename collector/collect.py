@@ -1248,7 +1248,8 @@ def hm(t):
 
 def apply_overrides(shows, cfg, path):
     """overrides.csv wins over anything collected. add = a show not online,
-    fix = correct fields on a collected show, hide = drop a collected show."""
+    fix = correct fields on a collected show, hide = drop a collected show,
+    rename = correct a misspelled name (the new one goes in the rename column)."""
     if not os.path.exists(path):
         return shows
     days = {d["date"]: d["id"] for d in cfg["days"]}
@@ -1268,11 +1269,14 @@ def apply_overrides(shows, cfg, path):
         r = {k: (v or "").strip() for k, v in r.items()}
         target = [s for s in shows if s["night"] == r["night"] and s["venue"] == r["venue"]
                   and norm(s["artist"]) == norm(r["artist"])]
-        if r["action"] in ("hide", "fix", "ok") and not target:
+        if r["action"] in ("hide", "fix", "ok", "rename") and not target:
             print(f"  ! overrides.csv: no collected show matches {r['action']} {r['night']} {r['venue']} {r['artist']}",
                   file=sys.stderr)
         if r["action"] == "hide":
             shows = [s for s in shows if s not in target]
+        elif r["action"] == "rename":  # a misspelled name; everything else stays as collected
+            for s in target:
+                s["artist"] = r.get("rename") or s["artist"]
         elif r["action"] == "ok":  # checked it; clear the review flag
             for s in target:
                 s["reasons"] = []
