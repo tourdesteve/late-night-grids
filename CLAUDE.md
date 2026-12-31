@@ -15,6 +15,7 @@ A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weeke
 - Phone screens (760px and narrower, `wide()` false; owner picked Option A Dec 22, canvas page "Simpler phone screens"): tabs TONIGHT, SHOWS, MY SHOWS. Shows holds the list and the grid (`st.show`) and Whole Fest (view `plan`, `renderPhonePlan`: venues down, nights across, both pinned; tap a date to open that night) behind a LIST | GRID | WHOLE FEST switch (`showsHead`), under a pinned night bar. The date opens PICK A NIGHT (`openNights`), the area button opens FILTER SHOWS (`openFilters`); there is no Calendar on any screen, and old `view=cal` links open Shows. Tonight (`renderPhoneTonight`) is always tonight, or the first night with shows before the Fest, and leads with one show: yours if you have one on or next. `renderHead` fills the small header (`#phead`) for every phone view. No phone text under 13px. Desktop (`wide()`) shares the tabs, the filter panel and `showsHead`, with its own Tonight, card list and grid; its grid fits the whole night to the window (about 1000px and up).
 - Home (`renderHome`, `early()`): until the first Fest night the first tab is HOME on every screen (days to go, SEE ALL SHOWS, FOLLOW ARTISTS, your first saved show, a tile per night, opening night). From the first night it becomes TONIGHT by itself.
 - Show details (`open`): date, name, venue, one red ticket button, SAVE and SHARE, then plain rows (GET THERE, ADD TO CALENDAR, FOLLOW, VENUE CALENDAR, MERCH AND MUSIC). Uber and WALK become buttons only on the night of the show. The last line (`origin`) says where the listing came from.
+- The Shows tab always opens on Whole Fest (`go`, owner's ask Dec 31). `st.show` still remembers List or Grid for opening a single night on a phone.
 - Lantern (`LAN`, `lit`): the brand mark beside the name and in the footer sign-off. Elsewhere it only means ON NOW, so don't use it as decoration.
 - Tagline: "The lights are still on." Keep "Jazz Fest" out of the logo and icon (registered trademark); use it only in sentences about the dates.
 - `darkNote`: names the venues whose calendars we can't read, beside the folded empty venues in the grids and at the end of the list, not on every screen.
@@ -89,6 +90,7 @@ A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weeke
 
 ## Log
 
+- 2026-12-31: The Shows tab opens on Whole Fest.
 - 2026-12-31: Poster of a saved night, to share or save as a picture (from the design review's ideas to spread the word).
 - 2026-12-31: Brand: gas lantern icon and mark, tagline "The lights are still on.", new share picture that no longer promises every show.
 - 2026-12-31: First round of the design review (https://claude.ai/artifact/J3TiQ5QkyXBdQmFdouAMoD): desktop gets the phone's three tabs, a small header and one filter button, Calendar removed (the nights strip has show counts); red blocks mean saved shows everywhere; stars only mean saving; worn texture off dates and times; My Shows offers pairs of overlapping shows that work together (PICK BOTH). Second round: home screen before the Fest, calmer show details, unreadable venues named beside the empty ones.
