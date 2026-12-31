@@ -163,6 +163,9 @@ input::placeholder{color:var(--muted)}
 .pgnight.tn1{display:flex;justify-content:center;gap:12px;min-height:49px;margin-bottom:8px}
 .pgnight.tn1 h2{color:var(--red)}
 .pgnight.tn1 span{font:700 16px Oswald,Impact,sans-serif;letter-spacing:.04em}
+.post{width:100%;aspect-ratio:4/5;max-width:380px;margin:0 auto 8px;background:var(--tint)}.post img{display:block;width:100%;height:auto}
+.seg .half{flex:1;display:grid;grid-template-columns:1fr 1fr}.seg .half button{width:100%}
+.bbtn[disabled]{opacity:.45}
 .seg{display:flex;gap:8px;padding:8px 0}
 .seg>div{flex:none;display:flex;border:2px solid var(--blue)}
 .seg>div button{min-height:44px;padding:0 9px;border:0;background:transparent;font:700 15px Oswald,Impact,sans-serif;letter-spacing:.04em}
@@ -1262,10 +1265,66 @@ function nightPlan(id){
     ${none?`<p class="empty">Nothing saved for this night yet. ${c?(c===1?"1 show is":c+" shows are")+" listed.":"No shows are posted yet either."}</p>`:""}${body}
     ${x.tba.length?`<h3 class="sect osw">TIME NOT ANNOUNCED</h3><div style="display:grid;gap:8px">${x.tba.map(stopCard).join("")}</div>`:""}
     ${x.lost.length?`<h3 class="sect osw">NO LONGER ON THE LIST</h3><div style="display:grid;gap:8px">${x.lost.map(lostRow).join("")}</div>`:""}
-    ${x.live.length?`<div class="pair"><button class="bbtn solid" id="shareNight">SHARE THIS NIGHT</button><button class="bbtn" id="icsNight">ADD TO CALENDAR</button></div>`:""}
+    ${x.live.length?`<div class="pair"><button class="bbtn solid" id="shareNight">SHARE THIS NIGHT</button><button class="bbtn" id="icsNight">ADD TO CALENDAR</button></div>
+    <button class="bbtn" id="poster" style="width:100%;margin-top:8px">MAKE A POSTER</button>`:""}
     <button class="bbtn" id="toGrid" style="width:100%;margin-top:8px">SEE THIS NIGHT ON THE GRID</button>
     ${x.stops.length>1?`<p class="fine">Travel times are rough estimates between neighborhoods, not live traffic. Allow extra during the Fest.</p>`:""}`;
 }
+// A show card of one saved night, drawn on the phone itself as a 1080 x 1350 picture to post or text.
+const INKS={day:{bg:"#F1E6CC",ink:"#1F3FA6",hot:"#BF2D18",speck:"rgba(120,90,40,.13)"},night:{bg:"#0E2B24",ink:"#F4E8CC",hot:"#FFA544",speck:"rgba(244,232,204,.05)"}};
+let PO=null;
+async function drawPoster(id,look){
+  await Promise.all(["96px Anton","96px Ultra","700 40px Oswald","700 40px 'Zilla Slab'"].map(f=>document.fonts.load(f).catch(()=>{})));
+  const W=1080,H=1350,c=document.createElement("canvas"),x=c.getContext("2d"),K=INKS[look];c.width=W;c.height=H;
+  const list=nightOf(id).live,most=list.length>7?6:7,top=list.slice(0,most),more=list.length-top.length;
+  x.fillStyle=K.bg;x.fillRect(0,0,W,H);
+  x.fillStyle=K.speck;for(let j=0;j<H;j+=22)for(let i=j/22%2*11;i<W;i+=22){x.beginPath();x.arc(i,j,1.8,0,7);x.fill()}
+  const glow=x.createRadialGradient(W/2,175,10,W/2,175,330);glow.addColorStop(0,"rgba(255,165,68,.42)");glow.addColorStop(1,"rgba(255,165,68,0)");x.fillStyle=glow;x.fillRect(0,0,W,520);
+  x.strokeStyle=K.ink;x.lineWidth=8;x.strokeRect(34,34,W-68,H-68);x.lineWidth=3;x.strokeRect(48,48,W-96,H-96);
+  // the lantern is the same drawing as the logo
+  x.save();x.translate(W/2-85,66);x.scale(1.7,1.7);x.lineJoin="round";x.strokeStyle=x.fillStyle=K.ink;x.lineWidth=4;x.beginPath();x.arc(50,12,5,0,7);x.stroke();
+  document.querySelectorAll("#lan path").forEach(e=>{const p=new Path2D(e.getAttribute("d")),f=e.getAttribute("fill");x.fillStyle=f==="currentColor"?K.ink:f;x.fill(p);if(e.hasAttribute("stroke")){x.lineWidth=5;x.stroke(p)}});x.restore();
+  x.textAlign="center";
+  const put=(t,y,font,size,color,max=880,sp=0)=>{const set=()=>{x.font=font.replace("#",size);if("letterSpacing" in x)x.letterSpacing=sp*size+"px"};set();const w=x.measureText(t).width;if(w>max){size*=max/w;set()}x.fillStyle=color;x.fillText(t,W/2+sp*size/2,y);return size};
+  const rule=y=>{x.fillStyle=K.ink;x.fillRect(100,y,W-200,8);x.fillRect(100,y+13,W-200,3)};
+  put("MY LATE NIGHT IN NEW ORLEANS",286,"700 #px Oswald, Impact, sans-serif",32,K.ink,880,.12);
+  put(label(id).toUpperCase(),392,"#px Ultra, Georgia, serif",98,K.hot);rule(424);
+  // each show gets an equal share of the space; a long name goes on two lines when that reads bigger
+  const y0=452,room=690,slot=Math.min(room/(top.length+(more?.5:0)),top.length===1?430:top.length===2?300:230),A="#px Anton, Impact, sans-serif";
+  const wide1=(t,z)=>{x.font=A.replace("#",z);if("letterSpacing" in x)x.letterSpacing="0px";return x.measureText(t).width},fit=(t,z)=>Math.min(z,z*880/wide1(t,z));
+  let y=y0+(room-slot*(top.length+(more?.5:0)))/2;
+  top.forEach(s=>{
+    const n=split(s.a)[0].toUpperCase(),w=n.split(" "),small=Math.max(24,Math.min(38,slot*.2));let lines=[n],z=fit(n,Math.min(slot*.52,150));
+    const two=w.slice(1).map((_,i)=>[w.slice(0,i+1).join(" "),w.slice(i+1).join(" ")]).map(t=>[Math.max(...t.map(k=>wide1(k,100))),t]).sort((a,b)=>a[0]-b[0])[0];
+    if(two){const q=Math.min(slot*.34,88000/two[0]);if(q>z*1.1){z=q;lines=two[1]}}
+    const tall=lines.length*z*1.08+small*1.35;let b=y+(slot-tall)/2;
+    lines.forEach(t=>{b+=z*1.08;put(t,b-z*.12,A,z,K.ink)});
+    put(`${s.tba?"TIME T.B.A.":big(s.s)} · ${vname(s).toUpperCase()}${flagged(s)&&!s.tba?" · NOT CONFIRMED YET":""}`,b+small*1.05,"700 #px Oswald, Impact, sans-serif",small,K.hot,880,.04);y+=slot});
+  if(more)put(`+ ${more} MORE`,y+slot*.3,"700 #px Oswald, Impact, sans-serif",34,K.ink,880,.04);
+  rule(1158);put("LATENIGHTGRIDS.COM",1240,A,62,K.ink,880,.02);put("The lights are still on.",1284,"700 #px 'Zilla Slab', Georgia, serif",32,K.hot);
+  const blob=await new Promise(k=>c.toBlob(k,"image/png"));
+  return new File([blob],`late-night-${label(id).replace(/[^\w]+/g,"-").replace(/-$/,"").toLowerCase()}.png`,{type:"image/png"});
+}
+async function openPoster(id,look){
+  const again=!!PO&&sheet.classList.contains("on");look=look||(document.documentElement.dataset.theme==="dark"?"night":"day");
+  delete panel.dataset.i;const live=nightOf(id).live,mark=PO={id,look};
+  const alt=`Poster for ${label(id)}: ${live.map(s=>`${split(s.a)[0]}, ${s.tba?"time not announced":big(s.s)}, ${vname(s)}`).join("; ")}`;
+  if(!again){panel.innerHTML=`<div class="grab" aria-hidden="true"></div><div class="phd"><h2 class="anton" id="dTitle">YOUR POSTER</h2><button class="close" id="x">CLOSE</button></div>
+    <div class="seg" style="align-self:stretch"><div role="group" aria-label="Poster colors" class="half"><button data-look="day">DAY</button><button data-look="night">NIGHT</button></div></div>
+    <div class="post"><img id="pimg" alt="" hidden></div>
+    <div class="pair" style="width:100%"><button class="bbtn redb" id="psend" disabled>SHARE POSTER</button><button class="bbtn" id="psave" disabled>SAVE PICTURE</button></div>
+    ${nightOf(id).backs.length?`<p class="fine">Shows you kept as backups are left off.</p>`:""}`;showSheet("","poster")}
+  panel.querySelectorAll("[data-look]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.look===look));
+  let file;try{file=await drawPoster(id,look)}catch(e){if(PO===mark)toast("The poster couldn't be drawn on this device.");return}
+  if(PO!==mark||!$("pimg"))return;
+  if(openPoster.url)URL.revokeObjectURL(openPoster.url);
+  mark.file=file;const im=$("pimg");im.src=openPoster.url=URL.createObjectURL(file);im.alt=alt;im.hidden=false;
+  const can=!!(navigator.canShare&&navigator.canShare({files:[file]}));$("psave").disabled=$("psend").disabled=false;$("psend").hidden=!can;$("psave").classList.toggle("redb",!can);$("psave").parentNode.style.gridTemplateColumns=can?"":"1fr";
+}
+async function sendPoster(){
+  try{await navigator.share({files:[PO.file],text:`My late night, ${label(PO.id)}: ${link(planHash(nightOf(PO.id).live))}`})}catch(e){if(!e||e.name!=="AbortError")toast("Sharing didn't work. Save the picture instead.")}
+}
+function savePoster(){const a=document.createElement("a");a.href=openPoster.url;a.download=PO.file.name;document.body.append(a);a.click();a.remove()}
 // Plan links. A plan lives in the link itself, after the #, so nothing is stored on a server and
 // the site never sees it. #plan= is for friends: show ids only. #backup= is for the owner: it also
 // carries tickets, picks and followed artists.
@@ -1395,7 +1454,7 @@ function onPop(){
   document.body.classList.toggle("srch",!!st.q&&smallHead());
   if(readHash())return;
   if(key()!==was){save();render();scrollTo(0,hs.y||0)}else syncHash();
-  if(hs.sheet==="paste")openPaste();else if(hs.sheet==="nights")openNights();else if(hs.sheet==="filters")openFilters();else if(hs.sheet)openFollow();
+  if(hs.sheet==="poster"){if(MN&&nightOf(MN).live.length)openPoster(MN,PO&&PO.look);else hideSheet()}else if(hs.sheet==="paste")openPaste();else if(hs.sheet==="nights")openNights();else if(hs.sheet==="filters")openFilters();else if(hs.sheet)openFollow();
 }
 function readHash(){
   const p=new URLSearchParams(location.hash.slice(1));
@@ -1465,6 +1524,8 @@ function act(e){
   return true;
 }
 panel.addEventListener("click",e=>{if(act(e))return;
+  const lk=e.target.closest("[data-look]");if(lk)return openPoster(PO.id,lk.dataset.look);
+  if(e.target.id==="psend")return sendPoster();if(e.target.id==="psave")return savePoster();
   const n=e.target.closest("[data-pn]");if(n){const id=n.dataset.pn;
     AFTER=()=>{if(!["list","grid"].includes(st.view)){nav();st.view=st.show}MN="";st.day=id;PG.left=null;save();render();scrollTo({top:0});$("pgDate")?.focus({preventScroll:true})};return close()}
   const f=e.target.closest("[data-fa],[data-ft]");if(f){const D=f.dataset,k="fa" in D?`[data-fa="${D.fa}"]`:`[data-ft="${D.ft}"]`,y=panel.scrollTop;
@@ -1508,6 +1569,7 @@ out.addEventListener("click",e=>{
     save();render();return}
   const id=e.target.id;
   if(id==="pickF"){openFollow();return}
+  if(id==="poster"){openPoster(MN);return}
   if(id==="seeAll"){nav();PG.fest=null;st.view="plan";save();render();scrollTo({top:0});return}
   if(id==="toGrid"){nav();PG.left=null;MN="";st.view="grid";save();render();scrollTo({top:0})}
   else if(id==="print")print();
