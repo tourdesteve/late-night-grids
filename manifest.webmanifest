@@ -5,7 +5,7 @@
   "start_url": "./#view=tonight",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0F1A4A",
+  "background_color": "#0E2B24",
   "theme_color": "#1F3FA6",
   "icons": [
     {
