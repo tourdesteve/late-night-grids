@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T19:33-06:00",
+ "generated": "2027-01-01T07:09-06:00",
  "sample": false,
  "days": [
   {
@@ -636,13 +636,14 @@
    "end": 1410,
    "end_estimated": true,
    "time_tba": false,
-   "price": "",
-   "status": "",
+   "price": "$50.37",
+   "status": "sold",
    "on_sale": "",
    "tickets": "https://www.ticketmaster.com/event/1B006548C1E7992C",
    "page": "https://orpheumnola.com/event/medeski-martin-wood/",
    "sources": [
-    "venue"
+    "venue",
+    "promoter"
    ],
    "review": [],
    "merch": {
@@ -667,11 +668,10 @@
    "tickets": "https://www.tixr.com/groups/republic/events/squirrel-nut-zippers-jazz-from-the-back-o-town-217448",
    "page": "https://republicnola.com/event/squirrel-nut-zippers/",
    "sources": [
-    "venue"
+    "venue",
+    "promoter"
    ],
-   "review": [
-    "read by AI from the venue's page; check the details"
-   ],
+   "review": [],
    "merch": {
     "merch": "",
     "bandcamp": ""
@@ -823,11 +823,10 @@
    "tickets": "https://www.tixr.com/groups/republic/events/voodoo-dead-217449",
    "page": "https://republicnola.com/event/voodoo-dead-12/",
    "sources": [
-    "venue"
+    "venue",
+    "promoter"
    ],
-   "review": [
-    "read by AI from the venue's page; check the details"
-   ],
+   "review": [],
    "merch": {
     "merch": "",
     "bandcamp": ""
@@ -905,6 +904,33 @@
     "manual"
    ],
    "review": [],
+   "merch": {
+    "merch": "",
+    "bandcamp": ""
+   }
+  },
+  {
+   "id": "s-72c68fcaa3",
+   "was": [],
+   "day": "w1-sun",
+   "venue": "civic",
+   "artist": "John Waters",
+   "venue_name": "",
+   "start": 1260,
+   "end": 1410,
+   "end_estimated": true,
+   "time_tba": false,
+   "price": "",
+   "status": "",
+   "on_sale": "",
+   "tickets": "https://www.ticketmaster.com/john-waters-an-81st-birthday-show-new-orleans-louisiana-04-25-2027/event/1B0065712F6618D9",
+   "page": "https://civicnola.com/tm-event/john-waters-an-81st-birthday-show/",
+   "sources": [
+    "venue"
+   ],
+   "review": [
+    "read by AI from the venue's page; check the details"
+   ],
    "merch": {
     "merch": "",
     "bandcamp": ""
@@ -1112,26 +1138,27 @@
   },
   {
    "id": "s-89cab72833",
-   "was": [],
+   "was": [
+    "w2-thu|civic||danieldonatoscosmicnola"
+   ],
    "day": "w2-thu",
    "venue": "civic",
-   "artist": "Daniel Donato's Cosmic NOLA",
+   "artist": "Daniel Donato",
    "venue_name": "",
    "start": 1320,
    "end": 1470,
    "end_estimated": true,
    "time_tba": false,
-   "price": "",
+   "price": "$46.80",
    "status": "",
    "on_sale": "",
    "tickets": "https://www.ticketmaster.com/daniel-donatos-cosmic-nola-new-orleans-louisiana-04-29-2027/event/1B006553BB2AE0A5",
    "page": "",
    "sources": [
-    "venue"
+    "venue",
+    "promoter"
    ],
-   "review": [
-    "read by AI from the venue's page; check the details"
-   ],
+   "review": [],
    "merch": {
     "merch": "https://danieldonato.store/",
     "bandcamp": "https://danieldonato.bandcamp.com"
@@ -1179,11 +1206,10 @@
    "tickets": "https://www.tixr.com/groups/republic/events/dead-feat-217452",
    "page": "https://republicnola.com/event/dead-feat-6/",
    "sources": [
-    "venue"
+    "venue",
+    "promoter"
    ],
-   "review": [
-    "read by AI from the venue's page; check the details"
-   ],
+   "review": [],
    "merch": {
     "merch": "",
     "bandcamp": ""
@@ -1277,17 +1303,16 @@
    "end": 1410,
    "end_estimated": true,
    "time_tba": false,
-   "price": "",
+   "price": "$52.95",
    "status": "",
    "on_sale": "",
    "tickets": "https://www.ticketmaster.com/moe-new-orleans-louisiana-04-30-2027/event/1B00653C09C4C4EC",
    "page": "https://civicnola.com/tm-event/moe/",
    "sources": [
-    "venue"
+    "venue",
+    "promoter"
    ],
-   "review": [
-    "read by AI from the venue's page; check the details"
-   ],
+   "review": [],
    "merch": {
     "merch": "",
     "bandcamp": ""

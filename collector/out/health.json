@@ -3,7 +3,7 @@
   "venue": "Tipitina's",
   "state": "ok",
   "calendar": "ok",
-  "listings_read": 28,
+  "listings_read": 27,
   "festival_shows": 8,
   "errors": [],
   "setup": [],
@@ -13,7 +13,7 @@
   "venue": "Maple Leaf",
   "state": "ok",
   "calendar": "ok",
-  "listings_read": 8,
+  "listings_read": 5,
   "festival_shows": 0,
   "errors": [],
   "setup": [],
@@ -23,7 +23,7 @@
   "venue": "Chickie Wah Wah",
   "state": "ok",
   "calendar": "ok",
-  "listings_read": 43,
+  "listings_read": 42,
   "festival_shows": 20,
   "errors": [],
   "setup": [],
@@ -53,7 +53,7 @@
   "venue": "House of Blues",
   "state": "ok",
   "calendar": "ok",
-  "listings_read": 25,
+  "listings_read": 24,
   "festival_shows": 1,
   "errors": [],
   "setup": [],
@@ -83,8 +83,8 @@
   "venue": "Civic",
   "state": "ok",
   "calendar": "ok",
-  "listings_read": 2,
-  "festival_shows": 2,
+  "listings_read": 3,
+  "festival_shows": 3,
   "errors": [],
   "setup": [
    "ticketmaster: add TICKETMASTER_API_KEY"
@@ -140,7 +140,7 @@
   "listings_read": 48,
   "festival_shows": 0,
   "errors": [
-   "livenation: the page only lists shows through 2027-01-19"
+   "livenation: the page only lists shows through 2027-01-20"
   ],
   "setup": [],
   "kept": 0
@@ -281,7 +281,7 @@
   "venue": "Cafe Istanbul",
   "state": "ok",
   "calendar": "ok",
-  "listings_read": 5,
+  "listings_read": 4,
   "festival_shows": 0,
   "errors": [],
   "setup": [],
