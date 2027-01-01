@@ -1,10 +1,38 @@
 {
+ "squirrel nut zippers": {
+  "name": "Squirrel Nut Zippers",
+  "site": "",
+  "merch": "",
+  "bandcamp": "",
+  "checked": "2027-01-01T01:33"
+ },
+ "voodoo dead": {
+  "name": "Voodoo Dead",
+  "site": "",
+  "merch": "",
+  "bandcamp": "",
+  "checked": "2027-01-01T01:33"
+ },
+ "dead feat": {
+  "name": "Dead Feat",
+  "site": "",
+  "merch": "",
+  "bandcamp": "",
+  "checked": "2027-01-01T01:33"
+ },
  "beck ride lonesome tour": {
   "name": "Beck: Ride Lonesome Tour",
   "site": "",
   "merch": "",
   "bandcamp": "",
   "checked": "2026-12-30T20:08"
+ },
+ "moe": {
+  "name": "moe.",
+  "site": "",
+  "merch": "",
+  "bandcamp": "",
+  "checked": "2026-12-30T19:08"
  },
  "cyril neville plays dead": {
   "name": "Cyril Neville Plays The Dead",
@@ -120,13 +148,6 @@
  },
  "zachary richard": {
   "name": "Zachary Richard",
-  "site": "",
-  "merch": "",
-  "bandcamp": "",
-  "checked": "2026-12-30T19:08"
- },
- "moe": {
-  "name": "moe.",
   "site": "",
   "merch": "",
   "bandcamp": "",

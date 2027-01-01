@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T10:37-06:00",
+ "generated": "2026-12-31T19:33-06:00",
  "sample": false,
  "days": [
   {
@@ -133,7 +133,7 @@
     29.944078,
     -90.06572
    ],
-   "calendar": "no"
+   "calendar": "ok"
   },
   {
    "id": "hob",
@@ -185,7 +185,7 @@
     29.94961,
     -90.074318
    ],
-   "calendar": "no"
+   "calendar": "ok"
   },
   {
    "id": "orph",
@@ -675,8 +675,7 @@
    "merch": {
     "merch": "",
     "bandcamp": ""
-   },
-   "unread": "2026-12-31T08:28-06:00"
+   }
   },
   {
    "id": "s-141ddd43b7",
@@ -832,8 +831,7 @@
    "merch": {
     "merch": "",
     "bandcamp": ""
-   },
-   "unread": "2026-12-31T08:28-06:00"
+   }
   },
   {
    "id": "s-0668bc450c",
@@ -1137,8 +1135,7 @@
    "merch": {
     "merch": "https://danieldonato.store/",
     "bandcamp": "https://danieldonato.bandcamp.com"
-   },
-   "unread": "2026-12-31T08:28-06:00"
+   }
   },
   {
    "id": "s-8883ab8a30",
@@ -1190,8 +1187,7 @@
    "merch": {
     "merch": "",
     "bandcamp": ""
-   },
-   "unread": "2026-12-31T08:28-06:00"
+   }
   },
   {
    "id": "s-106a4d46cc",
@@ -1295,8 +1291,7 @@
    "merch": {
     "merch": "",
     "bandcamp": ""
-   },
-   "unread": "2026-12-31T08:28-06:00"
+   }
   },
   {
    "id": "s-eb68dd39ab",
