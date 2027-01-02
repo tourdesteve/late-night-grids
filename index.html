@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Late Night Grids</title>
 <meta name="description" content="Jazz Fest late-night club and theater shows in New Orleans: Weekend 1, the Daze Between and Weekend 2.">
-<meta name="theme-color" content="#1F3FA6">
+<meta name="theme-color" content="#0E2B24">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Late Night Grids">
 <meta property="og:title" content="Late Night Grids · Jazz Fest late-night shows">
@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Late Night Grids">
-<script>try{localStorage.removeItem("lng-theme");var t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==="dark"?"#0E2B24":"#1F3FA6"}catch(e){}</script>
+<script>try{localStorage.removeItem("lng-theme");if(localStorage.getItem("lng-look")==='"light"'){document.documentElement.dataset.theme="light";document.querySelector('meta[name=theme-color]').content="#1F3FA6"}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Ultra&family=Zilla+Slab:wght@600;700&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -34,16 +34,17 @@
   --field:rgba(255,255,255,.35);--muted:#4C5B99;--speck:rgba(120,90,40,.10);--speck2:rgba(120,90,40,.06);--edge:rgba(150,110,40,.24);--stain:rgba(170,120,40,.13);--ghost:rgba(31,63,166,.22);--soldA:#8d3a37;--soldB:#a4423e;color-scheme:light}
 /* Gaslight (night): French Quarter shutter green as the card stock, cream ink, lamplight orange accents, verdigris iron as the second ink */
 :root[data-theme=dark]{--blue:#F4E8CC;--red:#FFA544;--card:#0E2B24;--alt:#9AD1B8;--deep:#081D18;--tint:rgba(244,232,204,.08);--rule:rgba(244,232,204,.28);--wash:rgba(244,232,204,.05);--field:rgba(244,232,204,.06);--muted:#A9C4B6;--speck:rgba(244,232,204,.045);--speck2:rgba(244,232,204,.03);--edge:rgba(0,0,0,.45);--stain:rgba(255,165,68,.13);--ghost:rgba(255,165,68,.25);--soldA:#5B3A20;--soldB:#6F4828;color-scheme:dark}
-/* night only: a band of cast-iron gallery lace with gas lanterns (original drawing) across the top */
+/* a band of cast-iron gallery lace with gas lanterns (original drawing) across the top: blue iron by day, verdigris by night */
 @media screen{
   :root[data-theme=dark] :is(.oval,.oval.blue,.grp){color:var(--alt)}
   :root[data-theme=dark] :is(.show.sold,.mx .c button.sold){color:var(--blue)}
   :root[data-theme=dark] .sheet{background:rgba(3,13,10,.66)}
-  :root[data-theme=dark] :is(.wrap,#phead)::before{content:"";display:block;height:46px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22130%22%20height%3D%2244%22%20viewBox%3D%220%200%20130%2044%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFB04A%22%20stop-opacity%3D%22.6%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FFB04A%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M0%203h130M0%208.5h130%22%20stroke%3D%22%235E9C84%22%20stroke-width%3D%222.6%22/%3E%3Cpath%20d%3D%22M0%203h130%22%20stroke%3D%22%235E9C84%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%222%204%22%20/%3E%3Cg%20transform%3D%22translate%280%200%29%22%20fill%3D%22none%22%20stroke%3D%22%235E9C84%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M0%2010C2%2030%2012%2033%2024%2034C36%2033%2046%2030%2048%2010%22/%3E%3Cpath%20d%3D%22M6%2010C8%2024%2014%2028%2024%2028C34%2028%2040%2024%2042%2010%22/%3E%3Cg%20transform%3D%22%22%3E%3Cpath%20d%3D%22M24%2028V17M24%2022C16%2023%2011%2019%2012%2014.5C13%2011.5%2017.5%2012%2017%2015C16.7%2016.6%2015%2016.4%2015%2015.2%22/%3E%3Cpath%20d%3D%22M0%2024C5%2024%205%2018%202%2017%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2848%200%29%20scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M24%2028V17M24%2022C16%2023%2011%2019%2012%2014.5C13%2011.5%2017.5%2012%2017%2015C16.7%2016.6%2015%2016.4%2015%2015.2%22/%3E%3Cpath%20d%3D%22M0%2024C5%2024%205%2018%202%2017%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2214.5%22%20r%3D%222%22%20fill%3D%22%235E9C84%22/%3E%3Cpath%20d%3D%22M24%2034v4%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2239.5%22%20r%3D%221.6%22%20fill%3D%22%235E9C84%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2882%200%29%22%20fill%3D%22none%22%20stroke%3D%22%235E9C84%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M0%2010C2%2030%2012%2033%2024%2034C36%2033%2046%2030%2048%2010%22/%3E%3Cpath%20d%3D%22M6%2010C8%2024%2014%2028%2024%2028C34%2028%2040%2024%2042%2010%22/%3E%3Cg%20transform%3D%22%22%3E%3Cpath%20d%3D%22M24%2028V17M24%2022C16%2023%2011%2019%2012%2014.5C13%2011.5%2017.5%2012%2017%2015C16.7%2016.6%2015%2016.4%2015%2015.2%22/%3E%3Cpath%20d%3D%22M0%2024C5%2024%205%2018%202%2017%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2848%200%29%20scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M24%2028V17M24%2022C16%2023%2011%2019%2012%2014.5C13%2011.5%2017.5%2012%2017%2015C16.7%2016.6%2015%2016.4%2015%2015.2%22/%3E%3Cpath%20d%3D%22M0%2024C5%2024%205%2018%202%2017%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2214.5%22%20r%3D%222%22%20fill%3D%22%235E9C84%22/%3E%3Cpath%20d%3D%22M24%2034v4%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2239.5%22%20r%3D%221.6%22%20fill%3D%22%235E9C84%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2265%22%20cy%3D%2226%22%20r%3D%2224%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M65%209v5M57%2018l8-5%208%205z%22%20stroke%3D%22%238CC4AE%22%20stroke-width%3D%221.6%22%20fill%3D%22%230A1E19%22/%3E%3Cpath%20d%3D%22M57.500%2018h15l-2.500%2017h-10z%22%20fill%3D%22%23FFC56B%22%20fill-opacity%3D%22.3%22%20stroke%3D%22%238CC4AE%22%20stroke-width%3D%221.6%22/%3E%3Cpath%20d%3D%22M65%2020.500c4%205%203.600%206.500%203.600%208.500a3.600%203.600%200%200%201-7.200%200c0-2%200-3.500%203.600-8.500z%22%20fill%3D%22%23FFD37A%22/%3E%3Cpath%20d%3D%22M62%2038h6%22%20stroke%3D%22%238CC4AE%22%20stroke-width%3D%221.8%22/%3E%3C/svg%3E") repeat-x center top}
-  :root[data-theme=dark] .wrap::before{width:100vw;margin:-12px 0 0 calc(50% - 50vw)}
-  :root[data-theme=dark] #phead::before{display:none}
+  :is(.wrap,#phead)::before{content:"";display:block;height:46px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22130%22%20height%3D%2244%22%20viewBox%3D%220%200%20130%2044%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFB04A%22%20stop-opacity%3D%22.75%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FFB04A%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M0%203h130M0%208.5h130%22%20stroke%3D%22%231F3FA6%22%20stroke-width%3D%222.6%22/%3E%3Cpath%20d%3D%22M0%203h130%22%20stroke%3D%22%231F3FA6%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%222%204%22%20/%3E%3Cg%20transform%3D%22translate%280%200%29%22%20fill%3D%22none%22%20stroke%3D%22%231F3FA6%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M0%2010C2%2030%2012%2033%2024%2034C36%2033%2046%2030%2048%2010%22/%3E%3Cpath%20d%3D%22M6%2010C8%2024%2014%2028%2024%2028C34%2028%2040%2024%2042%2010%22/%3E%3Cg%20transform%3D%22%22%3E%3Cpath%20d%3D%22M24%2028V17M24%2022C16%2023%2011%2019%2012%2014.5C13%2011.5%2017.5%2012%2017%2015C16.7%2016.6%2015%2016.4%2015%2015.2%22/%3E%3Cpath%20d%3D%22M0%2024C5%2024%205%2018%202%2017%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2848%200%29%20scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M24%2028V17M24%2022C16%2023%2011%2019%2012%2014.5C13%2011.5%2017.5%2012%2017%2015C16.7%2016.6%2015%2016.4%2015%2015.2%22/%3E%3Cpath%20d%3D%22M0%2024C5%2024%205%2018%202%2017%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2214.5%22%20r%3D%222%22%20fill%3D%22%231F3FA6%22/%3E%3Cpath%20d%3D%22M24%2034v4%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2239.5%22%20r%3D%221.6%22%20fill%3D%22%231F3FA6%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2882%200%29%22%20fill%3D%22none%22%20stroke%3D%22%231F3FA6%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M0%2010C2%2030%2012%2033%2024%2034C36%2033%2046%2030%2048%2010%22/%3E%3Cpath%20d%3D%22M6%2010C8%2024%2014%2028%2024%2028C34%2028%2040%2024%2042%2010%22/%3E%3Cg%20transform%3D%22%22%3E%3Cpath%20d%3D%22M24%2028V17M24%2022C16%2023%2011%2019%2012%2014.5C13%2011.5%2017.5%2012%2017%2015C16.7%2016.6%2015%2016.4%2015%2015.2%22/%3E%3Cpath%20d%3D%22M0%2024C5%2024%205%2018%202%2017%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2848%200%29%20scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M24%2028V17M24%2022C16%2023%2011%2019%2012%2014.5C13%2011.5%2017.5%2012%2017%2015C16.7%2016.6%2015%2016.4%2015%2015.2%22/%3E%3Cpath%20d%3D%22M0%2024C5%2024%205%2018%202%2017%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2214.5%22%20r%3D%222%22%20fill%3D%22%231F3FA6%22/%3E%3Cpath%20d%3D%22M24%2034v4%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2239.5%22%20r%3D%221.6%22%20fill%3D%22%231F3FA6%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2265%22%20cy%3D%2226%22%20r%3D%2224%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M65%209v5M57%2018l8-5%208%205z%22%20stroke%3D%22%231F3FA6%22%20stroke-width%3D%221.6%22%20fill%3D%22%231F3FA6%22/%3E%3Cpath%20d%3D%22M57.500%2018h15l-2.500%2017h-10z%22%20fill%3D%22%23FFA544%22%20stroke%3D%22%231F3FA6%22%20stroke-width%3D%221.6%22/%3E%3Cpath%20d%3D%22M65%2020.500c4%205%203.600%206.500%203.600%208.500a3.600%203.600%200%200%201-7.200%200c0-2%200-3.500%203.600-8.500z%22%20fill%3D%22%23FFF6DC%22/%3E%3Cpath%20d%3D%22M62%2038h6%22%20stroke%3D%22%231F3FA6%22%20stroke-width%3D%221.8%22/%3E%3C/svg%3E") repeat-x center top}
+  :root[data-theme=dark] :is(.wrap,#phead)::before{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22130%22%20height%3D%2244%22%20viewBox%3D%220%200%20130%2044%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFB04A%22%20stop-opacity%3D%22.6%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FFB04A%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M0%203h130M0%208.5h130%22%20stroke%3D%22%235E9C84%22%20stroke-width%3D%222.6%22/%3E%3Cpath%20d%3D%22M0%203h130%22%20stroke%3D%22%235E9C84%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%222%204%22%20/%3E%3Cg%20transform%3D%22translate%280%200%29%22%20fill%3D%22none%22%20stroke%3D%22%235E9C84%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M0%2010C2%2030%2012%2033%2024%2034C36%2033%2046%2030%2048%2010%22/%3E%3Cpath%20d%3D%22M6%2010C8%2024%2014%2028%2024%2028C34%2028%2040%2024%2042%2010%22/%3E%3Cg%20transform%3D%22%22%3E%3Cpath%20d%3D%22M24%2028V17M24%2022C16%2023%2011%2019%2012%2014.5C13%2011.5%2017.5%2012%2017%2015C16.7%2016.6%2015%2016.4%2015%2015.2%22/%3E%3Cpath%20d%3D%22M0%2024C5%2024%205%2018%202%2017%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2848%200%29%20scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M24%2028V17M24%2022C16%2023%2011%2019%2012%2014.5C13%2011.5%2017.5%2012%2017%2015C16.7%2016.6%2015%2016.4%2015%2015.2%22/%3E%3Cpath%20d%3D%22M0%2024C5%2024%205%2018%202%2017%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2214.5%22%20r%3D%222%22%20fill%3D%22%235E9C84%22/%3E%3Cpath%20d%3D%22M24%2034v4%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2239.5%22%20r%3D%221.6%22%20fill%3D%22%235E9C84%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2882%200%29%22%20fill%3D%22none%22%20stroke%3D%22%235E9C84%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M0%2010C2%2030%2012%2033%2024%2034C36%2033%2046%2030%2048%2010%22/%3E%3Cpath%20d%3D%22M6%2010C8%2024%2014%2028%2024%2028C34%2028%2040%2024%2042%2010%22/%3E%3Cg%20transform%3D%22%22%3E%3Cpath%20d%3D%22M24%2028V17M24%2022C16%2023%2011%2019%2012%2014.5C13%2011.5%2017.5%2012%2017%2015C16.7%2016.6%2015%2016.4%2015%2015.2%22/%3E%3Cpath%20d%3D%22M0%2024C5%2024%205%2018%202%2017%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2848%200%29%20scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M24%2028V17M24%2022C16%2023%2011%2019%2012%2014.5C13%2011.5%2017.5%2012%2017%2015C16.7%2016.6%2015%2016.4%2015%2015.2%22/%3E%3Cpath%20d%3D%22M0%2024C5%2024%205%2018%202%2017%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2214.5%22%20r%3D%222%22%20fill%3D%22%235E9C84%22/%3E%3Cpath%20d%3D%22M24%2034v4%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2239.5%22%20r%3D%221.6%22%20fill%3D%22%235E9C84%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2265%22%20cy%3D%2226%22%20r%3D%2224%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M65%209v5M57%2018l8-5%208%205z%22%20stroke%3D%22%238CC4AE%22%20stroke-width%3D%221.6%22%20fill%3D%22%230A1E19%22/%3E%3Cpath%20d%3D%22M57.500%2018h15l-2.500%2017h-10z%22%20fill%3D%22%23FFC56B%22%20fill-opacity%3D%22.3%22%20stroke%3D%22%238CC4AE%22%20stroke-width%3D%221.6%22/%3E%3Cpath%20d%3D%22M65%2020.500c4%205%203.600%206.500%203.600%208.500a3.600%203.600%200%200%201-7.200%200c0-2%200-3.500%203.600-8.500z%22%20fill%3D%22%23FFD37A%22/%3E%3Cpath%20d%3D%22M62%2038h6%22%20stroke%3D%22%238CC4AE%22%20stroke-width%3D%221.8%22/%3E%3C/svg%3E") repeat-x center top}
+  .wrap::before{width:100vw;margin:-12px 0 0 calc(50% - 50vw)}
+  #phead::before{display:none}
 }
-@media screen and (max-width:760px){:root[data-theme=dark] .wrap::before{display:none!important}:root[data-theme=dark] #phead::before{display:block;margin:-12px calc(-1*max(4vw,16px)) 8px}}
+@media screen and (max-width:760px){.wrap::before{display:none!important}#phead::before{display:block;margin:-12px calc(-1*max(4vw,16px)) 8px}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:16px}
@@ -68,6 +69,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .offline i{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
 .inst{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:25;max-width:520px;margin:0 auto;background:var(--card);border:2px solid var(--blue);box-shadow:0 8px 0 rgba(10,18,54,.2);display:grid;grid-template-columns:52px 1fr;gap:4px 12px;align-items:center;padding:12px;animation:up .2s ease-out}
 .inst img{width:52px;height:52px;border-radius:12px;grid-row:span 2}
+/* the app icon in the day colors; the real one (night) shows in dark */
+.inst .ic{width:52px;height:52px;border-radius:12px;grid-row:span 2;display:grid;place-items:center;color:var(--card);background:radial-gradient(circle at 50% 54%,rgba(255,165,68,.5),transparent 62%) var(--blue)}.inst .ic svg{width:31px;height:42px}
+:root[data-theme=dark] .inst .ic,:root:not([data-theme=dark]) .inst img{display:none}
 .inst b{font:700 16px Oswald,Impact,sans-serif;letter-spacing:.04em}
 .inst p{margin:0;font:600 14px/1.35 "Zilla Slab",Georgia,serif}
 .inst p svg{vertical-align:-3px}
@@ -153,8 +157,13 @@ input::placeholder{color:var(--muted)}
 .pg header,.pg .days,.pg:not(.srch) .tools{display:none}
 .pghead{display:flex;align-items:center;justify-content:space-between;margin-top:-8px}
 .pghead h1{margin:0;padding:0;font-size:22px;transform:none;text-align:left}
-.pghead button{flex:none;width:44px;height:44px;margin-right:-10px;border:0;background:transparent;color:var(--blue);display:grid;place-items:center}
+.hb{display:flex;flex:none;margin-right:-10px}
+#look button,.pghead button{flex:none;width:44px;height:44px;padding:0;border:0;background:transparent;color:var(--blue);display:grid;place-items:center}
 .srch .pghead button{visibility:hidden}
+:root[data-theme=dark] .moon,:root:not([data-theme=dark]) .sun{display:none}
+#look{margin:0 -11px 0 -24px}#look button{border:0;background:transparent;color:var(--blue);display:grid;place-items:center}
+@media(max-width:760px){#look{display:none}}
+@media(min-width:761px) and (max-width:900px){#look{margin-left:-10px}}
 .pgnight,.pgtime{--out:max(4vw,16px);position:sticky;z-index:6;margin:0 calc(-1*var(--out));background:var(--card)}
 .pgnight{top:0;padding:env(safe-area-inset-top) 8px 0;border-top:1.5px solid var(--blue);border-bottom:4px solid var(--blue);display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center}
 .pgnight h2{margin:0;font-size:24px;line-height:1}
@@ -453,7 +462,7 @@ footer{margin-top:24px;text-align:center}
 @media print{
   @page{size:landscape;margin:10mm}
   body{background:#fff;padding:0}:root,:root[data-theme=dark]{--tint:rgba(31,63,166,.08);--rule:rgba(31,63,166,.35);--blue:#1F3FA6;--red:#D63A22;--card:#fff;--wash:#fff;--field:#fff}body::before{display:none}
-  .inst,.offline,.flink,.tools,.days,.tabs,.seg,.pgmore,.ptools,.new,.legend,.sheet,.toast,.sbtn,footer .note,#feed{display:none!important}
+  .inst,.offline,.flink,#look,.hb,.tools,.days,.tabs,.seg,.pgmore,.ptools,.new,.legend,.sheet,.toast,.sbtn,footer .note,#feed{display:none!important}
   .matrix,.grid{overflow:visible;border-width:1.5px}.mx{min-width:0}
   .worn{-webkit-mask-image:none;mask-image:none}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -479,6 +488,7 @@ footer{margin-top:24px;text-align:center}
       <input type="search" id="q" placeholder="Search artist, venue or night" aria-label="Search artist, venue, neighborhood or night" autocomplete="off" enterkeyhint="search">
       <button type="button" class="sclear" id="qx" aria-label="Clear search" hidden>×</button><kbd class="kbd" id="qk">/</kbd></label>
   </div>
+  <div id="look"></div>
   </div>
 
   <div id="offline"></div>
@@ -791,7 +801,7 @@ function renderInstallLink(){$("installLink").hidden=!canInstall()}
 function showInstall(force){
   if(!canInstall()||(!force&&(snoozed()||!touch())))return;
   const el=$("inst");
-  el.innerHTML=`<img src="icons/icon-192.png" alt=""><b id="instT">PUT IT ON YOUR HOME SCREEN</b>
+  el.innerHTML=`<img src="icons/icon-192.png" alt=""><span class="ic" aria-hidden="true"><svg><use href="#lan"/></svg></span><b id="instT">PUT IT ON YOUR HOME SCREEN</b>
     <p>Opens like an app, and works offline when cell service drops at the Fest.</p>
     <div class="row2"><button class="bbtn" id="instNo">NOT NOW</button><button class="bbtn solid" id="instGo">ADD</button></div>`;
   el.hidden=false;
@@ -809,8 +819,10 @@ $("installLink").addEventListener("click",()=>showInstall(true));
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;renderInstallLink()});
 addEventListener("appinstalled",()=>{$("inst").hidden=true;installEvt=null;renderInstallLink();toast("Added to your Home Screen")});
 addEventListener("online",renderOffline);addEventListener("offline",renderOffline);
-// colors follow the phone or computer's own light/dark setting
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change",e=>{const t=e.matches?"dark":"light";document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==="dark"?"#0E2B24":"#1F3FA6"});
+// dark for everyone unless this fan picked light with the sun button (kept in lng-look)
+function setLook(t){document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==="dark"?"#0E2B24":"#1F3FA6";LS("lng-look",t);
+  document.querySelectorAll('[data-look=""]').forEach(b=>{b.ariaLabel=b.title=lookSay()})}
+document.addEventListener("click",e=>{if(e.target.closest('[data-look=""]'))setLook(document.documentElement.dataset.theme==="dark"?"light":"dark")});
 // a second visit, or a first saved show, is a good moment to offer it
 LS("lng-visits",(LS("lng-visits")||0)+1);
 setTimeout(()=>{if((LS("lng-visits")||0)>=2)showInstall()},4000);
@@ -951,9 +963,9 @@ const phoneGrid=()=>st.view==="grid"&&!wide();
 const smallHead=()=>!wide();
 function renderHead(){
   const n=st.view==="mine"?SHOWS.filter(starred).length:linked().length,c=`<span class="osw">${n} SHOW${n===1?"":"S"}</span>`;
-  $("phead").innerHTML=!smallHead()?"":st.view==="mine"&&!st.q?`<div class="pghead my"><h1 class="anton">MY SHOWS</h1>${c}${FIND}</div>`
-    :st.view==="friend"&&!st.q?`<div class="pghead my"><h1 class="anton">${LINK.mine?"SAVED SHOWS":"SHARED PLAN"}</h1>${c}${FIND}</div>`
-    :`<div class="pghead"><h1 class="anton">${LAN}LATE NIGHT GRIDS</h1>${FIND}</div>`;
+  $("phead").innerHTML=!smallHead()?"":st.view==="mine"&&!st.q?`<div class="pghead my"><h1 class="anton">MY SHOWS</h1>${c}<span class="hb">${lookBtn()}${FIND}</span></div>`
+    :st.view==="friend"&&!st.q?`<div class="pghead my"><h1 class="anton">${LINK.mine?"SAVED SHOWS":"SHARED PLAN"}</h1>${c}<span class="hb">${lookBtn()}${FIND}</span></div>`
+    :`<div class="pghead"><h1 class="anton">${LAN}LATE NIGHT GRIDS</h1><span class="hb">${lookBtn()}${FIND}</span></div>`;
 }
 const DOWN='<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="m4 8 8 8 8-8"/></svg>';
 // the Shows tab: the night (tap for all of them), list or grid, and one button for the filters
@@ -988,6 +1000,9 @@ function openFilters(){
   if(!sheet.classList.contains("on"))showSheet("","filters");else $("x").onclick=close;
 }
 
+// the sun (while dark) or moon (while light) at the top: shows the look a tap switches to
+const lookSay=()=>document.documentElement.dataset.theme==="dark"?"Switch to light colors":"Switch to dark colors";
+const lookBtn=()=>`<button data-look aria-label="${lookSay()}" title="${lookSay()}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g><path class="moon" d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2Z"/></svg></button>`;
 const FIND=`<button id="pgq" aria-label="Search artist or venue"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>`;
 const PG={PX:82,VW:108,NW:94,day:"",left:null,fest:null,start:0,more:false};
 function renderPhoneGrid(){
@@ -1532,6 +1547,7 @@ panel.addEventListener("click",e=>{if(act(e))return;
   const f=e.target.closest("[data-fa],[data-ft]");if(f){const D=f.dataset,k="fa" in D?`[data-fa="${D.fa}"]`:`[data-ft="${D.ft}"]`,y=panel.scrollTop;
     if("fa" in D)st.f.area=D.fa;else st.f[D.ft]=!st.f[D.ft];save();render();openFilters();panel.scrollTop=y;panel.querySelector(k).focus({preventScroll:true});return}
   if(e.target.id==="fdone")close()});
+$("look").innerHTML=lookBtn();
 $("phead").addEventListener("click",e=>{if(e.target.closest("#pgq"))openSearch()});
 // events
 const go=v=>{if(v==="shows")v="plan";nav();MORE=false;PG.fest=null;if(v==="grid")PG.left=null;MN="";document.body.classList.remove("srch");st.view=v;st.q="";q.value="";syncQ();if(v==="tonight"&&tonightId())st.day=tonightId();save();render();scrollTo({top:0,behavior:"auto"})};
