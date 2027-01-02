@@ -817,8 +817,8 @@ addEventListener("appinstalled",()=>{$("inst").hidden=true;installEvt=null;rende
 addEventListener("online",renderOffline);addEventListener("offline",renderOffline);
 // dark for everyone unless this fan picked light with the sun button (kept in lng-look)
 function setLook(t){document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==="dark"?"#0E2B24":"#1F3FA6";LS("lng-look",t);
-  document.querySelectorAll("[data-look]").forEach(b=>{b.ariaLabel=b.title=lookSay()})}
-document.addEventListener("click",e=>{if(e.target.closest("[data-look]"))setLook(document.documentElement.dataset.theme==="dark"?"light":"dark")});
+  document.querySelectorAll('[data-look=""]').forEach(b=>{b.ariaLabel=b.title=lookSay()})}
+document.addEventListener("click",e=>{if(e.target.closest('[data-look=""]'))setLook(document.documentElement.dataset.theme==="dark"?"light":"dark")});
 // a second visit, or a first saved show, is a good moment to offer it
 LS("lng-visits",(LS("lng-visits")||0)+1);
 setTimeout(()=>{if((LS("lng-visits")||0)>=2)showInstall()},4000);
