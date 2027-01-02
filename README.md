@@ -17,6 +17,17 @@ Jazz Fest late-night club and theater shows, collected automatically from venue 
    The collector runs without these keys. It just skips those sources, and the run page marks them "needs setup".
 3. **Run it once.** Open Actions → Collect late-night shows → Run workflow. When it finishes, the app's link appears on the run page and under Settings → Pages.
 
+## Usage counts (one-time setup on Cloudflare)
+
+The app can keep anonymous totals: shows saved, ticket links tapped, posters made, and where people came from. They are off until you do this in the [Cloudflare dashboard](https://dash.cloudflare.com/):
+
+1. **Make the database.** Open D1 SQL database, select Create Database, name it `late-night-grids-counts`.
+2. **Connect it.** In Workers & Pages → late-night-grids → Settings → Bindings → Add → D1 database, use the variable name `DB` and pick that database.
+3. **Choose a password.** In the same Settings page, under Variables and Secrets, add a secret named `STATS_PASSWORD`. Make it long, and don't reuse one.
+4. **Publish again.** The next update to `main` turns it on.
+
+Then open `https://latenightgrids.com/stats` (any user name, your password). That page also lists the links to use on Instagram and posters.
+
 ## Every week or so
 
 Open the latest run under **Actions**. Its page shows two things:

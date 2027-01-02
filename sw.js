@@ -1,6 +1,6 @@
 // Late Night Grids offline support: the app and the latest listings stay on the
 // phone, so the grid still opens when cell service on Frenchmen gives out.
-const CACHE = "lng-v8";
+const CACHE = "lng-v9";
 const CORE = ["./", "index.html", "shows.json", "manifest.webmanifest", "icons/icon-192.png"];
 
 self.addEventListener("install", e => {
@@ -14,6 +14,8 @@ self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+  // the owner's stats page and the counter are never kept: a saved page would replace the offline app
+  if (url.origin === location.origin && /^\/(stats|api)(\/|$)/.test(url.pathname)) return;
   const fonts = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (url.origin !== location.origin && !fonts) return;
   if (fonts) {
