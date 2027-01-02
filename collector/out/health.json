@@ -13,7 +13,7 @@
   "venue": "Maple Leaf",
   "state": "ok",
   "calendar": "ok",
-  "listings_read": 5,
+  "listings_read": 6,
   "festival_shows": 0,
   "errors": [],
   "setup": [],
@@ -73,7 +73,7 @@
   "venue": "Saenger",
   "state": "ok",
   "calendar": "ok",
-  "listings_read": 44,
+  "listings_read": 43,
   "festival_shows": 1,
   "errors": [],
   "setup": [],
@@ -83,8 +83,8 @@
   "venue": "Civic",
   "state": "ok",
   "calendar": "ok",
-  "listings_read": 3,
-  "festival_shows": 3,
+  "listings_read": 2,
+  "festival_shows": 2,
   "errors": [],
   "setup": [
    "ticketmaster: add TICKETMASTER_API_KEY"
@@ -95,7 +95,7 @@
   "venue": "Orpheum",
   "state": "ok",
   "calendar": "ok",
-  "listings_read": 13,
+  "listings_read": 12,
   "festival_shows": 3,
   "errors": [],
   "setup": [],
@@ -140,7 +140,7 @@
   "listings_read": 48,
   "festival_shows": 0,
   "errors": [
-   "livenation: the page only lists shows through 2027-01-20"
+   "livenation: the page only lists shows through 2027-01-21"
   ],
   "setup": [],
   "kept": 0

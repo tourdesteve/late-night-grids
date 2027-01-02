@@ -1,12 +1,5 @@
 {
- "4cf2bd44cb25ade4": [],
- "8a192062f3e71b2d": [],
- "b13f7ed49b5ea267": [],
- "ade46f92c38ce030": [],
- "73c52a3a298abc23": [],
- "ea03b71d4b8a5765": [],
- "cdeee8239c2ec4f2": [],
- "b89c4ce97f0cce62": [
+ "2856fb86685c7a6f": [
   {
    "artist": "Squirrel Nut Zippers",
    "date": "2027-04-23",
@@ -38,19 +31,9 @@
    "ticket_url": "https://www.tixr.com/groups/republic/events/dead-feat-217452"
   }
  ],
- "e25abc545f759242": [
+ "70aac96ec55fa0e2": [
   {
-   "artist": "John Waters",
-   "date": "2027-04-25",
-   "start": "21:00",
-   "end": null,
-   "price": null,
-   "sold_out": false,
-   "on_sale": null,
-   "ticket_url": "https://www.ticketmaster.com/john-waters-an-81st-birthday-show-new-orleans-louisiana-04-25-2027/event/1B0065712F6618D9"
-  },
-  {
-   "artist": "Daniel Donato",
+   "artist": "Daniel Donato's Cosmic NOLA",
    "date": "2027-04-29",
    "start": "22:00",
    "end": null,
@@ -70,9 +53,122 @@
    "ticket_url": "https://www.ticketmaster.com/moe-new-orleans-louisiana-04-30-2027/event/1B00653C09C4C4EC"
   }
  ],
- "48fee627aca1eb00": [],
- "2c163348db24ceb5": [],
- "7cab9a396e5f777e": [],
- "d913a8a402f6591d": [],
- "7f758ac1c8018090": []
+ "8355e48d69065ee4": [],
+ "75e2a2bbe04611c6": [],
+ "b1665088cac3cfc5": [],
+ "580f769390a9618a": [],
+ "8e669af48af2f2f8": [],
+ "509369b83cb88f49": [],
+ "35cf6a32efde245f": [],
+ "501468bae7c09e9c": [],
+ "0b955356de459be3": [],
+ "b3b8408bc0ad7ec4": [],
+ "483d12f8054e847e": [],
+ "fdfbb6acbd60958b": [],
+ "17df5987e786cd14": [],
+ "51618a0580a6d07e": [],
+ "babe66a6741d80da": [],
+ "fbc56b9d90962ea3": [],
+ "abe2657801fd464f": [],
+ "db825cd659b88d26": [],
+ "46eb517118bfbe52": [],
+ "a79abd36c7a0a7cb": [],
+ "479146e3e6847a3d": [],
+ "d72cc4405876ffba": [],
+ "b0a1856692e75997": [],
+ "6aa93cdacc7ef730": [],
+ "2caa92e84e57e4dd": [],
+ "0f33cb109a59b366": [],
+ "cbc01addacf86e06": [],
+ "8fd859ecb4fba0c8": [],
+ "75c5fe89f92660f2": [
+  {
+   "artist": "LF & Friends Perform Waiting for Columbus: The Last Farewell Tour",
+   "venue": "Orpheum Theater",
+   "date": "2027-04-30",
+   "start": null,
+   "end": null,
+   "price": null,
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": null
+  }
+ ],
+ "7eff9651962f6600": [
+  {
+   "artist": "14th Annual Nolafunk Series During Jazz Fest Presents Medeski Martin & Wood",
+   "venue": "The Orpheum Theater",
+   "date": "2027-04-23",
+   "start": "21:00",
+   "end": null,
+   "price": "$50.37",
+   "sold_out": true,
+   "on_sale": null,
+   "ticket_url": "https://www.ticketweb.com/event/sold-out-14th-the-orpheum-theater-tickets/14391124?pl=cegnola"
+  },
+  {
+   "artist": "SQUIRREL NUT ZIPPERS PRESENT: JAZZ FROM THE BACK O'TOWN + SNZ Classics Reimagined",
+   "venue": "Republic NOLA",
+   "date": "2027-04-23",
+   "start": "21:00",
+   "end": null,
+   "price": "$57.32",
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": "https://www.ticketweb.com/event/squirrel-nut-zippers-present-jazz-republic-nola-tickets/14451504?pl=cegnola"
+  },
+  {
+   "artist": "14th Annual Nolafunk Series During Jazz Fest Presents Voodoo Dead ft. Steve Kimock, George Porter Jr, Jackie Green, Ivan Neville, John Morgan Kimock and more",
+   "venue": "Republic NOLA",
+   "date": "2027-04-24",
+   "start": "22:00",
+   "end": null,
+   "price": "$65.05",
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": "https://www.ticketweb.com/event/14th-annual-nolafunk-series-during-republic-nola-tickets/14451524?pl=cegnola"
+  },
+  {
+   "artist": "14th Annual Nolafunk Series During Jazz Fest & The Civic Present 5th Annual Daniel Donato's Cosmic NOLA",
+   "venue": "The Civic Theatre",
+   "date": "2027-04-29",
+   "start": "22:00",
+   "end": null,
+   "price": "$46.80",
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": "https://www.ticketweb.com/event/14th-annual-nolafunk-series-during-the-civic-theatre-tickets/14391154?pl=cegnola"
+  },
+  {
+   "artist": "Dead Feat ft. Anders Osborne, Bill Payne and Fred Tackett and Kenny Gradney of Little Feat, Jackie Greene, and Chad Cromwell",
+   "venue": "Republic NOLA",
+   "date": "2027-04-29",
+   "start": "22:00",
+   "end": null,
+   "price": "$63.52",
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": "https://www.ticketweb.com/event/dead-feat-ft-anders-osborne-republic-nola-tickets/14443334?pl=cegnola"
+  },
+  {
+   "artist": "14th Annual Nolafunk Series During Jazz Fest moe. with Karina Rykman and J & The Causeways",
+   "venue": "The Civic Theatre",
+   "date": "2027-04-30",
+   "start": "21:00",
+   "end": null,
+   "price": "$52.95",
+   "sold_out": false,
+   "on_sale": null,
+   "ticket_url": "https://www.ticketweb.com/event/14th-annual-nolafunk-series-during-the-civic-theatre-tickets/14349744?pl=cegnola"
+  }
+ ],
+ "0a4f5641c9810469": [],
+ "6ac7faac3a6c3b42": [],
+ "ecc6e25771c64270": [],
+ "894cdf75a61ccd2c": [],
+ "4458993a89a75733": [],
+ "a18e367a4e85bf61": [],
+ "da64fbd1f3007187": [],
+ "1226d8b634b08f56": [],
+ "6a89f7ef98ce5078": []
 }
