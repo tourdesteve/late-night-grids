@@ -91,6 +91,7 @@ A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weeke
 
 ## Log
 
+- 2027-01-02: The light look now says `color-scheme: only light`, so Safari 27.3's Adaptive Dark Mode leaves its colors alone (it had turned the cream brown on the owner's iPhone). Plain `light` does not opt out. Keep the `only`.
 - 2027-01-02: Accessibility audit to WCAG 2.2 AA, every screen in both looks, and the fixes (owner's ask). The "/" search shortcut became Ctrl K / ⌘ K.
 - 2027-01-02: The Add to Home Screen card shows the icon in the light colors in light mode (owner's ask). The installed icon itself is still the night one.
 - 2027-01-02: Light mode has the same ironwork and lantern header as dark, in blue (owner's ask).
