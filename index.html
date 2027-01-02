@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Late Night Grids</title>
 <meta name="description" content="Jazz Fest late-night club and theater shows in New Orleans: Weekend 1, the Daze Between and Weekend 2.">
-<meta name="theme-color" content="#1F3FA6">
+<meta name="theme-color" content="#0E2B24">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Late Night Grids">
 <meta property="og:title" content="Late Night Grids · Jazz Fest late-night shows">
@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Late Night Grids">
-<script>try{localStorage.removeItem("lng-theme");var t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==="dark"?"#0E2B24":"#1F3FA6"}catch(e){}</script>
+<script>try{localStorage.removeItem("lng-theme");if(localStorage.getItem("lng-look")==='"light"'){document.documentElement.dataset.theme="light";document.querySelector('meta[name=theme-color]').content="#1F3FA6"}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Ultra&family=Zilla+Slab:wght@600;700&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -153,8 +153,13 @@ input::placeholder{color:var(--muted)}
 .pg header,.pg .days,.pg:not(.srch) .tools{display:none}
 .pghead{display:flex;align-items:center;justify-content:space-between;margin-top:-8px}
 .pghead h1{margin:0;padding:0;font-size:22px;transform:none;text-align:left}
-.pghead button{flex:none;width:44px;height:44px;margin-right:-10px;border:0;background:transparent;color:var(--blue);display:grid;place-items:center}
+.hb{display:flex;flex:none;margin-right:-10px}
+#look button,.pghead button{flex:none;width:44px;height:44px;padding:0;border:0;background:transparent;color:var(--blue);display:grid;place-items:center}
 .srch .pghead button{visibility:hidden}
+:root[data-theme=dark] .moon,:root:not([data-theme=dark]) .sun{display:none}
+#look{margin:0 -11px 0 -24px}#look button{border:0;background:transparent;color:var(--blue);display:grid;place-items:center}
+@media(max-width:760px){#look{display:none}}
+@media(min-width:761px) and (max-width:900px){#look{margin-left:-10px}}
 .pgnight,.pgtime{--out:max(4vw,16px);position:sticky;z-index:6;margin:0 calc(-1*var(--out));background:var(--card)}
 .pgnight{top:0;padding:env(safe-area-inset-top) 8px 0;border-top:1.5px solid var(--blue);border-bottom:4px solid var(--blue);display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center}
 .pgnight h2{margin:0;font-size:24px;line-height:1}
@@ -453,7 +458,7 @@ footer{margin-top:24px;text-align:center}
 @media print{
   @page{size:landscape;margin:10mm}
   body{background:#fff;padding:0}:root,:root[data-theme=dark]{--tint:rgba(31,63,166,.08);--rule:rgba(31,63,166,.35);--blue:#1F3FA6;--red:#D63A22;--card:#fff;--wash:#fff;--field:#fff}body::before{display:none}
-  .inst,.offline,.flink,.tools,.days,.tabs,.seg,.pgmore,.ptools,.new,.legend,.sheet,.toast,.sbtn,footer .note,#feed{display:none!important}
+  .inst,.offline,.flink,#look,.hb,.tools,.days,.tabs,.seg,.pgmore,.ptools,.new,.legend,.sheet,.toast,.sbtn,footer .note,#feed{display:none!important}
   .matrix,.grid{overflow:visible;border-width:1.5px}.mx{min-width:0}
   .worn{-webkit-mask-image:none;mask-image:none}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -479,6 +484,7 @@ footer{margin-top:24px;text-align:center}
       <input type="search" id="q" placeholder="Search artist, venue or night" aria-label="Search artist, venue, neighborhood or night" autocomplete="off" enterkeyhint="search">
       <button type="button" class="sclear" id="qx" aria-label="Clear search" hidden>×</button><kbd class="kbd" id="qk">/</kbd></label>
   </div>
+  <div id="look"></div>
   </div>
 
   <div id="offline"></div>
@@ -809,8 +815,10 @@ $("installLink").addEventListener("click",()=>showInstall(true));
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;renderInstallLink()});
 addEventListener("appinstalled",()=>{$("inst").hidden=true;installEvt=null;renderInstallLink();toast("Added to your Home Screen")});
 addEventListener("online",renderOffline);addEventListener("offline",renderOffline);
-// colors follow the phone or computer's own light/dark setting
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change",e=>{const t=e.matches?"dark":"light";document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==="dark"?"#0E2B24":"#1F3FA6"});
+// dark for everyone unless this fan picked light with the sun button (kept in lng-look)
+function setLook(t){document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==="dark"?"#0E2B24":"#1F3FA6";LS("lng-look",t);
+  document.querySelectorAll("[data-look]").forEach(b=>{b.ariaLabel=b.title=lookSay()})}
+document.addEventListener("click",e=>{if(e.target.closest("[data-look]"))setLook(document.documentElement.dataset.theme==="dark"?"light":"dark")});
 // a second visit, or a first saved show, is a good moment to offer it
 LS("lng-visits",(LS("lng-visits")||0)+1);
 setTimeout(()=>{if((LS("lng-visits")||0)>=2)showInstall()},4000);
@@ -951,9 +959,9 @@ const phoneGrid=()=>st.view==="grid"&&!wide();
 const smallHead=()=>!wide();
 function renderHead(){
   const n=st.view==="mine"?SHOWS.filter(starred).length:linked().length,c=`<span class="osw">${n} SHOW${n===1?"":"S"}</span>`;
-  $("phead").innerHTML=!smallHead()?"":st.view==="mine"&&!st.q?`<div class="pghead my"><h1 class="anton">MY SHOWS</h1>${c}${FIND}</div>`
-    :st.view==="friend"&&!st.q?`<div class="pghead my"><h1 class="anton">${LINK.mine?"SAVED SHOWS":"SHARED PLAN"}</h1>${c}${FIND}</div>`
-    :`<div class="pghead"><h1 class="anton">${LAN}LATE NIGHT GRIDS</h1>${FIND}</div>`;
+  $("phead").innerHTML=!smallHead()?"":st.view==="mine"&&!st.q?`<div class="pghead my"><h1 class="anton">MY SHOWS</h1>${c}<span class="hb">${lookBtn()}${FIND}</span></div>`
+    :st.view==="friend"&&!st.q?`<div class="pghead my"><h1 class="anton">${LINK.mine?"SAVED SHOWS":"SHARED PLAN"}</h1>${c}<span class="hb">${lookBtn()}${FIND}</span></div>`
+    :`<div class="pghead"><h1 class="anton">${LAN}LATE NIGHT GRIDS</h1><span class="hb">${lookBtn()}${FIND}</span></div>`;
 }
 const DOWN='<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="m4 8 8 8 8-8"/></svg>';
 // the Shows tab: the night (tap for all of them), list or grid, and one button for the filters
@@ -988,6 +996,9 @@ function openFilters(){
   if(!sheet.classList.contains("on"))showSheet("","filters");else $("x").onclick=close;
 }
 
+// the sun (while dark) or moon (while light) at the top: shows the look a tap switches to
+const lookSay=()=>document.documentElement.dataset.theme==="dark"?"Switch to light colors":"Switch to dark colors";
+const lookBtn=()=>`<button data-look aria-label="${lookSay()}" title="${lookSay()}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g><path class="moon" d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2Z"/></svg></button>`;
 const FIND=`<button id="pgq" aria-label="Search artist or venue"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>`;
 const PG={PX:82,VW:108,NW:94,day:"",left:null,fest:null,start:0,more:false};
 function renderPhoneGrid(){
@@ -1532,6 +1543,7 @@ panel.addEventListener("click",e=>{if(act(e))return;
   const f=e.target.closest("[data-fa],[data-ft]");if(f){const D=f.dataset,k="fa" in D?`[data-fa="${D.fa}"]`:`[data-ft="${D.ft}"]`,y=panel.scrollTop;
     if("fa" in D)st.f.area=D.fa;else st.f[D.ft]=!st.f[D.ft];save();render();openFilters();panel.scrollTop=y;panel.querySelector(k).focus({preventScroll:true});return}
   if(e.target.id==="fdone")close()});
+$("look").innerHTML=lookBtn();
 $("phead").addEventListener("click",e=>{if(e.target.closest("#pgq"))openSearch()});
 // events
 const go=v=>{if(v==="shows")v="plan";nav();MORE=false;PG.fest=null;if(v==="grid")PG.left=null;MN="";document.body.classList.remove("srch");st.view=v;st.q="";q.value="";syncQ();if(v==="tonight"&&tonightId())st.day=tonightId();save();render();scrollTo({top:0,behavior:"auto"})};
