@@ -62,7 +62,15 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 .slab{font-family:Ultra,Georgia,serif;font-weight:400}
 .zil{font-family:"Zilla Slab",Georgia,serif;font-weight:700}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px;box-shadow:0 0 0 2px var(--card)}
+/* words for screen readers only */
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+button:not(.show):has(>.vh){position:relative}
+.skip{position:absolute;left:8px;top:-80px;z-index:50;background:var(--blue);color:var(--card);padding:12px 16px;font:700 16px Oswald,Impact,sans-serif;letter-spacing:.04em}
+.skip:focus{top:8px}
+/* the focus ring goes inside controls that touch the edge of a box that would cut it off */
+.pgtime .nt:focus-visible,.strip button:focus-visible,.frow:focus-visible,.mx .h:focus-visible{outline-offset:-4px;box-shadow:none}
+.pgtime .nt.tn:focus-visible,.strip [aria-pressed=true]:focus-visible{outline-color:var(--card)}
 /* masthead */
 .offline{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 12px;padding:8px 12px;border:2px dashed var(--red);color:var(--red);font:700 14px "Zilla Slab",Georgia,serif;text-align:center}
 .offline i{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
@@ -79,7 +87,7 @@ h1{margin:0;font-size:32px;line-height:1;letter-spacing:.02em;white-space:nowrap
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px;margin-top:4px;padding-bottom:12px;border-bottom:5px double var(--blue)}
 .lan{width:.8em;height:1.1em;vertical-align:-.2em;margin-right:.3em}
 .sign{display:flex;align-items:center;justify-content:center;margin:16px 0;font:700 20px/1.3 "Zilla Slab",Georgia,serif}.sign .lan{width:29px;height:40px;margin-right:10px}
-.top header p{margin:4px 0 0;font:700 14px/1.3 "Zilla Slab",Georgia,serif}
+.top .hd p{margin:4px 0 0;font:700 14px/1.3 "Zilla Slab",Georgia,serif}
 .dbl{margin:8px 0 12px}.dbl::before,.dbl::after{content:"";display:block;background:var(--blue)}
 .dbl::before{height:5px}.dbl::after{height:1.5px;margin-top:2px}
 .dbl.red::before,.dbl.red::after{background:var(--red)}
@@ -90,18 +98,19 @@ h1{margin:0;font-size:32px;line-height:1;letter-spacing:.02em;white-space:nowrap
 .views{display:flex;gap:24px;flex:none}
 .vbtn{min-height:44px;border:0;border-bottom:4px solid transparent;background:transparent;color:var(--blue);font:700 16px Oswald,Impact,sans-serif;letter-spacing:.04em;white-space:nowrap;padding:4px 0 0}
 .vbtn:hover{border-color:var(--rule)}
-.vbtn[aria-pressed=true]{border-color:var(--red)}
-.sbox{flex:0 1 300px;display:flex;align-items:center;gap:8px;min-height:48px;border:2px solid var(--blue);border-radius:999px;background:var(--field);padding:0 6px 0 16px;color:var(--blue);transition:box-shadow .15s}
-.sbox:focus-within{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--red)}
+.vbtn[aria-current]{border-color:var(--red)}
+.sbox{flex:0 1 330px;display:flex;align-items:center;gap:8px;min-height:48px;border:2px solid var(--blue);border-radius:999px;background:var(--field);padding:0 6px 0 16px;color:var(--blue);transition:box-shadow .15s}
+.sbox:focus-within{outline:2px solid transparent;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--red)}
 .sbox svg{flex:none;opacity:.8}
 .sbox input{flex:1;min-width:0;min-height:44px;border:0;background:transparent;color:var(--blue);font:16px Archivo,sans-serif;outline:none;padding:0}
+.sbox input:focus-visible{box-shadow:none}
 .sbox input::-webkit-search-cancel-button{display:none}
 .sclear{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:var(--tint);color:var(--blue);font:700 18px/1 Archivo,sans-serif}
 .kbd{flex:none;font:600 12px Archivo,sans-serif;border:1.5px solid var(--rule);border-radius:6px;padding:1px 7px;margin-right:8px;opacity:.8}
-@media(hover:none){.kbd{display:none}}
+@media(hover:none),(max-width:1100px){.kbd{display:none}}
 input::placeholder{color:var(--muted)}
 .tools .sbox{min-width:200px}
-@media(min-width:761px) and (max-width:900px){.top header p{max-width:220px}.top,.tools,.views{column-gap:16px}}
+@media(min-width:761px) and (max-width:900px){.top .hd p{max-width:220px}.top,.tools,.views{column-gap:16px}}
 /* nights strip */
 .days{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 8px;align-items:stretch}
 .grp{flex:none;align-self:center;color:var(--red);font-size:14px;white-space:nowrap;padding:0 2px 0 8px}
@@ -129,7 +138,7 @@ input::placeholder{color:var(--muted)}
 .fchip{flex:none;min-height:36px;border:2px solid var(--blue);border-radius:999px;padding:2px 12px;background:transparent;color:var(--blue);font:700 14px Oswald,Impact,sans-serif;letter-spacing:.04em;white-space:nowrap}
 .fchip[aria-pressed=true]{background:var(--blue);color:var(--card)}
 /* grid */
-.grid{border:2px solid var(--blue);overflow-x:auto;background:var(--field)}
+.grid{scroll-padding-left:var(--vw);border:2px solid var(--blue);overflow-x:auto;background:var(--field)}
 .inner{position:relative}
 .hrow{display:flex;border-bottom:2px solid var(--blue);position:sticky;top:0;z-index:2;background:var(--card)}
 .vcol{flex:none;width:var(--vw);position:sticky;left:0;z-index:3;background:var(--card);border-right:2px solid var(--blue);padding:8px;display:flex;flex-direction:column;justify-content:center}
@@ -150,7 +159,7 @@ input::placeholder{color:var(--muted)}
 .show.mine.rev,.show.mine.tba{border-color:var(--card)}
 /* phone grid: the night and the hours stay pinned while the page scrolls down, the venues
    stay pinned while the hours scroll sideways. Red is a saved show here, as on Whole Fest. */
-.pg header,.pg .days,.pg:not(.srch) .tools{display:none}
+.pg .hd,.pg .days,.pg:not(.srch) .tools{display:none}
 .pghead{display:flex;align-items:center;justify-content:space-between;margin-top:-8px}
 .pghead h1{margin:0;padding:0;font-size:22px;transform:none;text-align:left}
 .hb{display:flex;flex:none;margin-right:-10px}
@@ -193,16 +202,16 @@ input::placeholder{color:var(--muted)}
 .fest .c button.rev{border-style:dashed}
 .fest .c button.mine{background:var(--red);border-color:var(--red);color:var(--card)}
 .fest .c button.sold{background:var(--soldA);border-color:var(--soldA);color:#F1E6CC}
-.fest .c button.over{opacity:.55}
+.fest .c button.over{background:none;border-color:var(--muted);color:var(--muted)}
 .hour{margin:16px 0 0;color:var(--red);font:700 15px/1.2 Oswald,Impact,sans-serif;letter-spacing:.1em}
 .hour span{color:var(--blue)}
-.trow.past{opacity:.6}
+.trow.past>button:first-child{color:var(--muted)}
 .top1{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 0 16px;border-bottom:1.5px solid var(--blue)}
 .top1 h2{margin:12px 0 0;padding:0 40px;color:var(--red);font-size:clamp(34px,12.5vw,50px);line-height:1;text-transform:uppercase;overflow-wrap:anywhere}
 .top1 .where{margin-top:8px;font-size:17px;letter-spacing:.04em}
 .top1 .sbtn{color:var(--red);font-size:30px;right:-8px}
 .home .hour{margin-bottom:8px}.pickn i:empty{display:none}
-.home .pgnight h2{font-size:min(24px,5.9vw);white-space:nowrap}
+.home .pgnight h2{font-size:min(24px,5.9vw)}
 .home .say{text-wrap:balance;margin:16px auto;max-width:640px;text-align:center;font:700 20px/1.35 "Zilla Slab",Georgia,serif}
 .home .pair{max-width:480px;margin:0 auto}
 @media(min-width:761px){.home .pgnight{position:static;border:0;background:none;margin:16px 0 0}.home .pgnight h2{font-size:44px}.home .say{font-size:26px;margin-top:8px}
@@ -232,11 +241,11 @@ input::placeholder{color:var(--muted)}
 .pggrid .none{position:sticky;display:inline-block;transform:none;top:auto;left:calc(var(--vw) + 12px);line-height:54px;font-size:14px}
 .pggrid .show{height:50px;padding:4px 6px}
 .pggrid .show b{font-size:14px;line-height:1.08}
-.pggrid .show.over{opacity:.55}
+.pggrid .show.over{background:none;border-color:var(--muted);color:var(--muted)}
 .pgmore{display:block;width:100%;min-height:44px;margin-top:4px;padding:0;border:0;background:transparent;text-align:left;text-decoration:underline;text-underline-offset:3px;font:700 14px Oswald,Impact,sans-serif;letter-spacing:.04em}
 .pg .legend{margin-top:8px}
 .legend .o{background:transparent;border:2px solid var(--blue)}
-html:has(.pg){scroll-padding-top:100px}
+html:has(.pg){scroll-padding:100px 0 calc(92px + env(safe-area-inset-bottom))}html:has(.inst:not([hidden])){scroll-padding-bottom:280px}
 /* my shows: the whole Fest on one screen, then one night stop by stop */
 .pghead.my{border-bottom:4px solid var(--blue);margin:-8px calc(-1*max(4vw,16px)) 0;padding:0 max(4vw,16px)}
 .pghead.my h1{font-size:28px;color:var(--red)}
@@ -271,7 +280,7 @@ html:has(.pg){scroll-padding-top:100px}
 .stop>.t b{font:400 20px/1 Ultra,Georgia,serif}.stop>.t.sm b{font-size:16px}
 .stop>.t small{font:700 11px/1.1 Oswald,Impact,sans-serif}
 .stop>div{padding:8px 44px 4px 12px}
-.stop .n,.opt .n{display:block;border:0;background:transparent;color:var(--blue);padding:0;text-align:left;font:400 20px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
+.stop .n,.opt .n{display:block;min-height:24px;border:0;background:transparent;color:var(--blue);padding:0;text-align:left;font:400 20px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
 .stop .v,.opt .v{display:block;font:600 14px/1.3 "Zilla Slab",Georgia,serif}
 .stop .st,.opt .st{display:block;color:var(--red);font:700 14px/1.4 Oswald,Impact,sans-serif;letter-spacing:.04em}
 .stop .sbtn{position:absolute;top:0;right:0;color:var(--red)}
@@ -378,7 +387,7 @@ html:has(.pg){scroll-padding-top:100px}
 .mx .vn{padding:8px 8px;border-right:1.5px solid var(--blue);border-top:1px solid var(--rule);font:700 14px/1.1 Oswald,Impact,sans-serif;text-transform:uppercase;display:flex;flex-direction:column;justify-content:center;min-height:52px}
 .mx .vn small{font:600 12px Archivo,sans-serif;text-transform:none}
 .mx .c{border-top:1px solid var(--rule);border-left:1px solid var(--rule);padding:4px;display:flex;flex-direction:column;gap:4px}
-.mx .dz{background:var(--tint)}
+.mx .dz{background:var(--tint)}:root:not([data-theme=dark]) .mx .h.dz b{color:#A92512}
 .mx .gs{border-left:3px solid var(--blue)}
 .mx .c button{border:2px solid var(--blue);background:var(--wash);color:var(--blue);padding:3px 4px;text-align:center;line-height:1.05;min-height:40px}
 .mx .c button b{display:block;font:400 13px Anton,Impact,sans-serif;text-transform:uppercase}
@@ -442,11 +451,14 @@ footer{margin-top:24px;text-align:center}
   .tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;border:0;background:transparent;color:var(--card);font:700 15px/1.2 Oswald,Impact,sans-serif;letter-spacing:.04em;opacity:.72}
   .tabs button svg{display:block}
   .tabs button::after{content:"";width:32px;height:4px;background:transparent}
-  .tabs button[aria-pressed=true]{opacity:1}
-  .tabs button[aria-pressed=true]::after{background:var(--red)}
+  .tabs button[aria-current]{opacity:1}
+  .tabs button[aria-current]::after{background:var(--card)}
+  .tabs button:focus-visible{opacity:1;outline-color:var(--card);outline-offset:-3px;box-shadow:none}
   .card{padding-left:12px}
   :root[data-theme=dark] .tabs{background:var(--deep);color:var(--blue);border-top:1.5px solid var(--rule)}
   :root[data-theme=dark] .tabs button{color:var(--blue)}
+  :root[data-theme=dark] .tabs button[aria-current]::after{background:var(--red)}
+  :root[data-theme=dark] .tabs button:focus-visible{outline-color:var(--red)}
 }
 /* phones: nothing under 13px */
 @media(max-width:760px){
@@ -468,31 +480,32 @@ footer{margin-top:24px;text-align:center}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lan" viewBox="17 5 66 91"><circle cx="50" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="4"/><path fill="#FFA544" stroke="currentColor" stroke-width="5" stroke-linejoin="round" d="M26 41H74L66 79H34Z"/><path fill="#FFF6DC" d="M50.5 45C52 52 60 56.5 60 65.5A10 10 0 0 1 40 65.5C40 60.5 43.5 58 45 53.5C46.5 55 47 56.5 47.3 58C50 55 51 50 50.5 45Z"/><path fill="currentColor" d="M50 17C52 24 63 26 74 33.5Q79 37 80.5 42H19.5Q21 37 26 33.5C37 26 48 24 50 17ZM31 77.5H69L64.5 85.5H35.5ZM44 85H56L53.5 91.5A3.6 3.6 0 0 1 46.5 91.5Z"/></symbol></svg>
 <div class="wrap">
-  <div class="top">
-  <header>
+  <a class="skip" id="skip" href="#out">SKIP TO THE SHOWS</a>
+  <header class="top">
+  <div class="hd">
     <h1 class="anton"><svg class="lan" aria-hidden="true"><use href="#lan"/></svg>LATE NIGHT GRIDS</h1>
     <p>The lights are still on. New Orleans, all <span id="fest">11</span> nights of Jazz Fest.</p>
-  </header>
+  </div>
   <div id="phead"></div>
   <div class="tools">
-    <div class="views" role="group" aria-label="View">
+    <nav class="views" aria-label="Views">
       <button class="vbtn" data-v="tonight">TONIGHT</button>
       <button class="vbtn" data-v="shows">SHOWS</button>
       <button class="vbtn" data-v="mine">MY SHOWS</button>
-    </div>
+    </nav>
     <label class="sbox"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
       <input type="search" id="q" placeholder="Search artist, venue or night" aria-label="Search artist, venue, neighborhood or night" autocomplete="off" enterkeyhint="search">
-      <button type="button" class="sclear" id="qx" aria-label="Clear search" hidden>×</button><kbd class="kbd" id="qk">/</kbd></label>
+      <button type="button" class="sclear" id="qx" aria-label="Clear search" hidden>×</button><kbd class="kbd" id="qk" aria-hidden="true"></kbd></label>
   </div>
   <div id="look"></div>
-  </div>
+  </header>
 
   <div id="offline"></div>
-  <div id="news"></div>
+  <section id="news" aria-label="Updates"></section>
   <nav class="days" id="days" aria-label="Nights"></nav>
-  <main id="out" aria-live="polite"></main>
+  <main id="out"></main>
 
-  <div class="legend" id="legend">
+  <div class="legend" id="legend" role="region" aria-label="Key to the grid">
     <span><i class="o"></i>Listed</span><span><i class="s"></i>Sold out</span><span><i class="d"></i>Time T.B.A. or not yet confirmed</span><span><i></i>★ Your shows</span>
   </div>
   <p class="note" id="feed"></p>
@@ -510,8 +523,9 @@ footer{margin-top:24px;text-align:center}
   <button data-v="mine"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.8z"/></svg>MY SHOWS</button>
 </nav>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="panel" id="panel"></div></div>
-<div class="inst" id="inst" role="dialog" aria-labelledby="instT" hidden></div>
-<div class="toast" id="toast" role="status" hidden></div>
+<div class="inst" id="inst" role="region" aria-labelledby="instT" hidden></div>
+<div class="toast" id="toast" aria-hidden="true" hidden></div>
+<div class="vh" id="say" role="status"></div>
 
 <script>
 {
@@ -540,6 +554,14 @@ let FOLLOW=LS("lng-follow")||{},ARTISTS=[];
 const save=()=>LS("lng2",{day:st.day,view:VIEWS.includes(st.view)?st.view:"mine",f:st.f,show:st.show});
 const $=id=>document.getElementById(id);
 const out=$("out"),daysEl=$("days"),q=$("q");
+// Screen readers: short messages are spoken through #say. The page itself is never a live region.
+const say=t=>{clearTimeout(say.t);$("say").textContent="";say.t=setTimeout(()=>$("say").textContent=t,300)};
+// A redraw replaces the buttons, so keyboard focus is put back on the same control, or on the
+// new screen's heading when that control is gone. mark() is how the control is found again.
+const mark=e=>e.id?"#"+CSS.escape(e.id):Object.entries(e.dataset||{}).filter(([k])=>!["x","w"].includes(k)).map(([k,v])=>`[data-${k}="${CSS.escape(v)}"]`).join("");
+const land=()=>{const h=out.querySelector("h1,h2,h3,.empty")||out;h.tabIndex=-1;h.focus({preventScroll:true})};
+const noFocus=()=>!document.activeElement||document.activeElement===document.body;
+$("skip").onclick=e=>{e.preventDefault();land();document.activeElement.scrollIntoView({block:"center"})};
 
 // time in New Orleans; ?now=2027-04-30T22:40 overrides for testing
 function nolaNow(){
@@ -698,7 +720,7 @@ const rideLink=(s,c)=>uber(s)?`<a${c} href="${esc(uber(s))}">GET AN UBER</a>`:`<
 const walk=s=>"https://www.google.com/maps/dir/?api=1&travelmode=walking&destination="+encodeURIComponent(vname(s)+", "+place(s).replace(vname(s)+", ",""));
 const walkLink=s=>`<a class="walk" href="${esc(walk(s))}" target="_blank" rel="noopener">WALKING DIRECTIONS</a>`;
 const bandOnly=s=>s.srcs.length&&s.srcs.every(x=>x==="artist"||x==="promoter");
-function toast(t){const el=$("toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2600)}
+function toast(t){const el=$("toast");el.textContent=t;el.hidden=false;say(t.replace(/[★☆]\s*/g,""));clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,Math.max(4000,t.length*80))}
 function toggleStar(i){const s=SHOWS[i],on=!starred(s);
   if(on)SAVED[s.id]=snapOf(s);else delete SAVED[s.id];
   if(!storeSaved())return toast("This browser can't save shows. Private browsing may be on.");
@@ -706,7 +728,7 @@ function toggleStar(i){const s=SHOWS[i],on=!starred(s);
   toast(on?"★ Added to My Shows":"Removed from My Shows")}
 // another tab changed the saved shows
 addEventListener("storage",e=>{if(e.key==="lng-follow"&&SHOWS.length){FOLLOW=LS("lng-follow")||{};render()}if(e.key==="lng-saved"&&SHOWS.length){matchSaved();render()}});
-const starBtn=s=>`<button class="sbtn" data-star="${s.i}" aria-pressed="${starred(s)}" aria-label="${starred(s)?"Remove "+esc(s.a)+" from":"Add "+esc(s.a)+" to"} my shows">${starred(s)?"★":"☆"}</button>`;
+const starBtn=s=>`<button class="sbtn" data-star="${s.i}" aria-pressed="${starred(s)}" aria-label="Save ${esc(s.a)} to My Shows">${starred(s)?"★":"☆"}</button>`;
 
 // following: an artist is matched to a show by the way the show is billed
 const words=t=>t.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g," and ").replace(/['’.]/g,"").replace(/[^a-z0-9]+/g," ").trim();
@@ -749,7 +771,7 @@ function openFollow(){
     <div class="picks" id="picks" role="group" aria-label="Artists">${pickList("").map(fchip).join("")}</div>
     <p class="note">From the 2027 Jazz Fest lineup and bands known for late shows. Type any other name to follow it.</p>`;
   showSheet("");
-  $("fq").oninput=e=>$("picks").innerHTML=pickList(e.target.value).map(fchip).join("");
+  $("fq").oninput=e=>{const l=pickList(e.target.value);$("picks").innerHTML=l.map(fchip).join("");say(l.length+(l.length===1?" artist":" artists"))};
 }
 
 // sharing, calendar files
@@ -791,7 +813,7 @@ const canInstall=()=>!standalone()&&(installEvt||ios);
 const snoozed=()=>{const t=LS("lng-install-no");return t&&Date.now()-t<14*864e5};
 const SHARE_IC='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg>';
 function renderOffline(){
-  $("offline").innerHTML=navigator.onLine?"":`<div class="offline" role="status"><i></i>OFFLINE · Showing listings saved ${esc(GEN)}</div>`;
+  $("offline").innerHTML=navigator.onLine?"":`<div class="offline"><i></i>OFFLINE · Showing listings saved ${esc(GEN)}</div>`;
 }
 function renderInstallLink(){$("installLink").hidden=!canInstall()}
 function showInstall(force){
@@ -801,24 +823,27 @@ function showInstall(force){
     <p>Opens like an app, and works offline when cell service drops at the Fest.</p>
     <div class="row2"><button class="bbtn" id="instNo">NOT NOW</button><button class="bbtn solid" id="instGo">ADD</button></div>`;
   el.hidden=false;
+  if(force){$("instT").tabIndex=-1;$("instT").focus()}else say("You can put Late Night Grids on your Home Screen. The button is at the end of the page.");
 }
+function hideInstall(){const had=$("inst").contains(document.activeElement);$("inst").hidden=true;if(had){$("installLink").focus({preventScroll:true});if(noFocus())land()}}
+$("inst").addEventListener("keydown",e=>{if(e.key==="Escape"){LS("lng-install-no",Date.now());hideInstall()}});
 $("inst").addEventListener("click",async e=>{
   const id=e.target.closest("button")?.id;
-  if(id==="instNo"){LS("lng-install-no",Date.now());$("inst").hidden=true}
-  else if(id==="instDone")$("inst").hidden=true;
+  if(id==="instNo"){LS("lng-install-no",Date.now());hideInstall()}
+  else if(id==="instDone")hideInstall();
   else if(id==="instGo"){
-    if(installEvt){installEvt.prompt();try{await installEvt.userChoice}catch(_){}installEvt=null;$("inst").hidden=true;renderInstallLink()}
+    if(installEvt){installEvt.prompt();try{await installEvt.userChoice}catch(_){}installEvt=null;hideInstall();renderInstallLink()}
     else{$("inst").querySelector("p").innerHTML=`Tap ${SHARE_IC} <b style="font:inherit">Share</b> in Safari's toolbar, then <b style="font:inherit">Add to Home Screen</b>.`;
-      $("inst").querySelector(".row2").innerHTML=`<button class="bbtn solid" id="instDone">GOT IT</button>`}
+      $("inst").querySelector(".row2").innerHTML=`<button class="bbtn solid" id="instDone">GOT IT</button>`;$("instDone").focus();say($("inst").querySelector("p").textContent)}
   }});
 $("installLink").addEventListener("click",()=>showInstall(true));
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;renderInstallLink()});
 addEventListener("appinstalled",()=>{$("inst").hidden=true;installEvt=null;renderInstallLink();toast("Added to your Home Screen")});
-addEventListener("online",renderOffline);addEventListener("offline",renderOffline);
+addEventListener("online",renderOffline);addEventListener("offline",()=>{renderOffline();say("You are offline. Showing saved listings.")});
 // dark for everyone unless this fan picked light with the sun button (kept in lng-look)
 function setLook(t){document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==="dark"?"#0E2B24":"#1F3FA6";LS("lng-look",t);
-  document.querySelectorAll("[data-look]").forEach(b=>{b.ariaLabel=b.title=lookSay()})}
-document.addEventListener("click",e=>{if(e.target.closest("[data-look]"))setLook(document.documentElement.dataset.theme==="dark"?"light":"dark")});
+  document.querySelectorAll('[data-look=""]').forEach(b=>{b.ariaLabel=b.title=lookSay()})}
+document.addEventListener("click",e=>{if(e.target.closest('[data-look=""]'))setLook(document.documentElement.dataset.theme==="dark"?"light":"dark")});
 // a second visit, or a first saved show, is a good moment to offer it
 LS("lng-visits",(LS("lng-visits")||0)+1);
 setTimeout(()=>{if((LS("lng-visits")||0)>=2)showInstall()},4000);
@@ -839,7 +864,7 @@ function renderNews(){
 function renderDays(){
   daysEl.hidden=["tonight","plan","mine","friend"].includes(st.view)||!!st.q;
   daysEl.innerHTML=DAYS.map(d=>(d.first?`<span class="grp osw">${esc(d.grp.toUpperCase())}</span>`:"")+
-    `<button class="dbtn" data-d="${d.id}" aria-pressed="${d.id===st.day}" aria-label="${esc(label(d.id))}, ${count(d.id)} shows"><small>${esc(d.dow)}</small><b>${d.n}</b><em>${count(d.id)?count(d.id)+(count(d.id)===1?" show":" shows"):"None yet"}</em></button>`).join("");
+    `<button class="dbtn" data-d="${d.id}" aria-pressed="${d.id===st.day}"><small>${esc(d.dow)}</small>${mo(d)}<b>${d.n}</b> <em>${count(d.id)?count(d.id)+(count(d.id)===1?" show":" shows"):"None yet"}</em></button>`).join("");
   const on=daysEl.querySelector('[aria-pressed="true"]');if(on&&!daysEl.hidden)daysEl.scrollLeft=on.offsetLeft-daysEl.clientWidth/2+on.offsetWidth/2;
 }
 function card(s,showDay){
@@ -868,8 +893,11 @@ const onNow=s=>s.day===tonightId()&&!s.tba&&s.s<=NOW.min&&NOW.min<s.e;
 const tnDay=()=>{const left=DAYS.filter(d=>d.date>=NOW.date);return tonightId()||(left.find(d=>count(d.id))||left[0]||{}).id||""};
 let MORE=false;
 const MONTH={"JAN.":"January","FEB.":"February","MAR.":"March","APR.":"April",MAY:"May","MAY.":"May","JUN.":"June"};
+// what the eye gets from a button's place in the grid, in words: the month, or the venue, night and state
+const mo=d=>`<span class="vh"> ${esc(d.mon)} </span>`;
+const more=(s,d,t)=>`<span class="vh">, ${t&&!s.tba?"starts "+big(s.s)+", ":""}${esc(vname(s))}${d?", "+esc(label(s.day)):""}${starred(s)?", saved":""}${s.tba?", time not announced":flagged(s)?s.old?", not rechecked":", being confirmed":""}</span>`;
 const nightTiles=(ds,cur)=>ds.map(d=>{const c=count(d.id),k=savedOn(d.id).length;
-  return `<button ${cur===undefined?`data-d="${d.id}" data-tg="1"`:`data-pn="${d.id}" aria-pressed="${d.id===cur}"`} aria-label="${esc(label(d.id))}, ${c} shows, ${k} saved">${esc(d.dow.replace(".",""))}<b>${d.n}</b><small>${c?c+(c===1?" show":" shows"):"None yet"}</small><i>${k?"★ "+k:""}</i></button>`}).join("");
+  return `<button ${cur===undefined?`data-d="${d.id}" data-tg="1"`:`data-pn="${d.id}" aria-pressed="${d.id===cur}"`}>${esc(d.dow.replace(".",""))}${mo(d)}<b>${d.n}</b> <small>${c?c+(c===1?" show":" shows"):"None yet"}</small><i aria-hidden="true">${k?"★ "+k:""}</i>${k?`<span class="vh">, ${k} saved</span>`:""}</button>`}).join("");
 const dayGroups=()=>{const g=[];DAYS.forEach(d=>{if(d.first||!g.length)g.push([d.grp,[]]);g.at(-1)[1].push(d)});return g};
 function renderHome(){
   const n=SHOWS.length,to=Math.round((Date.parse(DAYS[0].date)-Date.parse(NOW.date))/864e5),a=DAYS[0],z=DAYS.at(-1),mon=d=>MONTH[d.mon]||d.mon;
@@ -968,15 +996,15 @@ const DOWN='<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" f
 function showsHead(){
   const i=dayIdx(st.day),on=["mine","nosold","conf"].filter(k=>st.f[k]).length;
   const lay=`<div role="group" aria-label="Layout">${[["list","LIST"],["grid","GRID"],["plan","WHOLE FEST"]].map(([v,l])=>`<button data-lay="${v}" aria-pressed="${st.view===v}">${l}</button>`).join("")}</div>`;
-  const say=`Filter shows. ${esc(st.f.area||"All areas")}${on?`, ${on} more filter${on===1?"":"s"} on`:""}`;
+  const more=`<span class="vh">. ${on?`${on} more filter${on===1?"":"s"} on. `:""}Filter shows</span>`;
   if(wide()){const P=st.view==="plan",n=SHOWS.filter(s=>(P||s.day===st.day)&&pass(s)).length,set=st.f.area||on;
     return `<div class="ctl"><h2 class="slab">${P?`ALL ${DAYS.length} NIGHTS`:esc(label(st.day))}</h2><span class="zil">${P?"":esc(day(st.day).grp)+" · "}${n} show${n===1?"":"s"}${set?" with these filters":""}</span>
-      <div class="seg">${lay}<button id="pgArea" class="${set?"solid":""}" aria-label="${say}">FILTER${set?": "+[st.f.area&&esc(st.f.area.toUpperCase()),on&&(st.f.area?"+ ":"")+on+(st.f.area?"":" ON")].filter(Boolean).join(" "):""}${DOWN}</button></div></div>`}
+      <div class="seg">${lay}<button id="pgArea" class="${set?"solid":""}" aria-haspopup="dialog">FILTER${set?": "+[st.f.area&&esc(st.f.area.toUpperCase()),on&&(st.f.area?"+ ":"")+on+(st.f.area?"":" ON")].filter(Boolean).join(" "):""}${more}${DOWN}</button></div></div>`}
   return (st.view==="plan"?`<div class="pgnight all"><h2 class="slab">ALL ${DAYS.length} NIGHTS</h2></div>`:`<div class="pgnight"><button class="arrow" data-go="-1" ${i<=0?"disabled":""} aria-label="Previous night">‹</button>
       <h2 class="slab"><button data-nights id="pgDate" aria-label="${esc(label(st.day))}. Choose another night">${esc(label(st.day))}${DOWN}</button></h2>
       <button class="arrow" data-go="1" ${i>=DAYS.length-1?"disabled":""} aria-label="Next night">›</button></div>`)+`
     <div class="seg">${lay}
-      <button id="pgArea" aria-label="${say}">${esc((st.f.area||"All areas").toUpperCase())}${on?" + "+on:""}${DOWN}</button></div>`;
+      <button id="pgArea" aria-haspopup="dialog">${esc((st.f.area||"All areas").toUpperCase())}${on?" + "+on:""}${more}${DOWN}</button></div>`;
 }
 let AFTER=null; // what to do once a closed panel's history step is gone
 function openNights(){
@@ -990,8 +1018,8 @@ function openFilters(){
   delete panel.dataset.i;
   const areas=[...new Set(Object.keys(VEN).filter(v=>v!=="other").map(v=>VEN[v].area).filter(Boolean))].sort(),n=SHOWS.filter(s=>(st.view==="plan"||s.day===st.day)&&pass(s)).length;
   panel.innerHTML=`<div class="grab" aria-hidden="true"></div><div class="phd"><h2 class="anton" id="dTitle">FILTER SHOWS</h2><button class="close" id="x">CLOSE</button></div>
-    <h3 class="hour">NEIGHBORHOOD</h3><div class="picks" style="justify-content:flex-start;margin:0">${["",...areas].map(x=>`<button class="fchip" data-fa="${esc(x)}" aria-pressed="${st.f.area===x}">${x?esc(x.toUpperCase()):"ALL AREAS"}</button>`).join("")}</div>
-    <h3 class="hour">SHOW ME</h3><div style="align-self:stretch">${[["mine","Only my shows ★"],["nosold","Hide sold out"],["conf","Confirmed only"]].map(([k,l])=>`<button class="tog" style="min-height:44px;width:100%" data-ft="${k}" aria-pressed="${st.f[k]}"><i></i>${l}</button>`).join("")}</div>
+    <h3 class="hour" id="fh1">NEIGHBORHOOD</h3><div role="group" aria-labelledby="fh1" class="picks" style="justify-content:flex-start;margin:0">${["",...areas].map(x=>`<button class="fchip" data-fa="${esc(x)}" aria-pressed="${st.f.area===x}">${x?esc(x.toUpperCase()):"ALL AREAS"}</button>`).join("")}</div>
+    <h3 class="hour" id="fh2">SHOW ME</h3><div role="group" aria-labelledby="fh2" style="align-self:stretch">${[["mine","Only my shows ★"],["nosold","Hide sold out"],["conf","Confirmed only"]].map(([k,l])=>`<button class="tog" style="min-height:44px;width:100%" data-ft="${k}" aria-pressed="${st.f[k]}"><i></i>${l}</button>`).join("")}</div>
     <button class="bbtn solid" id="fdone" style="width:100%;min-height:48px;margin-top:8px">${n?`SEE ${n} SHOW${n===1?"":"S"}`:st.view==="plan"?"NOTHING MATCHES":"NOTHING MATCHES THIS NIGHT"}</button>`;
   if(!sheet.classList.contains("on"))showSheet("","filters");else $("x").onclick=close;
 }
@@ -1018,7 +1046,7 @@ function renderPhoneGrid(){
     const none=all.some(s=>s.v===v)?"Nothing matches these filters":whyEmpty(v);
     return `<div class="row" style="min-height:${Math.max(1,ends.length)*54+1}px"><div class="vcol"><b>${esc(VEN[v].name)}</b><small>${esc(VEN[v].area)}</small></div>
       <div class="lane" style="width:${W}px">${placed.length?"":`<span class="none">${none}</span>`}${placed.map(([s,t,x,w])=>
-      `<button class="show${s.tba?" tba":s.sold?" sold":flagged(s)?" rev":""}${starred(s)?" mine":""}${over(s)?" over":""}" data-s="${s.i}" data-x="${x}" data-w="${w}" style="top:${2+t*54}px;left:${x}px;width:${w}px"><b>${starred(s)?"★ ":""}${esc(s.a)}</b><small>${s.tba?"T.B.A.":over(s)?"Ended":s.sold?"SOLD OUT":on(s)?"till "+(s.est?"about ":"")+big(s.e):big(s.s)}${s.vn?" · "+esc(s.vn):""}</small></button>`).join("")}</div></div>`};
+      `<button class="show${s.tba?" tba":s.sold?" sold":flagged(s)?" rev":""}${starred(s)?" mine":""}${over(s)?" over":""}" data-s="${s.i}" data-x="${x}" data-w="${w}" style="top:${2+t*54}px;left:${x}px;width:${w}px"><b>${starred(s)?"★ ":""}${esc(s.a)}</b> <small>${s.tba?"T.B.A.":over(s)?"Ended":s.sold?"SOLD OUT":on(s)?"till "+(s.est?"about ":"")+big(s.e):big(s.s)}${s.vn?" · "+esc(s.vn):""}</small>${more(s,0,over(s)||on(s)||s.sold)}</button>`).join("")}</div></div>`};
   const what=narrowed?"WITH NOTHING THAT MATCHES":left?"WITH NOTHING LEFT TONIGHT":"WITH NOTHING LISTED YET",open=PG.more;
   const empty=busy.length?"":all.length?left&&!narrowed&&!st.f.area?"Tonight's listed shows are over.":"Nothing matches these filters.":"No shows posted for this night yet. Venues usually post Jazz Fest shows between February and April.";
   const grid=[...busy,...(open?rest:[])];
@@ -1042,10 +1070,10 @@ function renderPhonePlan(){
   const busy=vs.filter(v=>vis.some(s=>s.v===v)),rest=vs.filter(v=>!busy.includes(v)),narrowed=st.f.mine||st.f.nosold||st.f.conf;
   const gs=i=>i>0&&DAYS[i].first?" gs":"",past=d=>d.date<(T?day(T).date:NOW.date);
   const over=s=>past(day(s.day))||s.day===T&&!s.tba&&s.e<=NOW.min;
-  const nights=DAYS.map((d,i)=>{const w=d.grp.match(/\d/);return `<button class="nt${gs(i)}${d.id===T?" tn":""}" style="width:${NW}px" data-d="${d.id}" data-tg="1" aria-label="Open ${esc(label(d.id))}">${esc(d.dow.replace(".",""))} <b>${d.n}</b><small>${w?"Weekend "+w[0]:"The Daze"}</small></button>`}).join("");
+  const nights=DAYS.map((d,i)=>{const w=d.grp.match(/\d/);return `<button class="nt${gs(i)}${d.id===T?" tn":""}" style="width:${NW}px" data-d="${d.id}" data-tg="1">${esc(d.dow.replace(".",""))} ${mo(d)}<b>${d.n}</b> <small>${w?"Weekend "+w[0]:"The Daze"}</small><span class="vh">, open this night</span></button>`}).join("");
   const row=v=>`<div class="row"><div class="vcol"><b>${esc(VEN[v].name)}</b><small>${esc(VEN[v].area)}</small></div>${busy.includes(v)?DAYS.map((d,i)=>
     `<div class="c${gs(i)}${i?"":" c0"}${/daze/i.test(d.grp)?" dz":""}" style="width:${NW}px">${vis.filter(s=>s.v===v&&s.day===d.id).sort(byTime).map(s=>
-      `<button class="${starred(s)?"mine ":""}${s.sold?"sold ":flagged(s)?"rev ":""}${over(s)?"over":""}" data-s="${s.i}" aria-label="${esc(s.a)}, ${esc(vname(s))}, ${esc(label(d.id))}, ${s.tba?"time not announced":big(s.s)}${s.sold?", sold out":""}${starred(s)?", saved":""}"><b>${starred(s)?"★ ":""}${esc(s.a)}</b><small>${s.sold?"SOLD OUT":s.tba?"T.B.A.":big(s.s)}</small></button>`).join("")}</div>`).join(""):
+      `<button class="${starred(s)?"mine ":""}${s.sold?"sold ":flagged(s)?"rev ":""}${over(s)?"over":""}" data-s="${s.i}"><b>${starred(s)?"★ ":""}${esc(s.a)}</b> <small>${s.sold?"SOLD OUT":s.tba?"T.B.A.":big(s.s)}</small>${more(s,1,s.sold)}</button>`).join("")}</div>`).join(""):
     `<div class="lane" style="width:${NW*DAYS.length}px"><span class="none">${SHOWS.some(s=>s.v===v)?"Nothing matches these filters":whyEmpty(v)}</span></div>`}</div>`;
   const list=[...busy,...(open?rest:[])];
   out.innerHTML=showsHead()+(busy.length?"":`<p class="empty">${SHOWS.length?"Nothing matches these filters.":"No shows posted yet. Venues usually post Jazz Fest shows between February and April."}</p>`)+
@@ -1057,6 +1085,12 @@ function renderPhonePlan(){
   sc.scrollLeft=PG.fest;PG.fest=sc.scrollLeft;follow(sc);
   let raf=0;sc.addEventListener("scroll",()=>{PG.fest=sc.scrollLeft;if(!raf)raf=requestAnimationFrame(()=>{raf=0;follow(sc)})},{passive:true});
 }
+// tabbing brings a whole show into view, and along the pinned row of nights scrolls the grid under it, so the two stay lined up
+out.addEventListener("focusin",e=>{const g=e.target.closest(".pggrid"),w=e.target.closest(".show");
+  if(g&&w&&w.matches(":focus-visible")&&(+w.dataset.x<g.scrollLeft||+w.dataset.x+Math.min(+w.dataset.w,g.clientWidth-PG.VW)>g.scrollLeft+g.clientWidth-PG.VW))g.scrollLeft=w.dataset.x-10;
+  const b=e.target.closest(".pgtime .nt"),sc=b&&out.querySelector(".pggrid");if(!sc)return;
+  const x=b.offsetLeft,see=sc.clientWidth-PG.VW,bar=b.closest(".pgtime");if(x<sc.scrollLeft||x+b.offsetWidth>sc.scrollLeft+see)sc.scrollLeft=x;
+  follow(sc);bar.scrollLeft=0;requestAnimationFrame(()=>bar.scrollLeft=0)});
 // keep the hours above their columns, and the name of a show readable while its start is off to the left
 function follow(sc){
   const l=sc.scrollLeft;out.querySelector(".pgtime .in").style.transform=`translateX(${-l}px)`;
@@ -1079,9 +1113,7 @@ function tick(){
   if(newNight&&st.view==="tonight"&&tonightId()&&st.day===(DAYS.find(d=>d.date===SEEN.date)||{id:st.day}).id)st.day=tonightId();
   if(newNight||NOW.min-SEEN.min>=30)PG.left=null;
   if(clockSig()!==SIG||PG.left===null&&phoneGrid()){
-    const f=document.activeElement,k=out.contains(f)&&["s","star","go"].find(k=>f.dataset[k]!==undefined),x=k&&`[data-${k}="${f.dataset[k]}"]`;
-    out.setAttribute("aria-live","off");render();setTimeout(()=>out.setAttribute("aria-live","polite"),200);
-    const n=x&&out.querySelector(x);if(n)n.focus({preventScroll:true});
+    render();
   }else if(phoneGrid())placeNow();
   SEEN=NOW;
 }
@@ -1103,7 +1135,7 @@ function renderGrid(){
       let t=ends.findIndex(e=>e<=x);if(t<0){t=ends.length;ends.push(0)}ends[t]=x+w;return[s,t,x,w]});
     return `<div class="row" style="min-height:${Math.max(ROW,ends.length*TR+12)}px"><div class="vcol"><b>${esc(VEN[v].name)}</b><small>${esc(VEN[v].area)}</small></div>
       <div class="lane" style="width:${W}px">${placed.length?"":`<span class="none">${SHOWS.some(s=>s.v===v&&s.day===st.day)?"Nothing matches these filters":whyEmpty(v)}</span>`}${placed.map(([s,t,x,w])=>
-      `<button class="show${s.tba?" tba":s.sold?" sold":flagged(s)?" rev":""}${starred(s)?" mine":""}" data-s="${s.i}" title="${esc(s.a)}" style="top:${6+t*TR}px;left:${x}px;width:${w}px"><b>${starred(s)?"★ ":""}${esc(s.a)}</b><small>${s.tba?"T.B.A.":big(s.s)}${s.sold?" · SOLD OUT":""}${s.vn?" · "+esc(s.vn):""}${s.pr&&!s.tba&&!s.sold?" · "+esc(s.pr):""}</small></button>`).join("")}</div></div>`}).join("");
+      `<button class="show${s.tba?" tba":s.sold?" sold":flagged(s)?" rev":""}${starred(s)?" mine":""}" data-s="${s.i}" title="${esc(s.a)}" style="top:${6+t*TR}px;left:${x}px;width:${w}px"><b>${starred(s)?"★ ":""}${esc(s.a)}</b> <small>${s.tba?"T.B.A.":big(s.s)}${s.sold?" · SOLD OUT":""}${s.vn?" · "+esc(s.vn):""}${s.pr&&!s.tba&&!s.sold?" · "+esc(s.pr):""}</small>${more(s)}</button>`).join("")}</div></div>`}).join("");
   out.innerHTML=showsHead()+(busy.length?"":`<p class="empty">${count(st.day)?"Nothing matches these filters.":NONE}</p>`)+
     (shown.length?`<div class="grid" style="--vw:${VW}px"><div class="inner" style="width:${W+VW}px">
     <div class="hrow"><div class="vcol"><b>VENUE</b></div>${ticks}</div>${rows}</div></div>`:"")+moreVenues(rest.length);
@@ -1204,7 +1236,7 @@ function leg(A,B){
   const n=T.map(x=>x[0]),lo=Math.min(...n),hi=Math.max(...n),how=T.every(x=>x[1])?" on foot":T.some(x=>x[1]&&x[0])?"":" by car";
   return L(hi===0?"Same venue, no travel.":lo===hi?`About ${hi} min${how}.`:`${lo?lo+" to ":"Up to "}${hi} min${how}, depending on your pick.`);
 }
-const got=s=>`<button data-got="${s.i}" aria-pressed="${!!sav(s).got}">${sav(s).got?"UNDO GOT TICKETS":"GOT TICKETS?"}</button>`;
+const got=s=>`<button data-got="${s.i}">${sav(s).got?"UNDO GOT TICKETS":"GOT TICKETS?"}<span class="vh"> ${esc(s.a)}</span></button>`;
 const stLine=s=>[sav(s).got?"✓ GOT TICKETS":s.sold?"SOLD OUT":saleNote(s),sav(s).got?"":s.pr,s.old?"Not rechecked":""].filter(Boolean).join(" · ");
 function stopCard(s){
   const c=changes(s),l=stLine(s);
@@ -1218,9 +1250,9 @@ function chooser(g){
   const [a,b]=g,m=Math.min(a.e,b.e)-b.s,guess=a.e<=b.e?a.est:b.est;
   const pairs=g.length>2?g.flatMap((a,i)=>g.slice(i+1).filter(b=>{const t=trip(a,b);return t&&b.s-a.e>=t[0]}).map(b=>[a,b])).slice(0,4):[];
   const head=g.length>2?"PICK YOUR ROUTE":a.s===b.s?"THESE START AT THE SAME TIME":`THESE ${guess?"MAY ":""}OVERLAP BY ${guess?"ABOUT ":""}${mins(m).toUpperCase()}`;
-  return `<section class="choose" aria-label="Overlapping shows"><h4>${head}</h4>${pairs.length?`<p class="rh">You can catch both:</p>${pairs.map(([a,b])=>`<div class="route"><span><b>${esc(split(a.a)[0])}</b>, ${big(a.s)}, then <b>${esc(split(b.a)[0])}</b>, ${big(b.s)}</span><button class="bbtn redb" data-route="${a.i},${b.i}" aria-label="Pick both: ${esc(a.a)}, then ${esc(b.a)}">PICK BOTH</button></div>`).join("")}<p class="rh">Or pick one:</p>`:""}<div class="opts">${g.map(s=>{const c=changes(s),l=stLine(s);return `<div class="opt"><button class="n" data-s="${s.i}">${esc(s.a)}</button><span class="v">${esc(vname(s))}</span>
+  return `<section class="choose" aria-label="Overlapping shows"><h4 aria-level="3">${head}</h4>${pairs.length?`<p class="rh">You can catch both:</p>${pairs.map(([a,b])=>`<div class="route"><span><b>${esc(split(a.a)[0])}</b>, ${big(a.s)}, then <b>${esc(split(b.a)[0])}</b>, ${big(b.s)}</span><button class="bbtn redb" data-route="${a.i},${b.i}" aria-label="Pick both: ${esc(a.a)}, then ${esc(b.a)}">PICK BOTH</button></div>`).join("")}<p class="rh">Or pick one:</p>`:""}<div class="opts">${g.map(s=>{const c=changes(s),l=stLine(s);return `<div class="opt"><button class="n" data-s="${s.i}">${esc(s.a)}</button><span class="v">${esc(vname(s))}</span>
       <span class="st" style="color:inherit">${big(s.s)}</span>${l?`<span class="st">${esc(l)}</span>`:""}${c.length?`<p class="chg">${c.map(esc).join("<br>")} <button data-ack="${esc(s.id)}">GOT IT</button></p>`:""}
-      <button class="bbtn redb" data-pick="${s.i}" aria-label="Pick ${esc(s.a)}">PICK THIS</button></div>`}).join("")}</div>
+      <button class="bbtn redb" data-pick="${s.i}" aria-label="Pick this: ${esc(s.a)}">PICK THIS</button></div>`}).join("")}</div>
     <button data-both="${g.map(s=>s.i)}">KEEP ${g.length>2?"ALL":"BOTH"} FOR NOW</button></section>`;
 }
 function pick(i){
@@ -1245,8 +1277,9 @@ function renderMine(){
 }
 const OFFLINE_OK=()=>navigator.serviceWorker?.controller?" The app opens without signal, too.":"";
 function festPlan(n){
+  const LV=smallHead()?' aria-level="2"':""; // phones have no h2 above these
   const news=new Set(found().map(s=>s.id));sawFound();
-  const fol=followed(),folH=`<section class="mnight"><h3><b>ARTISTS I FOLLOW</b></h3>
+  const fol=followed(),folH=`<section class="mnight"><h3${LV}><b>ARTISTS I FOLLOW</b></h3>
     ${fol.map(([k,f])=>{const l=showsOf(f);return `<div class="fol"><span><span class="n">${esc(f.n)}</span>${l.length?"":`<br><span class="v">No late show listed yet</span>`}</span><button data-follow="${esc(f.n)}" aria-label="Unfollow ${esc(f.n)}">UNFOLLOW</button>
       ${l.length?`<div class="links">${l.map(s=>`<button data-s="${s.i}">${news.has(s.id)?"NEW · ":""}${esc(label(s.day))} · ${esc(vname(s).toUpperCase())}${s.sold?" · SOLD OUT":""}${starred(s)?" · ★ SAVED":""}</button>`).join("")}</div>`:""}</div>`}).join("")}
     ${fol.length?"":`<p class="zil" style="margin:0;text-align:center">Pick your favorites now. When one of them gets a late show, it's pointed out the next time you open the app.</p>`}
@@ -1260,7 +1293,7 @@ function festPlan(n){
     const chg=x.all.filter(s=>changes(s).length).length,off=x.lost.filter(l=>l.why!=="unchecked").length,all=x.live.length;
     const warn=[off&&many(off,"show")+" canceled or not listed",chg&&many(chg,"show")+" changed",x.picks&&many(x.picks,"choice")+" to make"].filter(Boolean).join(" · ");
     const note=(all?many(all,"show")+" · "+x.live.map(s=>split(s.a)[0]).join(", "):x.lost.length?many(x.lost.length,"show")+" we couldn't recheck":warn?"":"Nothing saved");
-    return (d.first?`<h3>${esc(d.grp.toUpperCase())}</h3>`:"")+`<button class="frow" data-mn="${d.id}"><span class="dn">${esc(d.dow.replace(".",""))} <b>${d.n}</b>${d.id===tn?"<em>TONIGHT</em>":""}</span>
+    return (d.first?`<h3${LV}>${esc(d.grp.toUpperCase())}</h3>`:"")+`<button class="frow" data-mn="${d.id}"><span class="dn">${esc(d.dow.replace(".",""))} <b>${d.n}</b>${d.id===tn?"<em>TONIGHT</em>":""}</span>
       <span>${x.stops.length?`<span class="bars" aria-hidden="true">${ticks.map(m=>`<u style="left:${pc(m)}"></u>`).join("")}${x.stops.map(g=>{const e=Math.max(...g.map(s=>s.e));return `<i${g.length>1?` class="x"`:""} style="left:${pc(g[0].s)};width:calc(${((e-g[0].s)/(hi-lo)*100).toFixed(2)}% - 2px)"></i>`}).join("")}</span>`:""}${note?`<span class="nt">${esc(note)}</span>`:""}${warn?`<span class="nt r">${esc(warn)}</span>`:""}</span><span class="go" aria-hidden="true">›</span></button>`}).join("");
   return `<div class="fest"><div class="fhead" aria-hidden="true">${ticks.map(m=>`<span style="left:${pc(m)}">${m===1440?"MIDNIGHT":big(m)}</span>`).join("")}</div>${rows}</div>
     <div class="pair"${n?"":" hidden"}><button class="bbtn solid" id="shareMine">SHARE MY PLAN</button><button class="bbtn" id="icsAll">ADD ALL TO CALENDAR</button></div>
@@ -1272,7 +1305,7 @@ function nightPlan(id){
   const bk=s=>x.backs.filter(b=>backupTo(b)===s).map(b=>`<div class="bk"><span><b>Backup:</b> ${esc(b.a)}, ${esc(vname(b))}, ${big(b.s)}</span><button data-pick="${b.i}" aria-label="Switch to ${esc(b.a)}">SWITCH</button></div>`).join("");
   const body=x.stops.map((g,i)=>(i?leg(x.stops[i-1],g):"")+(g.length>1?chooser(g):stopCard(g[0]))+g.map(bk).join("")).join("");
   const c=count(id),none=!x.all.length&&!x.lost.length;
-  return `<div class="strip" role="group" aria-label="Nights">${DAYS.map(d=>{const k=savedOn(d.id).length;return `<button data-mn="${d.id}" aria-pressed="${d.id===id}" aria-label="${esc(label(d.id))}, ${k} saved"><small>${esc(d.dow.replace(".",""))}</small><b>${d.n}</b><small>${k?"★"+k:"–"}</small></button>`}).join("")}</div>
+  return `<div class="strip" role="group" aria-label="Nights">${DAYS.map(d=>{const k=savedOn(d.id).length;return `<button data-mn="${d.id}" aria-pressed="${d.id===id}"><small>${esc(d.dow.replace(".",""))}</small>${mo(d)}<b>${d.n}</b><small aria-hidden="true">${k?"★"+k:"–"}</small><span class="vh">, ${k||"none"} saved</span></button>`}).join("")}</div>
     <div class="mback"><button data-mn="">‹ WHOLE FEST</button><span class="zil">${none?"":sum}</span></div><h2 class="slab ndate">${esc(label(id))}</h2>
     ${none?`<p class="empty">Nothing saved for this night yet. ${c?(c===1?"1 show is":c+" shows are")+" listed.":"No shows are posted yet either."}</p>`:""}${body}
     ${x.tba.length?`<h3 class="sect osw">TIME NOT ANNOUNCED</h3><div style="display:grid;gap:8px">${x.tba.map(stopCard).join("")}</div>`:""}
@@ -1373,6 +1406,7 @@ function addLinked(){
   toast(n?`★ ${n} show${n===1?"":"s"} added to My Shows`:f?"Your followed artists are back":"These are already in My Shows");
 }
 function renderFriend(){
+  const LV=smallHead()?' aria-level="2"':"";
   const l=linked(),have=l.filter(starred),left=l.length-have.length,off=LINK.items.filter(x=>!x.s),newF=LINK.f.filter(n=>!FOLLOW[fkey(n)]);
   const many=(k,w)=>k+" "+w+(k===1?"":"s"),title=LINK.mine?"SAVED SHOWS":"SHARED PLAN",todo=left||newF.length;
   const cnt=many(l.length,"show").toUpperCase();
@@ -1385,9 +1419,9 @@ function renderFriend(){
   const known=off.filter(x=>x.gone),un=off.length-known.length;
   out.innerHTML=`<div class="mine">${head}<p class="fine">${intro}${status?" "+status:""}</p>
     <div class="acts">${todo?`<button class="bbtn redb" id="addAll">${LINK.mine?"PUT THEM BACK IN MY SHOWS":have.length&&left?`ADD THE OTHER ${left} TO MY SHOWS`:l.length===1?"ADD IT TO MY SHOWS":`ADD ALL ${left} TO MY SHOWS`}</button>`:""}${have.length||!todo?`<button class="bbtn${todo?"":" solid"}" id="seeAdded">SEE MY SHOWS</button>`:""}</div>
-    ${DAYS.map(d=>{const x=l.filter(s=>s.day===d.id);return x.length?`<h3 class="sect osw">${esc(label(d.id))}</h3>${x.map(row).join("")}`:""}).join("")}
-    ${off.length?`<h3 class="sect osw">NO LONGER LISTED</h3>${known.map(({gone:g})=>`<p class="fine">${esc(g.artist)}, ${esc(g.venue_name||(VEN[g.venue]||{}).name||"")}, ${esc(label(g.day))}${LOSTWHY[g.why]?": "+LOSTWHY[g.why][0].toLowerCase():": we couldn't recheck it"}</p>`).join("")}${un?`<p class="fine">${known.length?"And ":""}${many(un,"show")} that ${un===1?"is":"are"} not in the current listings.</p>`:""}`:""}
-    ${LINK.f.length?`<h3 class="sect osw">ARTISTS FOLLOWED</h3><p class="fine">${esc(LINK.f.join(", "))}</p>`:""}
+    ${DAYS.map(d=>{const x=l.filter(s=>s.day===d.id);return x.length?`<h3${LV} class="sect osw">${esc(label(d.id))}</h3>${x.map(row).join("")}`:""}).join("")}
+    ${off.length?`<h3${LV} class="sect osw">NO LONGER LISTED</h3>${known.map(({gone:g})=>`<p class="fine">${esc(g.artist)}, ${esc(g.venue_name||(VEN[g.venue]||{}).name||"")}, ${esc(label(g.day))}${LOSTWHY[g.why]?": "+LOSTWHY[g.why][0].toLowerCase():": we couldn't recheck it"}</p>`).join("")}${un?`<p class="fine">${known.length?"And ":""}${many(un,"show")} that ${un===1?"is":"are"} not in the current listings.</p>`:""}`:""}
+    ${LINK.f.length?`<h3${LV} class="sect osw">ARTISTS FOLLOWED</h3><p class="fine">${esc(LINK.f.join(", "))}</p>`:""}
     ${ios&&!standalone()?`<p class="fine" style="margin-top:24px">Use the app from your Home Screen? Copy this link, then open My Shows there and tap Open a plan link.</p><div class="links mid"><button id="copyLink">COPY THIS LINK</button></div>`:""}</div>`;
 }
 // The iPhone keeps a Home Screen app's saved shows apart from Safari's, and links from
@@ -1397,12 +1431,12 @@ function openPaste(){
   panel.innerHTML=`<div class="grab" aria-hidden="true"></div><button class="close" id="x">CLOSE</button>
     <h2 class="anton misb" id="dTitle">Open a plan link</h2>
     <p class="zil" style="margin:4px 0 0">Paste a plan a friend sent you, or your own backup link. You choose what to add.</p>
-    <form id="pf" style="width:100%"><label class="sbox" style="flex:none;width:100%;margin-top:12px"><input id="pl" placeholder="Paste the link here" aria-label="Plan link" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></label>
+    <form id="pf" style="width:100%"><label class="sbox" style="flex:none;width:100%;margin-top:12px"><input id="pl" aria-describedby="pe" placeholder="Paste the link here" aria-label="Plan link" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></label>
     <p class="chg" id="pe" role="alert" style="text-align:center;min-height:20px"></p><button class="bbtn solid" style="width:100%">OPEN IT</button></form>`;
   showSheet("","paste");$("pl").focus();
   $("pf").onsubmit=e=>{e.preventDefault();
     const m=$("pl").value.match(/#((?:plan|backup)=[^\s#]+)/),L=m&&readPlan(new URLSearchParams(m[1]));
-    if(!L){$("pe").textContent="That isn't a plan link. Copy the whole link and try again.";return}
+    if(!L){$("pe").textContent="That isn't a plan link. Copy the whole link and try again.";$("pl").setAttribute("aria-invalid","true");$("pl").focus();return}
     hideSheet();LINK=L;MN="";st.view="friend";history.replaceState({},"","#"+L.h);render();scrollTo({top:0})};
 }
 function renderPlan(){
@@ -1411,20 +1445,25 @@ function renderPlan(){
   const vs=Object.keys(VEN).filter(v=>(!st.f.area||VEN[v].area===st.f.area)&&(v!=="other"||vis.some(s=>s.v===v)));
   const busy=vs.filter(v=>vis.some(s=>s.v===v)),rest=vs.filter(v=>!busy.includes(v)),shown=[...busy,...(PG.more?rest:[])];
   const gs=i=>i>0&&DAYS[i].first?" gs":"",dz=d=>/daze/i.test(d.grp)?" dz":"";
-  const head=`<div></div>`+DAYS.map((d,i)=>`<button class="h${gs(i)}${dz(d)}" data-d="${d.id}" data-tg="1" aria-label="Open the grid for ${esc(label(d.id))}"><small>${esc(d.dow.replace(".",""))}</small><b>${d.n}</b><span>${esc((d.grp.match(/\d/)?"WKND "+d.grp.match(/\d/)[0]:"DAZE"))}</span></button>`).join("");
+  const head=`<div></div>`+DAYS.map((d,i)=>`<button class="h${gs(i)}${dz(d)}" data-d="${d.id}" data-tg="1"><small>${esc(d.dow.replace(".",""))}</small>${mo(d)}<b>${d.n}</b> <span>${esc((d.grp.match(/\d/)?"WKND "+d.grp.match(/\d/)[0]:"DAZE"))}</span><em class="vh">, open this night's grid</em></button>`).join("");
   const rows=shown.map(v=>`<div class="vn">${esc(VEN[v].name)}<small>${esc(VEN[v].area||"")}</small>${unread(v)&&!SHOWS.some(s=>s.v===v)?VEN[v].cal==="none"?"<small>No calendar online</small>":`<small>${venLink(v,"Check venue")}</small>`:""}</div>`+DAYS.map((d,i)=>{
     const c=vis.filter(s=>s.v===v&&s.day===d.id).sort(byTime);
-    return `<div class="c${gs(i)}${dz(d)}">${c.map(s=>`<button class="${starred(s)?"mine":s.sold?"sold":flagged(s)?"rev":""}" data-s="${s.i}"><b>${starred(s)?"★ ":""}${esc(s.a)}</b><small>${s.tba?"T.B.A.":esc(big(s.s))}${s.sold?" · SOLD OUT":""}</small></button>`).join("")}</div>`}).join("")).join("");
+    return `<div class="c${gs(i)}${dz(d)}">${c.map(s=>`<button class="${starred(s)?"mine":s.sold?"sold":flagged(s)?"rev":""}" data-s="${s.i}"><b>${starred(s)?"★ ":""}${esc(s.a)}</b> <small>${s.tba?"T.B.A.":esc(big(s.s))}${s.sold?" · SOLD OUT":""}</small>${more(s,1)}</button>`).join("")}</div>`}).join("")).join("");
   out.innerHTML=showsHead()+`<section aria-label="Whole-fest overview">
     ${shown.length?`<div class="matrix"><div class="mx" style="grid-template-columns:116px repeat(${DAYS.length},minmax(66px,1fr))">${head}${rows}</div></div>`:`<p class="empty">Nothing matches these filters.</p>`}${moreVenues(rest.length)}
     <div class="pfoot"><p class="pnote">Click any show for tickets, merch and directions. Click a date to open that night's hour-by-hour grid. ★ marks your shows.</p>
     <div class="ptools"><button class="bbtn" id="print">PRINT THE GRID</button><button class="bbtn solid" id="copy">COPY LINK</button></div></div></section>`;
 }
 function render(){
+  const f=document.activeElement,box=["out","news","phead","days"].map($).find(b=>b.contains(f)),at=box&&mark(f);
+  draw();
+  if(box&&noFocus()){const n=at&&box.querySelector(at);if(n)n.focus({preventScroll:true});if(noFocus())land()}
+}
+function draw(){
   if(st.view==="cal")st.view=st.show; // the old Calendar: its counts are on the nights now
   if(["list","grid"].includes(st.view))st.show=st.view;
   const v=st.q?"list":st.view;
-  document.querySelectorAll(".vbtn,.tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v||b.dataset.v==="shows"&&["list","grid","plan"].includes(v)));
+  document.querySelectorAll(".vbtn,.tabs button").forEach(b=>b.dataset.v===v||b.dataset.v==="shows"&&["list","grid","plan"].includes(v)?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
   const home=early();document.querySelector('.vbtn[data-v="tonight"]').textContent=home?"HOME":"TONIGHT";
   const tb=document.querySelector('.tabs [data-v="tonight"]'),was=tb.dataset.home;if(was!==String(home)){tb.dataset.home=home;tb.innerHTML=home?HOUSE+"HOME":MOON+"TONIGHT"}
   renderHead();renderOffline();renderInstallLink();renderNews();renderDays();
@@ -1432,8 +1471,10 @@ function render(){
   document.body.classList.toggle("pg",smallHead());if(!smallHead())document.body.classList.remove("srch");
   if(!DAYS.length){out.innerHTML=`<p class="empty">Listings are loading…</p>`;return}
   ({tonight:renderTonight,grid:renderGrid,list:renderList,plan:renderPlan,mine:renderMine,friend:renderFriend}[v]||renderGrid)();
-  SIG=clockSig();syncHash();
+  SIG=clockSig();syncHash();retitle();
 }
+const retitle=x=>{x=x||(st.q?"Search: "+st.q.trim():({tonight:early()?"":"Tonight",grid:label(st.day)+" grid",list:label(st.day),plan:`All ${DAYS.length} nights`,mine:MN?"My Shows, "+label(MN):"My Shows",friend:LINK.mine?"Saved shows":"Shared plan"})[st.view]);
+  document.title=(x?x+" · ":"")+"Late Night Grids"};
 // links: #view=grid&night=w2-fri, #show=<key>
 // Back: moving to another view, opening a show or starting a search each add a step to the
 // browser's history. Changing the night or a filter does not, so Back never replays 10 nights.
@@ -1481,7 +1522,8 @@ function readHash(){
   return false;
 }
 // detail sheet
-const sheet=$("sheet"),panel=$("panel");let lastFocus=null;
+const sheet=$("sheet"),panel=$("panel");let lastFocus=null,lastMark="";
+const behind=on=>document.querySelectorAll(".wrap,.tabs,.inst").forEach(e=>e.inert=on); // nothing behind an open panel can be reached
 function open(i){
   const s=SHOWS[i],v=VEN[s.v],vn=vname(s),p=split(s.a);
   const tonight=s.day===tonightId(),shop=[[s.m.merch,p[0]+" merch","Official store"],[s.m.bandcamp,"Music and vinyl","Bandcamp"],[v.merch,vn+" merch","Venue shop"]].filter(x=>x[0]);
@@ -1504,16 +1546,17 @@ function open(i){
       <a href="${esc(v.site||g(vn+" New Orleans calendar"))}" target="_blank" rel="noopener">VENUE CALENDAR<small>${esc(vn)}</small></a>
       ${shop.length?`<details><summary>MERCH AND MUSIC</summary>${shop.map(([u,t,w])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t.toUpperCase())}<small>${w}</small></a>`).join("")}</details>`:""}</div>
     <p class="ends">${esc(origin(s))}</p></div>`;
-  panel.dataset.i=i;showSheet("#show="+encodeURIComponent(s.id));
+  panel.dataset.i=i;showSheet("#show="+encodeURIComponent(s.id));retitle(p[0]);
 }
 function showSheet(hash,kind=1){
-  if(!sheet.classList.contains("on")){lastFocus=document.activeElement;
+  if(!sheet.classList.contains("on")){lastFocus=document.activeElement;lastMark=mark(lastFocus);
     if(!step1().sheet){keepY();history.pushState({sheet:kind,q:st.q},"",hash||undefined)}}
   if(hash)history.replaceState(history.state,"",hash);
-  sheet.classList.add("on");$("dTitle").tabIndex=-1;$("dTitle").focus({preventScroll:true});$("x").onclick=close;
+  sheet.classList.add("on");behind(true);$("dTitle").tabIndex=-1;$("dTitle").focus({preventScroll:true});$("x").onclick=close;
 }
-function hideSheet(){sheet.classList.remove("on");if(lastFocus&&document.contains(lastFocus))try{lastFocus.focus({preventScroll:true})}catch(e){}
-  else if(lastFocus&&lastFocus.id&&$(lastFocus.id))$(lastFocus.id).focus({preventScroll:true})}
+function hideSheet(){sheet.classList.remove("on");behind(false);retitle();
+  if(lastFocus&&document.contains(lastFocus))try{lastFocus.focus({preventScroll:true})}catch(e){}
+  else{const n=lastMark&&document.querySelector(lastMark);if(n)n.focus({preventScroll:true});if(noFocus())land()}}
 function close(){if(!sheet.classList.contains("on"))return;hideSheet();if(step1().sheet)history.back();else{syncHash();if(AFTER){const f=AFTER;AFTER=null;f()}}}
 sheet.addEventListener("click",e=>{if(e.target===sheet)close()});
 let sy=null;panel.addEventListener("touchstart",e=>{sy=panel.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
@@ -1528,7 +1571,7 @@ function act(e){
   if(t.dataset.follow){const n=t.dataset.follow,y=panel.scrollTop;toggleFollow(n);render();
     if(sheet.classList.contains("on")){if(panel.dataset.i)open(+panel.dataset.i);else $("picks").innerHTML=pickList($("fq").value).map(fchip).join("");panel.scrollTop=y}
     const again=[...(sheet.classList.contains("on")?panel:out).querySelectorAll("[data-follow]")].find(b=>b.dataset.follow===n);if(again)again.focus({preventScroll:true});return true}
-  if(t.dataset.star){toggleStar(+t.dataset.star);render();if(sheet.classList.contains("on"))open(+panel.dataset.i);
+  if(t.dataset.star){toggleStar(+t.dataset.star);render();if(sheet.classList.contains("on")){open(+panel.dataset.i);panel.querySelector("[data-star]").focus({preventScroll:true})}
     const again=document.querySelector(`#out [data-star="${t.dataset.star}"]`);if(again&&!sheet.classList.contains("on"))again.focus();}
   else if(t.dataset.share){const s=SHOWS[+t.dataset.share];share(s.a,`${s.a} · ${vname(s)} · ${label(s.day)}${s.tba?"":" · "+big(s.s)}`,link("show="+encodeURIComponent(s.id)))}
   else if(t.dataset.ics)icsFile([SHOWS[+t.dataset.ics]]);
@@ -1541,14 +1584,15 @@ panel.addEventListener("click",e=>{if(act(e))return;
   const n=e.target.closest("[data-pn]");if(n){const id=n.dataset.pn;
     AFTER=()=>{if(!["list","grid"].includes(st.view)){nav();st.view=st.show}MN="";st.day=id;PG.left=null;save();render();scrollTo({top:0});$("pgDate")?.focus({preventScroll:true})};return close()}
   const f=e.target.closest("[data-fa],[data-ft]");if(f){const D=f.dataset,k="fa" in D?`[data-fa="${D.fa}"]`:`[data-ft="${D.ft}"]`,y=panel.scrollTop;
-    if("fa" in D)st.f.area=D.fa;else st.f[D.ft]=!st.f[D.ft];save();render();openFilters();panel.scrollTop=y;panel.querySelector(k).focus({preventScroll:true});return}
+    if("fa" in D)st.f.area=D.fa;else st.f[D.ft]=!st.f[D.ft];save();render();openFilters();panel.scrollTop=y;panel.querySelector(k).focus({preventScroll:true});
+    const n=($("fdone").textContent.match(/\d+/)||[0])[0];say(n?n+(n==="1"?" show matches":" shows match"):"Nothing matches");return}
   if(e.target.id==="fdone")close()});
 $("look").innerHTML=lookBtn();
 $("phead").addEventListener("click",e=>{if(e.target.closest("#pgq"))openSearch()});
 // events
 const go=v=>{if(v==="shows")v="plan";nav();MORE=false;PG.fest=null;if(v==="grid")PG.left=null;MN="";document.body.classList.remove("srch");st.view=v;st.q="";q.value="";syncQ();if(v==="tonight"&&tonightId())st.day=tonightId();save();render();scrollTo({top:0,behavior:"auto"})};
 document.querySelectorAll(".vbtn,.tabs button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.v)));
-const step=n=>{const i=dayIdx(st.day)+n;if(i<0||i>=DAYS.length)return;st.day=DAYS[i].id;save();render()};
+const step=n=>{const i=dayIdx(st.day)+n;if(i<0||i>=DAYS.length)return;st.day=DAYS[i].id;save();render();say(`${label(st.day)}, ${count(st.day)||"no"} show${count(st.day)===1?"":"s"}`)};
 daysEl.addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;st.day=b.dataset.d;save();render();
   const nb=daysEl.querySelector(`[data-d="${st.day}"]`);if(nb)nb.scrollIntoView({inline:"nearest",block:"nearest"})});
 $("news").addEventListener("click",e=>{if(e.target.id==="seeMine"||e.target.id==="seeFound")return go("mine");
@@ -1608,10 +1652,13 @@ out.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouche
 const openSearch=()=>{document.body.classList.add("srch");scrollTo({top:0});q.focus()};
 q.addEventListener("blur",()=>setTimeout(()=>{if(!q.value&&document.activeElement!==q)document.body.classList.remove("srch")},150));
 let qt;const syncQ=()=>{$("qx").hidden=!q.value;$("qk").hidden=!!q.value};
-q.addEventListener("input",()=>{syncQ();clearTimeout(qt);qt=setTimeout(()=>{const fresh=!st.q;st.q=q.value.trim()?q.value:"";syncSearch();render();if(fresh&&st.q)scrollTo({top:0})},120)});
+q.addEventListener("input",()=>{syncQ();clearTimeout(qt);qt=setTimeout(()=>{const fresh=!st.q;st.q=q.value.trim()?q.value:"";syncSearch();render();if(fresh&&st.q)scrollTo({top:0});
+  if(st.q){const n=out.querySelectorAll(".card").length,e=out.querySelector(".empty,.fine");say(n?`${e?"No exact match. ":""}${n} show${n===1?" matches":"s match"}`:e?e.textContent:"")}},120)});
 q.addEventListener("keydown",e=>{if(e.key==="Escape"&&q.value){q.value="";syncQ();st.q="";syncSearch();render()}});
 $("qx").addEventListener("click",()=>{clearTimeout(qt);q.value="";syncQ();st.q="";syncSearch();render();q.focus()});
-document.addEventListener("keydown",e=>{if(e.key==="/"&&!/input|textarea|select/i.test(document.activeElement.tagName)&&!sheet.classList.contains("on")){e.preventDefault();openSearch()}});
+// Ctrl K or Command K, not a bare key: people who talk to their computer set off single-letter shortcuts by accident
+const MAC=/mac|iphone|ipad/i.test(navigator.platform);$("qk").textContent=MAC?"⌘ K":"Ctrl K";q.setAttribute("aria-keyshortcuts",MAC?"Meta+K":"Control+K");
+document.addEventListener("keydown",e=>{if((e.key||"").toLowerCase()==="k"&&(MAC?e.metaKey:e.ctrlKey)&&!e.altKey&&!e.shiftKey&&!sheet.classList.contains("on")){e.preventDefault();openSearch()}});
 // width only: phones also resize when their address bar slides away
 let rt,rw=innerWidth,rp=wide();addEventListener("resize",()=>{if(innerWidth===rw)return;rw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{const turned=rp!==wide();rp=wide();if(turned||["grid","plan"].includes(st.view)&&!st.q)render()},150)});
 addEventListener("popstate",()=>{onPop();if(AFTER){const f=AFTER;AFTER=null;f()}});addEventListener("hashchange",onPop);
@@ -1619,7 +1666,7 @@ render();
 let FETCHED=0;
 const getShows=()=>{FETCHED=Date.now();return fetch("shows.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject(r.status))};
 getShows().then(d=>{load(d);RAW=d.generated;if(step1().q){st.q=q.value=step1().q;syncQ();document.body.classList.toggle("srch",smallHead())}if(!readHash())render()})
-  .catch(()=>{out.innerHTML=`<p class="empty">Listings couldn't load right now. Please try again in a minute.</p>`});
+  .catch(()=>{out.innerHTML=`<p class="empty">Listings couldn't load right now. Please try again in a minute.</p>`;say(out.textContent)});
 // left open for a while: pick up new listings without losing the reader's place
 let RAW="";
 function refresh(){getShows().then(d=>{if(d.generated===RAW||st.q||sheet.classList.contains("on"))return;
