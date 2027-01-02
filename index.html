@@ -519,6 +519,7 @@ footer{margin-top:24px;text-align:center}
     <a class="flink" id="report" target="_blank" rel="noopener" hidden>TELL US ABOUT A SHOW</a>
     <button class="flink" id="installLink" hidden>ADD LATE NIGHT GRIDS TO YOUR HOME SCREEN</button>
     <p class="note">Shows are collected automatically from venue calendars, ticketing sites, artists and promoters. Check the venue before you go. Not affiliated with the New Orleans Jazz &amp; Heritage Festival.</p>
+    <p class="note">We keep simple totals, like how often a show is saved, to see what's popular. No names, no cookies, and nothing that points to you.</p>
   </footer>
 </div>
 <nav class="tabs" id="tabs" aria-label="Views">
@@ -557,6 +558,11 @@ let SAVED=LS("lng-saved")||{},GONE=[],LOST=[];
 let FOLLOW=LS("lng-follow")||{},ARTISTS=[];
 const save=()=>LS("lng2",{day:st.day,view:VIEWS.includes(st.view)?st.view:"mine",f:st.f,show:st.show});
 const $=id=>document.getElementById(id);
+// Anonymous counts for the owner's /stats page (functions/api/tally.js): which shows are saved, which
+// ticket links are tapped, posters, and where an opening came from. Only daily totals are kept, so
+// never send anything about the person or the device. Live site only, never test visits.
+const counting=()=>location.hostname==="latenightgrids.com"&&!navigator.webdriver&&!new URLSearchParams(location.search).has("now")&&!LS("lng-uncounted");
+const tally=(...e)=>{if(e.length&&counting())fetch("/api/tally",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify(e.slice(0,50))}).catch(()=>{})};
 const out=$("out"),daysEl=$("days"),q=$("q");
 // Screen readers: short messages are spoken through #say. The page itself is never a live region.
 const say=t=>{clearTimeout(say.t);$("say").textContent="";say.t=setTimeout(()=>$("say").textContent=t,300)};
@@ -728,6 +734,7 @@ function toast(t){const el=$("toast");el.textContent=t;el.hidden=false;say(t.rep
 function toggleStar(i){const s=SHOWS[i],on=!starred(s);
   if(on)SAVED[s.id]=snapOf(s);else delete SAVED[s.id];
   if(!storeSaved())return toast("This browser can't save shows. Private browsing may be on.");
+  tally([on?"save":"unsave",s.id]);
   if(on&&Object.keys(SAVED).length===1)setTimeout(()=>showInstall(),2800);
   toast(on?"★ Added to My Shows":"Removed from My Shows")}
 // another tab changed the saved shows
@@ -930,7 +937,7 @@ function renderPhoneTonight(){
     <span class="osw where">${esc(vname(feat).toUpperCase())}${area(feat)?", "+esc(area(feat).toUpperCase()):""}</span>
     <span class="zil">${feat.tba?"Start time not announced yet":onNow(feat)?`Started ${esc(big(feat.s))} · till ${feat.est?"about ":""}${esc(big(feat.e))}`:esc(big(feat.s))}${feat.pr?" · "+esc(feat.pr):""}${feat.sold?" · SOLD OUT":saleNote(feat)?" · "+esc(saleNote(feat)):""}</span>
     ${feat.old||flagged(feat)?`<span class="stamp">${feat.old?oldNote(feat):"Details still being confirmed"}</span>`:""}
-    <div class="pair" style="width:100%;margin-top:12px">${ride?rideLink(feat,' class="bbtn redb"'):`<a class="bbtn redb" href="${esc(b.go)}" target="_blank" rel="noopener">${esc(b.short.toUpperCase())}</a>`}<button class="bbtn" data-s="${feat.i}">${ride?"DETAILS + TICKETS":"DETAILS + MERCH"}</button></div>${ride?walkLink(feat):""}</section>`;
+    <div class="pair" style="width:100%;margin-top:12px">${ride?rideLink(feat,' class="bbtn redb"'):`<a class="bbtn redb" data-tix="${feat.i}" href="${esc(b.go)}" target="_blank" rel="noopener">${esc(b.short.toUpperCase())}</a>`}<button class="bbtn" data-s="${feat.i}">${ride?"DETAILS + TICKETS":"DETAILS + MERCH"}</button></div>${ride?walkLink(feat):""}</section>`;
   const rest=todo.filter(s=>s!==feat),soon=s=>!s.tba&&s.s>NOW.min&&s.s-NOW.min<=60,on=rest.filter(onNow),cut=!MORE&&on.length>4&&rest.length>on.length;
   const parts=isT?[["ALSO ON NOW",on],["STARTING SOON",rest.filter(soon)],["LATER TONIGHT",rest.filter(s=>!s.tba&&s.s-NOW.min>60)],["TIME NOT ANNOUNCED",rest.filter(s=>s.tba)]]:[["ALSO THIS NIGHT",rest]];
   out.innerHTML=h+parts.filter(x=>x[1].length).map(([n,l])=>hourHead(n,l.length)+(l===on&&cut?l.slice(0,3):l).map(s=>showRow(s)).join("")+(l===on&&cut?`<button class="pgmore" id="onMore">SHOW ALL ${l.length}</button>`:"")).join("")+nights;
@@ -977,7 +984,7 @@ function renderTonight(){
     <div class="trio"><button class="bbtn" data-star="${feat.i}" aria-pressed="${starred(feat)}">${starred(feat)?"★ SAVED":"☆ SAVE"}</button>
       ${rideLink(feat,' class="bbtn"')}
       <button class="bbtn" data-share="${feat.i}">SHARE</button></div>
-    <div class="trio" style="grid-template-columns:1fr 1fr;margin-top:8px"><a class="bbtn redb" href="${esc(buy(feat).go)}" target="_blank" rel="noopener">${esc(buy(feat).short.toUpperCase())}</a><button class="bbtn" data-s="${feat.i}">MORE + MERCH</button></div>${walkLink(feat)}${canRemind(feat)?`<button class="bbtn" style="width:100%;margin-top:8px" data-sale="${feat.i}">REMIND ME WHEN TICKETS GO ON SALE</button>`:""}</section>`;
+    <div class="trio" style="grid-template-columns:1fr 1fr;margin-top:8px"><a class="bbtn redb" data-tix="${feat.i}" href="${esc(buy(feat).go)}" target="_blank" rel="noopener">${esc(buy(feat).short.toUpperCase())}</a><button class="bbtn" data-s="${feat.i}">MORE + MERCH</button></div>${walkLink(feat)}${canRemind(feat)?`<button class="bbtn" style="width:100%;margin-top:8px" data-sale="${feat.i}">REMIND ME WHEN TICKETS GO ON SALE</button>`:""}</section>`;
   const soon=s=>!s.tba&&s.s>NOW.min&&s.s-NOW.min<=60;
   const parts=isT?[["ALSO ON NOW",rest.filter(onNow)],["STARTING SOON",rest.filter(soon)],["LATER TONIGHT",rest.filter(s=>!s.tba&&s.s-NOW.min>60)],["TIME NOT ANNOUNCED",rest.filter(s=>s.tba)]]:[["ALSO THIS NIGHT",rest]];
   h+=parts.filter(x=>x[1].length).map(([n,l])=>`<h3 class="sect osw">${lit(n)}</h3>`+l.map(s=>showRow(s)).join("")).join("");
@@ -1248,7 +1255,7 @@ function stopCard(s){
     <div><button class="n" data-s="${s.i}">${esc(s.a)}</button><span class="v">${esc(vname(s))}${area(s)?", "+esc(area(s)):""}</span>
     ${l?`<span class="st">${esc(l)}</span>`:""}
     ${c.length?`<p class="chg">${c.map(esc).join("<br>")} <button data-ack="${esc(s.id)}">GOT IT</button></p>`:""}
-    <div class="links">${sav(s).got?"":canRemind(s)?`<button data-sale="${s.i}">REMIND ME WHEN ON SALE</button>`:`<a href="${esc(buy(s).go)}" target="_blank" rel="noopener">${esc(buy(s).short.toUpperCase())}</a>`}${rideLink(s,"")}<a href="${esc(walk(s))}" target="_blank" rel="noopener">WALK</a>${got(s)}</div></div>${starBtn(s)}</div>`;
+    <div class="links">${sav(s).got?"":canRemind(s)?`<button data-sale="${s.i}">REMIND ME WHEN ON SALE</button>`:`<a data-tix="${s.i}" href="${esc(buy(s).go)}" target="_blank" rel="noopener">${esc(buy(s).short.toUpperCase())}</a>`}${rideLink(s,"")}<a href="${esc(walk(s))}" target="_blank" rel="noopener">WALK</a>${got(s)}</div></div>${starBtn(s)}</div>`;
 }
 function chooser(g){
   const [a,b]=g,m=Math.min(a.e,b.e)-b.s,guess=a.e<=b.e?a.est:b.est;
@@ -1371,9 +1378,9 @@ async function openPoster(id,look){
   const can=!!(navigator.canShare&&navigator.canShare({files:[file]}));$("psave").disabled=$("psend").disabled=false;$("psend").hidden=!can;$("psave").classList.toggle("redb",!can);$("psave").parentNode.style.gridTemplateColumns=can?"":"1fr";
 }
 async function sendPoster(){
-  try{await navigator.share({files:[PO.file],text:`My late night, ${label(PO.id)}: ${link(planHash(nightOf(PO.id).live))}`})}catch(e){if(!e||e.name!=="AbortError")toast("Sharing didn't work. Save the picture instead.")}
+  try{await navigator.share({files:[PO.file],text:`My late night, ${label(PO.id)}: ${link(planHash(nightOf(PO.id).live))}`});tally(["poster","shared"])}catch(e){if(!e||e.name!=="AbortError")toast("Sharing didn't work. Save the picture instead.")}
 }
-function savePoster(){const a=document.createElement("a");a.href=openPoster.url;a.download=PO.file.name;document.body.append(a);a.click();a.remove()}
+function savePoster(){const a=document.createElement("a");a.href=openPoster.url;a.download=PO.file.name;document.body.append(a);a.click();a.remove();tally(["poster","saved"])}
 // Plan links. A plan lives in the link itself, after the #, so nothing is stored on a server and
 // the site never sees it. #plan= is for friends: show ids only. #backup= is for the owner: it also
 // carries tickets, picks and followed artists.
@@ -1402,11 +1409,12 @@ const linked=()=>[...new Set(LINK.items.map(x=>x.s).filter(Boolean))].sort((a,b)
 // Adding never removes or changes what is already saved here.
 function addLinked(){
   const had=new Set(Object.keys(SAVED)),I=LINK.items,to=i=>I[i]&&I[i].s;let n=0;
-  linked().forEach(s=>{if(!starred(s)){SAVED[s.id]=snapOf(s);n++}});
+  const fresh=linked().filter(s=>!starred(s));fresh.forEach(s=>{SAVED[s.id]=snapOf(s);n++});
   if(LINK.mine)I.forEach(x=>{if(!x.s)return;const o=SAVED[x.s.id];if(x.got)o.got=true;if(had.has(x.s.id))return;
     const b=to(x.bk),ok=x.ok.map(to).filter(Boolean).map(s=>s.id);if(b&&b!==x.s)o.bk=b.id;if(ok.length)o.ok=ok});
   let f=0;LINK.f.forEach(name=>{const k=fkey(name);if(FOLLOW[k])return;const a=ARTISTS.find(x=>fkey(x.n)===k);FOLLOW[k]={n:a?a.n:name,al:a?a.al:[],seen:[]};FOLLOW[k].seen=showsOf(FOLLOW[k]).map(s=>s.id);f++});
   if(!storeSaved()||f&&LS("lng-follow",FOLLOW)===null)return toast("This browser can't save shows. Private browsing may be on.");
+  if(!LINK.mine)tally(...fresh.map(s=>["save",s.id])); // a backup is the same fan's saves again
   toast(n?`★ ${n} show${n===1?"":"s"} added to My Shows`:f?"Your followed artists are back":"These are already in My Shows");
 }
 function renderFriend(){
@@ -1540,7 +1548,7 @@ function open(i){
     ${s.pr?`<p class="at">${esc(s.pr)}</p>`:""}${s.tix&&/\$/.test(s.pr)&&!s.sold?`<p class="ends">The seller may add fees to this price.</p>`:""}
     ${!s.sold&&saleNote(s)?`<p class="at">${esc(saleNote(s))}</p>`:""}
     ${s.old?`<p class="stamp">${oldNote(s)}. We couldn't open the venue's website, so these are the last details we saw. Check with the venue before you go.</p>`:s.why.length?`<p class="stamp">${esc(doubts(s))}</p>`:""}
-    <a class="bbtn redb buy" href="${esc(buy(s).go)}" target="_blank" rel="noopener">${esc(buy(s).t.toUpperCase())}</a>
+    <a class="bbtn redb buy" data-tix="${s.i}" href="${esc(buy(s).go)}" target="_blank" rel="noopener">${esc(buy(s).t.toUpperCase())}</a>
     ${canRemind(s)?`<button class="bbtn" data-sale="${s.i}">REMIND ME WHEN TICKETS GO ON SALE</button>`:""}
     <div class="two"><button class="bbtn" data-star="${s.i}" aria-pressed="${starred(s)}">${starred(s)?"★ SAVED":"☆ SAVE"}</button><button class="bbtn" data-share="${s.i}">SHARE</button></div>
     ${tonight?`<div class="two">${rideLink(s,' class="bbtn"')}<a class="bbtn" href="${esc(walk(s))}" target="_blank" rel="noopener">WALK</a></div>`:""}
@@ -1630,7 +1638,7 @@ out.addEventListener("click",e=>{
     save();render();return}
   const id=e.target.id;
   if(id==="pickF"){openFollow();return}
-  if(id==="poster"){openPoster(MN);return}
+  if(id==="poster"){openPoster(MN).then(()=>{if(PO&&PO.file)tally(["poster","made"])});return}
   if(id==="seeAll"){nav();PG.fest=null;st.view="plan";save();render();scrollTo({top:0});return}
   if(id==="toGrid"){nav();PG.left=null;MN="";st.view="grid";save();render();scrollTo({top:0})}
   else if(id==="print")print();
@@ -1666,6 +1674,11 @@ document.addEventListener("keydown",e=>{if((e.key||"").toLowerCase()==="k"&&(MAC
 // width only: phones also resize when their address bar slides away
 let rt,rw=innerWidth,rp=wide();addEventListener("resize",()=>{if(innerWidth===rw)return;rw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{const turned=rp!==wide();rp=wide();if(turned||["grid","plan"].includes(st.view)&&!st.q)render()},150)});
 addEventListener("popstate",()=>{onPop();if(AFTER){const f=AFTER;AFTER=null;f()}});addEventListener("hashchange",onPop);
+document.addEventListener("click",e=>{const t=e.target.closest("[data-tix]");if(t)tally(["ticket",SHOWS[+t.dataset.tix].id])});
+// where this opening came from: a ?from= label on the link, which then leaves the address so a copied link doesn't carry it
+{const u=new URL(location.href),f=(u.searchParams.get("from")||"").toLowerCase(),h=new URLSearchParams(u.hash.slice(1));
+  if((performance.getEntriesByType("navigation")[0]||{}).type==="navigate")tally(["from",/^[a-z0-9][a-z0-9-]{0,23}$/.test(f)?f:h.has("plan")?"shared-plan":h.has("show")?"shared-show":standalone()?"home-screen":/(^|\.)instagram\.com$/.test((document.referrer.split("/")[2]||""))?"instagram":"other"]);
+  if(u.searchParams.has("from")){u.searchParams.delete("from");history.replaceState(history.state,"",u)}}
 render();
 let FETCHED=0;
 const getShows=()=>{FETCHED=Date.now();return fetch("shows.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject(r.status))};
