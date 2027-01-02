@@ -90,6 +90,7 @@ A fan app listing New Orleans Jazz Fest late-night club and theater shows (Weeke
 
 ## Log
 
+- 2027-01-02: The Add to Home Screen card shows the icon in the light colors in light mode (owner's ask). The installed icon itself is still the night one.
 - 2027-01-02: Light mode has the same ironwork and lantern header as dark, in blue (owner's ask).
 - 2027-01-02: Dark is the default for everyone, with a sun/moon button at the top to switch to light. It no longer follows the phone's setting.
 - 2026-12-31: Home screen and header now name New Orleans and count down to Jazz Fest; "with tickets" is gone (owner's ask).

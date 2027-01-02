@@ -69,6 +69,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .offline i{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
 .inst{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:25;max-width:520px;margin:0 auto;background:var(--card);border:2px solid var(--blue);box-shadow:0 8px 0 rgba(10,18,54,.2);display:grid;grid-template-columns:52px 1fr;gap:4px 12px;align-items:center;padding:12px;animation:up .2s ease-out}
 .inst img{width:52px;height:52px;border-radius:12px;grid-row:span 2}
+/* the app icon in the day colors; the real one (night) shows in dark */
+.inst .ic{width:52px;height:52px;border-radius:12px;grid-row:span 2;display:grid;place-items:center;color:var(--card);background:radial-gradient(circle at 50% 54%,rgba(255,165,68,.5),transparent 62%) var(--blue)}.inst .ic svg{width:31px;height:42px}
+:root[data-theme=dark] .inst .ic,:root:not([data-theme=dark]) .inst img{display:none}
 .inst b{font:700 16px Oswald,Impact,sans-serif;letter-spacing:.04em}
 .inst p{margin:0;font:600 14px/1.35 "Zilla Slab",Georgia,serif}
 .inst p svg{vertical-align:-3px}
@@ -798,7 +801,7 @@ function renderInstallLink(){$("installLink").hidden=!canInstall()}
 function showInstall(force){
   if(!canInstall()||(!force&&(snoozed()||!touch())))return;
   const el=$("inst");
-  el.innerHTML=`<img src="icons/icon-192.png" alt=""><b id="instT">PUT IT ON YOUR HOME SCREEN</b>
+  el.innerHTML=`<img src="icons/icon-192.png" alt=""><span class="ic" aria-hidden="true"><svg><use href="#lan"/></svg></span><b id="instT">PUT IT ON YOUR HOME SCREEN</b>
     <p>Opens like an app, and works offline when cell service drops at the Fest.</p>
     <div class="row2"><button class="bbtn" id="instNo">NOT NOW</button><button class="bbtn solid" id="instGo">ADD</button></div>`;
   el.hidden=false;
